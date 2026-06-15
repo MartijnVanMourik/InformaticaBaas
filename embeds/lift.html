@@ -145,11 +145,11 @@
                         class="relative w-44 h-[220px] bg-white rounded-xl border border-slate-200 flex items-center justify-center p-1 shrink-0 shadow-sm">
                         <svg class="w-full h-full" viewBox="0 0 200 270" id="lift-fsm-svg">
                             <defs>
-                                <marker id="arrow-lift" viewBox="0 0 10 10" refX="18" refY="5" markerWidth="6"
+                                <marker id="arrow-lift" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
                                     markerHeight="6" orient="auto-start-reverse">
                                     <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" />
                                 </marker>
-                                <marker id="arrow-lift-active" viewBox="0 0 10 10" refX="18" refY="5" markerWidth="6"
+                                <marker id="arrow-lift-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
                                     markerHeight="6" orient="auto-start-reverse">
                                     <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488" />
                                 </marker>
@@ -157,35 +157,35 @@
 
                             <!-- Self-loops -->
                             <!-- Loop 2 -->
-                            <path id="lift-edge-2-2" d="M 80,45 C 50,25 50,65 80,45" stroke="#94a3b8" stroke-width="2"
+                            <path id="lift-edge-2-2" d="M 82,45 C 35,10 35,80 82,45" stroke="#94a3b8" stroke-width="2"
                                 fill="none" marker-end="url(#arrow-lift)" />
                             <!-- Loop 1 -->
-                            <path id="lift-edge-1-1" d="M 80,135 C 50,115 50,155 80,135" stroke="#94a3b8"
+                            <path id="lift-edge-1-1" d="M 82,135 C 35,100 35,170 82,135" stroke="#94a3b8"
                                 stroke-width="2" fill="none" marker-end="url(#arrow-lift)" />
                             <!-- Loop BG -->
-                            <path id="lift-edge-BG-BG" d="M 80,225 C 50,205 50,245 80,225" stroke="#94a3b8"
+                            <path id="lift-edge-BG-BG" d="M 82,225 C 35,190 35,260 82,225" stroke="#94a3b8"
                                 stroke-width="2" fill="none" marker-end="url(#arrow-lift)" />
 
                             <!-- Directe transities -->
                             <!-- BG -> 1 (up) -->
-                            <path id="lift-edge-BG-1" d="M 105,210 C 112,190 112,170 105,150" stroke="#94a3b8"
+                            <path id="lift-edge-BG-1" d="M 106,208 C 112,190 112,170 106,152" stroke="#94a3b8"
                                 stroke-width="2" fill="none" marker-end="url(#arrow-lift)" />
                             <!-- 1 -> BG (down) -->
-                            <path id="lift-edge-1-BG" d="M 95,150 C 88,170 88,190 95,210" stroke="#94a3b8"
+                            <path id="lift-edge-1-BG" d="M 94,152 C 88,170 88,190 94,208" stroke="#94a3b8"
                                 stroke-width="2" fill="none" marker-end="url(#arrow-lift)" />
 
                             <!-- 1 -> 2 (up) -->
-                            <path id="lift-edge-1-2" d="M 105,120 C 112,100 112,80 105,60" stroke="#94a3b8"
+                            <path id="lift-edge-1-2" d="M 106,118 C 112,100 112,80 106,62" stroke="#94a3b8"
                                 stroke-width="2" fill="none" marker-end="url(#arrow-lift)" />
                             <!-- 2 -> 1 (down) -->
-                            <path id="lift-edge-2-1" d="M 95,60 C 88,80 88,100 95,120" stroke="#94a3b8" stroke-width="2"
+                            <path id="lift-edge-2-1" d="M 94,62 C 88,80 88,100 94,118" stroke="#94a3b8" stroke-width="2"
                                 fill="none" marker-end="url(#arrow-lift)" />
 
                             <!-- BG -> 2 (direct up) -->
-                            <path id="lift-edge-BG-2" d="M 115,210 C 145,160 145,110 115,60" stroke="#94a3b8"
+                            <path id="lift-edge-BG-2" d="M 113,212 C 145,160 145,110 113,58" stroke="#94a3b8"
                                 stroke-width="2" fill="none" marker-end="url(#arrow-lift)" />
                             <!-- 2 -> BG (direct down) -->
-                            <path id="lift-edge-2-BG" d="M 85,60 C 55,110 55,160 85,210" stroke="#94a3b8"
+                            <path id="lift-edge-2-BG" d="M 87,58 C 55,110 55,160 87,212" stroke="#94a3b8"
                                 stroke-width="2" fill="none" marker-end="url(#arrow-lift)" />
 
                             <!-- Toestanden (Nodes) -->
@@ -255,7 +255,7 @@
                         <span class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">Transitie
                             Logboek</span>
                         <div id="lift-log-text" class="text-[10px] font-semibold text-slate-700 mt-1 leading-normal">
-                            De lift staat stil op de **Begane Grond** (BG). Druk op een knop om te starten.
+                            De lift staat stil op de <strong>Begane Grond</strong> (BG). Druk op een knop om te starten.
                         </div>
                     </div>
                 </div>
@@ -454,9 +454,9 @@
 
             // 4. Update the log text
             if (oldState === targetState) {
-                logText.innerHTML = `Self-loop gedetecteerd! Lift blijft op de **${liftStates[targetState].name}** via trigger \`Knop ${targetState}\`.`;
+                logText.innerHTML = `Self-loop gedetecteerd! Lift blijft op de <strong>${liftStates[targetState].name}</strong> via trigger <code>Knop ${targetState}</code>.`;
             } else {
-                logText.innerHTML = `Transitie: **${liftStates[oldState].name}** &rarr; **${liftStates[targetState].name}** via trigger \`Knop ${targetState}\`.`;
+                logText.innerHTML = `Transitie: <strong>${liftStates[oldState].name}</strong> &rarr; <strong>${liftStates[targetState].name}</strong> via trigger <code>Knop ${targetState}</code>.`;
             }
         }
 

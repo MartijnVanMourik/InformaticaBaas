@@ -70,20 +70,20 @@
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Toestandsdiagram (FSM)</span>
                     <svg class="w-full h-40" viewBox="0 0 400 200" id="thermostat-fsm-svg">
                         <defs>
-                            <marker id="arrow" viewBox="0 0 10 10" refX="18" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                 <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" />
                             </marker>
-                            <marker id="arrow-active" viewBox="0 0 10 10" refX="18" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                 <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488" />
                             </marker>
                         </defs>
 
                         <!-- Self-loops -->
                         <!-- Loop CV UIT (links) -->
-                        <path id="edge-uit-uit" d="M 90,100 C 50,70 50,130 90,100" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+                        <path id="edge-uit-uit" d="M 88,100 C 35,60 35,140 88,100" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)" />
                         
                         <!-- Loop CV AAN (rechts) -->
-                        <path id="edge-aan-aan" d="M 310,100 C 350,70 350,130 310,100" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+                        <path id="edge-aan-aan" d="M 312,100 C 365,60 365,140 312,100" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)" />
 
                         <!-- Transities -->
                         <!-- UIT -> AAN (bovenom) -->
@@ -106,8 +106,8 @@
                         </g>
 
                         <!-- Labels -->
-                        <text x="35" y="104" fill="#64748b" font-size="8" font-weight="bold">T > gewenst</text>
-                        <text x="325" y="104" fill="#64748b" font-size="8" font-weight="bold">T < gewenst</text>
+                        <text x="58" y="103" text-anchor="middle" fill="#64748b" font-size="8" font-weight="bold">T > gewenst</text>
+                        <text x="342" y="103" text-anchor="middle" fill="#64748b" font-size="8" font-weight="bold">T < gewenst</text>
                         <text x="200" y="58" text-anchor="middle" fill="#64748b" font-size="9" font-weight="bold">T < gewenst</text>
                         <text x="200" y="148" text-anchor="middle" fill="#64748b" font-size="9" font-weight="bold">T > gewenst</text>
                     </svg>
@@ -144,7 +144,7 @@
                     <div class="p-2.5 bg-slate-50 border rounded-lg flex flex-col justify-center min-h-[76px]">
                         <span class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">Transitie Logboek</span>
                         <div id="thermostat-log-text" class="text-[11px] font-semibold text-slate-700 mt-1 leading-normal">
-                            De thermostaat is gestart in de begintoestand: **CV UIT**.
+                            De thermostaat is gestart in de begintoestand: <strong>CV UIT</strong>.
                         </div>
                     </div>
                 </div>
@@ -208,12 +208,12 @@
                     edgeUitAan.setAttribute('stroke', '#0d9488');
                     edgeUitAan.setAttribute('stroke-width', '3');
                     edgeUitAan.setAttribute('marker-end', 'url(#arrow-active)');
-                    logText.innerHTML = "Temperatuur te laag! Transitie: **CV UIT** &rarr; **CV AAN** via trigger `T < gewenst`.";
+                    logText.innerHTML = "Temperatuur te laag! Transitie: <strong>CV UIT</strong> &rarr; <strong>CV AAN</strong> via trigger <code>T &lt; gewenst</code>.";
                 } else {
                     edgeAanAan.setAttribute('stroke', '#0d9488');
                     edgeAanAan.setAttribute('stroke-width', '3');
                     edgeAanAan.setAttribute('marker-end', 'url(#arrow-active)');
-                    logText.innerHTML = "Temperatuur blijft te laag. Self-loop transitie: **CV AAN** blijft **CV AAN** via trigger `T < gewenst`.";
+                    logText.innerHTML = "Temperatuur blijft te laag. Self-loop transitie: <strong>CV AAN</strong> blijft <strong>CV AAN</strong> via trigger <code>T &lt; gewenst</code>.";
                 }
 
             } else if (action === 'te-hoog') {
@@ -244,12 +244,12 @@
                     edgeAanUit.setAttribute('stroke', '#0d9488');
                     edgeAanUit.setAttribute('stroke-width', '3');
                     edgeAanUit.setAttribute('marker-end', 'url(#arrow-active)');
-                    logText.innerHTML = "Temperatuur te hoog! Transitie: **CV AAN** &rarr; **CV UIT** via trigger `T > gewenst`.";
+                    logText.innerHTML = "Temperatuur te hoog! Transitie: <strong>CV AAN</strong> &rarr; <strong>CV UIT</strong> via trigger <code>T &gt; gewenst</code>.";
                 } else {
                     edgeUitUit.setAttribute('stroke', '#0d9488');
                     edgeUitUit.setAttribute('stroke-width', '3');
                     edgeUitUit.setAttribute('marker-end', 'url(#arrow-active)');
-                    logText.innerHTML = "Temperatuur blijft te hoog. Self-loop transitie: **CV UIT** blijft **CV UIT** via trigger `T > gewenst`.";
+                    logText.innerHTML = "Temperatuur blijft te hoog. Self-loop transitie: <strong>CV UIT</strong> blijft <strong>CV UIT</strong> via trigger <code>T &gt; gewenst</code>.";
                 }
             }
         }
