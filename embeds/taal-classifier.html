@@ -189,13 +189,20 @@
             </div>
             
             <div id="quiz-active-state" class="text-center py-4 bg-slate-50 rounded-2xl border border-slate-100 p-6">
-                <p class="text-xs text-slate-400 mb-2 font-bold uppercase tracking-wider">Classificeer deze taal:</p>
+                <p id="quiz-question-prompt" class="text-xs text-slate-400 mb-2 font-bold uppercase tracking-wider">Classificeer deze taal:</p>
                 <h3 id="item-text" class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-8">...</h3>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+                <!-- Category Choices -->
+                <div id="category-buttons" class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
                     <button onclick="handleSelect('natuurlijk')" id="btn-natuurlijk" class="option-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-blue-500 hover:bg-blue-50/50 transition-all">Natuurlijk</button>
                     <button onclick="handleSelect('kunstmatig')" id="btn-kunstmatig" class="option-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-blue-500 hover:bg-blue-50/50 transition-all">Kunstmatig</button>
                     <button onclick="handleSelect('formeel')" id="btn-formeel" class="option-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-blue-500 hover:bg-blue-50/50 transition-all">Formeel</button>
+                </div>
+
+                <!-- Paradigm Choices (Hidden initially) -->
+                <div id="paradigm-buttons" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+                    <button onclick="handleParadigm('imperatief')" id="btn-imperatief" class="paradigm-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-blue-500 hover:bg-blue-50/50 transition-all">Imperatief (Hoe)</button>
+                    <button onclick="handleParadigm('declaratief')" id="btn-declaratief" class="paradigm-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-blue-500 hover:bg-blue-50/50 transition-all">Declaratief (Wat)</button>
                 </div>
             </div>
 
@@ -278,25 +285,25 @@
                 </div>
                 <p id="q3-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
             </div>
-        </div>
-    </div>
-
-    <script>
+          <script>
         const ALL_ITEMS = [
-            { text: 'Wiskunde (z = x + y)', category: 'formeel', explanation: 'Wiskundige notaties zijn precies en eenduidig vastgelegd.' },
-            { text: 'Klingon (Star Trek)', category: 'kunstmatig', explanation: 'Klingon is ontworpen door mensen voor een specifieke context.' },
-            { text: 'Nederlands', category: 'natuurlijk', explanation: 'Nederlands is organisch gegroeid door de eeuwen heen.' },
-            { text: 'Python (print("Hallo Wereld"))', category: 'formeel', explanation: 'Programmeertalen zoals Python zijn formeel omdat de vorm en betekenis van de regels strikt en eenduidig vastliggen.' },
-            { text: 'Esperanto', category: 'kunstmatig', explanation: 'Esperanto is ontworpen om een universele wereldtaal te worden.' },
-            { text: 'Emoji-taal 😀', category: 'kunstmatig', explanation: 'Hoewel gebruikt door mensen, zijn emojis een ontworpen systeem van symbolen.' },
-            { text: 'HTML (<div>Hallo</div>)', category: 'formeel', explanation: 'HTML is een formele computertaal die de structuur van een webpagina exact beschrijft.' },
-            { text: 'SQL (SELECT * FROM gebruikers)', category: 'formeel', explanation: 'SQL is een formele database-vraagtaal met strikt gedefinieerde syntax en betekenis.' },
-            { text: 'Dothraki (Game of Thrones)', category: 'kunstmatig', explanation: 'Dothraki is speciaal ontworpen voor de boekenserie en televisieserie.' },
-            { text: 'Engels', category: 'natuurlijk', explanation: 'Engels is een natuurlijke mensentaal die organisch is ontstaan.' },
-            { text: 'Latijn', category: 'natuurlijk', explanation: 'Latijn is een historische taal die organisch door menselijke interactie is ontstaan.' },
-            { text: 'JSON ({ "id": 42 })', category: 'formeel', explanation: 'JSON is een formele datastructuurtaal met strikt gedefinieerde syntaxregels.' },
-            { text: 'Elvish (Lord of the Rings)', category: 'kunstmatig', explanation: 'Elvish (Sindarijns/Quenya) is een kunsttaal gecreëerd door J.R.R. Tolkien.' },
-            { text: 'Java (public class Main {})', category: 'formeel', explanation: 'Java is een formele programmeertaal met een strikte syntax gecontroleerd door een compiler.' }
+            { text: 'Wiskunde (z = x + y)', category: 'formeel', isProgramming: false, explanation: 'Wiskundige notaties zijn precies en eenduidig vastgelegd, maar het is geen computertaal.' },
+            { text: 'Klingon (Star Trek)', category: 'kunstmatig', isProgramming: false, explanation: 'Klingon is een kunsttaal die bewust is ontworpen door Marc Okrand voor Star Trek.' },
+            { text: 'Nederlands', category: 'natuurlijk', isProgramming: false, explanation: 'Nederlands is een natuurlijke mensentaal die organisch is ontstaan.' },
+            { text: 'Python (print("Hallo Wereld"))', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'Python is een formele imperatieve programmeertaal waarin je stap voor stap instructies en stappen voorschrijft.' },
+            { text: 'Esperanto', category: 'kunstmatig', isProgramming: false, explanation: 'Esperanto is een kunsttaal ontworpen in 1887 door L.L. Zamenhof.' },
+            { text: 'Emoji-taal 😀', category: 'kunstmatig', isProgramming: false, explanation: 'Emoji-communicatie is een bewust ontworpen symbolisch systeem, maar heeft geen formele grammatica.' },
+            { text: 'HTML (<div>Hallo</div>)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'HTML is een formele declaratieve opmaaktaal: het beschrijft de structuur van een webpagina (wat), niet hoe het getekend moet worden.' },
+            { text: 'SQL (SELECT * FROM gebruikers)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'SQL is een formele declaratieve databasetaal: je geeft aan welke gegevens je wilt hebben, niet de stappen om ze te zoeken.' },
+            { text: 'Dothraki (Game of Thrones)', category: 'kunstmatig', isProgramming: false, explanation: 'Dothraki is een kunsttaal speciaal ontworpen door David J. Peterson voor de televisieserie.' },
+            { text: 'Engels', category: 'natuurlijk', isProgramming: false, explanation: 'Engels is een natuurlijke taal die organisch is gegroeid.' },
+            { text: 'Latijn', category: 'natuurlijk', isProgramming: false, explanation: 'Latijn is een historische natuurlijke taal die organisch door menselijke interactie is ontstaan.' },
+            { text: 'JSON ({ "id": 42 })', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'JSON is een formele declaratieve datastructuurtaal: het beschrijft puur de structuur en inhoud van data.' },
+            { text: 'Elvish (Lord of the Rings)', category: 'kunstmatig', isProgramming: false, explanation: 'Elfen-talen zoals Sindarijns zijn door J.R.R. Tolkien ontworpen kunsttalen.' },
+            { text: 'Java (public class Main {})', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'Java is een formele imperatieve (objectgeoriënteerde) programmeertaal waarin je stap voor stap instructies geeft.' },
+            { text: 'JavaScript (let x = 5;)', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'JavaScript is een formele imperatieve programmeertaal waarin je stappen en acties voor de browser voorschrijft.' },
+            { text: 'C++ (std::cout << "Hi";)', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'C++ is een formele imperatieve programmeertaal die direct compileert naar objectcode.' },
+            { text: 'XML (<gebruiker><id>42</id></gebruiker>)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'XML is een formele declaratieve datamarkuptaal die structuur aanbrengt in gegevens (wat), zonder stappen voor te schrijven.' }
         ];
 
         // Shuffle function
@@ -324,32 +331,85 @@
             document.getElementById('score-display').textContent = `Score: ${score} / ${ITEMS.length}`;
             document.getElementById('explanation-box').classList.add('hidden');
             
+            // Show category choices, hide paradigm choices
+            document.getElementById('category-buttons').classList.remove('hidden');
+            document.getElementById('paradigm-buttons').classList.add('hidden');
+            document.getElementById('quiz-question-prompt').textContent = "Classificeer deze taal:";
+            
+            // Reset option buttons
             document.querySelectorAll('.option-btn').forEach(btn => {
                 btn.className = 'option-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-slate-300 transition-all';
                 btn.disabled = false;
             });
+            
+            // Reset paradigm buttons
+            document.querySelectorAll('.paradigm-btn').forEach(btn => {
+                btn.className = 'paradigm-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-slate-300 transition-all';
+                btn.disabled = false;
+            });
+            
             selected = false;
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function handleSelect(category) {
             if (selected) return;
-            selected = true;
             const item = ITEMS[currentIndex];
             const correct = category === item.category;
             
-            if (correct) score++;
-            
-            const btn = document.getElementById('btn-' + category);
-            if (correct) {
-                btn.className = 'option-btn px-4 py-4 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-2xl font-bold text-sm transition-all';
-            } else {
+            if (!correct) {
+                // Wrong classification immediately fails the item
+                selected = true;
+                const btn = document.getElementById('btn-' + category);
                 btn.className = 'option-btn px-4 py-4 border-2 border-red-500 bg-red-50 text-red-700 rounded-2xl font-bold text-sm transition-all';
+                
                 // Highlight correct one
                 const correctBtn = document.getElementById('btn-' + item.category);
                 correctBtn.className = 'option-btn px-4 py-4 border-2 border-teal-500 text-teal-700 rounded-2xl font-bold text-sm scale-105 transition-all';
+                
+                document.getElementById('explanation-text').textContent = item.explanation;
+                document.getElementById('explanation-box').classList.remove('hidden');
+                document.getElementById('score-display').textContent = `Score: ${score} / ${ITEMS.length}`;
+                return;
             }
+            
+            // If they chose Formeel and it is a programming language, go to phase 2 (paradigm check)
+            if (category === 'formeel' && item.isProgramming) {
+                // Highlight Formeel green briefly or just swap to paradigm
+                document.getElementById('category-buttons').classList.add('hidden');
+                document.getElementById('paradigm-buttons').classList.remove('hidden');
+                document.getElementById('quiz-question-prompt').innerHTML = "<strong>Correct!</strong> Dit is een formele programmeer- of datataal. Wat is het paradigma?";
+                return;
+            }
+            
+            // Otherwise, correct (natuurlijk/kunstmatig/wiskunde)
+            selected = true;
+            score++;
+            const btn = document.getElementById('btn-' + category);
+            btn.className = 'option-btn px-4 py-4 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-2xl font-bold text-sm transition-all';
+            
+            document.getElementById('explanation-text').textContent = item.explanation;
+            document.getElementById('explanation-box').classList.remove('hidden');
+            document.getElementById('score-display').textContent = `Score: ${score} / ${ITEMS.length}`;
+        }
 
+        function handleParadigm(chosenParadigm) {
+            if (selected) return;
+            selected = true;
+            const item = ITEMS[currentIndex];
+            const correct = chosenParadigm === item.paradigm;
+            
+            const btn = document.getElementById('btn-' + chosenParadigm);
+            if (correct) {
+                score++;
+                btn.className = 'paradigm-btn px-4 py-4 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-2xl font-bold text-sm transition-all';
+            } else {
+                btn.className = 'paradigm-btn px-4 py-4 border-2 border-red-500 bg-red-50 text-red-700 rounded-2xl font-bold text-sm transition-all';
+                // Highlight correct one
+                const correctBtn = document.getElementById('btn-' + item.paradigm);
+                correctBtn.className = 'paradigm-btn px-4 py-4 border-2 border-teal-500 text-teal-700 rounded-2xl font-bold text-sm scale-105 transition-all';
+            }
+            
             document.getElementById('explanation-text').textContent = item.explanation;
             document.getElementById('explanation-box').classList.remove('hidden');
             document.getElementById('score-display').textContent = `Score: ${score} / ${ITEMS.length}`;
