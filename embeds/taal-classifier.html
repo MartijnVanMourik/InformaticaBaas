@@ -188,7 +188,7 @@
                 <div id="score-display" class="text-xs font-mono bg-slate-100 px-3 py-1 rounded-full text-slate-600">Score: 0 / 6</div>
             </div>
             
-            <div class="text-center py-4 bg-slate-50 rounded-2xl border border-slate-100 p-6">
+            <div id="quiz-active-state" class="text-center py-4 bg-slate-50 rounded-2xl border border-slate-100 p-6">
                 <p class="text-xs text-slate-400 mb-2 font-bold uppercase tracking-wider">Classificeer deze taal:</p>
                 <h3 id="item-text" class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-8">...</h3>
 
@@ -197,6 +197,17 @@
                     <button onclick="handleSelect('kunstmatig')" id="btn-kunstmatig" class="option-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-blue-500 hover:bg-blue-50/50 transition-all">Kunstmatig</button>
                     <button onclick="handleSelect('formeel')" id="btn-formeel" class="option-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-blue-500 hover:bg-blue-50/50 transition-all">Formeel</button>
                 </div>
+            </div>
+
+            <!-- Eindscherm -->
+            <div id="quiz-end-state" class="hidden text-center py-8 bg-slate-50 rounded-2xl border border-slate-100 p-6">
+                <span id="quiz-end-emoji" class="text-4xl mb-4 block">🎉</span>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Oefening afgerond!</h3>
+                <p id="quiz-result-text" class="text-sm text-slate-600 mb-6">...</p>
+                
+                <button onclick="resetClassifier()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold text-sm transition-colors inline-flex items-center gap-2 shadow-lg shadow-blue-500/10">
+                    Speel opnieuw <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                </button>
             </div>
         </div>
 
@@ -301,7 +312,7 @@
         }
 
         // Select 6 random items
-        const ITEMS = shuffle([...ALL_ITEMS]).slice(0, 6);
+        let ITEMS = shuffle([...ALL_ITEMS]).slice(0, 6);
 
         let currentIndex = 0;
         let score = 0;
@@ -345,12 +356,44 @@
         }
 
         function handleNext() {
-            currentIndex = (currentIndex + 1) % ITEMS.length;
-            if (currentIndex === 0) {
-                score = 0;
-                // Re-shuffle for a new round
-                shuffle(ITEMS);
+            if (currentIndex === ITEMS.length - 1) {
+                // Show end state
+                document.getElementById('quiz-active-state').classList.add('hidden');
+                document.getElementById('explanation-box').classList.add('hidden');
+                
+                const resultText = document.getElementById('quiz-result-text');
+                const emojiEl = document.getElementById('quiz-end-emoji');
+                
+                resultText.innerHTML = `Je hebt <strong>${score}</strong> van de <strong>${ITEMS.length}</strong> talen correct geclassificeerd.`;
+                
+                if (score === ITEMS.length) {
+                    emojiEl.textContent = "🏆";
+                    resultText.innerHTML += "<br><span class='text-emerald-600 font-bold mt-2 block'>Perfecte score! Je bent een echte taalkoning! 👑</span>";
+                } else if (score >= 4) {
+                    emojiEl.textContent = "🎉";
+                    resultText.innerHTML += "<br><span class='text-blue-600 font-bold mt-2 block'>Goed gedaan! Je hebt de basis goed onder de knie. 👍</span>";
+                } else {
+                    emojiEl.textContent = "😅";
+                    resultText.innerHTML += "<br><span class='text-slate-500 font-bold mt-2 block'>Oefen nog een keertje om je score te verbeteren!</span>";
+                }
+                
+                document.getElementById('quiz-end-state').classList.remove('hidden');
+            } else {
+                currentIndex++;
+                updateUI();
             }
+        }
+
+        function resetClassifier() {
+            score = 0;
+            currentIndex = 0;
+            // Select 6 new random items
+            ITEMS = shuffle([...ALL_ITEMS]).slice(0, 6);
+            
+            // Toggle visibility
+            document.getElementById('quiz-end-state').classList.add('hidden');
+            document.getElementById('quiz-active-state').classList.remove('hidden');
+            
             updateUI();
         }
 
