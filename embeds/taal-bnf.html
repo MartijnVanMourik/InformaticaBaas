@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: transparent;
+        }
+    </style>
+</head>
+
+<body class="p-2 sm:p-4 bg-transparent text-slate-800">
+    <div id="quiz-container" class="max-w-4xl mx-auto space-y-6">
+
+        <!-- Theorie-introductie (Volledig verwerkt in embed) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+            <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Theorie</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Grammatica's (BNF)</h2>
+
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                Met een BNF (Backus-Naur Form) notatie definiëren we de grammatica van formele computertalen. Omdat
+                computers geen gevoel voor betekenis hebben, moet de vorm (syntaxis) 100% exact en eenduidig zijn
+                vastgelegd. BNF biedt compiler-bouwers een absolute bron van waarheid om code grammaticaal te ontleden
+                en te valideren.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Legenda -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-4">Hoe lees je BNF?</h4>
+                        <ul class="space-y-3.5 text-xs text-slate-600">
+                            <li class="flex items-start gap-3">
+                                <code
+                                    class="w-20 shrink-0 text-center bg-slate-100 text-slate-600 py-1 rounded font-mono font-bold border border-slate-200">::=</code>
+                                <span class="pt-0.5">Bestaat uit</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <code
+                                    class="w-20 shrink-0 text-center bg-slate-100 text-slate-600 py-1 rounded font-mono font-bold border border-slate-200">|</code>
+                                <span class="pt-0.5">Of (keuze)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <code
+                                    class="w-20 shrink-0 text-center bg-teal-100 text-teal-700 py-1 rounded font-mono font-bold border border-teal-200">&lt;regel&gt;</code>
+                                <span class="pt-0.5">Niet-terminale regel (een categorie die verder vervangen kan
+                                    worden)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <code
+                                    class="w-20 shrink-0 text-center bg-blue-100 text-blue-700 py-1 rounded font-mono font-bold border border-blue-200">"a"</code>
+                                <span class="pt-0.5">Terminale karakters (de uiteindelijke letters of cijfers waarmee je
+                                    eindigt)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Zwart codeblok met 2 voorbeelden -->
+                <div
+                    class="bg-slate-950 p-6 rounded-2xl text-emerald-400 font-mono text-[11px] leading-relaxed flex flex-col justify-center">
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-slate-500 font-bold block mb-1"># 1. Definitie van een getal
+                                (recursief):</span>
+                            &lt;cijfer&gt; ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9<br>
+                            &lt;getal&gt; ::= &lt;cijfer&gt; | &lt;cijfer&gt;&lt;getal&gt; <span
+                                class="text-slate-500">(recursie!)</span>
+                        </div>
+                        <div class="border-t border-slate-800 pt-3">
+                            <span class="text-slate-500 font-bold block mb-1"># 2. Definitie van een postcode (bijv.
+                                1234 AB):</span>
+                            &lt;cijfer&gt; ::= 0 | 1 | 2 | 3 | ... | 9<br>
+                            &lt;letter&gt; ::= A | B | C | D | ... | Z<br>
+                            &lt;postcode&gt; ::= &lt;cijfer&gt;&lt;cijfer&gt;&lt;cijfer&gt;&lt;cijfer&gt; " "
+                            &lt;letter&gt;&lt;letter&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BNF Challenge Widget -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+            <div
+                class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-100 pb-4 gap-4">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="git-branch" class="text-teal-600 w-5 h-5"></i> Interactieve Oefening: BNF Challenge
+                    </h3>
+                    <p class="text-slate-500 text-xs mt-1">Selecteer een categorie en bouw het doel-getal of de
+                        doel-zin.</p>
+                </div>
+                <div class="flex gap-2">
+                    <select id="scenario-select" onchange="initScenario()"
+                        class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-teal-500/20">
+                        <option value="random">🎲 Willekeurig</option>
+                        <option value="binair">1. Binaire getallen</option>
+                        <option value="hex">2. Hexadecimaal</option>
+                        <option value="postcode">3. Postcodes</option>
+                        <option value="nummerbord">4. Nummerborden</option>
+                        <option value="berekening">5. Rekensommen</option>
+                        <option value="variabele">6. Variabele namen</option>
+                        <option value="haakjes">7. Berekening met haakjes</option>
+                    </select>
+                    <button onclick="resetChallenge()"
+                        class="p-2 bg-slate-100 text-slate-400 hover:text-slate-600 rounded-xl transition-colors">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Challenge Banner -->
+            <div id="challenge-banner"
+                class="bg-teal-600 text-white p-5 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="text-teal-100 text-[10px] font-bold uppercase tracking-widest block mb-0.5">Opdracht:
+                        Bouw de string</span>
+                    <h3 id="target-string" class="text-2xl font-black tracking-wider">...</h3>
+                </div>
+                <div class="hidden sm:block opacity-20">
+                    <i data-lucide="target" class="w-10 h-10"></i>
+                </div>
+            </div>
+
+            <!-- Play Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Stappen -->
+                <div class="lg:col-span-2 space-y-3 max-h-[400px] overflow-y-auto pr-1" id="steps-container">
+                    <!-- Steps injected here -->
+                </div>
+
+                <!-- Opties & Legenda -->
+                <div class="space-y-4">
+                    <!-- Huidige Grammatica Legenda -->
+                    <div class="relative group">
+                        <div id="grammar-legend"
+                            class="bg-slate-900 p-5 rounded-2xl text-teal-400 font-mono text-[10px] leading-relaxed">
+                            <!-- Rules displayed here -->
+                        </div>
+                        <div class="mt-1 text-[9px] text-slate-400 italic px-2 leading-tight">
+                            * Eenvoudig voorbeeld ter visualisatie.
+                        </div>
+                    </div>
+
+                    <!-- Bouw-opties panel -->
+                    <div
+                        class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden border-2 border-slate-100">
+                        <div class="px-4 py-3 border-b border-slate-100 bg-slate-50/50">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-xs text-slate-800 flex items-center gap-1.5">
+                                    <i data-lucide="tools" class="w-3.5 h-3.5"></i> Vervangings-regels
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="p-4" id="rules-container">
+                            <!-- Rules injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BNF Oefenvragen -->
+        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 md:p-8 space-y-6 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-3">
+                <i data-lucide="help-circle" class="w-5 h-5 text-indigo-600"></i> Oefenvragen: BNF-Theorie
+            </h3>
+
+            <!-- Vraag 1 -->
+            <div class="space-y-3">
+                <p class="text-xs font-bold text-slate-800">Vraag 1: Waarom wordt recursie gebruikt in BNF-grammatica's?
+                </p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="checkQuestion(1, 'A', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>A.</strong> Om ervoor te zorgen dat code sneller door de interpreter of compiler kan
+                        worden verwerkt.
+                    </button>
+                    <button onclick="checkQuestion(1, 'B', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>B.</strong> Om oneindig lange herhalende patronen (zoals getallen of geneste
+                        berekeningen) met een eindig aantal regels te kunnen beschrijven.
+                    </button>
+                    <button onclick="checkQuestion(1, 'C', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>C.</strong> Om ervoor te zorgen dat variabelen automatisch in het geheugen van de
+                        computer worden gereserveerd.
+                    </button>
+                </div>
+                <p id="q1-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+            </div>
+
+            <!-- Vraag 2 -->
+            <div class="space-y-3 pt-4 border-t border-slate-200">
+                <p class="text-xs font-bold text-slate-800">Vraag 2: Wat is in BNF het functionele verschil tussen een
+                    terminale waarde (bijv. <code
+                        class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">"a"</code>) en een niet-terminale
+                    waarde (bijv. <code
+                        class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">&lt;letter&gt;</code>)?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="checkQuestion(2, 'A', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>A.</strong> Een niet-terminale waarde kan verder worden vervangen door andere regels of
+                        terminals, terwijl een terminale waarde het uiteindelijke karakter (het eindstation) is.
+                    </button>
+                    <button onclick="checkQuestion(2, 'B', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>B.</strong> Een terminale waarde verwijst naar zichzelf (recursie), terwijl een
+                        niet-terminale waarde alleen wiskundige symbolen mag bevatten.
+                    </button>
+                    <button onclick="checkQuestion(2, 'C', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>C.</strong> Terminale waarden worden alleen geëvalueerd door de interpreter, terwijl
+                        niet-terminale waarden uitsluitend door de compiler-parser worden gelezen.
+                    </button>
+                </div>
+                <p id="q2-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SCENARIOS = {
+            'berekening': {
+                root: '<rek>',
+                rules: {
+                    '<rek>': [['<getal>', '<op>', '<getal>'], ['<getal>', '<op>', '<rek>']],
+                    '<op>': [['+'], ['-'], ['*'], ['/']],
+                    '<getal>': [['1'], ['2'], ['3'], ['4'], ['5'], ['6'], ['7'], ['8'], ['9']]
+                },
+                targets: ['3+5-2', '1*4+9', '2-2+1', '7+8', '9*3*2', '5-1-1', '6+2*3', '4+4+4', '3*3-9', '1+2+3+4', '5*5', '9-8+7', '2*2*2', '6-3+1', '8+1*5']
+            },
+            'haakjes': {
+                root: '<expr>',
+                rules: {
+                    '<expr>': [['<val>', '<op>', '<val>'], ['(', '<expr>', ')'], ['<val>', '<op>', '<expr>']],
+                    '<op>': [['+'], ['*'], ['-'], ['/']],
+                    '<val>': [['2'], ['3'], ['5']]
+                },
+                targets: ['(2+3)*5', '2*(3+5)', '((2+3))', '2+3+5', '(5*5)+2', '3*(2+2)', '5+(2*3)', '(3+3)*3', '2*(2+2)']
+            },
+            'binair': {
+                root: '<bin>',
+                rules: {
+                    '<bin>': [['<bit>'], ['<bit>', '<bin>']],
+                    '<bit>': [['0'], ['1']]
+                },
+                targets: ['101', '1100', '111', '0001', '1010', '11', '0101', '1111', '10', '00', '1', '100', '010']
+            },
+            'hex': {
+                root: '<hex>',
+                rules: {
+                    '<hex>': [['<char>'], ['<char>', '<hex>']],
+                    '<char>': [['A'], ['B'], ['C'], ['D'], ['E'], ['F'], ['0'], ['1'], ['2'], ['5'], ['9']]
+                },
+                targets: ['F3', 'A1B', 'C0DE', 'DEAD', 'BEEF', '123', 'FFF', 'ABC', 'A0', '5E', 'D5', '99']
+            },
+            'variabele': {
+                root: '<var>',
+                rules: {
+                    '<var>': [['<letter>'], ['<letter>', '<reeks>']],
+                    '<reeks>': [['<teken>'], ['<teken>', '<reeks>']],
+                    '<teken>': [['<letter>'], ['<cijfer>'], ['_']],
+                    '<letter>': [['a'], ['b'], ['x'], ['y']],
+                    '<cijfer>': [['0'], ['1'], ['2']]
+                },
+                targets: ['x', 'a1', 'test_x', 'my_var', 'x_12', 'ab0', 'y_y', 'a_b_c', 'x123', 'temp', 'a', 'b_1']
+            },
+            'postcode': {
+                root: '<pc>',
+                rules: {
+                    '<pc>': [['<c4>', ' ', '<l2>']],
+                    '<c4>': [['<c>', '<c>', '<c>', '<c>']],
+                    '<l2>': [['<l>', '<l>']],
+                    '<c>': [['1'], ['2'], ['3'], ['4'], ['5'], ['6'], ['7'], ['8'], ['9'], ['0']],
+                    '<l>': [['A'], ['B'], ['G'], ['H'], ['J'], ['K'], ['L'], ['M'], ['P'], ['R'], ['S'], ['T']]
+                },
+                targets: ['1234 AB', '7511 GH', '1011 AA', '9999 ZZ', '2512 JK', '3511 AA', '5611 BB', '4811 CC', '6811 DD']
+            },
+            'nummerbord': {
+                root: '<nb>',
+                rules: {
+                    '<nb>': [['<l2>', '-', '<c2>', '-', '<l2>']],
+                    '<l2>': [['<l>', '<l>']],
+                    '<c2>': [['<c>', '<c>']],
+                    '<c>': [['1'], ['2'], ['3'], ['4'], ['5'], ['6'], ['7'], ['8'], ['9'], ['0']],
+                    '<l>': [['G'], ['H'], ['J'], ['K'], ['L'], ['N'], ['P'], ['R'], ['S'], ['T'], ['X'], ['Z']]
+                },
+                targets: ['GH-12-PL', 'XX-00-ZZ', 'JS-44-KT', 'PL-11-PL', 'ND-55-RT', 'KK-22-KK', 'BT-33-BT', 'ZZ-99-ZZ']
+            }
+        };
+
+        let currentScenarioKey = 'binair';
+        let activeKey = 'binair';
+        let currentSteps = [];
+        let targetString = '';
+
+        function escapeHTML(str) {
+            const p = document.createElement('p');
+            p.textContent = str;
+            return p.innerHTML;
+        }
+
+        function initScenario() {
+            currentScenarioKey = document.getElementById('scenario-select').value;
+
+            if (currentScenarioKey === 'random') {
+                const keys = Object.keys(SCENARIOS);
+                activeKey = keys[Math.floor(Math.random() * keys.length)];
+            } else {
+                activeKey = currentScenarioKey;
+            }
+
+            const scenario = SCENARIOS[activeKey];
+
+            // Set random target
+            targetString = scenario.targets[Math.floor(Math.random() * scenario.targets.length)];
+            document.getElementById('target-string').textContent = targetString;
+
+            // Legend
+            const legend = document.getElementById('grammar-legend');
+            legend.innerHTML = '<p class="text-white font-bold mb-2 underline decoration-teal-500/50">Huidige Grammatica:</p>';
+            Object.entries(scenario.rules).forEach(([key, opts]) => {
+                const optStr = opts.map(o => o.join('')).join(' | ');
+                legend.innerHTML += `<div class="mb-1"><span class="text-white">${escapeHTML(key)}</span> ::= ${escapeHTML(optStr)}</div>`;
+            });
+
+            currentSteps = [[scenario.root]];
+            render();
+        }
+
+        function render() {
+            const stepsContainer = document.getElementById('steps-container');
+            stepsContainer.innerHTML = '';
+
+            currentSteps.forEach((step, idx) => {
+                const div = document.createElement('div');
+                div.className = `flex items-center gap-3 p-4 rounded-2xl border transition-all ${idx === currentSteps.length - 1 ? 'border-teal-200 bg-teal-50 shadow-sm' : 'border-slate-100 bg-white opacity-40'}`;
+
+                const num = document.createElement('div');
+                num.className = 'w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-500';
+                num.textContent = idx + 1;
+                div.appendChild(num);
+
+                const itemsDiv = document.createElement('div');
+                itemsDiv.className = 'flex flex-wrap gap-1 items-center';
+                step.forEach(item => {
+                    const span = document.createElement('span');
+                    if (item.startsWith('<')) {
+                        span.className = 'px-2 py-0.5 rounded-lg bg-teal-100 text-teal-700 font-mono text-sm font-bold border border-teal-200';
+                    } else {
+                        span.className = 'px-2 py-0.5 rounded-lg bg-blue-100 text-blue-700 font-mono text-sm font-bold border border-blue-200';
+                    }
+                    span.textContent = item;
+                    itemsDiv.appendChild(span);
+                });
+                div.appendChild(itemsDiv);
+                stepsContainer.appendChild(div);
+            });
+
+            const rulesContainer = document.getElementById('rules-container');
+            rulesContainer.innerHTML = '';
+            const lastStep = currentSteps[currentSteps.length - 1];
+            const currentRes = lastStep.join('');
+
+            // SUCCESS CHECK
+            if (currentRes === targetString) {
+                rulesContainer.innerHTML = `
+                    <div class="text-center py-6">
+                        <div class="w-16 h-16 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+                           <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-lg">Gelukt!</h4>
+                        <p class="text-sm text-slate-500 mt-1 mb-6">Je hebt de string succesvol gebouwd.</p>
+                        <button onclick="initScenario()" class="bg-teal-600 hover:bg-teal-700 text-white w-full py-3 rounded-2xl font-bold transition-all shadow-md shadow-teal-600/20">
+                            Volgende Uitdaging
+                        </button>
+                    </div>
+                `;
+            } else if (!lastStep.some(i => i.startsWith('<'))) {
+                // Non-terminal free but doesn't match
+                rulesContainer.innerHTML = `
+                    <div class="text-center py-6">
+                        <i data-lucide="x-circle" class="w-12 h-12 text-red-500 mx-auto mb-4"></i>
+                        <h4 class="font-bold text-red-800">Geen match</h4>
+                        <p class="text-xs text-slate-500 mt-1 mb-4">"${currentRes}" is niet "${targetString}".</p>
+                        <button onclick="resetChallenge()" class="text-teal-600 font-bold text-sm underline">Opnieuw proberen</button>
+                    </div>
+                `;
+            } else {
+                // Find first non-terminal
+                const firstNonTermIdx = lastStep.findIndex(item => item.startsWith('<'));
+                const item = lastStep[firstNonTermIdx];
+                const scenario = SCENARIOS[activeKey];
+                const options = scenario.rules[item];
+
+                if (options) {
+                    const prompt = document.createElement('p');
+                    prompt.className = 'text-xs font-bold text-slate-400 uppercase tracking-widest mb-4';
+                    prompt.innerHTML = `Vervang ${escapeHTML(item)}:`;
+                    rulesContainer.appendChild(prompt);
+
+                    options.forEach((opt, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.className = "w-full text-left p-4 rounded-2xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50 transition-all mb-3 group";
+                        const contentText = opt.join('');
+                        btn.innerHTML = `
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-sm font-bold text-slate-700">${escapeHTML(contentText)}</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-300 group-hover:text-teal-500"></i>
+                            </div>
+                        `;
+                        btn.onclick = () => applyRule(oIdx, firstNonTermIdx);
+                        rulesContainer.appendChild(btn);
+                    });
+                }
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            // Auto-scroll to bottom of steps
+            stepsContainer.scrollTop = stepsContainer.scrollHeight;
+        }
+
+        function applyRule(ruleIdx, itemIdx) {
+            const scenario = SCENARIOS[activeKey];
+            const lastStep = currentSteps[currentSteps.length - 1];
+            const item = lastStep[itemIdx];
+            const options = scenario.rules[item];
+
+            let nextStep = [...lastStep];
+            nextStep.splice(itemIdx, 1, ...options[ruleIdx]);
+
+            currentSteps.push(nextStep);
+            render();
+        }
+
+        function resetChallenge() {
+            initScenario();
+        }
+
+        function checkQuestion(qNum, answer, btn) {
+            const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.q-btn').forEach(b => {
+                b.className = 'q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors';
+            });
+
+            if (qNum === 1) {
+                if (answer === 'B') {
+                    btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Correct! Met een regel als <getal> ::= <cijfer> | <cijfer><getal> verwijst de grammatica naar zichzelf. Hierdoor kun je met slechts twee regels een getal van elk aantal cijfers valideren.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-teal-600";
+                } else {
+                    btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Helaas, dat is niet juist. Recursie heeft niets te maken met compilatie-snelheid of geheugenreservering; het stelt ons in staat om oneindig herhalende structuren te beschrijven.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                }
+            } else if (qNum === 2) {
+                if (answer === 'A') {
+                    btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Correct! Een niet-terminale waarde is een 'placeholder' of categorie die verder moet worden uitgewerkt. Een terminale waarde is het concrete eindstation (de letter of het cijfer).";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-teal-600";
+                } else {
+                    btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = answer === 'B'
+                        ? "Helaas, dat is niet juist. Recursie verwijst wel naar zichzelf, maar dat is niet het definitie-verschil tussen terminals en niet-terminals."
+                        : "Helaas, dat is niet juist. Zowel terminale als niet-terminale elementen worden gebruikt door compilers en interpreters; het verschil zit in vervangbaarheid.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                }
+            }
+            feedbackEl.classList.remove('hidden');
+        }
+
+        // Initialize on load
+        initScenario();
+
+        // Self-resizing logic when hosted inside iframe
+        if (window.parent && window.parent !== window) {
+            try {
+                const iframe = window.frameElement;
+                if (iframe) {
+                    const resizeObserver = new ResizeObserver(() => {
+                        iframe.style.height = document.documentElement.scrollHeight + 'px';
+                    });
+                    resizeObserver.observe(document.body);
+                }
+            } catch (e) {
+                console.log("Cross-origin restriction: falling back to static CSS iframe height.");
+            }
+        }
+    </script>
+</body>
+
+</html>

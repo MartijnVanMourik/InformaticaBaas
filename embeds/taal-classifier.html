@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background: transparent; }
+    </style>
+</head>
+<body class="p-2 sm:p-4 bg-transparent">
+    <div id="quiz-container" class="max-w-4xl mx-auto space-y-6">
+        
+        <!-- Theorie-introductie (Volledig verwerkt in embed) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+            <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Theorie</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Soorten Talen</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <h4 class="font-extrabold text-slate-800 text-sm mb-2">1. Natuurlijke Talen</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Spontaan ontstaan door menselijke
+                        interactie (zoals Nederlands en Engels). Ze bieden creatieve vrijheid, maar zijn vaak
+                        dubbelzinnig.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <h4 class="font-extrabold text-slate-800 text-sm mb-2">2. Kunstmatige Talen</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Bewust ontworpen door mensen (zoals
+                        Esperanto of Klingon). De regels liggen vooraf vast, maar er blijft interpretatieruimte
+                        bestaan.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <h4 class="font-extrabold text-slate-800 text-sm mb-2">3. Formele Talen</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Talen waarbij de vorm (syntaxis) en
+                        betekenis (semantiek) wiskundig en onomstotelijk vastliggen (zoals wiskunde en
+                        programmeertalen).</p>
+                </div>
+            </div>
+
+            <!-- Dubbelzinnigheid Info -->
+            <div class="bg-amber-50 border border-amber-100 p-5 rounded-xl flex gap-3 text-sm text-amber-900 mb-6">
+                <span class="text-xl">⚠️</span>
+                <div class="space-y-2">
+                    <h5 class="font-bold text-amber-950 text-xs">Het gevaar van Dubbelzinnigheid (Ambiguïteit)</h5>
+                    <p class="text-xs leading-relaxed text-amber-900/90">
+                        Natuurlijke en kunstmatige talen laten ruimte voor interpretatie, waardoor zinnen
+                        dubbelzinnig kunnen zijn en meer dan één betekenis kunnen hebben:
+                    </p>
+                    <ul class="list-disc pl-4 text-xs space-y-1 text-amber-950">
+                        <li><em>"Er reden mensen in auto's, die ik nog nooit had gezien."</em> &rarr; Wie heb je nog nooit gezien: de mensen of de auto's?</li>
+                        <li><em>"Klaas zag de man met de verrekijker op de berg."</em> &rarr; Deze zin heeft vier betekenissen afhankelijk van wie op de berg staat en wie de verrekijker heeft (Klaas staat op de berg en ziet de man; de man met de verrekijker staat op de berg; Klaas gebruikt de verrekijker om de man op de berg te bekijken; of Klaas staat op de berg en gebruikt de verrekijker).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Formele Talen Info -->
+            <div class="bg-blue-50/40 border border-blue-100 p-5 rounded-xl flex gap-3 text-sm text-blue-900 mb-6">
+                <span class="text-xl">🧮</span>
+                <div class="space-y-2">
+                    <h5 class="font-bold text-blue-950 text-xs">Formele Talen: De Wiskundige Oplossing</h5>
+                    <p class="text-xs leading-relaxed text-blue-950/90">
+                        Omdat computers geen menselijke intuïtie hebben, zijn natuurlijke en kunstmatige talen
+                        ongeschikt om ze aan te sturen. Een computer vereist absolute, eenduidige instructies.
+                        Daarom maken we gebruik van <strong>formele talen</strong>, waarin de regels en
+                        betekenissen exact vastliggen.
+                    </p>
+                    <p class="text-xs leading-relaxed text-blue-950/90">
+                        Je gebruikt al een formele wiskundige taal met logica en algebra voor het oplossen van
+                        vergelijkingen, zoals:
+                    </p>
+                    <div class="bg-white/80 p-2 rounded border border-blue-200 font-mono text-xs inline-block text-blue-900">
+                        x² = 4 &rArr; x = 2 &or; x = -2
+                    </div>
+                    <p class="text-xs leading-relaxed text-blue-950/90">
+                        Vertaald naar het Nederlands betekent dit heel precies: <em>"Als een getal in het
+                            kwadraat gelijk is aan 4, dan is dat getal 2 of -2."</em>
+                    </p>
+                    <p class="text-xs leading-relaxed text-blue-950/90">
+                        Formele talen voor computers heten <strong>programmeertalen</strong>. Deze vallen uiteen
+                        in <strong>imperatieve talen</strong> en <strong>declaratieve talen</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Paradigma's van Formele Talen -->
+            <div class="border-t border-slate-100 pt-6">
+                <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Imperatief vs Declaratief</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-1 mb-4">Paradigma's van Formele Talen</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Imperatief -->
+                    <div class="p-5 border border-slate-100 bg-slate-50/50 rounded-xl flex flex-col justify-between">
+                        <div class="mb-4">
+                            <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Imperatief (Hoe te doen)
+                            </h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                De code beschrijft stap voor stap welke instructies de computer moet uitvoeren
+                                en in welke volgorde.
+                            </p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-slate-950 p-3 rounded-lg text-emerald-400 font-mono text-[10px] leading-relaxed">
+                                <span class="text-slate-500"># Python voorbeeld:</span><br>
+                                getallen = [1, 2, 3]<br>
+                                kwadraten = []<br>
+                                for x in getallen:<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;kwadraten.append(x * x)
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-lg text-emerald-400 font-mono text-[10px] leading-relaxed">
+                                <span class="text-slate-500">// Javascript voorbeeld:</span><br>
+                                let getallen = [1, 2, 3];<br>
+                                let kwadraten = [];<br>
+                                for (let x of getallen) {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;kwadraten.push(x * x);<br>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Declaratief -->
+                    <div class="p-5 border border-slate-100 bg-slate-50/50 rounded-xl flex flex-col justify-between">
+                        <div class="mb-4">
+                            <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> Declaratief (Wat te bereiken)
+                            </h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                De code of taal beschrijft het gewenste eindresultaat, de structuur of de
+                                relaties, zonder de stappen voor te schrijven.
+                            </p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-slate-950 p-3 rounded-lg text-emerald-400 font-mono text-[10px] leading-relaxed">
+                                <span class="text-slate-500">-- SQL voorbeeld:</span><br>
+                                SELECT x * x FROM getallen;
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-lg text-emerald-400 font-mono text-[10px] leading-relaxed">
+                                <span class="text-slate-500">&lt;!-- HTML voorbeeld --&gt;</span><br>
+                                &lt;div class="alert"&gt;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Kwadraten&lt;/h1&gt;<br>
+                                &lt;/div&gt;
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-lg text-emerald-400 font-mono text-[10px] leading-relaxed">
+                                <span class="text-slate-500">/* JSON datastructuur */</span><br>
+                                {<br>
+                                &nbsp;&nbsp;"getallen": [1, 2, 3]<br>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz card -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 space-y-6 shadow-sm">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-100 pb-4 gap-4">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="languages" class="text-blue-600 w-5 h-5"></i> Interactieve Oefening: Taal Classifier
+                    </h3>
+                    <p class="text-slate-500 text-xs mt-1">Classificeer de getoonde talen en test je kennis over de taalsoorten.</p>
+                </div>
+                <div id="score-display" class="text-xs font-mono bg-slate-100 px-3 py-1 rounded-full text-slate-600">Score: 0 / 6</div>
+            </div>
+            
+            <div class="text-center py-4 bg-slate-50 rounded-2xl border border-slate-100 p-6">
+                <p class="text-xs text-slate-400 mb-2 font-bold uppercase tracking-wider">Classificeer deze taal:</p>
+                <h3 id="item-text" class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-8">...</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+                    <button onclick="handleSelect('natuurlijk')" id="btn-natuurlijk" class="option-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-blue-500 hover:bg-blue-50/50 transition-all">Natuurlijk</button>
+                    <button onclick="handleSelect('kunstmatig')" id="btn-kunstmatig" class="option-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-blue-500 hover:bg-blue-50/50 transition-all">Kunstmatig</button>
+                    <button onclick="handleSelect('formeel')" id="btn-formeel" class="option-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-blue-500 hover:bg-blue-50/50 transition-all">Formeel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explanation card -->
+        <div id="explanation-box" class="hidden p-6 bg-blue-50 border border-blue-100 rounded-2xl flex gap-4 shadow-sm">
+            <div class="bg-blue-100 text-blue-600 p-2 h-fit rounded-lg"><i data-lucide="info" class="w-5 h-5"></i></div>
+            <div>
+                <p id="explanation-text" class="text-blue-900 font-medium mb-4 text-xs md:text-sm">...</p>
+                <button onclick="handleNext()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-colors flex items-center gap-2">
+                    Volgende <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Extra Vragen over Paradigma's -->
+        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 md:p-8 space-y-6 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-3">
+                <i data-lucide="help-circle" class="w-5 h-5 text-indigo-600"></i> Oefenvragen: Imperatief vs. Declaratief
+            </h3>
+            
+            <!-- Vraag 1 -->
+            <div class="space-y-3">
+                <p class="text-xs font-bold text-slate-800">Vraag 1: Welke uitspraak over declaratieve talen is correct?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="checkQuestion(1, 'A', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>A.</strong> Ze beschrijven stap voor stap welke instructies de computer moet uitvoeren.
+                    </button>
+                    <button onclick="checkQuestion(1, 'B', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>B.</strong> Ze beschrijven het gewenste eindresultaat of de structuur, zonder de stappen voor te schrijven.
+                    </button>
+                    <button onclick="checkQuestion(1, 'C', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>C.</strong> Ze worden uitsluitend gebruikt door menselijke interactie en zijn dubbelzinnig.
+                    </button>
+                </div>
+                <p id="q1-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+            </div>
+
+            <!-- Vraag 2 -->
+            <div class="space-y-3 pt-4 border-t border-slate-200">
+                <p class="text-xs font-bold text-slate-800">Vraag 2: Waarom is de volgorde van code-instructies cruciaal bij imperatieve talen zoals Python en Javascript?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="checkQuestion(2, 'A', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>A.</strong> Omdat de code van boven naar beneden stap voor stap als een kookrecept wordt uitgevoerd.
+                    </button>
+                    <button onclick="checkQuestion(2, 'B', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>B.</strong> Omdat ze geen gebruik maken van variabelen of if-statements.
+                    </button>
+                    <button onclick="checkQuestion(2, 'C', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>C.</strong> Omdat ze uitsluitend bedoeld zijn voor het opslaan en verzenden van data (zoals JSON).
+                    </button>
+                </div>
+                <p id="q2-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ALL_ITEMS = [
+            { text: 'Wiskunde (z = x + y)', category: 'formeel', explanation: 'Wiskundige notaties zijn precies en eenduidig vastgelegd.' },
+            { text: 'Klingon (Star Trek)', category: 'kunstmatig', explanation: 'Klingon is ontworpen door mensen voor een specifieke context.' },
+            { text: 'Nederlands', category: 'natuurlijk', explanation: 'Nederlands is organisch gegroeid door de eeuwen heen.' },
+            { text: 'Python (print("Hallo Wereld"))', category: 'formeel', explanation: 'Programmeertalen zoals Python zijn formeel omdat de vorm en betekenis van de regels strikt en eenduidig vastliggen.' },
+            { text: 'Esperanto', category: 'kunstmatig', explanation: 'Esperanto is ontworpen om een universele wereldtaal te worden.' },
+            { text: 'Emoji-taal 😀', category: 'kunstmatig', explanation: 'Hoewel gebruikt door mensen, zijn emojis een ontworpen systeem van symbolen.' },
+            { text: 'HTML (<div>Hallo</div>)', category: 'formeel', explanation: 'HTML is een formele computertaal die de structuur van een webpagina exact beschrijft.' },
+            { text: 'SQL (SELECT * FROM gebruikers)', category: 'formeel', explanation: 'SQL is een formele database-vraagtaal met strikt gedefinieerde syntax en betekenis.' },
+            { text: 'Dothraki (Game of Thrones)', category: 'kunstmatig', explanation: 'Dothraki is speciaal ontworpen voor de boekenserie en televisieserie.' },
+            { text: 'Engels', category: 'natuurlijk', explanation: 'Engels is een natuurlijke mensentaal die organisch is ontstaan.' },
+            { text: 'Latijn', category: 'natuurlijk', explanation: 'Latijn is een historische taal die organisch door menselijke interactie is ontstaan.' },
+            { text: 'JSON ({ "id": 42 })', category: 'formeel', explanation: 'JSON is een formele datastructuurtaal met strikt gedefinieerde syntaxregels.' },
+            { text: 'Elvish (Lord of the Rings)', category: 'kunstmatig', explanation: 'Elvish (Sindarijns/Quenya) is een kunsttaal gecreëerd door J.R.R. Tolkien.' },
+            { text: 'Java (public class Main {})', category: 'formeel', explanation: 'Java is een formele programmeertaal met een strikte syntax gecontroleerd door een compiler.' }
+        ];
+
+        // Shuffle function
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [
+                    array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        // Select 6 random items
+        const ITEMS = shuffle([...ALL_ITEMS]).slice(0, 6);
+
+        let currentIndex = 0;
+        let score = 0;
+        let selected = false;
+
+        function updateUI() {
+            const item = ITEMS[currentIndex];
+            document.getElementById('item-text').textContent = item.text;
+            document.getElementById('score-display').textContent = `Score: ${score} / ${ITEMS.length}`;
+            document.getElementById('explanation-box').classList.add('hidden');
+            
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.className = 'option-btn px-4 py-4 border border-slate-200 rounded-2xl font-bold text-sm bg-white hover:border-slate-300 transition-all';
+                btn.disabled = false;
+            });
+            selected = false;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function handleSelect(category) {
+            if (selected) return;
+            selected = true;
+            const item = ITEMS[currentIndex];
+            const correct = category === item.category;
+            
+            if (correct) score++;
+            
+            const btn = document.getElementById('btn-' + category);
+            if (correct) {
+                btn.className = 'option-btn px-4 py-4 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-2xl font-bold text-sm transition-all';
+            } else {
+                btn.className = 'option-btn px-4 py-4 border-2 border-red-500 bg-red-50 text-red-700 rounded-2xl font-bold text-sm transition-all';
+                // Highlight correct one
+                const correctBtn = document.getElementById('btn-' + item.category);
+                correctBtn.className = 'option-btn px-4 py-4 border-2 border-teal-500 text-teal-700 rounded-2xl font-bold text-sm scale-105 transition-all';
+            }
+
+            document.getElementById('explanation-text').textContent = item.explanation;
+            document.getElementById('explanation-box').classList.remove('hidden');
+            document.getElementById('score-display').textContent = `Score: ${score} / ${ITEMS.length}`;
+        }
+
+        function handleNext() {
+            currentIndex = (currentIndex + 1) % ITEMS.length;
+            if (currentIndex === 0) {
+                score = 0;
+                // Re-shuffle for a new round
+                shuffle(ITEMS);
+            }
+            updateUI();
+        }
+
+        function checkQuestion(qNum, answer, btn) {
+            const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.q-btn').forEach(b => {
+                b.className = 'q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors';
+            });
+            
+            if (qNum === 1) {
+                if (answer === 'B') {
+                    btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Correct! Declaratieve talen (zoals SQL, HTML en JSON) beschrijven WAT het resultaat moet zijn, niet HOE de computer dit stap voor stap moet bereiken.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-teal-600";
+                } else {
+                    btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Helaas, dat is niet juist. Antwoord A hoort bij imperatieve talen, en antwoord C hoort bij natuurlijke/kunstmatige talen.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                }
+            } else if (qNum === 2) {
+                if (answer === 'A') {
+                    btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Correct! Imperatieve talen zijn gebaseerd op een sequentie van opeenvolgende instructies (een kookrecept). Het wijzigen van de volgorde kan de werking verstoren.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-teal-600";
+                } else {
+                    btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Helaas, dat is niet juist. Imperatieve talen maken juist veel gebruik van variabelen en lussen, en de volgorde bepaalt direct de uitkomst.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                }
+            }
+            feedbackEl.classList.remove('hidden');
+        }
+
+        updateUI();
+
+        // Self-resizing logic when hosted on the same domain as the parent page
+        if (window.parent && window.parent !== window) {
+            try {
+                const iframe = window.frameElement;
+                if (iframe) {
+                    const resizeObserver = new ResizeObserver(() => {
+                        iframe.style.height = document.documentElement.scrollHeight + 'px';
+                    });
+                    resizeObserver.observe(document.body);
+                }
+            } catch (e) {
+                console.log("Cross-origin restriction: falling back to static CSS iframe height.");
+            }
+        }
+    </script>
+</body>
+</html>

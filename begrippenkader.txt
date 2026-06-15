@@ -37,14 +37,14 @@ Het 'So What?' Inzicht: De valkuil van ambiguïteit
 
 Waarom kunnen we niet simpelweg in het Nederlands tegen een computer praten? Dat heeft alles te maken met ambiguïteit (dubbelzinnigheid). Kijk eens naar deze zin:
 
-"Het jongetje zag een man op zijn telefoon staan."
+"Klaas zag de man met de verrekijker op de berg."
 
 Als mens begrijp je direct wat er bedoeld wordt, maar een computer ziet puur grammaticaal vier verschillende werkelijkheden:
 
-1. Er staat een afbeelding van een man op het scherm van de telefoon.
-2. De man op het scherm bevindt zich in een staande houding.
-3. De man staat fysiek met zijn voeten bovenop de telefoon van het jongetje.
-4. De man staat fysiek bovenop zijn eigen telefoon.
+1. Klaas bevindt zich op de berg en ziet een man die een verrekijker vasthoudt.
+2. De man met de verrekijker staat op de berg en Klaas ziet hem vanaf een andere plek.
+3. Klaas gebruikt de verrekijker om de man te bekijken die op de berg staat.
+4. Klaas staat zelf op de berg en gebruikt de verrekijker om de man te bekijken.
 
 Wij gebruiken onze menselijke intuïtie en context om de juiste keuze te maken. Een computer heeft die intuïtie niet. Voor een machine moet elke instructie eenduidig zijn. Daarom zijn programmeertalen altijd Formele talen.
 

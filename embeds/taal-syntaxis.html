@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: transparent;
+        }
+    </style>
+</head>
+
+<body class="p-2 sm:p-4 bg-transparent text-slate-800">
+    <div id="quiz-container" class="max-w-4xl mx-auto space-y-6">
+
+        <!-- Theorie-introductie (Volledig verwerkt in embed) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+            <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Theorie</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Niveaus van Syntaxis</h2>
+
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                De syntaxis (grammatica) van een programmeertaal stelt strikte regels aan hoe je code schrijft. Een
+                computer stopt direct met uitvoeren als er een syntaxfout is. Om te begrijpen hoe deze controle werkt,
+                verdelen we de regels onder in <strong>drie niveaus</strong>: van losse letters tot de context van het
+                hele programma.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Woordniveau -->
+                <div class="p-5 border border-slate-200 bg-slate-50/50 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-teal-700 text-sm mb-2 flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span> Woordniveau (Spelling)
+                        </h4>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            Betreft de juiste spelling van individuele elementen (tokens). Bestaat het woord of symbool
+                            in de taal?
+                        </p>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <div class="bg-emerald-50 text-emerald-800 p-2 rounded text-[11px] font-mono">
+                            <span class="font-bold">✓ Goed:</span><br>
+                            <code class="text-emerald-600">while</code>, <code class="text-emerald-600">print</code>
+                        </div>
+                        <div class="bg-red-50 text-red-800 p-2 rounded text-[11px] font-mono">
+                            <span class="font-bold">✗ Fout:</span><br>
+                            <code class="text-red-600">whle</code>, <code class="text-red-600">prnt</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zinsniveau -->
+                <div class="p-5 border border-slate-200 bg-slate-50/50 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-blue-700 text-sm mb-2 flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Zinsniveau (Structuur)
+                        </h4>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            Betreft de zinsbouw en volgorde van tokens. Zijn haakjes, dubbele punten en inspringingen
+                            juist geplaatst?
+                        </p>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <div class="bg-emerald-50 text-emerald-800 p-2 rounded text-[11px] font-mono">
+                            <span class="font-bold">✓ Goed:</span><br>
+                            <code class="text-emerald-600">if x > 5:</code>
+                        </div>
+                        <div class="bg-red-50 text-red-800 p-2 rounded text-[11px] font-mono">
+                            <span class="font-bold">✗ Fout:</span><br>
+                            <code class="text-red-600">if x > 5</code> <span class="text-[9px] text-slate-400">(vergeten
+                                ':')</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contextniveau -->
+                <div class="p-5 border border-slate-200 bg-slate-50/50 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-purple-700 text-sm mb-2 flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Contextniveau (Geldigheid)
+                        </h4>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            Betreft de relatie met de rest van je programma. Bestaat de variabele of functie die je
+                            aanroept wel?
+                        </p>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <div class="bg-emerald-50 text-emerald-800 p-2 rounded text-[11px] font-mono">
+                            <span class="font-bold">✓ Goed:</span><br>
+                            <code class="text-emerald-600">teller = 0</code><br>
+                            <code class="text-emerald-600">print(teller)</code>
+                        </div>
+                        <div class="bg-red-50 text-red-800 p-2 rounded text-[11px] font-mono">
+                            <span class="font-bold">✗ Fout:</span><br>
+                            <code class="text-red-600">print(teller)</code><br>
+                            <span class="text-[9px] text-slate-400">(niet gedefinieerd)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tokenizer Widget (Oefening) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6">
+            <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="binary" class="text-blue-600 w-5 h-5"></i> Interactieve Oefening: Woordsoorten (Tokenizen)
+            </h3>
+
+            <div class="bg-blue-50/50 border border-blue-100 rounded-xl p-5 space-y-4">
+                <div class="flex gap-4 items-start">
+                    <div class="p-2 bg-blue-100 text-blue-600 rounded-lg shrink-0">
+                        <i data-lucide="info" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-900 mb-1">Theorie &amp; Doel: Tokens en Woordsoorten
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Voordat de computer de zinsbouw (syntaxis) controleert, deelt de interpreter de broncode op
+                            in losse elementen: <strong>tokens</strong> (woordniveau).
+                            Gebruik onderstaand overzicht om te zien hoe je ze kunt herkennen, en klik vervolgens op een
+                            grijs woord in de editor om deze te classificeren!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Woordsoorten Uitleg Grid -->
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-3 border-t border-blue-100/50 text-[11px] text-slate-600">
+                    <div class="space-y-1">
+                        <span class="font-bold text-slate-800 block">🔑 Gereserveerd woord (keyword / reserved
+                            word)</span>
+                        <p class="leading-relaxed text-slate-500">Heeft een vaste betekenis in de programmeertaal.
+                            <br><code class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">if</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">def</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">while</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">return</code></p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-bold text-slate-800 block">📦 Variabelenaam (variable identifier)</span>
+                        <p class="leading-relaxed text-slate-500">Namen die je zelf kiest om data in te bewaren.
+                            <br><code class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">score</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">teller</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">x</code></p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-bold text-slate-800 block">⚙️ Functienaam (function identifier)</span>
+                        <p class="leading-relaxed text-slate-500">Bestaande of zelfgemaakte acties die code uitvoeren.
+                            <br><code class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">print</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">range</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">input</code></p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-bold text-slate-800 block">💎 Waarde (literal)</span>
+                        <p class="leading-relaxed text-slate-500">Directe, vaste gegevens (getallen, tekst, booleans).
+                            <br><code class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">100</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">"Hoi"</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">True</code></p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-bold text-slate-800 block">➕ Operator (operator)</span>
+                        <p class="leading-relaxed text-slate-500">Wiskundige, toekennings- of logische bewerkingen.
+                            <br><code class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">+</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">=</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">==</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">&gt;</code></p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-bold text-slate-800 block">🔲 Scheidingsteken (delimiter)</span>
+                        <p class="leading-relaxed text-slate-500">Tekens die de structuur van de code afbakenen.
+                            <br><code class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">( )</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">,</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">:</code>, <code
+                                class="bg-blue-100/30 text-blue-700 px-1 rounded font-mono">[ ]</code></p>
+                    </div>
+                </div>
+
+                <div class="text-[10px] text-blue-600 leading-relaxed italic pt-2 border-t border-blue-100/30">
+                    <strong>Let op:</strong> Spaties worden niet apart benoemd. Meerdere opeenvolgende nieuwe regels
+                    (newlines) worden beschouwd als één.
+                </div>
+            </div>
+
+            <!-- Editor screen -->
+            <div class="bg-[#1E1E1E] p-6 rounded-2xl overflow-x-auto shadow-inner border border-slate-800">
+                <div id="code-snippet"
+                    class="flex flex-wrap gap-2 items-center font-mono text-sm sm:text-base leading-relaxed text-slate-300">
+                    <!-- Tokens will be injected here -->
+                </div>
+            </div>
+
+            <!-- User interaction controls -->
+            <div id="controls-container">
+                <div id="selector-prompt" class="hidden">
+                    <p id="prompt-text" class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wider">...</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2" id="type-buttons">
+                        <!-- Category selection buttons injected here -->
+                    </div>
+                </div>
+                <div id="empty-state"
+                    class="p-6 border border-dashed border-slate-200 rounded-2xl text-center text-slate-400 text-xs italic">
+                    Klik op een grijs woord in de editor hierboven om te beginnen.
+                </div>
+            </div>
+
+            <!-- Finished state alert -->
+            <div id="finished-alert"
+                class="hidden p-5 bg-teal-50 border border-teal-100 rounded-2xl flex flex-col sm:flex-row items-center gap-4 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="check-circle-2" class="w-8 h-8 text-teal-600"></i>
+                    <div>
+                        <h4 class="font-bold text-teal-900 text-sm">Snippet Voltooid!</h4>
+                        <p id="finished-message" class="text-teal-700 text-xs"></p>
+                    </div>
+                </div>
+                <button onclick="resetTokenizer()"
+                    class="sm:ml-auto bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl font-bold text-xs transition-all flex items-center gap-1.5 shadow active:scale-95">
+                    Nieuwe Snippet <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Syntaxis Niveaus Oefenvragen -->
+        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 md:p-8 space-y-6 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-3">
+                <i data-lucide="help-circle" class="w-5 h-5 text-indigo-600"></i> Oefenvragen: Syntaxis Niveaus
+            </h3>
+
+            <!-- Vraag 1 (Zinsniveau) -->
+            <div class="space-y-3">
+                <p class="text-xs font-bold text-slate-800">Vraag 1: Welke van de onderstaande fouten in Python is een
+                    fout op <em>zinsniveau</em>?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="checkQuestion(1, 'A', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>A.</strong> Het typen van <code
+                            class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">whle x < 5:</code> in plaats
+                        van <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">while</code>.
+                    </button>
+                    <button onclick="checkQuestion(1, 'B', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>B.</strong> Het vergeten van de dubbele punt <code
+                            class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">:</code> aan het einde van
+                        een functie-definitieregel.
+                    </button>
+                    <button onclick="checkQuestion(1, 'C', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>C.</strong> Het aanroepen van de variabele <code
+                            class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">saldo</code> die nog niet
+                        eerder in de code gedefinieerd is.
+                    </button>
+                </div>
+                <p id="q1-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+            </div>
+
+            <!-- Vraag 2 (Contextniveau) -->
+            <div class="space-y-3 pt-4 border-t border-slate-200">
+                <p class="text-xs font-bold text-slate-800">Vraag 2: Je voert in Python de instructie <code
+                        class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">print(som(10, 5))</code> uit. De
+                    spelling klopt en de zinsopbouw is grammaticaal correct. Toch krijg je een NameError. Op welk niveau
+                    bevindt deze fout zich?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="checkQuestion(2, 'A', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>A.</strong> Op woordniveau, omdat de spelling van de functienaam 'som' niet herkend
+                        wordt als ingebouwd Python keyword.
+                    </button>
+                    <button onclick="checkQuestion(2, 'B', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>B.</strong> Op zinsniveau, omdat de parameters (10, 5) niet op de juiste plek in de
+                        functie-aanroep zijn geplaatst.
+                    </button>
+                    <button onclick="checkQuestion(2, 'C', this)"
+                        class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>C.</strong> Op contextniveau, omdat de spelling en structuur kloppen, maar de functie
+                        'som' simpelweg nergens in het programma is gedefinieerd.
+                    </button>
+                </div>
+                <p id="q2-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TYPES = [
+            { id: 'keyword', label: 'Keyword', color: 'bg-purple-100 text-purple-700 hover:bg-purple-200' },
+            { id: 'variable', label: 'Variabele', color: 'bg-blue-100 text-blue-700 hover:bg-blue-200' },
+            { id: 'function', label: 'Functie', color: 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200' },
+            { id: 'literal', label: 'Waarde', color: 'bg-orange-100 text-orange-700 hover:bg-orange-200' },
+            { id: 'operator', label: 'Operator', color: 'bg-teal-100 text-teal-700 hover:bg-teal-200' },
+            { id: 'delimiter', label: 'Scheidingsteken', color: 'bg-slate-200 text-slate-800 hover:bg-slate-300' }
+        ];
+
+        const SNIPPETS_LIBRARY = [
+            [{ text: 'if', type: 'keyword' }, { text: 'score', type: 'variable' }, { text: '>', type: 'operator' }, { text: '100', type: 'literal' }, { text: ':', type: 'delimiter' }],
+            [{ text: 'print', type: 'function' }, { text: '(', type: 'delimiter' }, { text: '"Hoi"', type: 'literal' }, { text: ')', type: 'delimiter' }],
+            [{ text: 'def', type: 'keyword' }, { text: 'bereken_totaal', type: 'function' }, { text: '(', type: 'delimiter' }, { text: 'a', type: 'variable' }, { text: ',', type: 'delimiter' }, { text: 'b', type: 'variable' }, { text: ')', type: 'delimiter' }, { text: ':', type: 'delimiter' }],
+            [{ text: 'return', type: 'keyword' }, { text: 'x', type: 'variable' }, { text: '+', type: 'operator' }, { text: 'y', type: 'variable' }],
+            [{ text: 'x', type: 'variable' }, { text: '=', type: 'operator' }, { text: '42', type: 'literal' }],
+            [{ text: 'for', type: 'keyword' }, { text: 'i', type: 'variable' }, { text: 'in', type: 'keyword' }, { text: 'range', type: 'function' }, { text: '(', type: 'delimiter' }, { text: '10', type: 'literal' }, { text: ')', type: 'delimiter' }, { text: ':', type: 'delimiter' }],
+            [{ text: 'while', type: 'keyword' }, { text: 'is_actief', type: 'variable' }, { text: '==', type: 'operator' }, { text: 'True', type: 'keyword' }, { text: ':', type: 'delimiter' }],
+            [{ text: 'import', type: 'keyword' }, { text: 'math', type: 'variable' }],
+            [{ text: 'getal', type: 'variable' }, { text: '=', type: 'operator' }, { text: 'input', type: 'function' }, { text: '(', type: 'delimiter' }, { text: '"Nummer?"', type: 'literal' }, { text: ')', type: 'delimiter' }],
+            [{ text: 'lijst', type: 'variable' }, { text: '=', type: 'operator' }, { text: '[', type: 'delimiter' }, { text: '1', type: 'literal' }, { text: ',', type: 'delimiter' }, { text: '2', type: 'literal' }, { text: ']', type: 'delimiter' }],
+            [{ text: 'if', type: 'keyword' }, { text: 'x', type: 'variable' }, { text: 'not', type: 'keyword' }, { text: 'in', type: 'keyword' }, { text: 'data', type: 'variable' }, { text: ':', type: 'delimiter' }],
+            [{ text: 'assert', type: 'keyword' }, { text: 'len', type: 'function' }, { text: '(', type: 'delimiter' }, { text: 's', type: 'variable' }, { text: ')', type: 'delimiter' }, { text: '>', type: 'operator' }, { text: '0', type: 'literal' }],
+            [{ text: 'x', type: 'variable' }, { text: '+=', type: 'operator' }, { text: '1', type: 'literal' }]
+        ];
+
+        let currentSnippet = [];
+        let selectedTokenId = null;
+        let answers = {};
+
+        function renderSnippet() {
+            const container = document.getElementById('code-snippet');
+            container.innerHTML = '';
+            currentSnippet.forEach(token => {
+                const isAnswered = answers[token.id] !== undefined;
+                const isCorrect = answers[token.id];
+                const btn = document.createElement('button');
+                btn.className = `px-2 py-1.5 rounded transition-all relative font-mono font-semibold ${selectedTokenId === token.id ? 'bg-blue-500/20 ring-2 ring-blue-500 text-white' : ''}`;
+
+                if (isAnswered) {
+                    btn.classList.add(isCorrect ? 'text-teal-400' : 'text-red-400');
+                    btn.classList.add('opacity-90');
+                    btn.innerHTML = `${token.text} <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[9px] font-extrabold px-1 rounded bg-slate-900">${isCorrect ? '✓' : '✗'}</span>`;
+                } else {
+                    btn.classList.add('text-slate-300', 'hover:bg-white/10');
+                    btn.onclick = () => selectToken(token.id);
+                    btn.textContent = token.text;
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        function renderTypes() {
+            const container = document.getElementById('type-buttons');
+            container.innerHTML = '';
+            TYPES.forEach(type => {
+                const btn = document.createElement('button');
+                btn.className = `px-3 py-3 rounded-xl font-bold text-xs border border-transparent shadow-sm hover:scale-[1.02] active:scale-95 transition-all text-center ${type.color}`;
+                btn.onclick = () => handleTypeSelect(type.id);
+                btn.textContent = type.label;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectToken(id) {
+            selectedTokenId = id;
+            const token = currentSnippet.find(t => t.id === id);
+            document.getElementById('prompt-text').textContent = `Kies de juiste categorie voor "${token.text}":`;
+            document.getElementById('selector-prompt').classList.remove('hidden');
+            document.getElementById('empty-state').classList.add('hidden');
+            renderSnippet();
+            renderTypes();
+        }
+
+        function handleTypeSelect(typeId) {
+            const token = currentSnippet.find(t => t.id === selectedTokenId);
+            answers[selectedTokenId] = (token.type === typeId);
+            selectedTokenId = null;
+            document.getElementById('selector-prompt').classList.add('hidden');
+            document.getElementById('empty-state').classList.remove('hidden');
+
+            if (Object.keys(answers).length === currentSnippet.length) {
+                const errors = Object.values(answers).filter(v => v === false).length;
+                const resultText = errors === 0
+                    ? "Perfect! Je hebt alles foutloos benoemd."
+                    : `Goed gedaan! Je hebt deze snippet voltooid met ${errors} fout${errors === 1 ? '' : 'en'}.`;
+
+                document.getElementById('finished-alert').classList.remove('hidden');
+                document.getElementById('finished-message').textContent = resultText;
+                document.getElementById('empty-state').classList.add('hidden');
+            }
+            renderSnippet();
+        }
+
+        function resetTokenizer() {
+            selectedTokenId = null;
+            answers = {};
+
+            // Pick a random snippet
+            const raw = SNIPPETS_LIBRARY[Math.floor(Math.random() * SNIPPETS_LIBRARY.length)];
+            currentSnippet = raw.map((t, idx) => ({ ...t, id: idx.toString() }));
+
+            document.getElementById('finished-alert').classList.add('hidden');
+            document.getElementById('empty-state').classList.remove('hidden');
+            document.getElementById('empty-state').textContent = "Klik op een grijs woord in de editor hierboven om te beginnen.";
+            renderSnippet();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function checkQuestion(qNum, answer, btn) {
+            const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.q-btn').forEach(b => {
+                b.className = 'q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors';
+            });
+
+            if (qNum === 1) {
+                if (answer === 'B') {
+                    btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Correct! Het vergeten van de dubbele punt verstoort de structuur/grammatica (de zinsbouw) van de code.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-teal-600";
+                } else {
+                    btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = answer === 'A'
+                        ? "Helaas, dat is niet juist. Een spelfout zoals 'whle' bevindt zich op woordniveau."
+                        : "Helaas, dat is niet juist. Een ongedefinieerde variabele is een fout op contextniveau.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                }
+            } else if (qNum === 2) {
+                if (answer === 'C') {
+                    btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Correct! Omdat de spelling en de zinsbouw van het aanroepen kloppen, maar de functie 'som' simpelweg niet bestaat in de context van het programma, is het een fout op contextniveau.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-teal-600";
+                } else {
+                    btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = answer === 'A'
+                        ? "Helaas, dat is niet juist. De spelling is correct, dus het is geen fout op woordniveau."
+                        : "Helaas, dat is niet juist. De zinsbouw is perfect grammaticaal geformuleerd, dus het is geen zinsniveau-fout.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                }
+            }
+            feedbackEl.classList.remove('hidden');
+        }
+
+        // Initialize tokenizer snippet
+        resetTokenizer();
+
+        // Self-resizing logic when hosted inside iframe
+        if (window.parent && window.parent !== window) {
+            try {
+                const iframe = window.frameElement;
+                if (iframe) {
+                    const resizeObserver = new ResizeObserver(() => {
+                        iframe.style.height = document.documentElement.scrollHeight + 'px';
+                    });
+                    resizeObserver.observe(document.body);
+                }
+            } catch (e) {
+                console.log("Cross-origin restriction: falling back to static CSS iframe height.");
+            }
+        }
+    </script>
+</body>
+
+</html>

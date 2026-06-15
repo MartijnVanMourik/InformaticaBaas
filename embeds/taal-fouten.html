@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background: transparent; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="p-2 sm:p-4 bg-transparent text-slate-800">
+    <div id="quiz-container" class="max-w-4xl mx-auto space-y-6">
+        
+        <!-- Theorie-introductie (Volledig verwerkt in embed) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+            <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Theorie</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Vertalers &amp; Bugs</h2>
+
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                Zelfs als je code foutloos geschreven is volgens de regels van de syntaxis, kan er nog steeds iets misgaan. Om fouten goed te kunnen opsporen en begrijpen, kijken we naar hoe computers code verwerken en maken we onderscheid tussen vorm (syntaxis) en betekenis (semantiek).
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Links: Parser & Semantiek -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 space-y-4">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-1.5">
+                            <i data-lucide="scan" class="w-4 h-4 text-blue-600"></i> De Parser &amp; Syntax Errors
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            De code die je typt, noemen we de <strong>broncode</strong>. Voordat deze code kan worden uitgevoerd, controleert een speciaal programmaonderdeel, de <strong>parser</strong>, of je code voldoet aan alle grammaticale spelregels (syntaxis). Fouten die hierbij ontdekt worden, heten <strong>syntax errors</strong> (syntaxfouten). De computer weigert de code dan direct uit te voeren.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-200/60 pt-4">
+                        <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-1.5">
+                            <i data-lucide="message-square-code" class="w-4 h-4 text-blue-600"></i> Wat is Semantiek?
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Waar syntaxis gaat over de <em>vorm</em> van de code, gaat <strong>semantiek</strong> over de <em>inhoud en betekenis</em>. Als je code grammaticaal klopt, maar logisch iets anders doet dan de bedoeling was, is dit een <strong>semantische fout</strong>. De computer voert de code braaf uit, maar de uitkomst is onjuist.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rechts: Compiler vs Interpreter -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-1.5">
+                            <i data-lucide="cpu" class="w-4 h-4 text-blue-600"></i> Compiler vs. Interpreter
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            Zodra de parser de code goedgekeurd heeft, gaat de <strong>compiler</strong> of de <strong>interpreter</strong> aan de slag om de code daadwerkelijk uit te voeren:
+                        </p>
+                        <ul class="space-y-3.5 text-xs text-slate-600">
+                            <li class="flex items-start gap-2.5">
+                                <span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-mono font-bold text-[10px] uppercase shrink-0 w-20 text-center border border-blue-200">Compiler</span>
+                                <span class="leading-normal">Vertaalt de broncode vooraf volledig naar <strong>objectcode</strong> (code die een computer kan uitvoeren). Dit resulteert in een opzichzelfstaand uitvoerbaar bestand, een <strong>executable</strong> (zoals een programmabestand).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-mono font-bold text-[10px] uppercase shrink-0 w-20 text-center border border-blue-200">Interpreter</span>
+                                <span class="leading-normal">Voert de broncode direct regel voor regel uit. Zo wordt JavaScript-code bijvoorbeeld door een ingebouwde interpreter direct in je webbrowser uitgevoerd, zonder dat er vooraf een bestand wordt gecompileerd.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Classifier Oefening -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-100 pb-4 gap-4">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="shield-alert" class="text-red-500 w-5 h-5"></i> Interactieve Oefening: Fouten Opsporen
+                    </h3>
+                    <p class="text-slate-500 text-xs mt-1">Analyseer het getoonde codefragment en kies de juiste foutcategorie.</p>
+                </div>
+                <button onclick="nextSnippet()" class="p-2 bg-slate-100 text-slate-400 hover:text-slate-600 rounded-xl transition-colors">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Editor / Code screen -->
+            <div class="bg-slate-900 p-6 rounded-2xl shadow-inner relative group border border-slate-800">
+                <div class="absolute top-4 right-4 flex gap-1.5">
+                    <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+                </div>
+                <pre class="mono text-sm leading-relaxed text-indigo-100 overflow-x-auto" id="code-box"><code># Code laadt...</code></pre>
+            </div>
+
+            <!-- Categorie Buttons -->
+            <div id="options-container" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <button onclick="checkAnswer('syntax')" class="option-btn p-5 rounded-2xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 transition-all text-left group flex flex-col justify-between h-28 bg-white">
+                    <span class="block font-bold text-slate-800 text-sm group-hover:text-blue-700">Syntaxfout (Syntax Error)</span>
+                    <span class="text-[10px] text-slate-400 mt-1 block leading-relaxed">De vormregels van de programmeertaal zijn overtreden, ontdekt door de parser.</span>
+                </button>
+                <button onclick="checkAnswer('runtime')" class="option-btn p-5 rounded-2xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 transition-all text-left group flex flex-col justify-between h-28 bg-white">
+                    <span class="block font-bold text-slate-800 text-sm group-hover:text-blue-700">Runtime-fout (Runtime Error)</span>
+                    <span class="text-[10px] text-slate-400 mt-1 block leading-relaxed">De code is syntactisch correct, maar crasht tijdens de uitvoering van het programma.</span>
+                </button>
+                <button onclick="checkAnswer('semantic')" class="option-btn p-5 rounded-2xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 transition-all text-left group flex flex-col justify-between h-28 bg-white">
+                    <span class="block font-bold text-slate-800 text-sm group-hover:text-blue-700">Semantische fout (Logical Error)</span>
+                    <span class="text-[10px] text-slate-400 mt-1 block leading-relaxed">De code draait probleemloos, maar geeft door een denk- of rekenfout de verkeerde uitkomst.</span>
+                </button>
+            </div>
+
+            <!-- Feedback Alert -->
+            <div id="feedback" class="hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
+                <div id="feedback-alert" class="p-5 rounded-2xl border flex gap-4 items-start shadow-sm">
+                    <div id="feedback-icon" class="mt-1"></div>
+                    <div>
+                        <h4 id="feedback-title" class="font-bold mb-1"></h4>
+                        <p id="feedback-text" class="text-xs text-slate-600 leading-relaxed"></p>
+                        <button onclick="nextSnippet()" class="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow shadow-blue-600/20 active:scale-95">
+                            Volgende Oefening
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Oefenvragen -->
+        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 md:p-8 space-y-6 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-3">
+                <i data-lucide="help-circle" class="w-5 h-5 text-indigo-600"></i> Oefenvragen: Vertalers &amp; Fouten
+            </h3>
+            
+            <!-- Vraag 1 -->
+            <div class="space-y-3">
+                <p class="text-xs font-bold text-slate-800">Vraag 1: Wat is het belangrijkste verschil in werking tussen een compiler en een interpreter?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="checkQuestion(1, 'A', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>A.</strong> Een compiler controleert de syntaxis van de code, terwijl een interpreter direct de semantiek (de betekenis) van het programma valideert.
+                    </button>
+                    <button onclick="checkQuestion(1, 'B', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>B.</strong> Een compiler vertaalt de broncode vooraf volledig naar een uitvoerbaar bestand (executable) met objectcode, terwijl een interpreter de broncode regel voor regel direct uitvoert.
+                    </button>
+                    <button onclick="checkQuestion(1, 'C', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>C.</strong> Een compiler wordt uitsluitend gebruikt om webpagina-opmaak (HTML/CSS) te bouwen, terwijl een interpreter bedoeld is voor zware back-end systemen.
+                    </button>
+                </div>
+                <p id="q1-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+            </div>
+
+            <!-- Vraag 2 -->
+            <div class="space-y-3 pt-4 border-t border-slate-200">
+                <p class="text-xs font-bold text-slate-800">Vraag 2: Een programmeur schrijft een script om de gemiddelde temperatuur te berekenen. Door een typfout deelt hij de som door <code>aantal + 1</code> in plaats van <code>aantal</code>. De code draait zonder foutmeldingen of crashes, maar het gemiddelde klopt niet. Wat voor soort fout is dit?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="checkQuestion(2, 'A', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>A.</strong> Een syntaxfout, omdat de parser de rekenregel niet begrijpt.
+                    </button>
+                    <button onclick="checkQuestion(2, 'B', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>B.</strong> Een runtime-fout, omdat de deling tot een crash van de interpreter leidt.
+                    </button>
+                    <button onclick="checkQuestion(2, 'C', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>C.</strong> Een semantische fout, omdat de code grammaticaal klopt en succesvol draait, maar door een logische fout de verkeerde betekenis/uitkomst heeft.
+                    </button>
+                </div>
+                <p id="q2-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SNIPPETS = [
+            { code: "if x == 5\n    print(\"Hoi\")", type: "syntax", expl: "Mis de dubbele punt ':' aan het einde van de if-regel." },
+            { code: "print(10 / 0)", type: "runtime", expl: "Je kunt niet delen door nul (ZeroDivisionError)." },
+            { code: "def bereken_oppervlakte(l, b):\n    return l + b", type: "semantic", expl: "De berekening klopt logisch niet (optellen ipv vermenigvuldigen), ook al werkt de code technisch prima." },
+            { code: "print(naam)", type: "runtime", expl: "De variabele 'naam' is nog niet gedefinieerd (NameError)." },
+            { code: "for i in range(10)\n    pass", type: "syntax", expl: "Mis de dubbele punt ':' na de for-loop declaratie." },
+            { code: "lijst = [1, 2]\nprint(lijst[5])", type: "runtime", expl: "Je probeert een index op te vragen die niet bestaat (IndexError)." },
+            { code: "while True\n    print(\"Gaan!\")", type: "syntax", expl: "Mis de dubbele punt ':' bij de while-loop." },
+            { code: "x = \"5\" + 2", type: "runtime", expl: "Je kunt een tekst (str) en een getal (int) niet zomaar bij elkaar optellen (TypeError)." },
+            { code: "def check(x):\nif x > 0:\n    print(x)", type: "syntax", expl: "Inspringing (indentation) ontbreekt na de def regel." },
+            { code: "getal = input(\"Geef getal: \")\nprint(getal * 2)", type: "semantic", expl: "Input geeft altijd tekst. Je moet het omzetten naar een getal voor een som, anders plakt Python de tekst aan elkaar." },
+            { code: "y = 10\nprint(Y)", type: "runtime", expl: "Python is hoofdlettergevoelig. 'y' is niet hetzelfde als 'Y'." },
+            { code: "x = (1 + 2", type: "syntax", expl: "Haakje sluiten ')' wordt gemist." },
+            { code: "import rekenen # Module bestaat niet", type: "runtime", expl: "De opgegeven module kan niet gevonden worden (ModuleNotFoundError)." },
+            { code: "def is_volwassen(leeftijd):\n    return leeftijd < 18", type: "semantic", expl: "De logica is precies omgekeerd aan wat de functienaam suggereert." },
+            { code: "class Auto\n    pass", type: "syntax", expl: "Mis de dubbele punt ':' na de class definitie." },
+            { code: "x = 5; y = 0\nresult = x / y", type: "runtime", expl: "Delen door nul gebeurt hier via variabelen." },
+            { code: "print \"Hallo wereld\"", type: "syntax", expl: "In Python 3 moeten print-functies altijd haakjes hebben." },
+            { code: "data = {}\nprint(data['score'])", type: "runtime", expl: "De sleutel 'score' bestaat niet in deze dictionary (KeyError)." },
+            { code: "x = 10\nx = x + 1\nprint(x)", type: "semantic", expl: "De code voert een berekening uit, maar als het doel was om een andere waarde te krijgen, is dit een logische fout." },
+            { code: "if 5 > 3:\nprint(\"Ja\")", type: "syntax", expl: "De code onder een 'if' moet altijd ingesprongen zijn." },
+            { code: "int(\"hallo\")", type: "runtime", expl: "Je kunt het woord 'hallo' niet omzetten naar een getal (ValueError)." },
+            { code: "is_abend = False\nif is_abend:\n    print(\"Goedemorgen\")", type: "semantic", expl: "De tekst klopt niet bij de logische check (is_abend)." },
+            { code: "def test():\n    return 1\n  return 2", type: "syntax", expl: "Foutieve inspringing (unindent does not match)." },
+            { code: "nums = [1,2]\nnums.remove(5)", type: "runtime", expl: "Het getal 5 zit niet in de lijst, dus kan niet verwijderd worden (ValueError)." },
+            { code: "score = 100\nif score == 100:\n    print(\"Je hebt verloren!\")", type: "semantic", expl: "De tekst 'verloren' past niet bij een perfecte score van 100." },
+            { code: "while x < 10:\n    x += 1", type: "runtime", expl: "Als 'x' nog niet bestaat, crasht deze loop bij de eerste check (NameError)." },
+            { code: "for i in range(10):\nprint(i)", type: "syntax", expl: "Indentatie-fout onder de for-loop." },
+            { code: "f = open(\"geen_bestand.txt\")", type: "runtime", expl: "Het bestand kan niet gevonden worden (FileNotFoundError)." },
+            { code: "naam = \"Alice\"\nprint(\"Hallo \" + name)", type: "runtime", expl: "Typfout in variabelenaam: 'naam' vs 'name'." },
+            { code: "x == 10", type: "semantic", expl: "Dit is een vergelijking, geen toewijzing (x = 10). De code 'doet' technisch niks nuttigs." },
+            { code: "def som(a, b)\n    a + b", type: "syntax", expl: "Mis de dubbele punt bij 'def' en het 'return' keyword." },
+            { code: "x = None\nprint(x.toupper())", type: "runtime", expl: "NoneType heeft geen methode 'toupper' (AttributeError)." },
+            { code: "extra_korting = 0.9\nprijs = 100\ntotaal = prijs + extra_korting", type: "semantic", expl: "Je moet de prijs vermenigvuldigen (prijs * 0.9) in plaats van optellen bij korting." },
+            { code: "elif x > 5:\n    print(x)", type: "syntax", expl: "Een 'elif' kan niet beginnen zonder een eerdere 'if'." },
+            { code: "import math\nprint(math.sqrt(-1))", type: "runtime", expl: "Worteltrekken van een negatief getal geeft een Math Domain Error tijdens runtime." },
+            { code: "print(\"Totaal: \", a + b)", type: "semantic", expl: "Als a en b tekst zijn, plakt Python ze aan elkaar. Als je een som wilde, had je ze eerst naar int moeten omzetten." },
+            { code: "if x = 5:\n    print(x)", type: "syntax", expl: "In een 'if' gebruik je '==' voor vergelijken, niet '=' (toewijzing)." },
+            { code: "lijst = [1, 2, 3]\nlijst.append(4, 5)", type: "runtime", expl: "Append accepteert maar 1 argument, niet 2 (TypeError)." },
+            { code: "x = 10 / 2\nprint(x)", type: "semantic", expl: "Delen met '/' geeft in Python altijd een float (5.0). Voor een heel getal (5) had '//' gebruikt moeten worden." },
+            { code: "def h():\n    print(\"ok\")\n   print(\"fout\")", type: "syntax", expl: "Inconsequente inspringing (3 spaties vs 4)." },
+            { code: "len(5)", type: "runtime", expl: "Een getal heeft geen lengte (TypeError)." },
+            { code: "item = \"appel\"\nif item == \"banaan\":\n    print(\"Lekker een appel!\")", type: "semantic", expl: "De check is op banaan, maar de tekst zegt appel." },
+            { code: "import", type: "syntax", expl: "Het keyword 'import' verwacht een modulenaam." },
+            { code: "d = {'a': 1}\nd.clear()\nprint(d['a'])", type: "runtime", expl: "Na clear() is de dictionary leeg, dus 'a' bestaat niet meer (KeyError)." },
+            { code: "getal = 10\nif getal % 2 == 0:\n    print(\"Getal is oneven\")", type: "semantic", expl: "De modulo-check op 0 betekent juist dat het getal EVEN is." },
+            { code: "x = 1\nwhile x < 5:\nprint(x)\nx += 1", type: "syntax", expl: "Geen inspringing onder de while-loop." },
+            { code: "x = [1]\nx.pop()\nx.pop()", type: "runtime", expl: "Je kunt geen item uit een lege lijst poppen (IndexError)." },
+            { code: "teller = 0\nwhile teller < 10:\n    print(teller)", type: "semantic", expl: "Dit veroorzaakt een oneindige loop omdat de teller niet oploopt." },
+            { code: "def f(): f()", type: "runtime", expl: "Recursie zonder stopconditie (RecursionError)." },
+            { code: "result = 10 * (2 + 3)", type: "semantic", expl: "Als de bedoeling was om 10 * 2 + 3 te doen, veranderen deze haakjes de uitkomst onbedoeld." }
+        ];
+
+        let currentIdx = -1;
+
+        function nextSnippet() {
+            let newIdx;
+            do {
+                newIdx = Math.floor(Math.random() * SNIPPETS.length);
+            } while (newIdx === currentIdx);
+            
+            currentIdx = newIdx;
+            const snippet = SNIPPETS[currentIdx];
+            
+            document.getElementById('code-box').textContent = snippet.code;
+            document.getElementById('feedback').classList.add('hidden');
+            
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(b => {
+                b.className = "option-btn p-5 rounded-2xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 transition-all text-left group flex flex-col justify-between h-28 bg-white";
+                b.disabled = false;
+            });
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function checkAnswer(selectedType) {
+            const snippet = SNIPPETS[currentIdx];
+            const isCorrect = selectedType === snippet.type;
+            
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(b => {
+                b.disabled = true;
+                if (!b.onclick.toString().includes(selectedType)) {
+                    b.className += ' opacity-55';
+                } else {
+                    if (isCorrect) {
+                        b.className = "option-btn p-5 rounded-2xl border-2 border-green-500 bg-green-50/40 text-left group flex flex-col justify-between h-28 text-green-800";
+                    } else {
+                        b.className = "option-btn p-5 rounded-2xl border-2 border-red-500 bg-red-50/40 text-left group flex flex-col justify-between h-28 text-red-800";
+                    }
+                }
+            });
+
+            const feedback = document.getElementById('feedback');
+            const alert = document.getElementById('feedback-alert');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const text = document.getElementById('feedback-text');
+
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                alert.className = "p-5 rounded-2xl border border-green-200 bg-green-50/50 flex gap-4 items-start";
+                icon.innerHTML = '<i data-lucide="check-circle-2" class="w-6 h-6 text-green-600"></i>';
+                title.className = "font-bold mb-1 text-green-950 text-sm";
+                title.textContent = "Correct!";
+            } else {
+                alert.className = "p-5 rounded-2xl border border-red-200 bg-red-50/50 flex gap-4 items-start";
+                icon.innerHTML = '<i data-lucide="x-circle" class="w-6 h-6 text-red-600"></i>';
+                title.className = "font-bold mb-1 text-red-950 text-sm";
+                title.textContent = "Helaas...";
+            }
+
+            text.innerHTML = `<span class="font-bold underline text-slate-800">${getTypeLabel(snippet.type)}</span>: ${snippet.expl}`;
+            
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function getTypeLabel(type) {
+            if (type === 'syntax') return 'Syntaxfout';
+            if (type === 'runtime') return 'Runtime-fout';
+            return 'Semantische fout';
+        }
+
+        function checkQuestion(qNum, answer, btn) {
+            const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.q-btn').forEach(b => {
+                b.className = 'q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors';
+            });
+            
+            if (qNum === 1) {
+                if (answer === 'B') {
+                    btn.className = 'q-btn text-left p-3 border-2 border-green-500 bg-green-50 text-green-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Correct! Een compiler bouwt vooraf een compleet objectcode-bestand (.exe) dat de computer direct kan draaien, terwijl een interpreter de broncode tijdens het uitvoeren regel voor regel vertaalt en uitvoert.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-green-600";
+                } else {
+                    btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = answer === 'A'
+                        ? "Helaas, dat is niet juist. Beide vertalers controleren eerst de syntaxis met een parser; het verschil zit in hoe de uiteindelijke code wordt uitgevoerd."
+                        : "Helaas, dat is niet juist. HTML en CSS zijn opmaaktalen die door de browser worden geïnterpreteerd, maar compilers worden juist gebruikt voor talen als C++ of Java om direct uitvoerbare bestanden te maken.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                }
+            } else if (qNum === 2) {
+                if (answer === 'C') {
+                    btn.className = 'q-btn text-left p-3 border-2 border-green-500 bg-green-50 text-green-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Correct! Omdat de code geen syntaxfouten heeft en niet crasht (geen runtime-fout), maar door een verkeerde rekenformule logisch de verkeerde uitkomst geeft, spreken we van een semantische fout.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-green-600";
+                } else {
+                    btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = answer === 'A'
+                        ? "Helaas, dat is niet juist. De syntaxis is correct en de parser laat de code door; er is dus geen sprake van een syntaxfout."
+                        : "Helaas, dat is niet juist. De code draait zonder crashes, dus er treedt geen runtime-fout op tijdens de uitvoering.";
+                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                }
+            }
+            feedbackEl.classList.remove('hidden');
+        }
+
+        window.onload = nextSnippet;
+
+        // Self-resizing logic when hosted inside iframe
+        if (window.parent && window.parent !== window) {
+            try {
+                const iframe = window.frameElement;
+                if (iframe) {
+                    const resizeObserver = new ResizeObserver(() => {
+                        iframe.style.height = document.documentElement.scrollHeight + 'px';
+                    });
+                    resizeObserver.observe(document.body);
+                }
+            } catch (e) {
+                console.log("Cross-origin restriction: falling back to static CSS iframe height.");
+            }
+        }
+    </script>
+</body>
+</html>
