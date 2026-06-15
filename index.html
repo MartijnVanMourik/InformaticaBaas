@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eindige Automaten - Grondslagen (B3) Informatica</title>
+    <title>InformaticaBaas - Grondslagen (B3 &amp; B4)</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <style>
@@ -46,23 +47,30 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center space-x-3">
-                    <div
-                        class="w-10 h-10 bg-teal-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-teal-100">
+                    <div id="header-module-badge"
+                        class="w-10 h-10 bg-teal-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-teal-100 transition-colors duration-300">
                         B3
                     </div>
                     <div>
-                        <span class="font-extrabold text-lg text-slate-900 tracking-tight">Grondslagen: Automaten</span>
+                        <span id="header-title" class="font-extrabold text-lg text-slate-900 tracking-tight transition-all duration-300">Grondslagen: Automaten</span>
                         <span
-                            class="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 bg-teal-100 text-teal-800 rounded-full">Havo
-                            / Vwo</span>
+                            class="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 bg-teal-100 text-teal-800 rounded-full">Havo / Vwo</span>
                     </div>
                 </div>
+
+                <!-- Module Switcher -->
+                <div class="flex items-center bg-slate-100 p-1 rounded-xl h-10 my-auto">
+                    <button onclick="switchModule('b3')" id="btn-module-b3"
+                        class="px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-teal-600 text-white shadow-sm">B3: Automaten</button>
+                    <button onclick="switchModule('b4')" id="btn-module-b4"
+                        class="px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700">B4: Grammatica's</button>
+                </div>
+
                 <div class="flex items-center space-x-2">
-                    <button onclick="switchTab('syllabus')" id="nav-syllabus"
-                        class="px-3 py-2 text-sm font-medium rounded-lg bg-teal-50 text-teal-700">Syllabus</button>
-                    <button onclick="switchTab('simulator-tab')" id="nav-simulator"
-                        class="px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100">💻
-                        Simulator</button>
+                    <button onclick="handleHeaderSyllabus()" id="nav-syllabus"
+                        class="px-3 py-2 text-sm font-medium rounded-lg bg-teal-50 text-teal-700 transition-all">Syllabus</button>
+                    <button onclick="handleHeaderSimulator()" id="nav-simulator"
+                        class="px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100 transition-all">💻 Simulator</button>
                 </div>
             </div>
         </div>
@@ -74,72 +82,124 @@
         <!-- Sidebar Menu -->
         <aside class="w-full md:w-64 shrink-0">
             <div class="bg-white rounded-2xl border border-slate-200 p-4 sticky top-24 shadow-sm space-y-1">
-                <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">De Lessenserie</p>
+                <!-- B3 SIDEBAR -->
+                <div id="sidebar-b3" class="space-y-1">
+                    <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">De Lessenserie</p>
 
-                <button onclick="switchTab('syllabus')" id="menu-syllabus"
-                    class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-teal-600 text-white transition-all">
-                    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>
-                    <span>Intro &amp; Syllabus</span>
-                </button>
-
-                <button onclick="switchTab('les1')" id="menu-les1"
-                    class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
-                    <span
-                        class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">1</span>
-                    <span>Les 1: Wat is een FSM?</span>
-                </button>
-
-                <button onclick="switchTab('les2')" id="menu-les2"
-                    class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
-                    <span
-                        class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">2</span>
-                    <span>Les 2: Toestanden &amp; Trein</span>
-                </button>
-
-                <button onclick="switchTab('les3')" id="menu-les3"
-                    class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
-                    <span
-                        class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">3</span>
-                    <span>Les 3: De Generator</span>
-                </button>
-
-                <button onclick="switchTab('les4')" id="menu-les4"
-                    class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
-                    <span
-                        class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">4</span>
-                    <span>Les 4: De Validator</span>
-                </button>
-
-                <button onclick="switchTab('les5')" id="menu-les5"
-                    class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
-                    <span
-                        class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">5</span>
-                    <span>Les 5: Beperkingen</span>
-                </button>
-
-                <div class="pt-4 border-t border-slate-100 mt-4">
-                    <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">Extra &amp;
-                        Verdieping</p>
-                    <button onclick="switchTab('verdieping')" id="menu-verdieping"
-                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-teal-600 hover:bg-teal-50 transition-all">
-                        <svg class="w-5 h-5 text-teal-500 shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
+                    <button onclick="switchTab('syllabus')" id="menu-syllabus"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-teal-600 text-white transition-all">
+                        <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
-                        <span>Vwo Verdieping (NFA)</span>
+                        <span>Intro &amp; Syllabus</span>
                     </button>
-                    <button onclick="switchTab('simulator-tab')" id="menu-simulator-tab"
-                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-teal-600 hover:bg-teal-50 transition-all">
-                        <svg class="w-5 h-5 text-teal-500 shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                        <span>Spoorwegen Simulator</span>
+
+                    <button onclick="switchTab('les1')" id="menu-les1"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">1</span>
+                        <span>Les 1: Wat is een FSM?</span>
+                    </button>
+
+                    <button onclick="switchTab('les2')" id="menu-les2"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">2</span>
+                        <span>Les 2: Toestanden &amp; Trein</span>
+                    </button>
+
+                    <button onclick="switchTab('les3')" id="menu-les3"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">3</span>
+                        <span>Les 3: De Generator</span>
+                    </button>
+
+                    <button onclick="switchTab('les4')" id="menu-les4"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">4</span>
+                        <span>Les 4: De Validator</span>
+                    </button>
+
+                    <button onclick="switchTab('les5')" id="menu-les5"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">5</span>
+                        <span>Les 5: Beperkingen</span>
+                    </button>
+
+                    <div class="pt-4 border-t border-slate-100 mt-4">
+                        <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">Extra &amp;
+                            Verdieping</p>
+                        <button onclick="switchTab('verdieping')" id="menu-verdieping"
+                            class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-teal-600 hover:bg-teal-50 transition-all">
+                            <svg class="w-5 h-5 text-teal-500 shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                            <span>Vwo Verdieping (NFA)</span>
+                        </button>
+                        <button onclick="switchTab('simulator-tab')" id="menu-simulator-tab"
+                            class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-teal-600 hover:bg-teal-50 transition-all">
+                            <svg class="w-5 h-5 text-teal-500 shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>Spoorwegen Simulator</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- B4 SIDEBAR -->
+                <div id="sidebar-b4" class="space-y-1 hidden">
+                    <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">De Lessenserie</p>
+
+                    <button onclick="switchTab('gram-intro')" id="menu-gram-intro"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="book-open" class="w-5 h-5 shrink-0"></i>
+                        <span>Intro &amp; Syllabus</span>
+                    </button>
+
+                    <button onclick="switchTab('gram-talen')" id="menu-gram-talen"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">1</span>
+                        <span>Les 1: Soorten Talen</span>
+                    </button>
+
+                    <button onclick="switchTab('gram-syntaxis')" id="menu-gram-syntaxis"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">2</span>
+                        <span>Les 2: Syntaxis</span>
+                    </button>
+
+                    <button onclick="switchTab('gram-bnf')" id="menu-gram-bnf"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">3</span>
+                        <span>Les 3: Grammatica's (BNF)</span>
+                    </button>
+
+                    <button onclick="switchTab('gram-fouten')" id="menu-gram-fouten"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">4</span>
+                        <span>Les 4: Fouten &amp; Bugs</span>
+                    </button>
+                </div>
+
+                <!-- SHARED GLOSSARY BUTTON -->
+                <div class="pt-4 border-t border-slate-100 mt-4">
+                    <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">Naslag &amp; Hulp</p>
+                    <button onclick="switchTab('begrippenkader')" id="menu-begrippenkader"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="tag" class="w-5 h-5 text-slate-400 shrink-0"></i>
+                        <span>Begrippenkader</span>
                     </button>
                 </div>
             </div>
@@ -852,8 +912,357 @@
                         </div>
                     </div>
                 </div>
-            </section>
-        </main>
+             </section>
+
+             <!-- TAB: B4 INTRO -->
+             <section id="tab-gram-intro" class="space-y-6 hidden">
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                     <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Grondslagen (B) &bull; Subdomein B4</span>
+                     <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mt-1 mb-4">Grammatica's</h1>
+                     <p class="text-lg text-slate-600 leading-relaxed">
+                         Welkom bij de interactieve module over grammatica's en talen! Deze module sluit direct aan bij het schoolexamenprogramma voor het vak <strong>Informatica bovenbouw (havo/vwo)</strong>.
+                     </p>
+                 </div>
+
+                 <!-- Leerdoelen Card -->
+                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                     <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm prose prose-slate max-w-none flex flex-col justify-between">
+                         <div>
+                             <h3 class="text-xl font-bold text-slate-900 mb-4">📖 Introductie</h3>
+                             <p class="text-sm text-slate-600 leading-relaxed">
+                                 Talen zijn overal om ons heen. Van een gesprek bij de koffieautomaat tot de code achter deze website. Maar hoe communiceren we precies? En waarom begrijpt een computer ons vaak verkeerd als we een typefout maken?
+                             </p>
+                             <p class="text-sm text-slate-600 leading-relaxed mt-3">
+                                 In deze module duiken we in de wereld van de 'Grondslagen'. We kijken naar de regels die een taal een taal maken en hoe we deze regels zo eenduidig mogelijk kunnen opschrijven voor computers.
+                             </p>
+                         </div>
+                     </div>
+
+                     <div class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                         <div>
+                             <span class="text-xs font-bold uppercase tracking-wider text-blue-100">Jouw Doelen</span>
+                             <h2 class="text-2xl font-extrabold tracking-tight mt-1 mb-4">Wat leer je hier?</h2>
+                             <ul class="space-y-3 text-sm text-blue-50">
+                                 <li class="flex items-start gap-2">
+                                     <span class="text-blue-300 font-bold">✓</span>
+                                     <span>Je legt het verschil uit tussen natuurlijke, kunstmatige en formele talen.</span>
+                                 </li>
+                                 <li class="flex items-start gap-2">
+                                     <span class="text-blue-300 font-bold">✓</span>
+                                     <span>Je begrijpt syntaxis op woord-, zins- en contextniveau.</span>
+                                 </li>
+                                 <li class="flex items-start gap-2">
+                                     <span class="text-blue-300 font-bold">✓</span>
+                                     <span>Je leest en noteert grammatica's met BNF (Backus-Naur Form).</span>
+                                 </li>
+                                 <li class="flex items-start gap-2">
+                                     <span class="text-blue-300 font-bold">✓</span>
+                                     <span>Je herkent verschillende soorten programmeerfouten.</span>
+                                 </li>
+                             </ul>
+                         </div>
+                         <button onclick="switchTab('gram-talen')"
+                             class="mt-6 w-full py-3 bg-white text-blue-700 font-bold rounded-xl text-center shadow-lg shadow-blue-900/10 hover:bg-blue-50 transition-all">Start Les 1 &rarr;</button>
+                     </div>
+                 </div>
+             </section>
+
+             <!-- TAB: B4 LES 1 (Soorten Talen) -->
+             <section id="tab-gram-talen" class="space-y-6 hidden">
+                 <!-- Begrippenkader box -->
+                 <div class="p-5 bg-indigo-50/50 border border-indigo-100 rounded-2xl">
+                     <h4 class="text-xs font-bold text-indigo-900 uppercase tracking-widest mb-3 flex items-center gap-2">
+                         <i data-lucide="tag" class="w-4 h-4"></i> Begrippenkader
+                     </h4>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                             <span class="font-bold text-xs text-indigo-950">Syntaxis</span>
+                             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Het geheel van regels die de structuur van een taal bepalen.</p>
+                         </div>
+                         <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                             <span class="font-bold text-xs text-indigo-950">Semantiek</span>
+                             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">De betekenis van een zin of commando.</p>
+                         </div>
+                     </div>
+                 </div>
+
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                     <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Les 1 &bull; Theorie</span>
+                     <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Soorten Talen</h2>
+                     
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                         <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                             <h4 class="font-extrabold text-slate-800 text-sm mb-2">Natuurlijk</h4>
+                             <p class="text-xs text-slate-600 leading-relaxed">Gegroeid door menselijke interactie over generaties heen. Kan dubbelzinnig zijn. (bijv. Nederlands, Engels)</p>
+                         </div>
+                         <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                             <h4 class="font-extrabold text-slate-800 text-sm mb-2">Kunstmatig</h4>
+                             <p class="text-xs text-slate-600 leading-relaxed">Ontworpen door mensen voor een specifiek doel, met regels die vooraf zijn opgesteld. (bijv. Esperanto, Klingon)</p>
+                         </div>
+                         <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                             <h4 class="font-extrabold text-slate-800 text-sm mb-2">Formeel</h4>
+                             <p class="text-xs text-slate-600 leading-relaxed">Vorm en betekenis liggen strikt wiskundig en logisch vast. Cruciaal voor computers. (bijv. Wiskunde, Python, SQL)</p>
+                         </div>
+                     </div>
+
+                     <!-- Dubbelzinnigheid Info -->
+                     <div class="bg-amber-50 border border-amber-100 p-4 rounded-xl flex gap-3 text-sm text-amber-900">
+                         <span class="text-xl">⚠️</span>
+                         <div>
+                             <h5 class="font-bold text-amber-950 text-xs">Dubbelzinnigheid in Natuurlijke Talen</h5>
+                             <p class="text-xs italic mt-1">"De agent achtervolgde de boef met de helikopter."</p>
+                             <p class="text-[11px] text-amber-800 mt-1 leading-normal">Zit de agent in de helikopter, of heeft de boef de helikopter? Dit toont aan waarom natuurlijke talen ongeschikt zijn voor computercode. Computers hebben strikte, eenduidige regels nodig!</p>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Classifier Embed -->
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                     <h3 class="text-xl font-bold text-slate-900 mb-4">🎮 Interactieve Taal Classifier</h3>
+                     <iframe src="embeds/classifier.html" style="width: 100%; border: none; border-radius: 16px; background: transparent; height: 500px; overflow: hidden;" title="Taal Classifier"></iframe>
+                 </div>
+
+                 <!-- VWO Verdieping (Imperatief vs Declaratief) -->
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                     <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Extra &bull; Imperatief vs Declaratief</span>
+                     <h3 class="text-xl font-bold text-slate-900 mt-1 mb-4">Paradigma's van Formele Talen</h3>
+                     
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                         <div class="p-5 border border-slate-100 bg-slate-50/50 rounded-xl">
+                             <h4 class="font-bold text-slate-900 text-sm mb-2">Imperatief (Hoe te doen)</h4>
+                             <p class="text-xs text-slate-500 leading-relaxed">
+                                 De code beschrijft stap voor stap welke instructies de computer moet uitvoeren en in welke volgorde.
+                             </p>
+                             <div class="mt-3 bg-slate-950 p-3 rounded-lg text-emerald-400 font-mono text-[11px] leading-relaxed">
+                                 <span class="text-slate-500"># Python voorbeeld (Imperatief):</span><br>
+                                 getallen = [1, 2, 3]<br>
+                                 kwadraten = []<br>
+                                 for x in getallen:<br>
+                                 &nbsp;&nbsp;&nbsp;&nbsp;kwadraten.append(x * x)
+                             </div>
+                         </div>
+                         <div class="p-5 border border-slate-100 bg-slate-50/50 rounded-xl">
+                             <h4 class="font-bold text-slate-900 text-sm mb-2">Declaratief (Wat te bereiken)</h4>
+                             <p class="text-xs text-slate-500 leading-relaxed">
+                                 De code beschrijft het gewenste eindresultaat of de logische relaties, zonder de precieze stappen voor te schrijven.
+                             </p>
+                             <div class="mt-3 bg-slate-950 p-3 rounded-lg text-emerald-400 font-mono text-[11px] leading-relaxed">
+                                 <span class="text-slate-500"># SQL voorbeeld (Declaratief):</span><br>
+                                 SELECT x * x FROM getallen;
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+             </section>
+
+             <!-- TAB: B4 LES 2 (Syntaxis) -->
+             <section id="tab-gram-syntaxis" class="space-y-6 hidden">
+                 <!-- Begrippenkader box -->
+                 <div class="p-5 bg-indigo-50/50 border border-indigo-100 rounded-2xl">
+                     <h4 class="text-xs font-bold text-indigo-900 uppercase tracking-widest mb-3 flex items-center gap-2">
+                         <i data-lucide="tag" class="w-4 h-4"></i> Begrippenkader
+                     </h4>
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                         <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                             <span class="font-bold text-xs text-indigo-950">Token</span>
+                             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Een klein betekenisvol onderdeel van de code (bijv. keyword `if`, operator `+`).</p>
+                         </div>
+                         <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                             <span class="font-bold text-xs text-indigo-950">Literal</span>
+                             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Een vaste, directe waarde in de code (bijv. getal `5`, tekst `"Hallo"`).</p>
+                         </div>
+                         <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                             <span class="font-bold text-xs text-indigo-950">Identifier</span>
+                             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">De naam van een variabele, functie of klasse die je zelf kiest (bijv. `teller`).</p>
+                         </div>
+                     </div>
+                 </div>
+
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                     <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Les 2 &bull; Theorie</span>
+                     <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Niveaus van Syntaxis</h2>
+                     
+                     <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                         Binnen formele talen en computercode bekijken we de regels (syntaxis) op drie verschillende abstractieniveaus:
+                     </p>
+
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                         <div class="p-5 border border-slate-100 bg-slate-50 rounded-xl">
+                             <h4 class="font-bold text-teal-600 text-sm mb-2 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-teal-500"></span> Woordniveau</h4>
+                             <p class="text-xs text-slate-500 leading-relaxed">
+                                 De spelling en opbouw van individuele woorden of tokens. Bestaat het woord in de taal? (bijv. `print`, `if`, `while` in plaats van `prnt`).
+                             </p>
+                         </div>
+                         <div class="p-5 border border-slate-100 bg-slate-50 rounded-xl">
+                             <h4 class="font-bold text-blue-600 text-sm mb-2 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> Zinsniveau</h4>
+                             <p class="text-xs text-slate-500 leading-relaxed">
+                                 De onderlinge volgorde en structuur van de woorden. Zijn dubbele punten, inspringingen en haakjes juist geplaatst?
+                             </p>
+                         </div>
+                         <div class="p-5 border border-slate-100 bg-slate-50 rounded-xl">
+                             <h4 class="font-bold text-purple-600 text-sm mb-2 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> Contextniveau</h4>
+                             <p class="text-xs text-slate-500 leading-relaxed">
+                                 De geldigheid van de instructie binnen de context. Bestaat de variabele of functie die je aanroept al in het programma?
+                             </p>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Tokenizer Embed -->
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                     <h3 class="text-xl font-bold text-slate-900 mb-4">🔍 Oefening: Woordsoorten herkennen (Tokenizen)</h3>
+                     <iframe src="embeds/tokenizer.html" style="width: 100%; border: none; border-radius: 16px; background: transparent; height: 500px; overflow: hidden;" title="Tokenizer Oefening"></iframe>
+                 </div>
+             </section>
+
+             <!-- TAB: B4 LES 3 (Grammatica's BNF) -->
+             <section id="tab-gram-bnf" class="space-y-6 hidden">
+                 <!-- Begrippenkader box -->
+                 <div class="p-5 bg-indigo-50/50 border border-indigo-100 rounded-2xl">
+                     <h4 class="text-xs font-bold text-indigo-900 uppercase tracking-widest mb-3 flex items-center gap-2">
+                         <i data-lucide="tag" class="w-4 h-4"></i> Begrippenkader
+                     </h4>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                             <span class="font-bold text-xs text-indigo-950">BNF (Backus-Naur Form)</span>
+                             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Een formele notatievorm om de syntactische regels van een taal eenduidig te definiëren.</p>
+                         </div>
+                         <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                             <span class="font-bold text-xs text-indigo-950">Recursie</span>
+                             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Wanneer een grammatica-regel naar zichzelf verwijst (om bijvoorbeeld oneindig lange herhalingen mogelijk te maken).</p>
+                         </div>
+                     </div>
+                 </div>
+
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                     <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Les 3 &bull; Theorie</span>
+                     <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Grammatica's (BNF)</h2>
+                     
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                         <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                             <div>
+                                 <h4 class="font-bold text-slate-900 text-sm mb-4">Hoe lees je BNF?</h4>
+                                 <ul class="space-y-3 text-xs text-slate-600">
+                                     <li class="flex items-center gap-2"><code class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-mono font-bold">::=</code> Bestaat uit</li>
+                                     <li class="flex items-center gap-2"><code class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-mono font-bold">|</code> Of</li>
+                                     <li class="flex items-center gap-2"><code class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-mono font-bold">&lt;regel&gt;</code> Een niet-terminale regel die verder uitgelegd wordt</li>
+                                     <li class="flex items-center gap-2"><code class="bg-slate-200 text-slate-800 px-1.5 py-0.5 rounded font-mono font-bold">"a"</code> Terminale karakters (de uiteindelijke letters/cijfers)</li>
+                                 </ul>
+                             </div>
+                         </div>
+                         <div class="bg-slate-950 p-6 rounded-2xl text-emerald-400 font-mono text-xs leading-relaxed flex flex-col justify-center">
+                             <div>
+                                 <span class="text-slate-500"># Definitie van een getal in BNF:</span><br>
+                                 &lt;cijfer&gt; ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 <br>
+                                 &lt;getal&gt;  ::= &lt;cijfer&gt; | &lt;cijfer&gt;&lt;getal&gt; <span class="text-slate-500">(recursie!)</span>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- BNF Challenge Embed -->
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                     <h3 class="text-xl font-bold text-slate-900 mb-4">🎮 Oefening: BNF Bouwer</h3>
+                     <iframe src="embeds/bnf.html" style="width: 100%; border: none; border-radius: 16px; background: transparent; height: 600px; overflow: hidden;" title="BNF Bouwer"></iframe>
+                 </div>
+             </section>
+
+             <!-- TAB: B4 LES 4 (Fouten) -->
+             <section id="tab-gram-fouten" class="space-y-6 hidden">
+                 <!-- Begrippenkader box -->
+                 <div class="p-5 bg-indigo-50/50 border border-indigo-100 rounded-2xl">
+                     <h4 class="text-xs font-bold text-indigo-900 uppercase tracking-widest mb-3 flex items-center gap-2">
+                         <i data-lucide="tag" class="w-4 h-4"></i> Begrippenkader
+                     </h4>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                             <span class="font-bold text-xs text-indigo-950">Parser</span>
+                             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Het software-onderdeel dat controleert of code syntactisch klopt voordat het kan worden uitgevoerd.</p>
+                         </div>
+                         <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                             <span class="font-bold text-xs text-indigo-950">Interpreter</span>
+                             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Een programma dat de code stap voor stap vertaalt en direct uitvoert op de computer.</p>
+                         </div>
+                     </div>
+                 </div>
+
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                     <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Les 4 &bull; Theorie</span>
+                     <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Soorten Programmeerfouten</h2>
+                     
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                         <div class="bg-red-50/40 border border-red-100 p-5 rounded-xl">
+                             <h4 class="font-extrabold text-red-800 text-sm mb-2">1. Syntax Error</h4>
+                             <p class="text-xs text-slate-600 leading-relaxed mb-4">De parser begrijpt de vorm/structuur niet. De code kan niet starten.</p>
+                             <code class="block bg-white p-2 text-[10px] rounded border border-red-200 text-red-600 font-mono">print("Hallo"  # Haakje mist</code>
+                         </div>
+                         <div class="bg-orange-50/40 border border-orange-100 p-5 rounded-xl">
+                             <h4 class="font-extrabold text-orange-800 text-sm mb-2">2. Runtime Error</h4>
+                             <p class="text-xs text-slate-600 leading-relaxed mb-4">De code klopt qua vorm, maar crasht tijdens het uitvoeren door een verboden actie.</p>
+                             <code class="block bg-white p-2 text-[10px] rounded border border-orange-200 text-orange-600 font-mono">x = 10 / 0  # Delen door nul!</code>
+                         </div>
+                         <div class="bg-blue-50/40 border border-blue-100 p-5 rounded-xl">
+                             <h4 class="font-extrabold text-blue-800 text-sm mb-2">3. Semantische Fout</h4>
+                             <p class="text-xs text-slate-600 leading-relaxed mb-4">Technisch werkt de code foutloos, maar het resultaat is onjuist door een logische fout.</p>
+                             <code class="block bg-white p-2 text-[10px] rounded border border-blue-200 text-blue-600 font-mono">som = x * y  # Moest + zijn</code>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Parser vs Interpreter Card -->
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm flex flex-col md:flex-row gap-6 items-center">
+                     <div class="flex-grow">
+                         <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-1.5"><i data-lucide="cpu" class="w-4 h-4 text-blue-600"></i> Parser vs. Interpreter</h4>
+                         <p class="text-xs text-slate-600 leading-relaxed">
+                             De <strong>Parser</strong> scant de structuur van de code op regels (syntaxis) vóór de uitvoering. De <strong>Interpreter</strong> probeert de logica stap voor stap uit te voeren. Logische en semantische fouten kunnen door geen van beide gedetecteerd worden!
+                         </p>
+                     </div>
+                     <div class="shrink-0 p-4 bg-slate-50 border border-slate-100 rounded-xl">
+                         <div class="flex flex-col gap-2">
+                             <div class="flex items-center gap-2 text-[10px] font-bold text-green-600"><i data-lucide="check" class="w-3.5 h-3.5"></i> Syntaxis Correct</div>
+                             <div class="flex items-center gap-2 text-[10px] font-bold text-red-600"><i data-lucide="x" class="w-3.5 h-3.5"></i> Semantiek Fout</div>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Error Classifier Embed -->
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                     <h3 class="text-xl font-bold text-slate-900 mb-4">🎮 Oefening: Fouten Categorieën</h3>
+                     <iframe src="embeds/error_classifier.html" style="width: 100%; border: none; border-radius: 16px; background: transparent; height: 550px; overflow: hidden;" title="Fouten Classifier"></iframe>
+                 </div>
+             </section>
+
+             <!-- TAB: BEGRIPPENKADER -->
+             <section id="tab-begrippenkader" class="space-y-6 hidden">
+                 <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                     <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Gezamenlijk Begrippenkader</span>
+                     <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-1 mb-4">Begrippen &amp; Definities</h1>
+                     <p class="text-slate-600 leading-relaxed text-sm">
+                         Dit overzicht bevat alle belangrijke termen en definities voor zowel subdomein B3 (Eindige Automaten) als B4 (Grammatica's). Gebruik de zoekbalk en de filters om snel begrippen terug te vinden.
+                     </p>
+
+                     <!-- Zoekbalk en Filter -->
+                     <div class="mt-6 flex flex-col sm:flex-row gap-4">
+                         <div class="relative flex-grow">
+                             <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+                             <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="Zoek op begrip of betekenis..."
+                                 class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-indigo-500/20">
+                         </div>
+                         <div class="flex bg-slate-100 p-1 rounded-xl h-11 shrink-0">
+                             <button onclick="setGlossaryFilter('all')" id="filter-all" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-indigo-600 shadow-sm">Alles</button>
+                             <button onclick="setGlossaryFilter('B3')" id="filter-B3" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700">B3: Automaten</button>
+                             <button onclick="setGlossaryFilter('B4')" id="filter-B4" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700">B4: Grammatica's</button>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Glossary Items Container -->
+                 <div id="glossary-items" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                     <!-- Injected dynamically by JS -->
+                 </div>
+             </section>
+
+         </main>
     </div>
 
     <!-- Footer -->
@@ -869,12 +1278,73 @@
     <script>
         // State variables
         let activeTab = 'syllabus';
+        let activeModule = 'b3';
         let currentSimulatorState = 1;
+
+        // Dynamic Header Helpers
+        function handleHeaderSyllabus() {
+            if (activeModule === 'b3') {
+                switchTab('syllabus');
+            } else {
+                switchTab('gram-intro');
+            }
+        }
+
+        function handleHeaderSimulator() {
+            if (activeModule === 'b3') {
+                switchTab('simulator-tab');
+            } else {
+                switchTab('gram-bnf');
+            }
+        }
+
+        function switchModule(modId) {
+            activeModule = modId;
+            
+            const sidebarB3 = document.getElementById('sidebar-b3');
+            const sidebarB4 = document.getElementById('sidebar-b4');
+            const badge = document.getElementById('header-module-badge');
+            const title = document.getElementById('header-title');
+            const btnB3 = document.getElementById('btn-module-b3');
+            const btnB4 = document.getElementById('btn-module-b4');
+            const simBtn = document.getElementById('nav-simulator');
+
+            if (modId === 'b3') {
+                sidebarB3.classList.remove('hidden');
+                sidebarB4.classList.add('hidden');
+                
+                badge.className = "w-10 h-10 bg-teal-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-teal-100 transition-colors duration-300";
+                badge.innerText = "B3";
+                title.innerText = "Grondslagen: Automaten";
+                
+                btnB3.className = "px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-teal-600 text-white shadow-sm";
+                btnB4.className = "px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700";
+                
+                simBtn.innerText = "💻 Simulator";
+                
+                switchTab('syllabus');
+            } else {
+                sidebarB3.classList.add('hidden');
+                sidebarB4.classList.remove('hidden');
+                
+                badge.className = "w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-blue-100 transition-colors duration-300";
+                badge.innerText = "B4";
+                title.innerText = "Grondslagen: Grammatica's";
+                
+                btnB4.className = "px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-blue-600 text-white shadow-sm";
+                btnB3.className = "px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700";
+                
+                simBtn.innerText = "🎲 BNF Challenge";
+                
+                switchTab('gram-intro');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
 
         // Tab Switching Logic
         function switchTab(tabId) {
             // Hide all tabs
-            const tabs = ['syllabus', 'les1', 'les2', 'les3', 'les4', 'les5', 'verdieping', 'simulator-tab'];
+            const tabs = ['syllabus', 'les1', 'les2', 'les3', 'les4', 'les5', 'verdieping', 'simulator-tab', 'gram-intro', 'gram-talen', 'gram-syntaxis', 'gram-bnf', 'gram-fouten', 'begrippenkader'];
             tabs.forEach(t => {
                 const el = document.getElementById('tab-' + t);
                 if (el) el.classList.add('hidden');
@@ -883,19 +1353,23 @@
                 const menuEl = document.getElementById('menu-' + t);
                 if (menuEl) {
                     menuEl.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all";
+                    // Reset icons color if any
+                    const svg = menuEl.querySelector('svg, i');
+                    if (svg) svg.classList.remove('text-teal-500', 'text-blue-500', 'text-indigo-500');
                 }
             });
 
             // Show current tab
-            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            const activeEl = document.getElementById('tab-' + tabId);
+            if (activeEl) activeEl.classList.remove('hidden');
 
             // Highlight menu
             const activeMenu = document.getElementById('menu-' + tabId);
             if (activeMenu) {
-                if (tabId === 'verdieping') {
-                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-teal-600 text-white shadow-sm shadow-teal-100 transition-all";
-                } else if (tabId === 'simulator-tab') {
-                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-teal-600 text-white shadow-sm shadow-teal-100 transition-all";
+                if (tabId.startsWith('gram-')) {
+                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-blue-600 text-white shadow-sm shadow-blue-100 transition-all";
+                } else if (tabId === 'begrippenkader') {
+                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-indigo-600 text-white shadow-sm shadow-indigo-100 transition-all";
                 } else {
                     activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-teal-600 text-white shadow-sm shadow-teal-100 transition-all";
                 }
@@ -904,19 +1378,29 @@
             // Sync top header buttons
             const navSyllabus = document.getElementById('nav-syllabus');
             const navSimulator = document.getElementById('nav-simulator');
-            if (tabId === 'syllabus') {
-                navSyllabus.className = "px-3 py-2 text-sm font-medium rounded-lg bg-teal-50 text-teal-700";
+            
+            const activeSyllabus = (tabId === 'syllabus' || tabId === 'gram-intro');
+            const activeSimulator = (tabId === 'simulator-tab' || tabId === 'gram-bnf');
+            
+            const activeThemeBg = activeModule === 'b3' ? 'bg-teal-50 text-teal-700' : 'bg-blue-50 text-blue-700';
+
+            if (activeSyllabus) {
+                navSyllabus.className = "px-3 py-2 text-sm font-medium rounded-lg " + activeThemeBg;
                 navSimulator.className = "px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100";
-            } else if (tabId === 'simulator-tab') {
+            } else if (activeSimulator) {
                 navSyllabus.className = "px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100";
-                navSimulator.className = "px-3 py-2 text-sm font-medium rounded-lg bg-teal-50 text-teal-700";
+                navSimulator.className = "px-3 py-2 text-sm font-medium rounded-lg " + activeThemeBg;
             } else {
                 navSyllabus.className = "px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100";
                 navSimulator.className = "px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100";
             }
 
             activeTab = tabId;
+            if (tabId === 'begrippenkader') {
+                renderGlossary();
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         // Quiz Feedback Data
@@ -1116,9 +1600,94 @@
             }
         }
 
+        // GLOSSARY DATA & LOGIC
+        const GLOSSARY_TERMS = [
+            // B3 Automaten
+            { term: 'Eindige automaat', definition: 'Een wiskundig en logisch model met een begintoestand, overgangen en eindtoestanden om processen te modelleren.', category: 'Automaten', module: 'B3' },
+            { term: 'Toestand', definition: 'De status waarin een automaat zich op een specifiek moment bevindt.', category: 'Automaten', module: 'B3' },
+            { term: 'Transitie', definition: 'De overgang van de ene naar de andere toestand door een specifieke invoer (trigger).', category: 'Automaten', module: 'B3' },
+            { term: 'Begintoestand', definition: 'Het startpunt van de automaat, gemarkeerd met een losse binnenkomende pijl aan de linkerkant.', category: 'Automaten', module: 'B3' },
+            { term: 'Eindtoestand', definition: 'De acceptatietoestand (gemarkeerd met een dubbele cirkel) waarin invoer succesvol eindigt.', category: 'Automaten', module: 'B3' },
+            { term: 'NFA', definition: 'Niet-deterministische eindige automaat; kan meerdere mogelijke paden hebben (of geen overgang) voor dezelfde invoer.', category: 'Automaten', module: 'B3' },
+            { term: 'DFA', definition: 'Deterministische eindige automaat; heeft voor elke toestand en invoer exact één unieke overgang.', category: 'Automaten', module: 'B3' },
+            { term: 'Validator', definition: 'Een automaat die controleert of invoerstrings voldoen aan bepaalde regels (zoals telefoonnummers of postcodes).', category: 'Automaten', module: 'B3' },
+            { term: 'Generator', definition: 'Een automaat die wordt gebruikt om geldige invoerstrings te genereren (zoals postcodes of nummerplaten).', category: 'Automaten', module: 'B3' },
+            // B4 Grammatica's
+            { term: 'Syntaxis', definition: 'Het geheel van regels dat de structuur en vorm van een taal bepaalt.', category: 'Algemeen', module: 'B4' },
+            { term: 'Semantiek', definition: 'De daadwerkelijke betekenis van een zin, commando of codefragment.', category: 'Algemeen', module: 'B4' },
+            { term: 'BNF', definition: 'Backus-Naur Form; een formele notatiewijze om de grammatica van een taal eenduidig vast te leggen.', category: 'Grammatica', module: 'B4' },
+            { term: 'Recursie', definition: 'Een regel of functie die naar zichzelf verwijst om herhaling of oneindige structuren mogelijk te maken.', category: 'Grammatica', module: 'B4' },
+            { term: 'Token', definition: 'Het kleinste betekenisvolle onderdeel van de code (zoals een keyword of operator).', category: 'Syntaxis', module: 'B4' },
+            { term: 'Parser', definition: 'Het onderdeel van een programma dat controleert of de code voldoet aan de syntaxisregels.', category: 'Technisch', module: 'B4' },
+            { term: 'Interpreter', definition: 'Een programma dat de code stap voor stap vertaalt en uitvoert.', category: 'Technisch', module: 'B4' },
+            { term: 'Literal', definition: 'Een vaste waarde in de code, zoals het getal 5 of de tekst "Hallo".', category: 'Syntaxis', module: 'B4' },
+            { term: 'Identifier', definition: 'De naam van een variabele of functie.', category: 'Syntaxis', module: 'B4' }
+        ];
+
+        let glossaryFilter = 'all';
+
+        function renderGlossary() {
+            const container = document.getElementById('glossary-items');
+            if (!container) return;
+
+            const searchVal = document.getElementById('glossary-search').value.toLowerCase();
+            
+            const filtered = GLOSSARY_TERMS.filter(item => {
+                const matchesSearch = item.term.toLowerCase().includes(searchVal) || item.definition.toLowerCase().includes(searchVal);
+                const matchesFilter = glossaryFilter === 'all' || item.module === glossaryFilter;
+                return matchesSearch && matchesFilter;
+            });
+
+            container.innerHTML = '';
+            filtered.forEach(item => {
+                const badgeColor = item.module === 'B3' ? 'bg-teal-100 text-teal-800' : 'bg-blue-100 text-blue-800';
+                const div = document.createElement('div');
+                div.className = "bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-indigo-200 transition-colors";
+                div.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-extrabold text-slate-900 text-base">${item.term}</h3>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${badgeColor}">${item.module} &bull; ${item.category}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${item.definition}</p>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 text-slate-400 italic text-sm">
+                        Geen begrippen gevonden die voldoen aan je zoekcriteria.
+                    </div>
+                `;
+            }
+        }
+
+        function filterGlossary() {
+            renderGlossary();
+        }
+
+        function setGlossaryFilter(filter) {
+            glossaryFilter = filter;
+            const filters = ['all', 'B3', 'B4'];
+            filters.forEach(f => {
+                const btn = document.getElementById('filter-' + f);
+                if (btn) {
+                    if (f === filter) {
+                        btn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-indigo-600 shadow-sm";
+                    } else {
+                        btn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700";
+                    }
+                }
+            });
+            renderGlossary();
+        }
+
         // Window Load
         window.onload = function () {
             drawSimulatorActiveNode();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
     </script>
 </body>
