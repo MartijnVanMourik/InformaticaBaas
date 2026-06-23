@@ -25,7 +25,7 @@
             <div>
                 <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest">Uitwerking praktische
                     opdracht</span>
-                <h2 class="text-lg font-bold text-slate-900 leading-tight">🔓 Uitwerking: Game-Bewaker Toestandsdiagram
+                <h2 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">Uitwerking: Game-Bewaker Toestandsdiagram
                 </h2>
             </div>
             <span class="text-[10px] font-semibold text-slate-400 mt-1 sm:mt-0">Interactief diagram en
@@ -34,7 +34,7 @@
 
         <!-- Visualisatie SVG en detail paneel -->
         <div class="space-y-4">
-            <p class="text-xs text-slate-500">
+            <p class="text-sm md:text-base text-slate-700">
                 Klik op de toestanden (cirkels) in het onderstaande diagram om te zien wat er gebeurt en welke
                 transities actief zijn:
             </p>
@@ -43,52 +43,51 @@
                 class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <!-- SVG Diagram -->
                 <div
-                    class="relative w-full max-w-[460px] h-[270px] bg-white rounded-lg border border-slate-150 shadow-inner overflow-hidden shrink-0">
+                    class="relative w-full max-w-[560px] h-[330px] bg-white rounded-lg border border-slate-150 shadow-inner overflow-hidden shrink-0">
                     <svg class="w-full h-full" viewBox="0 0 600 350" id="guard-fsm-svg">
                         <defs>
-                            <!-- UserSpaceOnUse markers for pixel-perfect arrowhead size and alignment -->
-                            <marker id="arrow" viewBox="0 0 50 40" refX="42" refY="20" markerWidth="50"
-                                markerHeight="40" markerUnits="userSpaceOnUse" orient="auto">
-                                <path d="M 2 13 L 14 20 L 2 27 z" fill="#64748b" />
+                            <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
                             </marker>
-                            <marker id="arrow-active" viewBox="0 0 50 40" refX="42" refY="20" markerWidth="50"
-                                markerHeight="40" markerUnits="userSpaceOnUse" orient="auto">
-                                <path d="M 2 13 L 14 20 L 2 27 z" fill="#0d9488" />
+                            <marker id="arrow-active" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488" />
                             </marker>
                         </defs>
 
                         <!-- Startpijl (wijst naar Scanning center 100,100; tip stopt op de rand van de cirkel bij x=72) -->
-                        <line x1="20" y1="100" x2="100" y2="100" stroke="#64748b" stroke-width="2.5"
+                        <line x1="20" y1="100" x2="72" y2="100" stroke="#64748b" stroke-width="2.5"
                             marker-end="url(#arrow)" />
 
                         <!-- TRANSITIE PIJLEN (EDGES) -->
                         <!-- Scanning -> Speler gezien -->
-                        <path id="edge-scan-seen" d="M 100,100 Q 200,50 300,100" stroke="#64748b" stroke-width="2"
+                        <path id="edge-scan-seen" d="M 125,87 Q 200,50 275,87" stroke="#64748b" stroke-width="2"
                             fill="none" marker-end="url(#arrow)" />
                         <!-- Speler gezien -> Scanning (speler kwijt) -->
-                        <path id="edge-seen-scan" d="M 300,100 Q 200,150 100,100" stroke="#64748b" stroke-width="2"
+                        <path id="edge-seen-scan" d="M 275,113 Q 200,150 125,113" stroke="#64748b" stroke-width="2"
                             fill="none" marker-end="url(#arrow)" />
 
                         <!-- Scanning -> Gewond / verward (direct geraakt in stealth) -->
-                        <path id="edge-scan-hurt" d="M 100,100 Q 220,230 410,265" stroke="#64748b" stroke-width="2"
+                        <path id="edge-scan-hurt" d="M 119,121 Q 220,230 382,260" stroke="#64748b" stroke-width="2"
                             fill="none" marker-end="url(#arrow)" />
 
                         <!-- Speler gezien -> Achtervolging -->
-                        <path id="edge-seen-chase" d="M 300,100 Q 400,60 500,120" stroke="#64748b" stroke-width="2"
+                        <path id="edge-seen-chase" d="M 326,90 Q 400,60 476,106" stroke="#64748b" stroke-width="2"
                             fill="none" marker-end="url(#arrow)" />
                         <!-- Achtervolging -> Speler gezien (speler kwijt) -->
-                        <path id="edge-chase-seen" d="M 500,120 Q 400,160 300,100" stroke="#64748b" stroke-width="2"
+                        <path id="edge-chase-seen" d="M 474,130 Q 400,160 324,114" stroke="#64748b" stroke-width="2"
                             fill="none" marker-end="url(#arrow)" />
 
                         <!-- Achtervolging -> Gewond -->
-                        <path id="edge-chase-hurt" d="M 500,120 Q 480,210 410,265" stroke="#64748b" stroke-width="2"
+                        <path id="edge-chase-hurt" d="M 494,147 Q 480,210 432,248" stroke="#64748b" stroke-width="2"
                             fill="none" marker-end="url(#arrow)" />
                         <!-- Gewond -> Achtervolging -->
-                        <path id="edge-hurt-chase" d="M 410,265 Q 430,170 500,120" stroke="#64748b" stroke-width="2"
+                        <path id="edge-hurt-chase" d="M 416,238 Q 430,170 477,136" stroke="#64748b" stroke-width="2"
                             fill="none" marker-end="url(#arrow)" />
 
                         <!-- Gewond -> Dood -->
-                        <path id="edge-hurt-dead" d="M 410,265 L 150,265" stroke="#64748b" stroke-width="2" fill="none"
+                        <path id="edge-hurt-dead" d="M 382,265 L 178,265" stroke="#64748b" stroke-width="2" fill="none"
                             marker-end="url(#arrow)" />
 
                         <!-- TOESTANDEN (NODES) -->
@@ -146,12 +145,11 @@
 
                 <!-- Informatie Paneel -->
                 <div
-                    class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm w-full sm:max-w-[260px] h-[270px] flex flex-col justify-between overflow-y-auto flex-grow">
+                    class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm w-full sm:max-w-[260px] h-[330px] flex flex-col justify-between overflow-y-auto flex-grow">
                     <div>
-                        <span class="text-[9px] font-bold text-teal-600 uppercase block mb-1">Toelichting
-                            toestand</span>
+                        <span class="text-[10px] font-bold text-teal-600 uppercase block mb-1">Toelichting toestand</span>
                         <h4 id="detail-title" class="font-extrabold text-slate-800 text-sm">Scanning (ruststand)</h4>
-                        <p id="detail-desc" class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                        <p id="detail-desc" class="text-xs md:text-sm text-slate-600 mt-2 leading-relaxed">
                             Dit is de start- en rusttoestand van de bewaker. Hij patrouilleert rustig zijn vaste route.
                             Zodra hij de speler ziet via de trigger `speler gezien`, gaat hij over naar de
                             <strong>Waakstand</strong>. Wordt hij onverwacht van achteren aangevallen (trigger
@@ -167,9 +165,9 @@
 
         <!-- Transitie Tabel -->
         <div class="space-y-3">
-            <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">📋 Transitietabel van het gedrag</h3>
+            <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Transitietabel van het gedrag</h3>
             <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
-                <table class="w-full text-[11px] text-left border-collapse">
+                <table class="w-full text-xs text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-50 text-slate-500 font-extrabold uppercase border-b border-slate-200">
                             <th class="p-3">Huidige Toestand</th>

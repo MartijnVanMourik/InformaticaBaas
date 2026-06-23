@@ -109,15 +109,8 @@
 
 <body class="bg-slate-50 flex flex-col justify-between items-center p-2">
 
-    <!-- Canvas Wrapper -->
-    <div class="flex-grow flex items-center justify-center w-full">
-        <canvas id="canvas" width="800" height="480">
-            <span class="error">Je browser ondersteunt het HTML5 canvas-element niet.</span>
-        </canvas>
-    </div>
-
     <!-- Controls Bar -->
-    <div class="w-full max-w-[800px] flex justify-between items-center mt-2 px-2 text-xs font-semibold text-slate-500">
+    <div class="w-full max-w-[800px] flex justify-between items-center mb-2 px-2 text-xs font-semibold text-slate-500">
         <div class="flex items-center gap-2">
             <button onclick="downloadPNG()"
                 class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg transition shadow-sm active:scale-95 flex items-center gap-1.5 focus:outline-none">
@@ -132,9 +125,16 @@
                 ❓ Handleiding
             </button>
         </div>
-        <div class="text-[10px] text-slate-400 font-medium">
+        <div class="text-xs text-slate-400 font-medium">
             FSM Designer &bull; Evan Wallace
         </div>
+    </div>
+
+    <!-- Canvas Wrapper -->
+    <div class="flex-grow flex items-center justify-center w-full">
+        <canvas id="canvas" width="800" height="480">
+            <span class="error">Je browser ondersteunt het HTML5 canvas-element niet.</span>
+        </canvas>
     </div>
 
     <!-- Help Modal -->
@@ -142,11 +142,11 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-5 space-y-4">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
                 <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5 uppercase tracking-wide">
-                    <span>💡</span> FSM Designer Handleiding
+                    FSM Designer Handleiding
                 </h3>
                 <button onclick="closeHelpModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg focus:outline-none leading-none">&times;</button>
             </div>
-            <div class="text-[11px] text-slate-600 leading-relaxed space-y-2">
+            <div class="text-xs text-slate-600 leading-relaxed space-y-2">
                 <p class="font-medium text-slate-500">Sneltoetsen en besturing om je toestandsdiagram te tekenen:</p>
                 <ul class="space-y-1.5 list-none pl-0 font-medium">
                     <li class="flex items-start gap-1.5">

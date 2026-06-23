@@ -65,7 +65,7 @@
 
                 <!-- Zwart codeblok met 2 voorbeelden -->
                 <div
-                    class="bg-slate-950 p-6 rounded-2xl text-emerald-400 font-mono text-[11px] leading-relaxed flex flex-col justify-center">
+                    class="bg-slate-950 p-6 rounded-2xl text-emerald-400 font-mono text-xs leading-relaxed flex flex-col justify-center">
                     <div class="space-y-4">
                         <div>
                             <span class="text-slate-500 font-bold block mb-1"># 1. Definitie van een getal
@@ -95,7 +95,7 @@
                     <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
                         <i data-lucide="git-branch" class="text-teal-600 w-5 h-5"></i> Interactieve Oefening: BNF Challenge
                     </h3>
-                    <p class="text-slate-500 text-xs mt-1">Selecteer een categorie en bouw het doel-getal of de
+                    <p class="text-xs md:text-sm text-slate-600 mt-1 leading-relaxed">Selecteer een categorie en bouw het doel-getal of de
                         doel-zin.</p>
                 </div>
                 <div class="flex gap-2">
@@ -142,10 +142,10 @@
                     <!-- Huidige Grammatica Legenda -->
                     <div class="relative group">
                         <div id="grammar-legend"
-                            class="bg-slate-900 p-5 rounded-2xl text-teal-400 font-mono text-[10px] leading-relaxed">
+                            class="bg-slate-900 p-5 rounded-2xl text-teal-400 font-mono text-xs leading-relaxed">
                             <!-- Rules displayed here -->
                         </div>
-                        <div class="mt-1 text-[9px] text-slate-400 italic px-2 leading-tight">
+                        <div class="mt-1 text-xs text-slate-500 italic px-2 leading-tight">
                             * Eenvoudig voorbeeld ter visualisatie.
                         </div>
                     </div>
@@ -195,7 +195,7 @@
                         computer worden gereserveerd.
                     </button>
                 </div>
-                <p id="q1-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+                <p id="q1-feedback" class="hidden text-xs font-semibold mt-1"></p>
             </div>
 
             <!-- Vraag 2 -->
@@ -222,7 +222,7 @@
                         niet-terminale waarden uitsluitend door de compiler-parser worden gelezen.
                     </button>
                 </div>
-                <p id="q2-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+                <p id="q2-feedback" class="hidden text-xs font-semibold mt-1"></p>
             </div>
         </div>
     </div>
@@ -346,7 +346,7 @@
                 div.className = `flex items-center gap-3 p-4 rounded-2xl border transition-all ${idx === currentSteps.length - 1 ? 'border-teal-200 bg-teal-50 shadow-sm' : 'border-slate-100 bg-white opacity-40'}`;
 
                 const num = document.createElement('div');
-                num.className = 'w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-500';
+                num.className = 'w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-600';
                 num.textContent = idx + 1;
                 div.appendChild(num);
 
@@ -379,7 +379,7 @@
                            <i data-lucide="check-circle-2" class="w-10 h-10"></i>
                         </div>
                         <h4 class="font-bold text-slate-800 text-lg">Gelukt!</h4>
-                        <p class="text-sm text-slate-500 mt-1 mb-6">Je hebt de string succesvol gebouwd.</p>
+                        <p class="text-sm text-slate-600 mt-1 mb-6">Je hebt de string succesvol gebouwd.</p>
                         <button onclick="initScenario()" class="bg-teal-600 hover:bg-teal-700 text-white w-full py-3 rounded-2xl font-bold transition-all shadow-md shadow-teal-600/20">
                             Volgende Uitdaging
                         </button>
@@ -391,7 +391,7 @@
                     <div class="text-center py-6">
                         <i data-lucide="x-circle" class="w-12 h-12 text-red-500 mx-auto mb-4"></i>
                         <h4 class="font-bold text-red-800">Geen match</h4>
-                        <p class="text-xs text-slate-500 mt-1 mb-4">"${currentRes}" is niet "${targetString}".</p>
+                        <p class="text-xs text-slate-600 mt-1 mb-4">"${currentRes}" is niet "${targetString}".</p>
                         <button onclick="resetChallenge()" class="text-teal-600 font-bold text-sm underline">Opnieuw proberen</button>
                     </div>
                 `;
@@ -457,23 +457,23 @@
                 if (answer === 'B') {
                     btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
                     feedbackEl.textContent = "Correct! Met een regel als <getal> ::= <cijfer> | <cijfer><getal> verwijst de grammatica naar zichzelf. Hierdoor kun je met slechts twee regels een getal van elk aantal cijfers valideren.";
-                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-teal-600";
+                    feedbackEl.className = "text-xs font-semibold mt-1 text-teal-600";
                 } else {
                     btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
                     feedbackEl.textContent = "Helaas, dat is niet juist. Recursie heeft niets te maken met compilatie-snelheid of geheugenreservering; het stelt ons in staat om oneindig herhalende structuren te beschrijven.";
-                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                    feedbackEl.className = "text-xs font-semibold mt-1 text-red-600";
                 }
             } else if (qNum === 2) {
                 if (answer === 'A') {
                     btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
                     feedbackEl.textContent = "Correct! Een niet-terminale waarde is een 'placeholder' of categorie die verder moet worden uitgewerkt. Een terminale waarde is het concrete eindstation (de letter of het cijfer).";
-                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-teal-600";
+                    feedbackEl.className = "text-xs font-semibold mt-1 text-teal-600";
                 } else {
                     btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
                     feedbackEl.textContent = answer === 'B'
-                        ? "Helaas, dat is niet juist. Recursie verwijst wel naar zichzelf, maar dat is niet het definitie-verschil tussen terminals en niet-terminals."
+                        ? "Helaas, dat is niet juist. Recursie verwijst wel naar zichzelf, maar dat is niet het definitie-verschil tussen terminals and niet-terminals."
                         : "Helaas, dat is niet juist. Zowel terminale als niet-terminale elementen worden gebruikt door compilers en interpreters; het verschil zit in vervangbaarheid.";
-                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                    feedbackEl.className = "text-xs font-semibold mt-1 text-red-600";
                 }
             }
             feedbackEl.classList.remove('hidden');

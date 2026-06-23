@@ -38,17 +38,17 @@
                         <h4 class="font-bold text-teal-700 text-sm mb-2 flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span> Woordniveau (Spelling)
                         </h4>
-                        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                        <p class="text-xs md:text-sm text-slate-600 leading-relaxed mb-4">
                             Betreft de juiste spelling van individuele elementen (tokens). Bestaat het woord of symbool
                             in de taal?
                         </p>
                     </div>
                     <div class="space-y-2 pt-2 border-t border-slate-100">
-                        <div class="bg-emerald-50 text-emerald-800 p-2 rounded text-[11px] font-mono">
+                        <div class="bg-emerald-50 text-emerald-800 p-2 rounded text-xs font-mono">
                             <span class="font-bold">✓ Goed:</span><br>
                             <code class="text-emerald-600">while</code>, <code class="text-emerald-600">print</code>
                         </div>
-                        <div class="bg-red-50 text-red-800 p-2 rounded text-[11px] font-mono">
+                        <div class="bg-red-50 text-red-800 p-2 rounded text-xs font-mono">
                             <span class="font-bold">✗ Fout:</span><br>
                             <code class="text-red-600">whle</code>, <code class="text-red-600">prnt</code>
                         </div>
@@ -61,19 +61,19 @@
                         <h4 class="font-bold text-blue-700 text-sm mb-2 flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Zinsniveau (Structuur)
                         </h4>
-                        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                        <p class="text-xs md:text-sm text-slate-600 leading-relaxed mb-4">
                             Betreft de zinsbouw en volgorde van tokens. Zijn haakjes, dubbele punten en inspringingen
                             juist geplaatst?
                         </p>
                     </div>
                     <div class="space-y-2 pt-2 border-t border-slate-100">
-                        <div class="bg-emerald-50 text-emerald-800 p-2 rounded text-[11px] font-mono">
+                        <div class="bg-emerald-50 text-emerald-800 p-2 rounded text-xs font-mono">
                             <span class="font-bold">✓ Goed:</span><br>
                             <code class="text-emerald-600">if x > 5:</code>
                         </div>
-                        <div class="bg-red-50 text-red-800 p-2 rounded text-[11px] font-mono">
+                        <div class="bg-red-50 text-red-800 p-2 rounded text-xs font-mono">
                             <span class="font-bold">✗ Fout:</span><br>
-                            <code class="text-red-600">if x > 5</code> <span class="text-[9px] text-slate-400">(vergeten
+                            <code class="text-red-600">if x > 5</code> <span class="text-xs text-slate-500">(vergeten
                                 ':')</span>
                         </div>
                     </div>
@@ -85,21 +85,21 @@
                         <h4 class="font-bold text-purple-700 text-sm mb-2 flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Contextniveau (Geldigheid)
                         </h4>
-                        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                        <p class="text-xs md:text-sm text-slate-600 leading-relaxed mb-4">
                             Betreft de relatie met de rest van je programma. Bestaat de variabele of functie die je
                             aanroept wel?
                         </p>
                     </div>
                     <div class="space-y-2 pt-2 border-t border-slate-100">
-                        <div class="bg-emerald-50 text-emerald-800 p-2 rounded text-[11px] font-mono">
+                        <div class="bg-emerald-50 text-emerald-800 p-2 rounded text-xs font-mono">
                             <span class="font-bold">✓ Goed:</span><br>
                             <code class="text-emerald-600">teller = 0</code><br>
                             <code class="text-emerald-600">print(teller)</code>
                         </div>
-                        <div class="bg-red-50 text-red-800 p-2 rounded text-[11px] font-mono">
+                        <div class="bg-red-50 text-red-800 p-2 rounded text-xs font-mono">
                             <span class="font-bold">✗ Fout:</span><br>
                             <code class="text-red-600">print(teller)</code><br>
-                            <span class="text-[9px] text-slate-400">(niet gedefinieerd)</span>
+                            <span class="text-xs text-slate-500">(niet gedefinieerd)</span>
                         </div>
                     </div>
                 </div>
@@ -120,7 +120,7 @@
                     <div>
                         <h4 class="text-xs font-bold text-slate-900 mb-1">Theorie &amp; Doel: Tokens en Woordsoorten
                         </h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">
+                        <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
                             Voordat de computer de zinsbouw (syntaxis) controleert, deelt de interpreter de broncode op
                             in losse elementen: <strong>tokens</strong> (woordniveau).
                             Gebruik onderstaand overzicht om te zien hoe je ze kunt herkennen, en klik vervolgens op een
@@ -131,7 +131,7 @@
 
                 <!-- Woordsoorten Uitleg Grid -->
                 <div
-                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-3 border-t border-blue-100/50 text-[11px] text-slate-600">
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-3 border-t border-blue-100/50 text-xs text-slate-600">
                     <div class="space-y-1">
                         <span class="font-bold text-slate-800 block">🔑 Gereserveerd woord (keyword / reserved
                             word)</span>
@@ -180,7 +180,7 @@
                     </div>
                 </div>
 
-                <div class="text-[10px] text-blue-600 leading-relaxed italic pt-2 border-t border-blue-100/30">
+                <div class="text-xs text-blue-600 leading-relaxed italic pt-2 border-t border-blue-100/30">
                     <strong>Let op:</strong> Spaties worden niet apart benoemd. Meerdere opeenvolgende nieuwe regels
                     (newlines) worden beschouwd als één.
                 </div>
@@ -197,7 +197,7 @@
             <!-- User interaction controls -->
             <div id="controls-container">
                 <div id="selector-prompt" class="hidden">
-                    <p id="prompt-text" class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wider">...</p>
+                    <p id="prompt-text" class="text-[10px] font-bold text-slate-500 mb-3 uppercase tracking-wider">...</p>
                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2" id="type-buttons">
                         <!-- Category selection buttons injected here -->
                     </div>
@@ -233,35 +233,35 @@
 
             <!-- Vraag 1 (Zinsniveau) -->
             <div class="space-y-3">
-                <p class="text-xs font-bold text-slate-800">Vraag 1: Welke van de onderstaande fouten in Python is een
+                <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Vraag 1: Welke van de onderstaande fouten in Python is een
                     fout op <em>zinsniveau</em>?</p>
                 <div class="grid grid-cols-1 gap-2">
                     <button onclick="checkQuestion(1, 'A', this)"
                         class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
                         <strong>A.</strong> Het typen van <code
-                            class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">whle x < 5:</code> in plaats
-                        van <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">while</code>.
+                            class="font-mono bg-slate-100 px-1 py-0.5 rounded text-xs">whle x < 5:</code> in plaats
+                        van <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-xs">while</code>.
                     </button>
                     <button onclick="checkQuestion(1, 'B', this)"
                         class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
                         <strong>B.</strong> Het vergeten van de dubbele punt <code
-                            class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">:</code> aan het einde van
+                            class="font-mono bg-slate-100 px-1 py-0.5 rounded text-xs">:</code> aan het einde van
                         een functie-definitieregel.
                     </button>
                     <button onclick="checkQuestion(1, 'C', this)"
                         class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
                         <strong>C.</strong> Het aanroepen van de variabele <code
-                            class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">saldo</code> die nog niet
+                            class="font-mono bg-slate-100 px-1 py-0.5 rounded text-xs">saldo</code> die nog niet
                         eerder in de code gedefinieerd is.
                     </button>
                 </div>
-                <p id="q1-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+                <p id="q1-feedback" class="hidden text-xs font-semibold mt-1"></p>
             </div>
 
             <!-- Vraag 2 (Contextniveau) -->
             <div class="space-y-3 pt-4 border-t border-slate-200">
-                <p class="text-xs font-bold text-slate-800">Vraag 2: Je voert in Python de instructie <code
-                        class="font-mono bg-slate-100 px-1 py-0.5 rounded text-[10px]">print(som(10, 5))</code> uit. De
+                <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Vraag 2: Je voert in Python de instructie <code
+                        class="font-mono bg-slate-100 px-1 py-0.5 rounded text-xs">print(som(10, 5))</code> uit. De
                     spelling klopt en de zinsopbouw is grammaticaal correct. Toch krijg je een NameError. Op welk niveau
                     bevindt deze fout zich?</p>
                 <div class="grid grid-cols-1 gap-2">
@@ -281,7 +281,7 @@
                         'som' simpelweg nergens in het programma is gedefinieerd.
                     </button>
                 </div>
-                <p id="q2-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+                <p id="q2-feedback" class="hidden text-xs font-semibold mt-1"></p>
             </div>
         </div>
     </div>
@@ -328,7 +328,7 @@
                 if (isAnswered) {
                     btn.classList.add(isCorrect ? 'text-teal-400' : 'text-red-400');
                     btn.classList.add('opacity-90');
-                    btn.innerHTML = `${token.text} <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[9px] font-extrabold px-1 rounded bg-slate-900">${isCorrect ? '✓' : '✗'}</span>`;
+                    btn.innerHTML = `${token.text} <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[10px] font-extrabold px-1 rounded bg-slate-900">${isCorrect ? '✓' : '✗'}</span>`;
                 } else {
                     btn.classList.add('text-slate-300', 'hover:bg-white/10');
                     btn.onclick = () => selectToken(token.id);
@@ -406,25 +406,25 @@
                 if (answer === 'B') {
                     btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
                     feedbackEl.textContent = "Correct! Het vergeten van de dubbele punt verstoort de structuur/grammatica (de zinsbouw) van de code.";
-                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-teal-600";
+                    feedbackEl.className = "text-xs font-semibold mt-1 text-teal-600";
                 } else {
                     btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
                     feedbackEl.textContent = answer === 'A'
                         ? "Helaas, dat is niet juist. Een spelfout zoals 'whle' bevindt zich op woordniveau."
                         : "Helaas, dat is niet juist. Een ongedefinieerde variabele is een fout op contextniveau.";
-                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                    feedbackEl.className = "text-xs font-semibold mt-1 text-red-600";
                 }
             } else if (qNum === 2) {
                 if (answer === 'C') {
                     btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
                     feedbackEl.textContent = "Correct! Omdat de spelling en de zinsbouw van het aanroepen kloppen, maar de functie 'som' simpelweg niet bestaat in de context van het programma, is het een fout op contextniveau.";
-                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-teal-600";
+                    feedbackEl.className = "text-xs font-semibold mt-1 text-teal-600";
                 } else {
                     btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
                     feedbackEl.textContent = answer === 'A'
                         ? "Helaas, dat is niet juist. De spelling is correct, dus het is geen fout op woordniveau."
                         : "Helaas, dat is niet juist. De zinsbouw is perfect grammaticaal geformuleerd, dus het is geen zinsniveau-fout.";
-                    feedbackEl.className = "text-[11px] font-semibold mt-1 text-red-600";
+                    feedbackEl.className = "text-xs font-semibold mt-1 text-red-600";
                 }
             }
             feedbackEl.classList.remove('hidden');

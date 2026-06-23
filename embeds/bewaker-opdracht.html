@@ -24,7 +24,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3">
             <div>
                 <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest">Praktische Opdracht</span>
-                <h2 class="text-lg font-bold text-slate-900 leading-tight">🎮 Opdracht: Gedrag van een Game-Bewaker
+                <h2 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">Opdracht: Gedrag van een Game-Bewaker
                     Modelleren</h2>
             </div>
             <span class="text-[10px] font-semibold text-slate-400 mt-1 sm:mt-0">Observeer de video en teken het
@@ -35,8 +35,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Video Card -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner">
-                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Video-fragment:
-                    Automaat bewaker</span>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Video-fragment: Automaat bewaker</span>
                 <div
                     class="relative aspect-video rounded-lg overflow-hidden bg-slate-950 shadow border border-slate-300">
                     <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/it9t0whAyPg"
@@ -50,15 +49,14 @@
             <div
                 class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm space-y-3 flex flex-col justify-between">
                 <div>
-                    <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider mb-2">📝
-                        Opdrachtbeschrijving</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                    <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider mb-2">Opdrachtbeschrijving</h3>
+                    <p class="text-sm md:text-base text-slate-700 leading-relaxed mb-3">
                         In stealth-games wordt het gedrag van bewakers (AI) bijna altijd gemodelleerd met een
                         <strong>eindige automaat</strong>. Bekijk het bijgevoegde filmpje goed en let op hoe de bewaker
                         reageert op de aanwezigheid en acties van de speler.
                     </p>
                     <div
-                        class="p-3 bg-teal-50 border border-teal-100 rounded-lg text-[11px] text-teal-800 leading-relaxed mb-3">
+                        class="p-3 bg-teal-50 border border-teal-100 rounded-lg text-xs md:text-sm text-teal-800 leading-relaxed mb-3">
                         <strong>Jouw opdracht:</strong> Teken in de tool hieronder een compleet toestandsdiagram dat het
                         gedrag van de bewaker modelleert. Denk eerst zelf heel goed na over welke verschillende
                         toestanden (statussen) de bewaker kan aannemen en welke gebeurtenissen (triggers) zorgen voor
@@ -68,11 +66,11 @@
                     <!-- Tip Box -->
                     <div class="mt-3">
                         <button onclick="toggleTip()" id="tip-btn"
-                            class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold rounded-lg transition active:scale-95 flex items-center gap-1 focus:outline-none select-none">
+                            class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition active:scale-95 flex items-center gap-1 focus:outline-none select-none">
                             💡 Klik hier voor een tip
                         </button>
                         <div id="tip-content"
-                            class="hidden mt-2 p-3 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-600 leading-relaxed space-y-2">
+                            class="hidden mt-2 p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs md:text-sm text-slate-600 leading-relaxed space-y-2">
                             <p>
                                 Begin bij het startpunt van de bewaker. Dit is zijn normale patrouille-toestand:
                                 <strong>Scanning (ruststand)</strong>.
@@ -91,21 +89,21 @@
         <!-- Onderkant: Tool op volledige breedte -->
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 mb-2">
-                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">FSM Designer Tool</span>
-                <span class="text-[9px] text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">FSM Designer Tool</span>
+                <span class="text-[10px] text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
                     💡 Klik eerst in het tekenveld &bull; Shift + slepen = pijl &bull; Backspace/Delete = verwijderen
                 </span>
             </div>
 
             <!-- FSM Tool Iframe -->
             <div onclick="focusIframe()"
-                class="w-full h-[550px] rounded-lg overflow-hidden border border-slate-300 shadow bg-white relative cursor-pointer">
+                class="w-full h-[600px] rounded-lg overflow-hidden border border-slate-300 shadow bg-white relative cursor-pointer">
                 <iframe id="fsm-iframe" src="fsm-designer.html" class="w-full h-full" title="FSM Tool"></iframe>
             </div>
 
             <!-- Fallback Link -->
             <div class="mt-3 flex flex-col sm:flex-row gap-2 items-center justify-between">
-                <span class="text-[10px] text-slate-500">Werkt de tool niet goed in je leersysteem? Klik op de knop om
+                <span class="text-xs text-slate-600">Werkt de tool niet goed in je leersysteem? Klik op de knop om
                     hem in een nieuw tabblad te openen.</span>
                 <a href="fsm-designer.html" target="_blank"
                     class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg transition active:scale-95 text-center shadow shadow-teal-700/10 whitespace-nowrap">

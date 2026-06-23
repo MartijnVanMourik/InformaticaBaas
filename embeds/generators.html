@@ -23,9 +23,9 @@
         <!-- Header -->
         <div class="border-b border-slate-100 pb-3">
             <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest">Theorie &amp; Oefeningen</span>
-            <h2 class="text-xl font-bold text-slate-900 mt-1 leading-tight font-sans">⚙️ De Eindige Automaat als
+            <h2 class="text-xl font-bold text-slate-900 mt-1 leading-tight font-sans">De Eindige Automaat als
                 Generator</h2>
-            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            <p class="text-sm md:text-base text-slate-700 mt-1.5 leading-relaxed">
                 Een eindige automaat hoeft niet alleen invoer te <em>controleren</em>. We kunnen een automaat
                 ook gebruiken om patronen of zinnen te <strong>genereren</strong>. Door
                 simpelweg de transities in een diagram te volgen en de bijbehorende tekst bij te houden,
@@ -37,8 +37,8 @@
         <!-- Postcode-sectie -->
         <div class="space-y-4">
 
-            <h3 class="text-lg font-bold text-slate-950 mt-6 mb-2">📮 Postcode-generator</h3>
-            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+            <h3 class="text-lg font-bold text-slate-900 mt-6 mb-2">Postcode-generator</h3>
+            <p class="text-sm md:text-base text-slate-700 mb-4 leading-relaxed">
                 Een Nederlandse postcode is streng genormeerd. We kunnen een automaat bouwen die enkel postcodes
                 genereert die voldoen aan het format:
                 <code>4 cijfers (begint niet met 0) + spatie + 2 letters</code>.
@@ -47,45 +47,45 @@
             <!-- Simulator Console -->
             <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 my-4 flex flex-col md:flex-row items-center justify-between gap-4">
                 <div class="space-y-1">
-                    <span class="text-[9px] font-bold text-teal-600 uppercase tracking-widest block">Interactieve Simulator</span>
+                    <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block">Interactieve Simulator</span>
                     <h4 class="text-xs font-bold text-teal-900">Postcode Generator</h4>
-                    <p class="text-[10px] text-teal-700 leading-normal max-w-md">Klik op de genereerknop om willekeurig een geldige postcode te genereren. Je kunt stap-voor-stap door de automaat lopen.</p>
+                    <p class="text-xs text-teal-700 leading-normal max-w-md">Klik op de genereerknop om willekeurig een geldige postcode te genereren. Je kunt stap-voor-stap door de automaat lopen.</p>
                 </div>
                 <div class="flex flex-col items-center gap-2 w-full md:w-auto">
                     <div class="flex items-center gap-2">
-                        <button onclick="startPostcodeGen()" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-[11px] font-bold rounded-lg transition shadow whitespace-nowrap">
+                        <button onclick="startPostcodeGen()" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-bold rounded-lg transition shadow whitespace-nowrap">
                             ⚡ Genereer postcode
                         </button>
-                        <button onclick="nextPostcodeStep()" id="postcode-next-btn" disabled class="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 text-slate-700 text-[11px] font-bold rounded-lg transition whitespace-nowrap">
+                        <button onclick="nextPostcodeStep()" id="postcode-next-btn" disabled class="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 text-slate-700 text-xs font-bold rounded-lg transition whitespace-nowrap">
                             Volgende stap &rarr;
                         </button>
                     </div>
                     <div class="flex items-center gap-2 bg-slate-900 rounded-lg px-3 py-1.5 font-mono text-xs w-full md:w-auto justify-between md:justify-start">
-                        <span class="text-slate-500 mr-2 text-[10px]">Resultaat:</span>
-                        <span id="postcode-output" class="text-white font-bold tracking-widest text-[11px]">-</span>
-                        <span id="postcode-state-badge" class="ml-3 bg-teal-950 text-teal-300 border border-teal-800 px-1.5 py-0.5 rounded text-[10px]">S₀</span>
+                        <span class="text-slate-500 mr-2 text-xs">Resultaat:</span>
+                        <span id="postcode-output" class="text-white font-bold tracking-widest text-xs">-</span>
+                        <span id="postcode-state-badge" class="ml-3 bg-teal-950 text-teal-300 border border-teal-800 px-1.5 py-0.5 rounded text-xs">S₀</span>
                     </div>
                 </div>
             </div>
 
             <!-- Spoor van Postcode-automaat -->
             <div id="postcode-track"
-                class="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-around flex-wrap gap-2 text-center font-sans">
-                <div id="p-track-0" class="p-2 border rounded bg-white text-slate-700 text-[11px]">Start (S₀)</div>
-                <div class="text-slate-400 text-xs">&rarr;</div>
-                <div id="p-track-1" class="p-2 border rounded bg-white text-slate-700 text-[11px]">Cijfer 1-9 (S₁)</div>
-                <div class="text-slate-400 text-xs">&rarr;</div>
-                <div id="p-track-2" class="p-2 border rounded bg-white text-slate-700 text-[11px]">Cijfer 0-9 (S₂)</div>
-                <div class="text-slate-400 text-xs">&rarr;</div>
-                <div id="p-track-3" class="p-2 border rounded bg-white text-slate-700 text-[11px]">Cijfer 0-9 (S₃)</div>
-                <div class="text-slate-400 text-xs">&rarr;</div>
-                <div id="p-track-4" class="p-2 border rounded bg-white text-slate-700 text-[11px]">Cijfer 0-9 (S₄)</div>
-                <div class="text-slate-400 text-xs">&rarr;</div>
-                <div id="p-track-5" class="p-2 border rounded bg-white text-slate-700 text-[11px]">Spatie (S₅)</div>
-                <div class="text-slate-400 text-xs">&rarr;</div>
-                <div id="p-track-6" class="p-2 border rounded bg-white text-slate-700 text-[11px]">Letter A-Z (S₆)</div>
-                <div class="text-slate-400 text-xs">&rarr;</div>
-                <div id="p-track-7" class="p-2 border rounded bg-white text-slate-700 text-[11px] font-semibold">Eind (S₇)</div>
+                class="p-2 md:p-3 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-around flex-wrap gap-0.5 md:gap-1 text-center font-sans">
+                <div id="p-track-0" class="p-0.5 px-1 md:p-1 md:px-1.5 border rounded bg-white text-slate-700 text-[9px] sm:text-[10px] md:text-xs">Start (S₀)</div>
+                <div class="text-slate-400 text-[9px] sm:text-[10px] md:text-xs">&rarr;</div>
+                <div id="p-track-1" class="p-0.5 px-1 md:p-1 md:px-1.5 border rounded bg-white text-slate-700 text-[9px] sm:text-[10px] md:text-xs">1-9 (S₁)</div>
+                <div class="text-slate-400 text-[9px] sm:text-[10px] md:text-xs">&rarr;</div>
+                <div id="p-track-2" class="p-0.5 px-1 md:p-1 md:px-1.5 border rounded bg-white text-slate-700 text-[9px] sm:text-[10px] md:text-xs">0-9 (S₂)</div>
+                <div class="text-slate-400 text-[9px] sm:text-[10px] md:text-xs">&rarr;</div>
+                <div id="p-track-3" class="p-0.5 px-1 md:p-1 md:px-1.5 border rounded bg-white text-slate-700 text-[9px] sm:text-[10px] md:text-xs">0-9 (S₃)</div>
+                <div class="text-slate-400 text-[9px] sm:text-[10px] md:text-xs">&rarr;</div>
+                <div id="p-track-4" class="p-0.5 px-1 md:p-1 md:px-1.5 border rounded bg-white text-slate-700 text-[9px] sm:text-[10px] md:text-xs">0-9 (S₄)</div>
+                <div class="text-slate-400 text-[9px] sm:text-[10px] md:text-xs">&rarr;</div>
+                <div id="p-track-5" class="p-0.5 px-1 md:p-1 md:px-1.5 border rounded bg-white text-slate-700 text-[9px] sm:text-[10px] md:text-xs">Spatie (S₅)</div>
+                <div class="text-slate-400 text-[9px] sm:text-[10px] md:text-xs">&rarr;</div>
+                <div id="p-track-6" class="p-0.5 px-1 md:p-1 md:px-1.5 border rounded bg-white text-slate-700 text-[9px] sm:text-[10px] md:text-xs">A-Z (S₆)</div>
+                <div class="text-slate-400 text-[9px] sm:text-[10px] md:text-xs">&rarr;</div>
+                <div id="p-track-7" class="p-0.5 px-1 md:p-1 md:px-1.5 border rounded bg-white text-slate-700 text-[9px] sm:text-[10px] md:text-xs font-semibold">Eind (S₇)</div>
             </div>
 
             <!-- Toestandsdiagram van de Postcode-generator (SVG) -->
@@ -93,15 +93,15 @@
                 <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4 text-center">Toestandsdiagram:
                     Nederlandse Postcode Generator</h3>
                 <div class="overflow-x-auto">
-                    <svg class="w-full min-w-[640px] h-[160px]" viewBox="0 0 650 160">
+                    <svg class="w-full min-w-[640px] h-[200px]" viewBox="0 0 650 160">
                         <!-- Definieer pijlen -->
                         <defs>
-                            <marker id="arrow-gray" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6"
-                                markerHeight="6" orient="auto-start-reverse">
+                            <marker id="arrow-gray" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto">
                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
                             </marker>
-                            <marker id="arrow-active" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6"
-                                markerHeight="6" orient="auto-start-reverse">
+                            <marker id="arrow-active" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto">
                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488" />
                             </marker>
                         </defs>
@@ -184,8 +184,8 @@
                             fill="#0d9488">[A-Z]</text>
                     </svg>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-2 italic text-center font-sans">
-                    De automaat dwingt de exacte volgorde af: start bij S₀, kies een cijfer 1 t/m 9, daarna drie
+                <p class="text-xs text-slate-600 mt-2 italic text-center font-sans">
+                    De automaat dwingt de exacte volgorde af: start bei S₀, kies een cijfer 1 t/m 9, daarna drie
                     opeenvolgende cijfers 0 t/m 9, een spatie, en sluit af met twee letters van A t/m Z om te eindigen
                     in acceptatietoestand S₇.
                 </p>
@@ -195,8 +195,8 @@
         <!-- Interactieve Zinnengenerator Widget -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 md:p-6 space-y-4">
             <div>
-                <h3 class="text-lg font-bold text-slate-900 mb-1">🎭 Interactief: De Zinnengenerator</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Interactief: De Zinnengenerator</h3>
+                <p class="text-sm md:text-base text-slate-700 leading-relaxed">
                     Klik op de opeenvolgende knoppen om een grammaticaal correcte zin op te bouwen. Zie hoe de actieve
                     toestand en transities live oplichten op het wiskundige FSM-diagram eronder terwijl je keuzes maakt!
                 </p>
@@ -204,37 +204,37 @@
 
             <!-- SVG Diagram van de Zinnengenerator -->
             <div class="p-4 bg-white border border-slate-200 rounded-xl overflow-x-auto">
-                <svg class="w-full min-w-[650px] h-[160px] mx-auto" viewBox="0 0 720 160">
+                <svg class="w-full min-w-[650px] h-[200px] mx-auto" viewBox="0 0 720 160">
                     <!-- Definieer pijlen -->
                     <defs>
-                        <marker id="z-arrow" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6"
-                            orient="auto-start-reverse">
+                        <marker id="z-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6"
+                            orient="auto">
                             <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
                         </marker>
-                        <marker id="z-arrow-active" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6"
-                            markerHeight="6" orient="auto-start-reverse">
+                        <marker id="z-arrow-active" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6"
+                            markerHeight="6" orient="auto">
                             <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488" />
                         </marker>
                     </defs>
 
                     <!-- Startpijl naar S0 -->
-                    <line x1="15" y1="80" x2="60" y2="80" stroke="#94a3b8" stroke-width="2"
+                    <line x1="15" y1="80" x2="40" y2="80" stroke="#94a3b8" stroke-width="2"
                         marker-end="url(#z-arrow)" />
 
                     <!-- Transities -->
-                    <line id="z-edge-0" x1="60" y1="80" x2="180" y2="80" stroke="#94a3b8" stroke-width="2"
+                    <line id="z-edge-0" x1="80" y1="80" x2="160" y2="80" stroke="#94a3b8" stroke-width="2"
                         marker-end="url(#z-arrow)" />
-                    <line id="z-edge-1" x1="180" y1="80" x2="300" y2="80" stroke="#94a3b8" stroke-width="2"
+                    <line id="z-edge-1" x1="200" y1="80" x2="280" y2="80" stroke="#94a3b8" stroke-width="2"
                         marker-end="url(#z-arrow)" />
-                    <line id="z-edge-2" x1="300" y1="80" x2="420" y2="80" stroke="#94a3b8" stroke-width="2"
+                    <line id="z-edge-2" x1="320" y1="80" x2="400" y2="80" stroke="#94a3b8" stroke-width="2"
                         marker-end="url(#z-arrow)" />
-                    <line id="z-edge-3" x1="420" y1="80" x2="540" y2="80" stroke="#94a3b8" stroke-width="2"
+                    <line id="z-edge-3" x1="440" y1="80" x2="520" y2="80" stroke="#94a3b8" stroke-width="2"
                         marker-end="url(#z-arrow)" />
-                    <line id="z-edge-4" x1="540" y1="80" x2="660" y2="80" stroke="#94a3b8" stroke-width="2"
+                    <line id="z-edge-4" x1="560" y1="80" x2="640" y2="80" stroke="#94a3b8" stroke-width="2"
                         marker-end="url(#z-arrow)" />
 
                     <!-- Loopback van S4 naar S0 -->
-                    <path id="z-edge-loop" d="M 540,80 Q 300,155 60,80" stroke="#94a3b8" stroke-width="2" fill="none"
+                    <path id="z-edge-loop" d="M 528,96 Q 300,155 72,96" stroke="#94a3b8" stroke-width="2" fill="none"
                         marker-end="url(#z-arrow)" />
 
                     <!-- Toestanden (Cirkels) -->
@@ -298,54 +298,52 @@
 
             <!-- Zelf-test: Vragen & Oefeningen -->
             <div class="border-t border-slate-100 pt-3">
-                <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">✏️ Zelf-test: Generatoren</h3>
+                <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">Zelf-test: Generatoren</h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                     <!-- Linker kolom: Vraag 1 -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner">
-                        <span class="text-[9px] font-bold text-teal-600 uppercase tracking-widest block mb-1">Vraag
-                            1</span>
-                        <p class="text-[11px] font-semibold text-slate-700 mb-2 leading-tight">Wat is het doel van een
+                        <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block mb-1">Vraag 1</span>
+                        <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Wat is het doel van een
                             <strong>self-loop</strong> (zoals een transitie terug naar dezelfde toestand) in een
                             generator-automaat?
                         </p>
                         <div class="flex flex-col gap-1.5">
                             <button onclick="checkGeneratorAnswer('q1', 'incorrect1')" id="btn-q1-incorrect1"
-                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-left font-medium">A)
+                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-left font-medium">A)
                                 Het zorgt ervoor dat de automaat stopt met genereren zodra dit symbool wordt
                                 gekozen.</button>
                             <button onclick="checkGeneratorAnswer('q1', 'correct')" id="btn-q1-correct"
-                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-left font-medium">B)
+                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-left font-medium">B)
                                 Het stelt de automaat in staat om patronen van variabele of oneindige lengte te
                                 genereren.</button>
                             <button onclick="checkGeneratorAnswer('q1', 'incorrect2')" id="btn-q1-incorrect2"
-                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-left font-medium">C)
+                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-left font-medium">C)
                                 Het dwingt de automaat om altijd terug te keren naar de starttoestand S₀.</button>
                         </div>
-                        <div id="feedback-q1" class="mt-2 text-[9px] font-semibold hidden"></div>
+                        <div id="feedback-q1" class="mt-2 text-xs font-semibold hidden"></div>
                     </div>
 
                     <!-- Rechter kolom: Vraag 2 -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner">
-                        <span class="text-[9px] font-bold text-teal-600 uppercase tracking-widest block mb-1">Vraag
-                            2</span>
-                        <p class="text-[11px] font-semibold text-slate-700 mb-2 leading-tight">Bij de Postcode-generator
+                        <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block mb-1">Vraag 2</span>
+                        <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Bij de Postcode-generator
                             (S₀ t/m S₇) dwingt de FSM een specifieke structuur af. Welke postcode kan door dit diagram
                             <strong>niet</strong> worden gegenereerd?
                         </p>
                         <div class="flex flex-col gap-1.5">
                             <button onclick="checkGeneratorAnswer('q2', 'incorrect1')" id="btn-q2-incorrect1"
-                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-left font-medium">A)
+                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-left font-medium">A)
                                 3812 AB</button>
                             <button onclick="checkGeneratorAnswer('q2', 'correct')" id="btn-q2-correct"
-                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-left font-medium font-bold">B)
+                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-left font-medium font-bold">B)
                                 0741 AB</button>
                             <button onclick="checkGeneratorAnswer('q2', 'incorrect2')" id="btn-q2-incorrect2"
-                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-left font-medium">C)
+                                class="w-full py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-left font-medium">C)
                                 9999 ZZ</button>
                         </div>
-                        <div id="feedback-q2" class="mt-2 text-[9px] font-semibold hidden"></div>
+                        <div id="feedback-q2" class="mt-2 text-xs font-semibold hidden"></div>
                     </div>
                 </div>
             </div>
@@ -430,9 +428,9 @@
                 const track = document.getElementById(`p-track-${i}`);
                 if (!track) continue;
                 if (i === step) {
-                    track.className = "p-2 border-2 border-teal-500 rounded bg-teal-50 text-teal-900 font-bold text-[11px]";
+                    track.className = "p-0.5 px-1 md:p-1 md:px-1.5 border-2 border-teal-500 rounded bg-teal-50 text-teal-900 font-bold text-[9px] sm:text-[10px] md:text-xs";
                 } else {
-                    track.className = "p-2 border border-slate-200 rounded bg-white text-slate-700 text-[11px]" + (i === 7 ? " font-semibold" : "");
+                    track.className = "p-0.5 px-1 md:p-1 md:px-1.5 border border-slate-200 rounded bg-white text-slate-700 text-[9px] sm:text-[10px] md:text-xs" + (i === 7 ? " font-semibold" : "");
                 }
             }
         }
@@ -626,7 +624,7 @@
             feedbackBox.classList.remove('hidden');
 
             const isCorrect = answer === 'correct';
-            feedbackBox.className = "mt-2 text-[10px] font-semibold p-2 rounded-lg " + (isCorrect ? "bg-emerald-50 text-emerald-800 border border-emerald-100" : "bg-red-50 text-red-800 border border-red-100");
+            feedbackBox.className = "mt-2 text-xs font-semibold p-2 rounded-lg " + (isCorrect ? "bg-emerald-50 text-emerald-800 border border-emerald-100" : "bg-red-50 text-red-800 border border-red-100");
             feedbackBox.innerText = generatorFeedbacks[question][answer];
 
             const buttons = ['correct', 'incorrect1', 'incorrect2'];
@@ -634,9 +632,9 @@
                 const b = document.getElementById(`btn-${question}-${btn}`);
                 if (b) {
                     if (btn === answer) {
-                        b.className = "w-full py-1.5 px-2 border rounded-lg text-[10px] text-left font-bold " + (isCorrect ? "border-emerald-500 bg-emerald-50 text-emerald-900" : "border-red-500 bg-red-50 text-red-900");
+                        b.className = "w-full py-1.5 px-2 border rounded-lg text-xs text-left font-bold " + (isCorrect ? "border-emerald-500 bg-emerald-50 text-emerald-900" : "border-red-500 bg-red-50 text-red-900");
                     } else {
-                        b.className = "w-full py-1.5 px-2 border rounded-lg text-[10px] text-left text-slate-400 border-slate-100 cursor-not-allowed";
+                        b.className = "w-full py-1.5 px-2 border rounded-lg text-xs text-left text-slate-400 border-slate-100 cursor-not-allowed";
                     }
                 }
             });

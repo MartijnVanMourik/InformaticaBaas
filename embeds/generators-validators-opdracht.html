@@ -24,7 +24,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3">
             <div>
                 <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest">Praktische Opdrachten</span>
-                <h2 class="text-xl font-bold text-slate-900 mt-1 leading-tight font-sans">✏️ Opdrachten: Modelleren met Eindige Automaten</h2>
+                <h2 class="text-xl font-bold text-slate-900 mt-1 leading-tight font-sans">Opdrachten: Modelleren met Eindige Automaten</h2>
             </div>
             <span class="text-[10px] font-semibold text-slate-400 mt-1 sm:mt-0">Ontwerp je eigen generatoren en validators op het tekenbord.</span>
         </div>
@@ -56,7 +56,7 @@
                 <div
                     class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
-                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">📝 Kentekens
+                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">Kentekens
                             Genereren</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Ontwerp een eindige automaat die geldige kentekens genereert volgens het formaat:
@@ -64,7 +64,7 @@
                             <code>XX-999-X</code>).
                         </p>
                         <div
-                            class="p-3 bg-teal-50 border border-teal-150 rounded-lg text-[11px] text-teal-800 leading-relaxed">
+                            class="p-3 bg-teal-50 border border-teal-150 rounded-lg text-xs text-teal-800 leading-relaxed">
                             <strong>Specificaties:</strong>
                             <ul class="list-disc list-inside mt-1 space-y-0.5 ml-1">
                                 <li><strong>Starttoestand:</strong> S₀.</li>
@@ -82,16 +82,16 @@
                             Werking</span>
                         <div class="flex items-center gap-2">
                             <button onclick="startKentekenGen()"
-                                class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-[11px] font-bold rounded-lg transition">
+                                class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-bold rounded-lg transition">
                                 ⚡ Genereer kenteken
                             </button>
                             <button onclick="nextKentekenStep()" id="kenteken-next-btn" disabled
-                                class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 active:scale-95 text-slate-700 text-[11px] font-bold rounded-lg transition">
+                                class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 active:scale-95 text-slate-700 text-xs font-bold rounded-lg transition">
                                 Volgende stap &rarr;
                             </button>
                         </div>
                         <div
-                            class="bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] text-teal-400 space-y-1.5 min-h-[90px] flex flex-col justify-center">
+                            class="bg-slate-900 rounded-lg p-2.5 font-mono text-xs text-teal-400 space-y-1.5 min-h-[90px] flex flex-col justify-center">
                             <div class="flex justify-between border-b border-slate-800 pb-1 text-slate-500">
                                 <span>Output string</span>
                                 <span>Toestand</span>
@@ -101,18 +101,18 @@
                                 <span id="kenteken-state"
                                     class="bg-teal-950 text-teal-300 border border-teal-800 px-2 py-0.5 rounded">S₀</span>
                             </div>
-                            <div id="kenteken-step-log" class="text-[10px] text-slate-400 italic mt-1">-</div>
+                            <div id="kenteken-step-log" class="text-xs text-slate-400 italic mt-1">-</div>
                         </div>
                     </div>
 
                     <!-- Tip -->
                     <div>
                         <button onclick="toggleTip('tip-kenteken')" id="btn-tip-kenteken"
-                            class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-[10px] font-bold rounded-lg transition active:scale-95 focus:outline-none">
+                            class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg transition active:scale-95 focus:outline-none">
                             💡 Toon Tip
                         </button>
                         <div id="tip-kenteken"
-                            class="hidden mt-2 p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-[10px] text-slate-600 leading-normal">
+                            class="hidden mt-2 p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs text-slate-600 leading-normal">
                             Denk stap-voor-stap: van S₀ ga je naar S₁ via <code>letter</code>, en naar S₂ via
                             <code>letter</code>. Vanaf S₂ ga je met <code>-</code> naar S₃. Vanaf S₃ moet je drie cijfers
                             verwerken: S₃ → S₄ → S₅ → S₆ telkens via <code>cijfer</code>. Dan met <code>-</code> naar
@@ -125,7 +125,7 @@
                 <div
                     class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-start space-y-4">
                     <div class="space-y-2">
-                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">💡 Waarom een generator?</h3>
+                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">Waarom een generator?</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Door transities achter elkaar te kiezen in de editor, zie je exact hoe een automaat stap-voor-stap
                             symbolen aan elkaar rijgt. In de praktijk worden dit soort systemen gebruikt voor data-generatie,
@@ -133,7 +133,7 @@
                         </p>
                     </div>
                     <div
-                        class="p-3 bg-white border border-slate-150 rounded-lg text-[11px] text-slate-500 leading-relaxed shadow-sm">
+                        class="p-3 bg-white border border-slate-150 rounded-lg text-xs text-slate-600 leading-relaxed shadow-sm">
                         <strong>Teken-instructies:</strong>
                         <ul class="list-disc list-inside mt-1 space-y-0.5 ml-1">
                             <li>Klik in het tekenbord om een toestand (cirkel) te plaatsen.</li>
@@ -149,10 +149,9 @@
             <!-- FSM Designer Canvas (Kenteken) -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 mb-2">
-                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Tekenbord: Ontwerp
-                        jouw Kentekengenerator</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tekenbord: Ontwerp jouw Kentekengenerator</span>
                     <span
-                        class="text-[9px] text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
+                        class="text-[10px] text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
                         💡 Klik in het tekenbord &bull; Shift + slepen = pijl &bull; Backspace/Delete = verwijderen
                     </span>
                 </div>
@@ -166,8 +165,7 @@
 
                 <!-- Fallback Link -->
                 <div class="mt-3 flex flex-col sm:flex-row gap-2 items-center justify-between">
-                    <span class="text-[10px] text-slate-500">Werkt het tekenen niet goed? Klik op de knop om het bord in
-                        een los tabblad te openen.</span>
+                    <span class="text-xs text-slate-600">Werkt het tekenen niet goed? Klik op de knop om het bord in een los tabblad te openen.</span>
                     <a href="fsm-designer.html?id=kenteken" target="_blank"
                         class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg transition active:scale-95 text-center shadow shadow-teal-700/10 whitespace-nowrap">
                         🔗 Open tekenbord in nieuw tabblad
@@ -183,7 +181,7 @@
                 <div
                     class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
-                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">📝 Wachtwoorden
+                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">Wachtwoorden
                             Genereren</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Ontwerp een automaat die geldige wachtwoorden genereert volgens het formaat:
@@ -191,7 +189,7 @@
                                 teken</strong> (bijv. <code>Password1</code> of <code>Fsm!?</code>).
                         </p>
                         <div
-                            class="p-3 bg-teal-50 border border-teal-155 rounded-lg text-[11px] text-teal-800 leading-relaxed">
+                            class="p-3 bg-teal-50 border border-teal-155 rounded-lg text-xs text-teal-800 leading-relaxed">
                             <strong>Specificaties:</strong>
                             <ul class="list-disc list-inside mt-1 space-y-0.5 ml-1">
                                 <li><strong>Starttoestand:</strong> S₀.</li>
@@ -208,16 +206,16 @@
                             Werking</span>
                         <div class="flex items-center gap-2">
                             <button onclick="startWachtwoordGen()"
-                                class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-[11px] font-bold rounded-lg transition">
+                                class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-bold rounded-lg transition">
                                 ⚡ Genereer wachtwoord
                             </button>
                             <button onclick="nextWachtwoordStep()" id="wachtwoord-next-btn" disabled
-                                class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 active:scale-95 text-slate-700 text-[11px] font-bold rounded-lg transition">
+                                class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 active:scale-95 text-slate-700 text-xs font-bold rounded-lg transition">
                                 Volgende stap &rarr;
                             </button>
                         </div>
                         <div
-                            class="bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] text-teal-400 space-y-1.5 min-h-[90px] flex flex-col justify-center">
+                            class="bg-slate-900 rounded-lg p-2.5 font-mono text-xs text-teal-400 space-y-1.5 min-h-[90px] flex flex-col justify-center">
                             <div class="flex justify-between border-b border-slate-800 pb-1 text-slate-500">
                                 <span>Output string</span>
                                 <span>Toestand</span>
@@ -227,18 +225,18 @@
                                 <span id="wachtwoord-state"
                                     class="bg-teal-950 text-teal-300 border border-teal-800 px-2 py-0.5 rounded">S₀</span>
                             </div>
-                            <div id="wachtwoord-step-log" class="text-[10px] text-slate-400 italic mt-1">-</div>
+                            <div id="wachtwoord-step-log" class="text-xs text-slate-400 italic mt-1">-</div>
                         </div>
                     </div>
 
                     <!-- Tip -->
                     <div>
                         <button onclick="toggleTip('tip-wachtwoord')" id="btn-tip-wachtwoord"
-                            class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-[10px] font-bold rounded-lg transition active:scale-95 focus:outline-none">
+                            class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg transition active:scale-95 focus:outline-none">
                             💡 Toon Tip
                         </button>
                         <div id="tip-wachtwoord"
-                            class="hidden mt-2 p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-[10px] text-slate-600 leading-normal">
+                            class="hidden mt-2 p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs text-slate-600 leading-normal">
                             Het wachtwoord vereist minimaal 3 kleine letters. Teken transities van S₀ naar S₁ via
                             <code>hoofdletter</code>. Loop van S₁ → S₂ → S₃ → S₄ telkens via
                             <code>kleine letter</code>. Om meer dan 3 kleine letters toe te staan, geef je S₄ een
@@ -253,7 +251,7 @@
                 <div
                     class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-start space-y-4">
                     <div class="space-y-2">
-                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">💡 Oneindige Talen met Eindige Automaten</h3>
+                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">Oneindige Talen met Eindige Automaten</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Hoewel de FSM een *eindig* aantal toestanden heeft, kan hij met behulp van een
                             <strong>self-loop</strong> (een transitie die terugkeert naar dezelfde toestand) strings
@@ -266,7 +264,7 @@
                         </p>
                     </div>
                     <div
-                        class="p-3 bg-white border border-slate-155 rounded-lg text-[11px] text-slate-500 leading-relaxed shadow-sm">
+                        class="p-3 bg-white border border-slate-155 rounded-lg text-xs text-slate-600 leading-relaxed shadow-sm">
                         <strong>Teken-instructies:</strong>
                         <ul class="list-disc list-inside mt-1 space-y-0.5 ml-1">
                             <li>Typ een underscores <code>_</code> om indices te maken (bijv. <code>S_0</code> wordt S₀).</li>
@@ -280,10 +278,9 @@
             <!-- FSM Designer Canvas (Wachtwoord) -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 mb-2">
-                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Tekenbord: Ontwerp
-                        jouw Wachtwoordengenerator</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tekenbord: Ontwerp jouw Wachtwoordengenerator</span>
                     <span
-                        class="text-[9px] text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
+                        class="text-[10px] text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
                         💡 Klik in het tekenbord &bull; Shift + slepen = pijl &bull; Backspace/Delete = verwijderen
                     </span>
                 </div>
@@ -297,7 +294,7 @@
 
                 <!-- Fallback Link -->
                 <div class="mt-3 flex flex-col sm:flex-row gap-2 items-center justify-between">
-                    <span class="text-[10px] text-slate-500">Werkt het tekenen niet goed? Klik op de knop om het bord in
+                    <span class="text-xs text-slate-600">Werkt het tekenen niet goed? Klik op de knop om het bord in
                         een los tabblad te openen.</span>
                     <a href="fsm-designer.html?id=wachtwoord" target="_blank"
                         class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg transition active:scale-95 text-center shadow shadow-teal-700/10 whitespace-nowrap">
@@ -314,18 +311,18 @@
                 <div
                     class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
-                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">📝 IBANs Valideren</h3>
+                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">IBANs Valideren</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Ontwerp een automaat die controleert of een string een geldige, vereenvoudigde Nederlandse IBAN
                             is.
                         </p>
                         <div
-                            class="p-3 bg-teal-50 border border-teal-150 rounded-lg text-[11px] text-teal-800 leading-relaxed">
+                            class="p-3 bg-teal-50 border border-teal-150 rounded-lg text-xs text-teal-800 leading-relaxed">
                             <strong>Geldig IBAN Formaat:</strong>
                             <ul class="list-disc list-inside mt-1 space-y-0.5 ml-1">
                                 <li>Begint met de landcode letters <code>NL</code>.</li>
                                 <li>Gevolgd door precies 2 cijfers (het controlegetal).</li>
-                                <li>Gevolgd door de bankcode <code>ING</code> of <code>RAB</code>.</li>
+                                <li>Gevolgd door the bankcode <code>ING</code> of <code>RAB</code>.</li>
                                 <li>Eindigt met minimaal 1 rekeningcijfer (bijv. <code>NL99ING1</code> of
                                     <code>NL00RAB98765</code>).</li>
                             </ul>
@@ -342,7 +339,7 @@
                                     class="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono text-xs focus:ring-2 focus:ring-teal-500 focus:outline-none uppercase">
                             </div>
                             <div id="iban-status-box"
-                                class="bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] text-slate-300 space-y-1.5 min-h-[90px] flex flex-col justify-center">
+                                class="bg-slate-900 rounded-lg p-2.5 font-mono text-xs text-slate-300 space-y-1.5 min-h-[90px] flex flex-col justify-center">
                                 <div class="flex justify-between border-b border-slate-800 pb-1 text-slate-500">
                                     <span>Gescande string</span>
                                     <span>Toestand</span>
@@ -352,7 +349,7 @@
                                     <span id="iban-current-state"
                                         class="bg-teal-950 text-teal-300 border border-teal-800 px-2 py-0.5 rounded">S₀</span>
                                 </div>
-                                <div id="iban-feedback-log" class="text-[10px] text-slate-400 italic mt-1">Voer een IBAN in om te scannen...</div>
+                                <div id="iban-feedback-log" class="text-xs text-slate-400 italic mt-1">Voer een IBAN in om te scannen...</div>
                             </div>
                         </div>
                     </div>
@@ -360,11 +357,11 @@
                     <!-- Tip -->
                     <div>
                         <button onclick="toggleTip('tip-iban')" id="btn-tip-iban"
-                            class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-[10px] font-bold rounded-lg transition active:scale-95 focus:outline-none">
+                            class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg transition active:scale-95 focus:outline-none">
                             💡 Toon Tip
                         </button>
                         <div id="tip-iban"
-                            class="hidden mt-2 p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-[10px] text-slate-600 leading-normal">
+                            class="hidden mt-2 p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs text-slate-600 leading-normal">
                             Teken het pad S₀ → S₁ → S₂ met de letters <code>N</code> en <code>L</code>. Vanaf S₂ ga je
                             met twee cijfers naar S₃ en S₄ (controlegetal). Vanaf S₄ splits je in twee takken:
                             voor ING teken je transities naar S₅, S₆ en S₈ via <code>I</code>, <code>N</code> en <code>G</code>.
@@ -379,7 +376,7 @@
                 <div
                     class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-start space-y-4">
                     <div class="space-y-2">
-                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">💡 Vertakkende Transities (DFA-regels)</h3>
+                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">Vertakkende Transities (DFA-regels)</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Voor een deterministische eindige automaat (DFA) geldt dat er vanuit toestand S₄ twee verschillende
                             takken mogen vertrekken, zolang de invoersymbolen maar uniek zijn (namelijk <code>I</code> voor de
@@ -391,7 +388,7 @@
                         </p>
                     </div>
                     <div
-                        class="p-3 bg-white border border-slate-150 rounded-lg text-[11px] text-slate-500 leading-relaxed shadow-sm">
+                        class="p-3 bg-white border border-slate-150 rounded-lg text-xs text-slate-600 leading-relaxed shadow-sm">
                         <strong>Specificaties &amp; Instructies:</strong>
                         <ul class="list-disc list-inside mt-1 space-y-0.5 ml-1">
                             <li><strong>Starttoestand:</strong> S₀.</li>
@@ -407,10 +404,9 @@
             <!-- FSM Designer Canvas (IBAN) -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 mb-2">
-                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Tekenbord: Ontwerp
-                        jouw IBAN Validator</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tekenbord: Ontwerp jouw IBAN Validator</span>
                     <span
-                        class="text-[9px] text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
+                        class="text-[10px] text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
                         💡 Klik in het tekenbord &bull; Shift + slepen = pijl &bull; Backspace/Delete = verwijderen
                     </span>
                 </div>
@@ -424,7 +420,7 @@
 
                 <!-- Fallback Link -->
                 <div class="mt-3 flex flex-col sm:flex-row gap-2 items-center justify-between">
-                    <span class="text-[10px] text-slate-500">Werkt het tekenen niet goed? Klik op de knop om het bord in
+                    <span class="text-xs text-slate-600">Werkt het tekenen niet goed? Klik op de knop om het bord in
                         een los tabblad te openen.</span>
                     <a href="fsm-designer.html?id=iban" target="_blank"
                         class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg transition active:scale-95 text-center shadow shadow-teal-700/10 whitespace-nowrap">
@@ -441,13 +437,13 @@
                 <div
                     class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
-                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">📝 Tijdnotatie Valideren</h3>
+                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">Tijdnotatie Valideren</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Ontwerp een automaat die live een 24-uurs tijdnotatie controleert in het formaat:
                             <strong><code>uu:mm</code> (van 00:00 tot 23:59)</strong>.
                         </p>
                         <div
-                            class="p-3 bg-teal-50 border border-teal-150 rounded-lg text-[11px] text-teal-800 leading-relaxed">
+                            class="p-3 bg-teal-50 border border-teal-150 rounded-lg text-xs text-teal-800 leading-relaxed">
                             <strong>Geldige Tijdnotaties:</strong>
                             <ul class="list-disc list-inside mt-1 space-y-0.5 ml-1">
                                 <li>Start met een uur-cijfer <code>0</code>, <code>1</code> of <code>2</code>.</li>
@@ -470,7 +466,7 @@
                                     class="w-full px-3 py-2 border border-slate-200 rounded-lg font-mono text-xs focus:ring-2 focus:ring-teal-500 focus:outline-none">
                             </div>
                             <div id="time-status-box"
-                                class="bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] text-slate-300 space-y-1.5 min-h-[90px] flex flex-col justify-center">
+                                class="bg-slate-900 rounded-lg p-2.5 font-mono text-xs text-slate-300 space-y-1.5 min-h-[90px] flex flex-col justify-center">
                                 <div class="flex justify-between border-b border-slate-800 pb-1 text-slate-500">
                                     <span>Gescande string</span>
                                     <span>Toestand</span>
@@ -480,7 +476,7 @@
                                     <span id="time-current-state"
                                         class="bg-teal-950 text-teal-300 border border-teal-800 px-2 py-0.5 rounded">S₀</span>
                                 </div>
-                                <div id="time-feedback-log" class="text-[10px] text-slate-400 italic mt-1">Voer een tijd in om te scannen...</div>
+                                <div id="time-feedback-log" class="text-xs text-slate-400 italic mt-1">Voer een tijd in om te scannen...</div>
                             </div>
                         </div>
                     </div>
@@ -488,11 +484,11 @@
                     <!-- Tip -->
                     <div>
                         <button onclick="toggleTip('tip-tijd')" id="btn-tip-tijd"
-                            class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-[10px] font-bold rounded-lg transition active:scale-95 focus:outline-none">
+                            class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg transition active:scale-95 focus:outline-none">
                             💡 Toon Tip
                         </button>
                         <div id="tip-tijd"
-                            class="hidden mt-2 p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-[10px] text-slate-600 leading-normal">
+                            class="hidden mt-2 p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs text-slate-600 leading-normal">
                             Start in S₀. Splits in twee paden:
                             1. Pad 1 (0 of 1): S₀ naar S₁ via <code>0</code> of <code>1</code> (of <code>0, 1</code>), en van S₁ naar S₃ via <code>cijfer</code>.
                             2. Pad 2 (2): S₀ naar S₂ via <code>2</code>, en van S₂ naar S₃ via <code>0-3</code> (bijv. <code>0, 1, 2, 3</code> of <code>cijfer</code> met beperkte check).
@@ -505,19 +501,17 @@
                 <div
                     class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-start space-y-4">
                     <div class="space-y-2">
-                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">💡 Contextgevoeligheid Voorkomen</h3>
+                        <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">Contextgevoeligheid Voorkomen</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Dit is een fantastisch voorbeeld van hoe we met een eindige automaat complexe semantische regels
                             (zoals "uren kunnen tot 23, maar niet tot 29") wiskundig kunnen controleren door paden te splitsen.
                         </p>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Door twee verschillende toestanden (S₁ en S₂) te gebruiken voor het eerste uur-cijfer, weet de
-                            automaat in welke 'context' hij zich bevindt en weigert hij ongeldige cijfercombinaties zonder dat hij
-                            daarvoor extern geheugen nodig heeft.
+                            Dit is een handig voorbeeld van hoe we met een eindige automaat complexe regels live kunnen valideren.
                         </p>
                     </div>
                     <div
-                        class="p-3 bg-white border border-slate-150 rounded-lg text-[11px] text-slate-500 leading-relaxed shadow-sm">
+                        class="p-3 bg-white border border-slate-150 rounded-lg text-xs text-slate-600 leading-relaxed shadow-sm">
                         <strong>Specificaties &amp; Instructies:</strong>
                         <ul class="list-disc list-inside mt-1 space-y-0.5 ml-1">
                             <li><strong>Starttoestand:</strong> S₀.</li>
@@ -531,10 +525,9 @@
             <!-- FSM Designer Canvas (Tijd) -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 mb-2">
-                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Tekenbord: Ontwerp
-                        jouw Tijd Validator</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tekenbord: Ontwerp jouw Tijd Validator</span>
                     <span
-                        class="text-[9px] text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
+                        class="text-[10px] text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
                         💡 Klik in het tekenbord &bull; Shift + slepen = pijl &bull; Backspace/Delete = verwijderen
                     </span>
                 </div>
@@ -548,7 +541,7 @@
 
                 <!-- Fallback Link -->
                 <div class="mt-3 flex flex-col sm:flex-row gap-2 items-center justify-between">
-                    <span class="text-[10px] text-slate-500">Werkt het tekenen niet goed? Klik op de knop om het bord in
+                    <span class="text-xs text-slate-600">Werkt het tekenen niet goed? Klik op de knop om het bord in
                         een los tabblad te openen.</span>
                     <a href="fsm-designer.html?id=tijd" target="_blank"
                         class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg transition active:scale-95 text-center shadow shadow-teal-700/10 whitespace-nowrap">
@@ -788,7 +781,7 @@
                 stateEl.innerText = "S_0";
                 stateEl.className = "bg-teal-950 text-teal-300 border border-teal-800 px-2 py-0.5 rounded";
                 logEl.innerText = "Voer een IBAN in om te scannen...";
-                statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] space-y-1.5 min-h-[90px] flex flex-col justify-center text-slate-300";
+                statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-xs text-slate-300 space-y-1.5 min-h-[90px] flex flex-col justify-center text-slate-300";
                 return;
             }
 
@@ -846,17 +839,17 @@
                     explanation = `Fout: Er moet minimaal 1 cijfer volgen na de bankcode.`;
                 }
                 logEl.innerHTML = `<span class="text-red-400">Fout bij '${failedChar}' (positie ${failedIdx + 1}): ${explanation}</span>`;
-                statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] space-y-1.5 min-h-[90px] flex flex-col justify-center border border-red-900/50";
+                statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-xs space-y-1.5 min-h-[90px] flex flex-col justify-center border border-red-900/50";
             } else {
                 stateEl.innerText = cur.replace("_", "");
                 if (cur === "S_9") {
                     stateEl.className = "bg-emerald-950 text-emerald-300 border border-emerald-800 px-2 py-0.5 rounded animate-pulse";
                     logEl.innerHTML = `<span class="text-emerald-400">Gefeliciteerd: De invoer is volledig verwerkt en eindigt in acceptatietoestand S₉! (Geldige IBAN!)</span>`;
-                    statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] space-y-1.5 min-h-[90px] flex flex-col justify-center border border-emerald-900/50";
+                    statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-xs space-y-1.5 min-h-[90px] flex flex-col justify-center border border-emerald-900/50";
                 } else {
                     stateEl.className = "bg-teal-950 text-teal-300 border border-teal-800 px-2 py-0.5 rounded";
                     logEl.innerText = `Lopend: Momenteel in toestand ${cur.replace("_", "")}. Nog niet in eindtoestand S₉.`;
-                    statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] space-y-1.5 min-h-[90px] flex flex-col justify-center text-slate-300";
+                    statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-xs space-y-1.5 min-h-[90px] flex flex-col justify-center text-slate-300";
                 }
             }
         }
@@ -874,7 +867,7 @@
                 stateEl.innerText = "S_0";
                 stateEl.className = "bg-teal-950 text-teal-300 border border-teal-800 px-2 py-0.5 rounded";
                 logEl.innerText = "Voer een tijd in om te scannen...";
-                statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] space-y-1.5 min-h-[90px] flex flex-col justify-center text-slate-300";
+                statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-xs text-slate-300 space-y-1.5 min-h-[90px] flex flex-col justify-center text-slate-300";
                 return;
             }
 
@@ -928,17 +921,17 @@
                     explanation = `Fout: Minuten-tientallen kunnen maximaal '5' zijn (om tijden zoals 12:60 te voorkomen!).`;
                 }
                 logEl.innerHTML = `<span class="text-red-400">Fout bij '${failedChar}' (positie ${failedIdx + 1}): ${explanation}</span>`;
-                statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] space-y-1.5 min-h-[90px] flex flex-col justify-center border border-red-900/50";
+                statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-xs space-y-1.5 min-h-[90px] flex flex-col justify-center border border-red-900/50";
             } else {
                 stateEl.innerText = cur.replace("_", "");
                 if (cur === "S_6") {
                     stateEl.className = "bg-emerald-950 text-emerald-300 border border-emerald-800 px-2 py-0.5 rounded animate-pulse";
                     logEl.innerHTML = `<span class="text-emerald-400">Gefeliciteerd: De invoer is volledig verwerkt en eindigt in acceptatietoestand S₆! (Geldige tijd!)</span>`;
-                    statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] space-y-1.5 min-h-[90px] flex flex-col justify-center border border-emerald-900/50";
+                    statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-xs space-y-1.5 min-h-[90px] flex flex-col justify-center border border-emerald-900/50";
                 } else {
                     stateEl.className = "bg-teal-950 text-teal-300 border border-teal-800 px-2 py-0.5 rounded";
                     logEl.innerText = `Lopend: Momenteel in toestand ${cur.replace("_", "")}. Nog niet in eindtoestand S₆.`;
-                    statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-[11px] space-y-1.5 min-h-[90px] flex flex-col justify-center text-slate-300";
+                    statusBoxEl.className = "bg-slate-900 rounded-lg p-2.5 font-mono text-xs space-y-1.5 min-h-[90px] flex flex-col justify-center text-slate-300";
                 }
             }
         }

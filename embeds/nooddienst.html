@@ -39,70 +39,70 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-2">
             <div>
                 <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest">Interactieve Tool</span>
-                <h2 class="text-lg font-bold text-slate-900 leading-tight">💻 Nooddienstregeling Simulator</h2>
+                <h2 class="text-lg font-bold text-slate-900 leading-tight">Nooddienstregeling Simulator</h2>
             </div>
-            <span class="text-[10px] font-semibold text-slate-400 mt-1 sm:mt-0">Klik op knoppen of voer handmatig een route in.</span>
+            <span class="text-xs font-semibold text-slate-400 mt-1 sm:mt-0">Klik op knoppen of voer handmatig een route in.</span>
         </div>
 
-        <!-- Simulator Grid (2/3 vs 1/3) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Simulator Layout: diagram and controls stacked vertically -->
+        <div class="flex flex-col gap-4">
 
-            <!-- Linker kolom: Het diagram (sm:col-span-2) -->
-            <div class="sm:col-span-2 border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col justify-between overflow-hidden">
+            <!-- Bovenste deel: Het diagram -->
+            <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col justify-between overflow-hidden">
                 <div class="text-center mb-1">
-                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Actieve toestand wordt groen gemarkeerd</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Actieve toestand wordt groen gemarkeerd</span>
                 </div>
 
                 <!-- Interactieve SVG (Autoscaling) -->
                 <div class="relative w-full overflow-hidden flex justify-center items-center">
-                    <svg class="w-full h-auto max-h-[340px]" viewBox="0 0 980 540" id="fsm-svg">
+                    <svg class="w-full h-auto max-h-[420px]" viewBox="0 0 980 540" id="fsm-svg">
                         <defs>
-                            <marker id="arrow" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="6"
-                                markerHeight="6" orient="auto-start-reverse">
+                            <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto">
                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
                             </marker>
-                            <marker id="arrow-green" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="6"
-                                markerHeight="6" orient="auto-start-reverse">
+                            <marker id="arrow-green" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto">
                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488" />
                             </marker>
                         </defs>
 
                         <!-- Overgangslijnen (Transities) -->
                         <!-- 1 -> 2 (A) -->
-                        <path id="edge-1-2" d="M 100,240 L 300,100" stroke="#64748b" stroke-width="2.5"
+                        <path id="edge-1-2" d="M 100,240 L 280,114" stroke="#64748b" stroke-width="2.5"
                             fill="none" marker-end="url(#arrow)" />
                         <!-- 1 -> 4 (B) -->
-                        <path id="edge-1-4" d="M 100,240 Q 240,280 300,380" stroke="#64748b" stroke-width="2.5"
+                        <path id="edge-1-4" d="M 100,240 Q 240,280 288,359" stroke="#64748b" stroke-width="2.5"
                             fill="none" marker-end="url(#arrow)" />
                         <!-- 2 -> 4 (A) -->
-                        <path id="edge-2-4" d="M 300,100 L 300,380" stroke="#64748b" stroke-width="2.5"
+                        <path id="edge-2-4" d="M 300,100 L 300,356" stroke="#64748b" stroke-width="2.5"
                             fill="none" marker-end="url(#arrow)" />
                         <!-- 2 -> 3 (B) -->
-                        <path id="edge-2-3" d="M 300,100 Q 400,60 500,100" stroke="#64748b"
+                        <path id="edge-2-3" d="M 300,100 Q 400,60 478,91" stroke="#64748b"
                             stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
                         <!-- 3 -> 2 (B) -->
-                        <path id="edge-3-2" d="M 500,100 Q 400,140 300,100" stroke="#64748b"
+                        <path id="edge-3-2" d="M 500,100 Q 400,140 322,109" stroke="#64748b"
                             stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
                         <!-- 3 -> 4 (A) -->
-                        <path id="edge-3-4" d="M 500,100 L 300,380" stroke="#64748b" stroke-width="2.5"
+                        <path id="edge-3-4" d="M 500,100 L 314,360" stroke="#64748b" stroke-width="2.5"
                             fill="none" marker-end="url(#arrow)" />
                         <!-- 4 -> 1 (A) -->
-                        <path id="edge-4-1" d="M 300,380 Q 160,340 100,240" stroke="#64748b"
+                        <path id="edge-4-1" d="M 300,380 Q 160,340 112,261" stroke="#64748b"
                             stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
                         <!-- 4 -> 5 (B) -->
-                        <path id="edge-4-5" d="M 300,380 L 500,380" stroke="#64748b" stroke-width="2.5"
+                        <path id="edge-4-5" d="M 300,380 L 476,380" stroke="#64748b" stroke-width="2.5"
                             fill="none" marker-end="url(#arrow)" />
                         <!-- 5 -> 3 (B) -->
-                        <path id="edge-5-3" d="M 500,380 L 500,100" stroke="#64748b" stroke-width="2.5"
+                        <path id="edge-5-3" d="M 500,380 L 500,124" stroke="#64748b" stroke-width="2.5"
                             fill="none" marker-end="url(#arrow)" />
                         <!-- 5 -> 6 (A) -->
-                        <path id="edge-5-6" d="M 500,380 L 700,240" stroke="#64748b" stroke-width="2.5"
+                        <path id="edge-5-6" d="M 500,380 L 680,254" stroke="#64748b" stroke-width="2.5"
                             fill="none" marker-end="url(#arrow)" />
                         <!-- 6 -> 1 -->
-                        <path id="edge-6-1" d="M 700,240 C 500,560 200,560 50,320 C 30,280 40,240 100,240" stroke="#64748b"
+                        <path id="edge-6-1" d="M 700,240 C 500,560 200,560 50,320 C 30,280 40,240 76,240" stroke="#64748b"
                             stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
                         <!-- 6 -> 7 (B) -->
-                        <path id="edge-6-7" d="M 700,240 L 880,240" stroke="#64748b" stroke-width="2.5"
+                        <path id="edge-6-7" d="M 700,240 L 856,240" stroke="#64748b" stroke-width="2.5"
                             fill="none" marker-end="url(#arrow)" />
 
                         <!-- Toestanden (Nodes) -->
@@ -144,63 +144,64 @@
                         </g>
 
                         <!-- Labels -->
-                        <text x="185" y="160" fill="#475569" font-size="14" font-weight="bold">A</text>
-                        <text x="215" y="290" fill="#475569" font-size="14" font-weight="bold">B</text>
-                        <text x="280" y="240" fill="#475569" font-size="14" font-weight="bold">A</text>
-                        <text x="400" y="70" fill="#475569" font-size="14" font-weight="bold">B</text>
-                        <text x="400" y="135" fill="#475569" font-size="14" font-weight="bold">B</text>
-                        <text x="385" y="235" fill="#475569" font-size="14" font-weight="bold">A</text>
-                        <text x="175" y="335" fill="#475569" font-size="14" font-weight="bold">A</text>
-                        <text x="400" y="400" fill="#475569" font-size="14" font-weight="bold">B</text>
-                        <text x="515" y="240" fill="#475569" font-size="14" font-weight="bold">B</text>
-                        <text x="610" y="300" fill="#475569" font-size="14" font-weight="bold">A</text>
-                        <text x="350" y="455" fill="#475569" font-size="14" font-weight="bold">A</text>
-                        <text x="790" y="225" fill="#475569" font-size="14" font-weight="bold">B</text>
+                        <text x="185" y="150" fill="#475569" font-size="14" font-weight="bold">A</text>
+                        <text x="220" y="300" fill="#475569" font-size="14" font-weight="bold">B</text>
+                        <text x="280" y="245" fill="#475569" font-size="14" font-weight="bold">A</text>
+                        <text x="400" y="65" fill="#475569" font-size="14" font-weight="bold">B</text>
+                        <text x="400" y="145" fill="#475569" font-size="14" font-weight="bold">B</text>
+                        <text x="410" y="235" fill="#475569" font-size="14" font-weight="bold">A</text>
+                        <text x="160" y="340" fill="#475569" font-size="14" font-weight="bold">A</text>
+                        <text x="400" y="395" fill="#475569" font-size="14" font-weight="bold">B</text>
+                        <text x="510" y="245" fill="#475569" font-size="14" font-weight="bold">B</text>
+                        <text x="595" y="325" fill="#475569" font-size="14" font-weight="bold">A</text>
+                        <text x="350" y="475" fill="#475569" font-size="14" font-weight="bold">A</text>
+                        <text x="790" y="230" fill="#475569" font-size="14" font-weight="bold">B</text>
                     </svg>
                 </div>
             </div>
 
-            <!-- Rechter kolom: Controls (sm:col-span-1) -->
-            <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm flex flex-col justify-between h-[364px]">
-                <div class="space-y-3">
-                    <h3 class="font-extrabold text-slate-900 text-xs flex items-center gap-1">🔧 Besturing</h3>
-
-                    <div class="p-2 bg-slate-50 rounded-lg border">
-                        <span class="text-[9px] text-slate-400 block font-bold">HUIDIGE LOCATIE</span>
+            <!-- Onderste deel: Controls -->
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col gap-3">
+                <h3 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Besturing</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                    <!-- Huidige Locatie -->
+                    <div class="p-3 bg-slate-50 rounded-lg border flex flex-col justify-center min-h-[72px]">
+                        <span class="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">HUIDIGE LOCATIE</span>
                         <span id="current-station-name"
-                            class="text-[11px] font-extrabold text-slate-800 leading-tight">Station 1 (Den Haag / Utrecht)</span>
+                            class="text-xs md:text-sm font-extrabold text-slate-800 leading-tight mt-1">Station 1 (Den Haag / Utrecht)</span>
                     </div>
 
                     <!-- Handmatig reizen -->
-                    <div class="space-y-1.5">
-                        <label class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Handmatig reizen:</label>
+                    <div class="space-y-1.5 flex flex-col justify-center">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Handmatig reizen (klik):</label>
                         <div class="grid grid-cols-2 gap-1.5">
                             <button onclick="stepSimulatorManual('A')"
-                                class="py-2 bg-teal-600 hover:bg-teal-700 text-white font-extrabold rounded-lg shadow-sm text-xs transition">Reis via A</button>
+                                class="py-2.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-extrabold rounded-lg shadow-sm text-xs transition">Reis via A</button>
                             <button onclick="stepSimulatorManual('B')"
-                                class="py-2 bg-teal-600 hover:bg-teal-700 text-white font-extrabold rounded-lg shadow-sm text-xs transition">Reis via B</button>
+                                class="py-2.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-extrabold rounded-lg shadow-sm text-xs transition">Reis via B</button>
                         </div>
                     </div>
 
-                    <!-- Automatische routes -->
-                    <div class="space-y-1.5 pt-2.5 border-t border-slate-100">
-                        <label class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Voer een route in:</label>
-                        <input type="text" id="route-string-input" placeholder="Bijv. ABABAB"
-                            class="w-full px-3 py-1.5 border rounded-lg font-mono text-xs uppercase tracking-wider focus:ring-2 focus:ring-teal-500 focus:outline-none">
-                        <div class="grid grid-cols-2 gap-1.5">
-                            <button onclick="runAutoRoute()"
-                                class="py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-bold rounded-lg transition">Simuleer</button>
-                            <button onclick="resetSimulator()"
-                                class="py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold rounded-lg transition">Reset</button>
+                    <!-- Automatische routes & Resultaat -->
+                    <div class="space-y-2 flex flex-col justify-between">
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Voer een route in:</label>
+                            <div class="flex gap-1.5 mt-1">
+                                <input type="text" id="route-string-input" placeholder="Bijv. ABABAB"
+                                    class="flex-grow px-3 py-1.5 border rounded-lg font-mono text-xs uppercase tracking-wider focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                <button onclick="runAutoRoute()"
+                                    class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition shrink-0">Simuleer</button>
+                                <button onclick="resetSimulator()"
+                                    class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition shrink-0">Reset</button>
+                            </div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Uitkomst badge -->
-                <div class="pt-2 border-t border-slate-100">
-                    <div id="simulator-outcome-badge"
-                        class="p-2 text-center rounded-lg text-[10px] font-extrabold bg-slate-100 text-slate-500 border border-slate-200">
-                        Wacht op route...
+                        
+                        <!-- Uitkomst badge -->
+                        <div id="simulator-outcome-badge"
+                            class="p-2 text-center rounded-lg text-xs font-extrabold bg-slate-100 text-slate-500 border border-slate-200">
+                            Wacht op route...
+                        </div>
                     </div>
                 </div>
             </div>
@@ -218,7 +219,7 @@
 
         <!-- Zelf-test: Vragen & Oefeningen -->
         <div class="border-t border-slate-100 pt-3">
-            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">✏️ Vragen &amp; Oefeningen</h3>
+            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">Vragen &amp; Oefeningen</h3>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 
@@ -226,35 +227,35 @@
                 <div class="space-y-3">
                     <!-- Vraag 1 -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner">
-                        <span class="text-[9px] font-bold text-teal-600 uppercase tracking-widest block mb-1">Vraag 1</span>
-                        <p class="text-[11px] font-semibold text-slate-700 mb-2 leading-tight">Welke van de volgende routes leidt tot een geldige aankomst op Groningen (Toestand 7)?</p>
+                        <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block mb-1">Vraag 1</span>
+                        <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Welke van de volgende routes leidt tot een geldige aankomst op Groningen (Toestand 7)?</p>
                         <div class="grid grid-cols-3 gap-1">
-                            <button onclick="checkAnswer('q2', 'incorrect1')" id="btn-q2-incorrect1" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-center font-medium">A) AAB</button>
-                            <button onclick="checkAnswer('q2', 'correct')" id="btn-q2-correct" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-center font-medium">B) ABABAB</button>
-                            <button onclick="checkAnswer('q2', 'incorrect2')" id="btn-q2-incorrect2" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-center font-medium">C) BBBAA</button>
+                            <button onclick="checkAnswer('q2', 'incorrect1')" id="btn-q2-incorrect1" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-center font-medium">A) AAB</button>
+                            <button onclick="checkAnswer('q2', 'correct')" id="btn-q2-correct" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-center font-medium">B) ABABAB</button>
+                            <button onclick="checkAnswer('q2', 'incorrect2')" id="btn-q2-incorrect2" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-center font-medium">C) BBBAA</button>
                         </div>
-                        <div id="feedback-q2" class="mt-2 text-[9px] font-semibold hidden"></div>
+                        <div id="feedback-q2" class="mt-2 text-xs font-semibold hidden"></div>
                     </div>
 
                     <!-- Vraag 2 -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner">
-                        <span class="text-[9px] font-bold text-teal-600 uppercase tracking-widest block mb-1">Vraag 2</span>
-                        <p class="text-[11px] font-semibold text-slate-700 mb-2 leading-tight">Is het mogelijk een langste route te bepalen?</p>
+                        <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block mb-1">Vraag 2</span>
+                        <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Is het mogelijk een langste route te bepalen?</p>
                         <div class="grid grid-cols-3 gap-1">
-                            <button onclick="checkAnswer('q3', 'incorrect1')" id="btn-q3-incorrect1" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-center font-medium">A) Ja</button>
-                            <button onclick="checkAnswer('q3', 'incorrect2')" id="btn-q3-incorrect2" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-center font-medium">B) Nee</button>
-                            <button onclick="checkAnswer('q3', 'correct')" id="btn-q3-correct" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-[10px] hover:bg-slate-100 transition text-center font-medium">C) Hangt van de automaat af</button>
+                            <button onclick="checkAnswer('q3', 'incorrect1')" id="btn-q3-incorrect1" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-center font-medium">A) Ja</button>
+                            <button onclick="checkAnswer('q3', 'incorrect2')" id="btn-q3-incorrect2" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-center font-medium">B) Nee</button>
+                            <button onclick="checkAnswer('q3', 'correct')" id="btn-q3-correct" class="py-1.5 px-2 bg-white border border-slate-200 rounded-lg text-xs hover:bg-slate-100 transition text-center font-medium">C) Hangt van de automaat af</button>
                         </div>
-                        <div id="feedback-q3" class="mt-2 text-[9px] font-semibold hidden"></div>
+                        <div id="feedback-q3" class="mt-2 text-xs font-semibold hidden"></div>
                     </div>
                 </div>
 
                 <!-- Rechter kolom: Oefening 3 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner flex flex-col justify-between h-full">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner flex flex-col justify-between min-h-[116px]">
                     <div>
-                        <span class="text-[9px] font-bold text-teal-600 uppercase tracking-widest block mb-1">Oefening 3</span>
-                        <p class="text-[11px] font-semibold text-slate-700 mb-1 leading-tight">Wat is de kortst mogelijke geldige route van Toestand 1 naar Toestand 7?</p>
-                        <p class="text-[9px] text-slate-400 mb-3">Typ de route (letters A en B) in het invoerveld hieronder:</p>
+                        <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block mb-1">Oefening 3</span>
+                        <p class="text-xs md:text-sm font-semibold text-slate-700 mb-1 leading-tight">Wat is de kortst mogelijke geldige route van Toestand 1 naar Toestand 7?</p>
+                        <p class="text-xs text-slate-500 mb-3">Typ de route (letters A en B) in het invoerveld hieronder:</p>
                         
                         <div class="flex gap-2">
                             <input type="text" id="shortest-route-input" placeholder="Bijv. AB"
@@ -263,7 +264,7 @@
                                 class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg transition shrink-0">Controleer</button>
                         </div>
                     </div>
-                    <div id="shortest-route-feedback" class="mt-3 text-[9px] font-semibold hidden"></div>
+                    <div id="shortest-route-feedback" class="mt-3 text-xs font-semibold hidden"></div>
                 </div>
             </div>
         </div>
@@ -332,10 +333,10 @@
             // Evaluate acceptance status
             const outcomeBadge = document.getElementById('simulator-outcome-badge');
             if (currentSimulatorState === 7) {
-                outcomeBadge.className = "p-2 text-center rounded-lg text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 animate-bounce";
+                outcomeBadge.className = "p-2 text-center rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 animate-bounce";
                 outcomeBadge.innerText = "🎉 BESTEMMING BEREIKT! (GELDIG)";
             } else {
-                outcomeBadge.className = "p-2 text-center rounded-lg text-[10px] font-extrabold bg-slate-100 text-slate-500 border border-slate-200";
+                outcomeBadge.className = "p-2 text-center rounded-lg text-xs font-extrabold bg-slate-100 text-slate-500 border border-slate-200";
                 outcomeBadge.innerText = "Onderweg...";
             }
         }
@@ -347,7 +348,7 @@
                 drawSimulatorActiveNode();
             } else {
                 const outcomeBadge = document.getElementById('simulator-outcome-badge');
-                outcomeBadge.className = "p-2 text-center rounded-lg text-[10px] font-extrabold bg-red-100 text-red-800 border border-red-200";
+                outcomeBadge.className = "p-2 text-center rounded-lg text-xs font-extrabold bg-red-100 text-red-800 border border-red-200";
                 outcomeBadge.innerText = `Geen treinverbinding via ${char} vanaf dit station!`;
             }
         }
@@ -362,7 +363,7 @@
             for (let i = 0; i < input.length; i++) {
                 const char = input[i];
                 if (char !== 'A' && char !== 'B') {
-                    outcomeBadge.className = "p-2 text-center rounded-lg text-[10px] font-extrabold bg-red-100 text-red-800 border border-red-200";
+                    outcomeBadge.className = "p-2 text-center rounded-lg text-xs font-extrabold bg-red-100 text-red-800 border border-red-200";
                     outcomeBadge.innerText = `Ongeldig karakter: ${char}. Gebruik alleen A of B!`;
                     return;
                 }
@@ -374,7 +375,7 @@
                     currentSimulatorState = next;
                     drawSimulatorActiveNode();
                 } else {
-                    outcomeBadge.className = "p-2 text-center rounded-lg text-[10px] font-extrabold bg-red-100 text-red-800 border border-red-200";
+                    outcomeBadge.className = "p-2 text-center rounded-lg text-xs font-extrabold bg-red-100 text-red-800 border border-red-200";
                     outcomeBadge.innerText = `Trein ontspoord! Geen route via ${char} op station ${currentSimulatorState}.`;
                     return;
                 }
@@ -392,7 +393,7 @@
             feedbackBox.classList.remove('hidden');
 
             const isCorrect = answer === 'correct';
-            feedbackBox.className = "mt-2 text-[10px] font-semibold p-2.5 rounded-lg " + (isCorrect ? "bg-emerald-50 text-emerald-800 border border-emerald-100" : "bg-red-50 text-red-800 border border-red-100");
+            feedbackBox.className = "mt-2 text-xs font-semibold p-2.5 rounded-lg " + (isCorrect ? "bg-emerald-50 text-emerald-800 border border-emerald-100" : "bg-red-50 text-red-800 border border-red-100");
             feedbackBox.innerText = feedbacks[question][answer];
 
             // Highlight selected button
@@ -401,9 +402,9 @@
                 const b = document.getElementById(`btn-${question}-${btn}`);
                 if (b) {
                     if (btn === answer) {
-                        b.className = "py-1.5 px-2 border rounded-lg text-[10px] text-center font-bold " + (isCorrect ? "border-emerald-500 bg-emerald-50 text-emerald-900" : "border-red-500 bg-red-50 text-red-900");
+                        b.className = "py-1.5 px-2 border rounded-lg text-xs text-center font-bold " + (isCorrect ? "border-emerald-500 bg-emerald-50 text-emerald-900" : "border-red-500 bg-red-50 text-red-900");
                     } else {
-                        b.className = "py-1.5 px-2 border rounded-lg text-[10px] text-center text-slate-400 border-slate-100 cursor-not-allowed";
+                        b.className = "py-1.5 px-2 border rounded-lg text-xs text-center text-slate-400 border-slate-100 cursor-not-allowed";
                     }
                 }
             });
@@ -415,10 +416,10 @@
             feedback.classList.remove('hidden');
 
             if (val === 'BAB' || val === 'BBA') {
-                feedback.className = "mt-2 text-[10px] font-semibold p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-100";
+                feedback.className = "mt-2 text-xs font-semibold p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-100";
                 feedback.innerText = "Helemaal goed! Zowel 'BAB' als 'BBA' brengt je in precies 3 stappen naar Groningen (Toestand 7).";
             } else {
-                feedback.className = "mt-2 text-[10px] font-semibold p-2.5 rounded-lg bg-red-50 text-red-800 border border-red-100";
+                feedback.className = "mt-2 text-xs font-semibold p-2.5 rounded-lg bg-red-50 text-red-800 border border-red-100";
                 feedback.innerText = `Helaas, '${val}' is niet de kortste geldige route. Probeer het nog eens!`;
             }
         }

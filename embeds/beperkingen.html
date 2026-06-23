@@ -45,9 +45,9 @@
         <!-- Header -->
         <div class="border-b border-slate-100 pb-3">
             <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest">Interactieve tool</span>
-            <h2 class="text-xl font-bold text-slate-900 mt-1 leading-tight font-sans">🌐 HTML-Parser: Waarom een FSM
+            <h2 class="text-xl font-bold text-slate-900 mt-1 leading-tight font-sans">HTML-Parser: Waarom een FSM
                 geen HTML snapt</h2>
-            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            <p class="text-sm md:text-base text-slate-700 mt-1.5 leading-relaxed">
                 HTML-tags moeten in de juiste volgorde openen en sluiten (zoals
                 <code>&lt;div&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;</code>). Ontdek waarom een FSM dit niet kan
                 controleren, en een computer met een <strong>stapelgeheugen (stack)</strong> wel.
@@ -105,42 +105,42 @@
                             class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">GELDIG</span>
                     </div>
                     <h3 class="text-sm font-bold text-slate-900">Eindige Automaat (FSM)</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
+                    <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
                         Heeft alleen een <strong>huidige toestand</strong>. Hij ziet dat er tags openen en sluiten, maar
                         kan niet onthouden <em>welke</em> tags er openstaan en in <em>welke volgorde</em>.
                     </p>
                 </div>
 
                 <!-- Simpel FSM Diagram -->
-                <div class="bg-white rounded-xl border border-slate-100 p-2 flex justify-center items-center h-32">
-                    <svg class="w-full max-w-[320px] h-[110px]" viewBox="0 0 320 110">
+                <div class="bg-white rounded-xl border border-slate-100 p-2 flex justify-center items-center h-40">
+                    <svg class="w-full max-w-[400px] h-[140px]" viewBox="0 0 320 110">
                         <defs>
-                            <marker id="arrow" viewBox="0 0 10 10" refX="20" refY="5" markerWidth="5" markerHeight="5"
-                                orient="auto-start-reverse">
+                            <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5"
+                                orient="auto">
                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
                             </marker>
-                            <marker id="arrow-active" viewBox="0 0 10 10" refX="20" refY="5" markerWidth="5"
-                                markerHeight="5" orient="auto-start-reverse">
+                            <marker id="arrow-active" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5"
+                                markerHeight="5" orient="auto">
                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488" />
                             </marker>
-                            <marker id="loop-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5"
-                                markerHeight="5" orient="auto-start-reverse">
+                            <marker id="loop-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5"
+                                markerHeight="5" orient="auto">
                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
                             </marker>
-                            <marker id="loop-arrow-active" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5"
-                                markerHeight="5" orient="auto-start-reverse">
+                            <marker id="loop-arrow-active" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5"
+                                markerHeight="5" orient="auto">
                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488" />
                             </marker>
                         </defs>
                         <!-- Transitions -->
                         <!-- S0 -> S1 on opening tag -->
-                        <path id="edge-0-1" d="M 40,60 L 160,60" stroke="#94a3b8" stroke-width="1.5"
+                        <path id="edge-0-1" d="M 58,60 L 142,60" stroke="#94a3b8" stroke-width="1.5"
                             marker-end="url(#arrow)" />
                         <!-- S1 -> S1 on opening tag (loop) -->
                         <path id="edge-1-1" d="M 152,44 C 140,10 180,10 168,44" stroke="#94a3b8" stroke-width="1.5"
                             fill="none" marker-end="url(#loop-arrow)" />
                         <!-- S1 -> S2 on closing tag -->
-                        <path id="edge-1-2" d="M 160,60 L 280,60" stroke="#94a3b8" stroke-width="1.5"
+                        <path id="edge-1-2" d="M 178,60 L 262,60" stroke="#94a3b8" stroke-width="1.5"
                             marker-end="url(#arrow)" />
                         <!-- S2 -> S2 on closing tag (loop) -->
                         <path id="edge-2-2" d="M 272,44 C 260,10 300,10 288,44" stroke="#94a3b8" stroke-width="1.5"
@@ -194,7 +194,7 @@
                             class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-100 text-red-700">ONGELDIG</span>
                     </div>
                     <h3 class="text-sm font-bold text-slate-900">Stapelgeheugen (Stack)</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
+                    <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
                         Houdt geopende tags bij op een <strong>stapel</strong>. Een nieuwe tag gaat bovenop (push). Een
                         sluitende tag haalt de bovenste eraf (pop) en controleert of ze matchen (LIFO).
                     </p>
@@ -202,15 +202,13 @@
 
                 <!-- Visuele Stapel (Stack) / Geheugen -->
                 <div
-                    class="bg-white rounded-xl border border-teal-50/50 p-2 flex justify-center items-center h-32 gap-6">
+                    class="bg-white rounded-xl border border-teal-50/50 p-2 flex justify-center items-center h-40 gap-6">
                     <div id="stack-container"
                         class="w-24 h-26 border-2 border-dashed border-teal-300 rounded-b-lg flex flex-col-reverse p-1.5 items-center gap-1 bg-teal-50/20">
-                        <span id="stack-empty" class="text-[9px] text-slate-300 italic mb-6 text-center">Stapel
-                            leeg</span>
+                        <span id="stack-empty" class="text-xs text-slate-400 italic mb-6 text-center">Stapel leeg</span>
                     </div>
                     <div class="text-left">
-                        <span class="text-[9px] font-bold text-slate-400 block uppercase tracking-wide">Bovenop
-                            stack</span>
+                        <span class="text-[10px] font-bold text-slate-400 block uppercase tracking-wide">Bovenop stack</span>
                         <span id="counter-value" class="text-sm font-extrabold text-teal-600 font-mono">geen</span>
                     </div>
                 </div>
@@ -233,7 +231,7 @@
 
         <!-- Didactische toelichting -->
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-2">
-            <h4 class="font-bold text-slate-900">💡 Uitleg: De wisselwerking tussen HTML structuur, stacks en FSM's</h4>
+            <h4 class="font-bold text-slate-900">Uitleg: De wisselwerking tussen HTML structuur, stacks en FSM's</h4>
             <p class="text-slate-600 leading-relaxed">
                 HTML-tags volgen een <strong>recursieve en geneste</strong> structuur. Als je een
                 <code>&lt;div&gt;</code> opent en daarna een <code>&lt;span&gt;</code>, dan <em>moet</em> de
@@ -251,7 +249,7 @@
 
         <!-- Samenvatting van Beperkingen -->
         <div class="space-y-3">
-            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">📋 Samenvatting: De beperkingen van
+            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">Samenvatting: De beperkingen van
                 FSM's op een rij</h4>
             <p class="text-xs text-slate-600 leading-relaxed">
                 Op basis van het interactieve experiment hierboven kunnen we concluderen dat eindige automaten (FSM's)
@@ -283,15 +281,15 @@
         <!-- Quiz -->
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 md:p-6 space-y-6">
             <div>
-                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-1">✏️ Zelf-test</h3>
-                <p class="text-xs text-slate-500 leading-relaxed">
+                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-1">Zelf-test</h3>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
                     Test je begrip over de beperkingen van eindige automaten en de rol van het stapelgeheugen.
                 </p>
             </div>
 
             <!-- Vraag 1 -->
             <div class="space-y-3 pt-4 border-t border-slate-200/60">
-                <p class="text-xs font-semibold text-slate-700 leading-relaxed">
+                <p class="text-xs md:text-sm font-semibold text-slate-700 leading-relaxed">
                     <strong>Vraag 1:</strong> Waarom kan een standaard eindige automaat (FSM) <strong>niet</strong>
                     controleren of de haakjes in een willekeurig complexe wiskundige vergelijking correct sluiten?
                 </p>
@@ -313,17 +311,17 @@
             <div class="space-y-3 pt-4 border-t border-slate-200/60">
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Haakjes-teller FSM
                     (max. diepte 2)</span>
-                <p class="text-xs text-slate-600 leading-relaxed">
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
                     De onderstaande automaat probeert haakjes te valideren. Hij heeft drie toestanden die bijhouden
                     hoeveel haakjes er openstaan (0, 1 of 2). Als er meer dan 2 haakjes openstaan, of als er een haakje
                     sluit terwijl er 0 openstaan, crasht de automaat (geen transitie). Andere tekens zoals getallen en
                     operatoren worden genegeerd.
                 </p>
                 <div class="bg-white rounded-xl border border-slate-200 p-4 flex justify-center items-center">
-                    <svg class="w-full max-w-[360px] h-[120px]" viewBox="0 0 360 120">
+                    <svg class="w-full max-w-[450px] h-[150px]" viewBox="0 0 360 120">
                         <defs>
                             <marker id="quiz-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
-                                markerHeight="6" orient="auto-start-reverse">
+                                markerHeight="6" orient="auto">
                                 <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748b" />
                             </marker>
                         </defs>
@@ -381,7 +379,7 @@
 
             <!-- Vraag 2 -->
             <div class="space-y-3 pt-4 border-t border-slate-200/60">
-                <p class="text-xs font-semibold text-slate-700 leading-relaxed">
+                <p class="text-xs md:text-sm font-semibold text-slate-700 leading-relaxed">
                     <strong>Vraag 2:</strong> Welke van de onderstaande expressies wordt door de hierboven getekende FSM
                     (haakjesteller met max. diepte 2) <strong>goedgekeurd</strong> (eindigt in acceptatietoestand S₀)?
                 </p>
@@ -404,7 +402,7 @@
 
             <!-- Vraag 3 -->
             <div class="space-y-3 pt-4 border-t border-slate-200/60">
-                <p class="text-xs font-semibold text-slate-700 leading-relaxed">
+                <p class="text-xs md:text-sm font-semibold text-slate-700 leading-relaxed">
                     <strong>Vraag 3:</strong> Waarom lost deze "haakjes-teller FSM" met een maximale diepte van 2 het
                     fundamentele probleem van recursieve berekeningen <strong>niet</strong> op?
                 </p>
@@ -533,14 +531,14 @@
                 const tag = stack[i];
                 const block = document.createElement('div');
                 const isDiv = (tag === 'div');
-                block.className = `stack-block w-20 h-4 rounded text-[9px] text-white flex items-center justify-center font-bold font-mono border ${isDiv ? 'bg-orange-500 border-orange-600' : 'bg-sky-500 border-sky-600'}`;
+                block.className = `stack-block w-20 h-4 rounded text-xs text-white flex items-center justify-center font-bold font-mono border ${isDiv ? 'bg-orange-500 border-orange-600' : 'bg-sky-500 border-sky-600'}`;
                 block.textContent = `<${tag}>`;
                 container.appendChild(block);
             }
 
             if (stack.length > maxShow) {
                 const moreBlock = document.createElement('div');
-                moreBlock.className = 'stack-block w-20 h-4 bg-teal-500 rounded text-[9px] text-white flex items-center justify-center font-bold';
+                moreBlock.className = 'stack-block w-20 h-4 bg-teal-500 rounded text-xs text-white flex items-center justify-center font-bold';
                 moreBlock.textContent = `+${stack.length - maxShow} tags`;
                 container.appendChild(moreBlock);
             }

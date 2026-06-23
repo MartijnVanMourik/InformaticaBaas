@@ -24,19 +24,19 @@
         <div class="flex border-b border-slate-200 flex-wrap">
             <button onclick="switchTab('kenteken')" id="tab-btn-kenteken"
                 class="px-4 py-2 text-xs font-bold border-b-2 border-teal-600 text-teal-600 transition focus:outline-none select-none flex items-center gap-1.5">
-                🚗 1. Kentekengenerator
+                1. Kentekengenerator
             </button>
             <button onclick="switchTab('wachtwoord')" id="tab-btn-wachtwoord"
                 class="px-4 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition focus:outline-none select-none flex items-center gap-1.5">
-                🔑 2. Wachtwoordengenerator
+                2. Wachtwoordengenerator
             </button>
             <button onclick="switchTab('iban')" id="tab-btn-iban"
                 class="px-4 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition focus:outline-none select-none flex items-center gap-1.5">
-                🏦 3. IBAN Validator
+                3. IBAN Validator
             </button>
             <button onclick="switchTab('tijd')" id="tab-btn-tijd"
                 class="px-4 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition focus:outline-none select-none flex items-center gap-1.5">
-                🕒 4. Tijd Validator
+                4. Tijd Validator
             </button>
         </div>
 
@@ -44,28 +44,28 @@
         <div id="tab-kenteken" class="space-y-4">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- SVG Diagram -->
-                <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between h-[270px]">
+                <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between h-[310px]">
                     <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Toestandsdiagram</span>
                     <div class="overflow-x-auto overflow-y-hidden flex-grow flex items-center">
-                        <svg class="w-full min-w-[680px] h-[160px]" viewBox="0 0 720 160" id="svg-kenteken">
+                        <svg class="w-full min-w-[680px] h-[200px]" viewBox="0 0 720 160" id="svg-kenteken">
                             <defs>
-                                <marker id="k-arrow" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <marker id="k-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
                                 </marker>
-                                <marker id="k-arrow-active" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <marker id="k-arrow-active" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488" />
                                 </marker>
                             </defs>
 
                             <!-- Transities (9 nodes, spacing 75px, totaal ~700px) -->
-                            <line id="k-edge-0" x1="35" y1="80" x2="105" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
-                            <line id="k-edge-1" x1="105" y1="80" x2="180" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
-                            <line id="k-edge-2" x1="180" y1="80" x2="255" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
-                            <line id="k-edge-3" x1="255" y1="80" x2="330" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
-                            <line id="k-edge-4" x1="330" y1="80" x2="405" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
-                            <line id="k-edge-5" x1="405" y1="80" x2="480" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
-                            <line id="k-edge-6" x1="480" y1="80" x2="555" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
-                            <line id="k-edge-7" x1="555" y1="80" x2="630" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
+                            <line id="k-edge-0" x1="53" y1="80" x2="87" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
+                            <line id="k-edge-1" x1="123" y1="80" x2="162" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
+                            <line id="k-edge-2" x1="198" y1="80" x2="237" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
+                            <line id="k-edge-3" x1="273" y1="80" x2="312" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
+                            <line id="k-edge-4" x1="348" y1="80" x2="387" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
+                            <line id="k-edge-5" x1="423" y1="80" x2="462" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
+                            <line id="k-edge-6" x1="498" y1="80" x2="537" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
+                            <line id="k-edge-7" x1="573" y1="80" x2="632" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#k-arrow)" />
 
                             <!-- Toestanden (x: 35+n*75 voor n=0..7, eindtoestand n=8 op 650) -->
                             <g id="k-node-0" class="cursor-pointer" onclick="selectKentekenNode(0)">
@@ -122,14 +122,14 @@
                 <!-- Info Paneel -->
                 <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-start gap-4 self-start w-full">
                     <div>
-                        <span class="text-[9px] font-bold text-teal-600 uppercase block mb-1">Toelichting Uitwerking</span>
+                        <span class="text-[10px] font-bold text-teal-600 uppercase block mb-1">Toelichting Uitwerking</span>
                         <h4 id="kenteken-title" class="font-extrabold text-slate-800 text-sm">Begintoestand (S₀)</h4>
-                        <p id="kenteken-desc" class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                        <p id="kenteken-desc" class="text-xs text-slate-600 mt-2 leading-relaxed">
                             Dit is het startpunt van de automaat. Klik op een toestand of start de live tracering hieronder om te zien hoe de transities lopen!
                         </p>
                     </div>
                     <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <button onclick="startKentekenTrace()" class="px-2.5 py-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-[10px] font-bold rounded-lg transition whitespace-nowrap">
+                        <button onclick="startKentekenTrace()" class="px-2.5 py-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-bold rounded-lg transition whitespace-nowrap">
                             ⚡ Traceer Generatie
                         </button>
                         <span id="kenteken-trace-str" class="font-mono text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">-</span>
@@ -142,33 +142,33 @@
         <div id="tab-wachtwoord" class="space-y-4 hidden">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- SVG Diagram -->
-                <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between h-[270px]">
+                <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between h-[310px]">
                     <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Toestandsdiagram</span>
                     <div class="overflow-x-auto overflow-y-hidden flex-grow flex items-center">
-                        <svg class="w-full min-w-[640px] h-[160px]" viewBox="0 0 680 160" id="svg-wachtwoord">
+                        <svg class="w-full min-w-[640px] h-[200px]" viewBox="0 0 680 160" id="svg-wachtwoord">
                             <defs>
-                                <marker id="w-arrow" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <marker id="w-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
                                 </marker>
-                                <marker id="w-arrow-active" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <marker id="w-arrow-active" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488" />
                                 </marker>
                             </defs>
 
                             <!-- Transities -->
-                            <line id="w-edge-0" x1="60" y1="90" x2="160" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#w-arrow)" />
-                            <line id="w-edge-1" x1="160" y1="90" x2="260" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#w-arrow)" />
-                            <line id="w-edge-2" x1="260" y1="90" x2="360" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#w-arrow)" />
-                            <line id="w-edge-3" x1="360" y1="90" x2="460" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#w-arrow)" />
+                            <line id="w-edge-0" x1="80" y1="90" x2="140" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#w-arrow)" />
+                            <line id="w-edge-1" x1="180" y1="90" x2="240" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#w-arrow)" />
+                            <line id="w-edge-2" x1="280" y1="90" x2="340" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#w-arrow)" />
+                            <line id="w-edge-3" x1="380" y1="90" x2="440" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#w-arrow)" />
                             
                             <!-- Self-loop curve -->
                             <path id="w-edge-4" d="M 450,73 A 15,15 0 1,1 470,73" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#w-arrow)" />
 
                             <!-- Split paths to S5 -->
                             <!-- Upper: cijfer -->
-                            <path id="w-edge-5" d="M 460,90 Q 530,50 600,90" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#w-arrow)" />
+                            <path id="w-edge-5" d="M 477,80 Q 530,50 583,80" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#w-arrow)" />
                             <!-- Lower: speciaal -->
-                            <path id="w-edge-6" d="M 460,90 Q 530,130 600,90" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#w-arrow)" />
+                            <path id="w-edge-6" d="M 477,100 Q 530,130 583,100" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#w-arrow)" />
 
                             <!-- Toestanden -->
                             <g id="w-node-0" class="cursor-pointer" onclick="selectWachtwoordNode(0)">
@@ -214,14 +214,14 @@
                 <!-- Info Paneel -->
                 <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-start gap-4 self-start w-full">
                     <div>
-                        <span class="text-[9px] font-bold text-teal-600 uppercase block mb-1">Toelichting Uitwerking</span>
+                        <span class="text-[10px] font-bold text-teal-600 uppercase block mb-1">Toelichting Uitwerking</span>
                         <h4 id="wachtwoord-title" class="font-extrabold text-slate-800 text-sm">Begintoestand (S₀)</h4>
-                        <p id="wachtwoord-desc" class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                        <p id="wachtwoord-desc" class="text-xs text-slate-600 mt-2 leading-relaxed">
                             Dit is de begintoestand. Klik op de cirkels om de wiskundige betekenis te lezen of start de live tracering hieronder!
                         </p>
                     </div>
                     <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <button onclick="startWachtwoordTrace()" class="px-2.5 py-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-[10px] font-bold rounded-lg transition whitespace-nowrap">
+                        <button onclick="startWachtwoordTrace()" class="px-2.5 py-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-bold rounded-lg transition whitespace-nowrap">
                             ⚡ Traceer Generatie
                         </button>
                         <span id="wachtwoord-trace-str" class="font-mono text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">-</span>
@@ -234,38 +234,38 @@
         <div id="tab-iban" class="space-y-4 hidden">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- SVG Diagram -->
-                <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between h-[270px]">
+                <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between h-[310px]">
                     <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Toestandsdiagram</span>
                     <div class="overflow-x-auto overflow-y-hidden flex-grow flex items-center">
-                        <svg class="w-full min-w-[680px] h-[160px]" viewBox="0 0 710 160" id="svg-iban">
+                        <svg class="w-full min-w-[680px] h-[200px]" viewBox="0 0 710 160" id="svg-iban">
                             <defs>
-                                <marker id="i-arrow" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <marker id="i-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
                                 </marker>
-                                <marker id="i-arrow-active" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <marker id="i-arrow-active" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488" />
                                 </marker>
-                                <marker id="i-arrow-error" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <marker id="i-arrow-error" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626" />
                                 </marker>
                             </defs>
 
                             <!-- Transities -->
-                            <line id="i-edge-0" x1="60" y1="90" x2="130" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
-                            <line id="i-edge-1" x1="130" y1="90" x2="200" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
-                            <line id="i-edge-2" x1="200" y1="90" x2="270" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
-                            <line id="i-edge-3" x1="270" y1="90" x2="340" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-0" x1="80" y1="90" x2="110" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-1" x1="150" y1="90" x2="180" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-2" x1="220" y1="90" x2="250" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-3" x1="290" y1="90" x2="320" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
                             
                             <!-- Branches -->
-                            <line id="i-edge-4" x1="340" y1="90" x2="410" y2="50" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
-                            <line id="i-edge-5" x1="410" y1="50" x2="480" y2="50" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
-                            <line id="i-edge-6" x1="480" y1="50" x2="550" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-4" x1="357" y1="80" x2="393" y2="60" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-5" x1="430" y1="50" x2="460" y2="50" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-6" x1="497" y1="60" x2="533" y2="80" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
 
-                            <line id="i-edge-7" x1="340" y1="90" x2="410" y2="130" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
-                            <line id="i-edge-8" x1="410" y1="130" x2="480" y2="130" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
-                            <line id="i-edge-9" x1="480" y1="130" x2="550" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-7" x1="357" y1="100" x2="393" y2="120" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-8" x1="430" y1="130" x2="460" y2="130" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-9" x1="497" y1="120" x2="533" y2="100" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
 
-                            <line id="i-edge-10" x1="550" y1="90" x2="640" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
+                            <line id="i-edge-10" x1="570" y1="90" x2="620" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#i-arrow)" />
                             
                             <!-- Self-loop -->
                             <path id="i-edge-11" d="M 632,73 A 15,15 0 1,1 648,73" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#i-arrow)" />
@@ -343,14 +343,14 @@
                 <!-- Info Paneel -->
                 <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-start gap-4 self-start w-full">
                     <div>
-                        <span class="text-[9px] font-bold text-teal-600 uppercase block mb-1">Toelichting Uitwerking</span>
+                        <span class="text-[10px] font-bold text-teal-600 uppercase block mb-1">Toelichting Uitwerking</span>
                         <h4 id="iban-title" class="font-extrabold text-slate-800 text-sm">Begintoestand (S₀)</h4>
-                        <p id="iban-desc" class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                        <p id="iban-desc" class="text-xs text-slate-600 mt-2 leading-relaxed">
                             Dit is het startpunt. Typ hieronder een test-IBAN om te zien hoe de automaat het pad live traceert op het diagram!
                         </p>
                     </div>
                     <div class="pt-3 border-t border-slate-100 space-y-2">
-                        <span class="text-[9px] font-bold text-slate-400 uppercase block">Live Tracing Console</span>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Live Tracing Console</span>
                         <input oninput="traceIban()" type="text" id="iban-trace-input" placeholder="Bijv. NL23ING987" 
                             class="w-full px-2 py-1.5 border border-slate-200 rounded text-xs font-mono focus:ring-1 focus:ring-teal-500 focus:outline-none">
                     </div>
@@ -362,32 +362,32 @@
         <div id="tab-tijd" class="space-y-4 hidden">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- SVG Diagram -->
-                <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between h-[270px]">
+                <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between h-[310px]">
                     <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Toestandsdiagram</span>
                     <div class="overflow-x-auto overflow-y-hidden flex-grow flex items-center">
-                        <svg class="w-full min-w-[580px] h-[160px]" viewBox="0 0 620 160" id="svg-tijd">
+                        <svg class="w-full min-w-[580px] h-[200px]" viewBox="0 0 620 160" id="svg-tijd">
                             <defs>
-                                <marker id="t-arrow" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <marker id="t-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
                                 </marker>
-                                <marker id="t-arrow-active" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <marker id="t-arrow-active" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488" />
                                 </marker>
-                                <marker id="t-arrow-error" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <marker id="t-arrow-error" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626" />
                                 </marker>
                             </defs>
 
                             <!-- Transities -->
-                            <line id="t-edge-0" x1="60" y1="90" x2="150" y2="50" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
-                            <line id="t-edge-1" x1="60" y1="90" x2="150" y2="130" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
+                            <line id="t-edge-0" x1="78" y1="82" x2="132" y2="58" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
+                            <line id="t-edge-1" x1="78" y1="98" x2="132" y2="122" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
                             
-                            <line id="t-edge-2" x1="150" y1="50" x2="240" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
-                            <line id="t-edge-3" x1="150" y1="130" x2="240" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
+                            <line id="t-edge-2" x1="168" y1="58" x2="222" y2="82" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
+                            <line id="t-edge-3" x1="168" y1="122" x2="222" y2="98" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
 
-                            <line id="t-edge-4" x1="240" y1="90" x2="340" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
-                            <line id="t-edge-5" x1="340" y1="90" x2="440" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
-                            <line id="t-edge-6" x1="440" y1="90" x2="540" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
+                            <line id="t-edge-4" x1="260" y1="90" x2="320" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
+                            <line id="t-edge-5" x1="360" y1="90" x2="420" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
+                            <line id="t-edge-6" x1="460" y1="90" x2="520" y2="90" stroke="#94a3b8" stroke-width="2" marker-end="url(#t-arrow)" />
 
                             <!-- Toestanden -->
                             <g id="t-node-0" class="cursor-pointer" onclick="selectTimeNode(0)">
@@ -437,14 +437,14 @@
                 <!-- Info Paneel -->
                 <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-start gap-4 self-start w-full">
                     <div>
-                        <span class="text-[9px] font-bold text-teal-600 uppercase block mb-1">Toelichting Uitwerking</span>
+                        <span class="text-[10px] font-bold text-teal-600 uppercase block mb-1">Toelichting Uitwerking</span>
                         <h4 id="tijd-title" class="font-extrabold text-slate-800 text-sm">Begintoestand (S₀)</h4>
-                        <p id="tijd-desc" class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                        <p id="tijd-desc" class="text-xs text-slate-600 mt-2 leading-relaxed">
                             Dit is de begintoestand. Typ hieronder een tijdnotatie om te zien hoe de automaat het pad live traceert en eventuele fouten detecteert!
                         </p>
                     </div>
                     <div class="pt-3 border-t border-slate-100 space-y-2">
-                        <span class="text-[9px] font-bold text-slate-400 uppercase block">Live Tracing Console</span>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Live Tracing Console</span>
                         <input oninput="traceTime()" type="text" id="time-trace-input" placeholder="Bijv. 23:15 of 25:00" 
                             class="w-full px-2 py-1.5 border border-slate-200 rounded text-xs font-mono focus:ring-1 focus:ring-teal-500 focus:outline-none">
                     </div>
