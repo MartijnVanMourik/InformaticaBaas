@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaart Algoritme Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card-stack {
+            perspective: 1000px;
+        }
+
+        .playing-card {
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s;
+        }
+
+        .line-through-amber {
+            text-decoration: line-through;
+            color: #fbbf24;
+            opacity: 0.6;
+        }
+
+        @keyframes pulse-blue {
+
+            0%,
+            100% {
+                background-color: #2563eb;
+                transform: scale(1);
+            }
+
+            50% {
+                background-color: #60a5fa;
+                transform: scale(1.1);
+            }
+        }
+
+        .active-dot {
+            animation: pulse-blue 2s infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 p-4">
+
+    <div id="app-card" class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <!-- Header -->
+        <div
+            class="bg-white border-b border-slate-100 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900">Kaart Algoritme Simulator</h1>
+                <p class="text-slate-500 text-sm">De uitvoering van een algoritme</p>
+            </div>
+            <div class="flex flex-wrap bg-slate-100 p-1 rounded-xl">
+                <button onclick="changeAlgo('tellen')" id="btn-tellen"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white shadow-sm text-blue-600">Tellen</button>
+                <button onclick="changeAlgo('som')" id="btn-som"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600">Som</button>
+                <button onclick="changeAlgo('maximum')" id="btn-maximum"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600">Maximum</button>
+                <button onclick="changeAlgo('minimum')" id="btn-minimum"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600">Minimum</button>
+                <button onclick="changeAlgo('gemiddelde')" id="btn-gemiddelde"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600">Gemiddelde</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3">
+            <!-- Simulator Area -->
+            <div class="lg:col-span-2 p-6 space-y-6">
+                <!-- Table -->
+                <div
+                    class="bg-emerald-800 rounded-2xl p-10 h-80 relative flex items-center justify-around overflow-hidden shadow-inner">
+                    <div class="absolute inset-0 opacity-5 pointer-events-none"
+                        style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 30px 30px;">
+                    </div>
+
+                    <!-- Draw Pile -->
+                    <div class="relative">
+                        <div id="draw-pile"
+                            class="w-28 h-40 bg-emerald-900/40 rounded-xl border-2 border-emerald-700 border-dashed relative">
+                            <!-- Cards will be injected here -->
+                        </div>
+                        <div id="draw-count"
+                            class="absolute -top-8 left-1/2 -translate-x-1/2 text-emerald-100 text-[10px] font-bold whitespace-nowrap uppercase tracking-wider">
+                            STAPEL (0)</div>
+                    </div>
+
+                    <i data-lucide="arrow-right" class="text-emerald-500 opacity-30 w-8 h-8"></i>
+
+                    <!-- Discard Pile -->
+                    <div class="relative">
+                        <div id="discard-pile"
+                            class="w-28 h-40 bg-emerald-900/40 rounded-xl border-2 border-emerald-700 border-dashed relative">
+                            <!-- Discarded cards will move here -->
+                        </div>
+                        <div
+                            class="absolute -top-8 left-1/2 -translate-x-1/2 text-emerald-100 text-[10px] font-bold whitespace-nowrap uppercase tracking-wider">
+                            AFGELEGD</div>
+                    </div>
+                </div>
+
+                <!-- Control Bar -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col gap-4">
+                    <div class="flex gap-4 items-start">
+                        <div class="bg-blue-600 p-2 rounded-lg text-white">
+                            <i data-lucide="info" class="w-5 h-5"></i>
+                        </div>
+                        <p id="message" class="text-slate-700 text-sm leading-relaxed font-medium">Selecteer een
+                            algoritme om te beginnen.</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+                        <button onclick="reset()"
+                            class="flex items-center gap-2 text-slate-400 hover:text-slate-600 font-bold text-sm">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> RESET
+                        </button>
+                        <button id="next-btn" onclick="nextStep()"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-blue-100 transition-transform active:scale-95">
+                            VOLGENDE STAP <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                        <div id="finish-badge"
+                            class="hidden bg-green-100 text-green-700 px-6 py-3 rounded-xl font-bold flex items-center gap-2 border border-green-200 whitespace-nowrap">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i> <span id="finish-result">KLAAR!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Panel -->
+            <div class="bg-slate-50 border-l border-slate-200 p-6 space-y-8">
+                <!-- Memory -->
+                <div class="bg-amber-50 rounded-2xl p-5 border-t-4 border-amber-400 shadow-sm relative">
+                    <h3 class="text-amber-800 font-bold text-sm mb-4 flex items-center gap-2">
+                        <i data-lucide="brain" class="w-4 h-4"></i> GEHEUGEN
+                    </h3>
+                    <div id="memory-list" class="space-y-4 min-h-[100px]">
+                        <!-- Variables injected here -->
+                    </div>
+                </div>
+
+                <!-- Steps -->
+                <div class="space-y-3">
+                    <h3 class="text-slate-900 font-bold text-sm mb-2 flex items-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4 text-blue-600"></i> STAPPEN
+                    </h3>
+                    <div id="step-list" class="space-y-2">
+                        <!-- Steps injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SUITS = ['♥', '♦', '♣', '♠'];
+        const COLORS = { '♥': 'text-red-600', '♦': 'text-red-600', '♣': 'text-slate-800', '♠': 'text-slate-800' };
+
+        let state = {
+            algo: 'tellen',
+            stepId: 'start',
+            cards: [],
+            discarded: [],
+            memory: {},
+            finished: false
+        };
+
+        const ALGOS = {
+            tellen: [
+                { id: 'start', label: 'Start: totaal = 0' },
+                { id: 'check', label: 'LUS: Nog kaarten over?', isLoop: true },
+                { id: 'move', label: 'Leg 1 kaart weg', indent: true },
+                { id: 'update', label: 'totaal = totaal + 1', indent: true },
+                { id: 'end', label: 'Einde: return totaal' }
+            ],
+            som: [
+                { id: 'start', label: 'Start: som = 0' },
+                { id: 'check', label: 'LUS: Nog kaarten over?', isLoop: true },
+                { id: 'val', label: 'waarde = volgende kaart', indent: true },
+                { id: 'move', label: 'Leg kaart weg', indent: true },
+                { id: 'update', label: 'som = som + waarde', indent: true },
+                { id: 'end', label: 'Einde: return som' }
+            ],
+            maximum: [
+                { id: 'start', label: 'Start: max = 0' },
+                { id: 'check', label: 'LUS: Nog kaarten over?', isLoop: true },
+                { id: 'val', label: 'waarde = volgende kaart', indent: true },
+                { id: 'move', label: 'Leg kaart weg', indent: true },
+                { id: 'compare', label: 'Is waarde > max?', indent: true },
+                { id: 'update', label: 'max = waarde', indent: true },
+                { id: 'end', label: 'Einde: return max' }
+            ],
+            minimum: [
+                { id: 'start', label: 'Start: min = 10' },
+                { id: 'check', label: 'LUS: Nog kaarten over?', isLoop: true },
+                { id: 'val', label: 'waarde = volgende kaart', indent: true },
+                { id: 'move', label: 'Leg kaart weg', indent: true },
+                { id: 'compare_min', label: 'Is waarde < min?', indent: true },
+                { id: 'update_min', label: 'min = waarde', indent: true },
+                { id: 'end', label: 'Einde: return min' }
+            ],
+            gemiddelde: [
+                { id: 'start', label: 'Start: som=0, teller=0' },
+                { id: 'check', label: 'LUS: Nog kaarten over?', isLoop: true },
+                { id: 'val', label: 'waarde = volgende kaart', indent: true },
+                { id: 'move', label: 'Leg kaart weg', indent: true },
+                { id: 'update_gem', label: 'Update som & teller', indent: true },
+                { id: 'end', label: 'Bereken gemiddelde' }
+            ]
+        };
+
+        function init() {
+            lucide.createIcons();
+            reset();
+        }
+
+        function changeAlgo(type) {
+            state.algo = type;
+            ['tellen', 'som', 'maximum', 'minimum', 'gemiddelde'].forEach(t => {
+                const btn = document.getElementById('btn-' + t);
+                if (!btn) return;
+                if (t === type) {
+                    btn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+                    btn.classList.remove('text-slate-600', 'bg-white', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+            reset();
+        }
+
+        function reset() {
+            state.stepId = 'start';
+            state.finished = false;
+            state.memory = {};
+            state.discarded = [];
+            const count = Math.floor(Math.random() * 4) + 3;
+            state.cards = Array.from({ length: count }, (_, i) => ({
+                id: i,
+                val: Math.floor(Math.random() * 9) + 2,
+                suit: SUITS[Math.floor(Math.random() * 4)]
+            }));
+
+            document.getElementById('next-btn').classList.remove('hidden');
+            document.getElementById('finish-badge').classList.add('hidden');
+            document.getElementById('message').innerText = "Kies 'Volgende Stap' om te beginnen.";
+
+            render();
+        }
+
+        function updateMemory(name, val) {
+            if (!state.memory[name]) state.memory[name] = [];
+            state.memory[name].push(val);
+        }
+
+        function nextStep() {
+            const { stepId, algo, cards, memory } = state;
+
+            if (stepId === 'start') {
+                if (algo === 'tellen') updateMemory('totaal', 0);
+                else if (algo === 'som') updateMemory('som', 0);
+                else if (algo === 'maximum') updateMemory('max', 0);
+                else if (algo === 'minimum') updateMemory('min', 10);
+                else { updateMemory('som', 0); updateMemory('teller', 0); }
+                state.stepId = 'check';
+                msg("Initialisatie van het geheugen.");
+            }
+            else if (stepId === 'check') {
+                if (cards.length > 0) {
+                    state.stepId = (algo === 'tellen') ? 'move' : 'val';
+                    msg("We gaan door naar de volgende kaart.");
+                } else {
+                    state.stepId = 'end';
+                    state.finished = true;
+                    if (algo === 'gemiddelde') {
+                        const s = memory.som[memory.som.length - 1];
+                        const t = memory.teller[memory.teller.length - 1];
+                        updateMemory('gemiddelde', (s / t).toFixed(1));
+                    }
+                    msg("Klaar!");
+                }
+            }
+            else if (stepId === 'val') {
+                const top = cards[cards.length - 1];
+                updateMemory('waarde', top.val);
+                state.stepId = 'move';
+                msg("Waarde van de kaart: " + top.val);
+            }
+            else if (stepId === 'move') {
+                const card = state.cards.pop();
+                state.discarded.push(card);
+                if (algo === 'tellen') state.stepId = 'update';
+                else if (algo === 'som') state.stepId = 'update';
+                else if (algo === 'maximum') state.stepId = 'compare';
+                else if (algo === 'minimum') state.stepId = 'compare_min';
+                else state.stepId = 'update_gem';
+                msg("Kaart afgelegd.");
+            }
+            else if (stepId === 'update') {
+                if (algo === 'tellen') {
+                    const last = state.memory.totaal[state.memory.totaal.length - 1];
+                    updateMemory('totaal', last + 1);
+                } else {
+                    const s = state.memory.som[state.memory.som.length - 1];
+                    const w = state.memory.waarde[state.memory.waarde.length - 1];
+                    updateMemory('som', s + w);
+                }
+                state.stepId = 'check';
+            }
+            else if (stepId === 'update_gem') {
+                const s = state.memory.som[state.memory.som.length - 1];
+                const w = state.memory.waarde[state.memory.waarde.length - 1];
+                const t = state.memory.teller[state.memory.teller.length - 1];
+                updateMemory('som', s + w);
+                updateMemory('teller', t + 1);
+                state.stepId = 'check';
+            }
+            else if (stepId === 'compare') {
+                const m = state.memory.max[state.memory.max.length - 1];
+                const w = state.memory.waarde[state.memory.waarde.length - 1];
+                if (w > m) state.stepId = 'update_max';
+                else state.stepId = 'check';
+            }
+            else if (stepId === 'update_max') {
+                updateMemory('max', state.memory.waarde[state.memory.waarde.length - 1]);
+                state.stepId = 'check';
+            }
+            else if (stepId === 'compare_min') {
+                const m = state.memory.min[state.memory.min.length - 1];
+                const w = state.memory.waarde[state.memory.waarde.length - 1];
+                if (w < m) state.stepId = 'update_min';
+                else state.stepId = 'check';
+            }
+            else if (stepId === 'update_min') {
+                updateMemory('min', state.memory.waarde[state.memory.waarde.length - 1]);
+                state.stepId = 'check';
+            }
+
+            if (state.finished) {
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('finish-badge').classList.remove('hidden');
+            }
+
+            render();
+        }
+
+        function msg(t) { document.getElementById('message').innerText = t; }
+
+        function render() {
+            const dp = document.getElementById('draw-pile');
+            dp.innerHTML = '';
+            state.cards.forEach((c, i) => {
+                const div = document.createElement('div');
+                div.className = "absolute inset-0 bg-blue-800 rounded-xl border border-blue-600 shadow-md flex items-center justify-center playing-card";
+                div.style.transform = `translateY(-${i * 2}px) rotate(${i * 0.5}deg)`;
+                div.innerHTML = `<div class="grid grid-cols-2 gap-1 opacity-20">` + Array(4).fill('<div class="w-1 h-1 bg-white rounded-full"></div>').join('') + `</div>`;
+                dp.appendChild(div);
+            });
+            document.getElementById('draw-count').innerText = `STAPEL (${state.cards.length})`;
+
+            const dcp = document.getElementById('discard-pile');
+            dcp.innerHTML = '';
+            state.discarded.forEach((c, i) => {
+                const div = document.createElement('div');
+                div.className = "absolute inset-0 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col p-2 text-xs font-bold playing-card";
+                div.style.transform = `translateY(-${i * 1}px) rotate(${i % 2 ? 2 : -2}deg)`;
+                div.innerHTML = `
+                    <div class="flex justify-between"><span>${c.val}</span><span class="${COLORS[c.suit]}">${c.suit}</span></div>
+                    <div class="flex-grow flex items-center justify-center text-2xl ${COLORS[c.suit]}">${c.suit}</div>
+                    <div class="flex justify-between rotate-180"><span>${c.val}</span><span class="${COLORS[c.suit]}">${c.suit}</span></div>
+                `;
+                dcp.appendChild(div);
+            });
+
+            if (state.finished) {
+                const res = state.algo === 'tellen' ? state.memory.totaal[state.memory.totaal.length - 1] :
+                    state.algo === 'som' ? state.memory.som[state.memory.som.length - 1] :
+                        state.algo === 'maximum' ? state.memory.max[state.memory.max.length - 1] :
+                            state.algo === 'minimum' ? state.memory.min[state.memory.min.length - 1] :
+                                state.memory.gemiddelde[state.memory.gemiddelde.length - 1];
+                document.getElementById('finish-result').innerText = `Klaar! Resultaat: ${res}`;
+            }
+
+            const ml = document.getElementById('memory-list');
+            ml.innerHTML = '';
+            Object.keys(state.memory).forEach(name => {
+                const div = document.createElement('div');
+                div.className = "flex flex-col gap-1.5 pb-3 last:pb-0 border-b border-amber-200/50 last:border-0";
+                const history = state.memory[name].map((v, i) =>
+                    `<span class="font-mono text-base ${i === state.memory[name].length - 1 ? 'font-bold text-amber-950 bg-amber-200/70 px-1.5 py-0.5 rounded' : 'line-through-amber text-amber-700/80'}">${v}</span>`
+                ).join('<span class="text-amber-400 font-mono text-xs mx-0.5">→</span>');
+                div.innerHTML = `
+                    <div class="flex items-center">
+                        <span class="font-mono text-[10px] font-bold text-amber-800 uppercase bg-amber-200/40 px-2 py-0.5 rounded tracking-wider">${name}</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1 pl-1">
+                        ${history}
+                    </div>
+                `;
+                ml.appendChild(div);
+            });
+
+            const sl = document.getElementById('step-list');
+            sl.innerHTML = '';
+            ALGOS[state.algo].forEach(step => {
+                const div = document.createElement('div');
+                const isActive = state.stepId === step.id;
+                div.className = `p-3 rounded-xl border transition-all relative ${isActive ? 'bg-blue-50 border-blue-200 shadow-sm scale-105 ml-2' : 'bg-white/50 border-transparent opacity-40'} ${step.indent ? 'ml-6' : ''}`;
+
+                if (step.indent) {
+                    div.innerHTML += `<div class="absolute -left-3 top-0 bottom-0 w-px bg-slate-200"></div>`;
+                }
+
+                div.innerHTML += `
+                    <div class="flex items-center gap-3 text-sm font-semibold ${isActive ? 'text-blue-600' : 'text-slate-400'}">
+                        <div class="w-2 h-2 rounded-full ${isActive ? 'active-dot' : 'bg-slate-300'}"></div>
+                        ${step.label}
+                    </div>
+                `;
+                sl.appendChild(div);
+            });
+            if (typeof debouncedSendHeight === 'function') {
+                debouncedSendHeight();
+            }
+        }
+
+        window.onload = init;
+
+        // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+        function getAppHeight() {
+            const card = document.getElementById('app-card') || document.querySelector('.max-w-5xl');
+            if (card) {
+                const cardRect = card.getBoundingClientRect();
+                const bodyStyle = window.getComputedStyle(document.body);
+                const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+            }
+            return Math.ceil(document.body.getBoundingClientRect().height);
+        }
+
+        let resizeTimeout;
+        function sendHeight() {
+            if (window.parent && window.parent !== window) {
+                const height = getAppHeight();
+                if (!height || height < 50) return;
+
+                // Same-origin direct resize
+                try {
+                    const iframe = window.frameElement;
+                    if (iframe) {
+                        iframe.style.height = height + 'px';
+                    }
+                } catch (e) {
+                    // Cross-origin restriction: falling back to postMessage
+                }
+
+                // Cross-origin message for index.html / custom parent listener
+                window.parent.postMessage({
+                    type: 'resize-iframe',
+                    height: height,
+                    iframeSrc: window.location.pathname
+                }, '*');
+
+                // Cross-origin message for Moodle / standard players
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: height
+                }, '*');
+            }
+        }
+
+        function debouncedSendHeight() {
+            sendHeight();
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(sendHeight, 60);
+        }
+
+        window.addEventListener('load', debouncedSendHeight);
+        window.addEventListener('resize', debouncedSendHeight);
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(debouncedSendHeight);
+            const card = document.getElementById('app-card') || document.querySelector('.max-w-5xl');
+            if (card) resizeObserver.observe(card);
+            resizeObserver.observe(document.body);
+        } else if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(debouncedSendHeight);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+        }
+    </script>
+</body>
+
+</html>

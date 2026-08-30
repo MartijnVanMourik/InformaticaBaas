@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grafen (Graph Data Structure) Visualizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    @keyframes nodePop {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .node-pop {
+      animation: nodePop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.25) forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-transparent text-slate-800 font-sans p-2 sm:p-4 antialiased">
+
+  <div class="max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- Header / Besturing -->
+    <div
+      class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+          <i data-lucide="share-2" class="w-4 h-4 text-indigo-600"></i> Datastructuur: Graaf (Graph) Explorer
+        </h4>
+        <p class="text-xs text-slate-500">Voeg knopen toe, verbind kanten (edges) en vergelijk de
+          geheugenrepresentaties.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-add-node"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2 px-3.5 rounded-xl flex items-center gap-1 shadow-sm transition-all">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Knoop Toevoegen
+        </button>
+        <button id="btn-clear-graph"
+          class="text-slate-500 hover:text-slate-800 font-semibold text-xs py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-all">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 mr-0.5 inline"></i> Herstel Graaf
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Visualizer Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left side: Interactive Canvas -->
+      <div
+        class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 min-h-[420px] flex flex-col justify-between relative shadow-sm overflow-hidden">
+        <div class="flex justify-between items-center mb-2 z-10">
+          <span class="text-xs font-bold text-slate-700 flex items-center gap-1">
+            <i data-lucide="mouse-pointer" class="w-3.5 h-3.5 text-indigo-500"></i> Klik op 2 knopen achter elkaar om
+            een kant (edge) te maken
+          </span>
+          <span id="select-status"
+            class="text-[11px] bg-indigo-50 text-indigo-700 font-bold px-2.5 py-1 rounded-full border border-indigo-200">
+            Selecteer eerste knoop...
+          </span>
+        </div>
+
+        <div id="graph-wrapper"
+          class="relative flex-1 w-full min-h-[340px] bg-slate-50/70 border border-slate-100 rounded-xl overflow-hidden">
+          <svg id="graph-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+          <div id="nodes-container" class="absolute inset-0 z-10"></div>
+        </div>
+      </div>
+
+      <!-- Right side: Geheugen Representatie Card -->
+      <div
+        class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-4 shadow-sm">
+        <div>
+          <div class="flex flex-wrap items-center justify-between border-b border-slate-100 pb-3 mb-4 gap-2">
+            <h4 id="representation-title" class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="database" class="w-4 h-4 text-indigo-600"></i> Geheugen representatie: Adjacency List
+            </h4>
+            <button id="btn-toggle-view"
+              class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs py-1.5 px-3 rounded-xl border border-indigo-200 flex items-center gap-1.5 transition-all shadow-xs shrink-0">
+              <i data-lucide="table" class="w-3.5 h-3.5"></i> Schakel Naar Matrix
+            </button>
+          </div>
+
+          <!-- Dynamic Output Container for Adjacency List or Matrix -->
+          <div id="representation-output" class="space-y-1.5 overflow-y-auto max-h-[460px]">
+            <!-- Rendered via JavaScript -->
+          </div>
+        </div>
+
+        <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3.5 text-xs text-slate-650 space-y-1">
+          <span class="font-bold text-indigo-900 flex items-center gap-1 text-[11px] uppercase tracking-wide">
+            💡 Tip
+          </span>
+          <p class="leading-relaxed text-slate-600">
+            In tegenstelling tot een Binaire Boom heeft een <strong>Graaf</strong> geen vaste wortel (root) en mogen er
+            lussen (cycli) voorkomen tussen knopen.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Practicum Section -->
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm">
+      <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-2">
+        <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-600"></i> Practicum: Eigenschappen en Representaties
+        van Grafen
+      </h3>
+
+      <!-- Practicum Instructie 1 -->
+      <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+        <p class="font-bold text-emerald-900 flex items-center gap-1.5">
+          <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i> Opdracht 1: Structuur &amp; Kenmerken van
+          Grafen
+        </p>
+        <ol class="list-decimal list-inside space-y-1 text-slate-650">
+          <li>Voeg met de knop <strong>Knoop Toevoegen</strong> extra knopen toe aan het scherm.</li>
+          <li>Klik achtereenvolgens op 2 knopen om een verbinding (kant / edge) aan te leggen.</li>
+          <li>Maak een gesloten rondje (cyclus) tussen 3 of meer knopen en observeer de structuur.</li>
+        </ol>
+      </div>
+
+      <!-- Practicum Vraag 1 -->
+      <div class="space-y-3">
+        <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 1: Wat is het
+          fundamentele verschil tussen een Graaf (Graph) en een Boom (Tree)?</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <button onclick="checkQuestion(1, 'A', this)"
+            class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>A.</strong> Een graaf mag lussen (cycli) bevatten en heeft niet verplicht één centrale wortel-node.
+          </button>
+          <button onclick="checkQuestion(1, 'B', this)"
+            class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>B.</strong> Een graaf kan alleen in een 1D-array in het werkgeheugen worden opgeslagen.
+          </button>
+          <button onclick="checkQuestion(1, 'C', this)"
+            class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>C.</strong> Een graaf staat maximaal twee verbindingen per knoop toe.
+          </button>
+          <button onclick="checkQuestion(1, 'D', this)"
+            class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>D.</strong> Grafen kunnen uitsluitend worden gebruikt voor getallen en niet voor teksten.
+          </button>
+        </div>
+        <p id="q1-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+      </div>
+
+      <!-- Practicum Instructie 2 -->
+      <div
+        class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-xs text-slate-700 space-y-2 pt-4 border-t border-slate-200">
+        <p class="font-bold text-indigo-900 flex items-center gap-1.5">
+          <i data-lucide="play-circle" class="w-4 h-4 text-indigo-600"></i> Opdracht 2: Geheugenefficiëntie in de
+          Praktijk
+        </p>
+        <ol class="list-decimal list-inside space-y-1 text-slate-650">
+          <li>Klik op de knop <strong>Schakel Representatie</strong> om te wisselen tussen een 2D Adjacency Matrix en
+            een Adjacency List.</li>
+          <li>Bekijk hoeveel lege cellen (met waarde <code class="font-mono">0</code>) een matrix bevat wanneer er
+            weinig verbindingen zijn.</li>
+        </ol>
+      </div>
+
+      <!-- Practicum Vraag 2 -->
+      <div class="space-y-3">
+        <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 2: Wanneer is een
+          Adjacency List in het werkgeheugen veel efficiënter dan een 2D Adjacency Matrix?</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <button onclick="checkQuestion(2, 'A', this)"
+            class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>A.</strong> Wanneer alle knopen in het netwerk met elkaar verbonden zijn.
+          </button>
+          <button onclick="checkQuestion(2, 'B', this)"
+            class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>B.</strong> Wanneer de graaf 'ijl' (sparse) is, met relatief weinig kanten tussen de vele knopen.
+          </button>
+          <button onclick="checkQuestion(2, 'C', this)"
+            class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>C.</strong> Alleen als de graaf minder dan drie knooppunten bevat.
+          </button>
+          <button onclick="checkQuestion(2, 'D', this)"
+            class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>D.</strong> Een Adjacency Matrix is in alle gevallen even efficiënt als een Adjacency List.
+          </button>
+        </div>
+        <p id="q2-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // State management
+    let nodes = [
+      { id: 'A', x: 20, y: 30 },
+      { id: 'B', x: 75, y: 25 },
+      { id: 'C', x: 50, y: 70 },
+      { id: 'D', x: 20, y: 75 },
+      { id: 'E', x: 80, y: 70 }
+    ];
+    let edges = [
+      ['A', 'B'],
+      ['B', 'C'],
+      ['C', 'D'],
+      ['D', 'A'],
+      ['A', 'C']
+    ];
+    let selectedNode = null;
+    let currentRepresentationMode = 'list'; // 'list' or 'matrix'
+
+    const nodeNames = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
+
+    function drawGraphLines() {
+      const svg = document.getElementById('graph-svg');
+      const wrapper = document.getElementById('graph-wrapper');
+      if (!svg || !wrapper) return;
+
+      svg.innerHTML = '';
+      const wrapperRect = wrapper.getBoundingClientRect();
+
+      edges.forEach(([fromId, toId]) => {
+        const fromEl = document.getElementById(`graph-node-${fromId}`);
+        const toEl = document.getElementById(`graph-node-${toId}`);
+
+        if (fromEl && toEl) {
+          const rectA = fromEl.getBoundingClientRect();
+          const rectB = toEl.getBoundingClientRect();
+
+          const x1 = rectA.left + rectA.width / 2 - wrapperRect.left;
+          const y1 = rectA.top + rectA.height / 2 - wrapperRect.top;
+          const x2 = rectB.left + rectB.width / 2 - wrapperRect.left;
+          const y2 = rectB.top + rectB.height / 2 - wrapperRect.top;
+
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', x1);
+          line.setAttribute('y1', y1);
+          line.setAttribute('x2', x2);
+          line.setAttribute('y2', y2);
+          line.setAttribute('stroke', '#818cf8');
+          line.setAttribute('stroke-width', '3');
+          line.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(line);
+        }
+      });
+    }
+
+    function renderGraph() {
+      const container = document.getElementById('nodes-container');
+      const svg = document.getElementById('graph-svg');
+
+      container.innerHTML = '';
+      if (svg) svg.innerHTML = '';
+
+      // Render Nodes first
+      nodes.forEach(node => {
+        const nodeEl = document.createElement('div');
+        const isSelected = selectedNode === node.id;
+
+        nodeEl.id = `graph-node-${node.id}`;
+        nodeEl.className = `node-pop absolute w-11 h-11 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center font-bold text-sm cursor-pointer transition-all duration-200 select-none shadow-md ${isSelected
+            ? 'bg-indigo-600 text-white ring-4 ring-indigo-300 scale-110 z-30'
+            : 'bg-white text-indigo-900 border-2 border-indigo-500 hover:bg-indigo-50 z-20'
+          }`;
+
+        nodeEl.style.left = `${node.x}%`;
+        nodeEl.style.top = `${node.y}%`;
+        nodeEl.innerText = node.id;
+
+        nodeEl.onclick = (e) => {
+          e.stopPropagation();
+          handleNodeClick(node.id);
+        };
+
+        container.appendChild(nodeEl);
+      });
+
+      // Draw SVG lines after nodes are placed
+      requestAnimationFrame(() => {
+        drawGraphLines();
+        setTimeout(drawGraphLines, 50);
+      });
+
+      renderRepresentation();
+    }
+
+    function handleNodeClick(nodeId) {
+      const statusEl = document.getElementById('select-status');
+
+      if (!selectedNode) {
+        selectedNode = nodeId;
+        statusEl.innerText = `Knoop ${nodeId} geselecteerd. Klik op 2e knoop...`;
+        statusEl.className = "text-[11px] bg-amber-100 text-amber-800 font-bold px-2.5 py-1 rounded-full border border-amber-200 animate-pulse";
+      } else if (selectedNode === nodeId) {
+        selectedNode = null;
+        statusEl.innerText = `Selectie opgeheven. Klik op een knoop...`;
+        statusEl.className = "text-[11px] bg-indigo-50 text-indigo-700 font-bold px-2.5 py-1 rounded-full border border-indigo-200";
+      } else {
+        // Toggle edge between selectedNode and nodeId
+        const hasEdge = edges.some(([u, v]) => (u === selectedNode && v === nodeId) || (u === nodeId && v === selectedNode));
+        if (hasEdge) {
+          edges = edges.filter(([u, v]) => !((u === selectedNode && v === nodeId) || (u === nodeId && v === selectedNode)));
+        } else {
+          edges.push([selectedNode, nodeId]);
+        }
+        selectedNode = null;
+        statusEl.innerText = `Verbinding aangepast! Klik op een knoop...`;
+        statusEl.className = "text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full border border-emerald-200";
+      }
+      renderGraph();
+    }
+
+    function renderRepresentation() {
+      const output = document.getElementById('representation-output');
+      const title = document.getElementById('representation-title');
+      const btnToggle = document.getElementById('btn-toggle-view');
+
+      output.innerHTML = '';
+
+      if (currentRepresentationMode === 'list') {
+        title.innerHTML = `<i data-lucide="database" class="w-4 h-4 text-indigo-600"></i> Adjacency List`;
+        if (btnToggle) btnToggle.innerHTML = `<i data-lucide="table" class="w-3.5 h-3.5"></i> Schakel Naar Matrix`;
+
+        nodes.forEach(node => {
+          const neighbors = edges
+            .filter(([u, v]) => u === node.id || v === node.id)
+            .map(([u, v]) => u === node.id ? v : u)
+            .sort();
+
+          const row = document.createElement('div');
+          row.className = "flex items-center gap-2 p-2 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs";
+
+          const neighborsHTML = neighbors.length > 0
+            ? neighbors.map(n => `<span class="bg-indigo-600 text-white font-mono px-2 py-0.5 rounded-lg font-bold shadow-xs">${n}</span>`).join('<span class="text-slate-300">➔</span>')
+            : `<span class="text-slate-400 italic text-[11px]">geen buren (geïsoleerd)</span>`;
+
+          row.innerHTML = `
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 font-bold flex items-center justify-center border border-indigo-200 shrink-0 font-mono">${node.id}</span>
+            <span class="text-slate-400 font-mono">➔</span>
+            <div class="flex items-center gap-1.5 flex-wrap">${neighborsHTML}</div>
+          `;
+          output.appendChild(row);
+        });
+
+      } else {
+        title.innerHTML = `<i data-lucide="grid" class="w-4 h-4 text-indigo-600"></i> Adjacency Matrix`;
+        if (btnToggle) btnToggle.innerHTML = `<i data-lucide="list" class="w-3.5 h-3.5"></i> Schakel Naar Lijst`;
+
+        const table = document.createElement('table');
+        table.className = "w-full text-center text-xs font-mono border-collapse";
+
+        let headerHTML = `<tr class="border-b border-slate-200 bg-slate-100 text-slate-700 font-bold"><th class="p-2 border-r border-slate-200">#</th>`;
+        nodes.forEach(n => headerHTML += `<th class="p-2">${n.id}</th>`);
+        headerHTML += `</tr>`;
+
+        let rowsHTML = '';
+        nodes.forEach(rowNode => {
+          rowsHTML += `<tr class="border-b border-slate-100"><td class="p-2 font-bold bg-slate-50 text-indigo-900 border-r border-slate-200">${rowNode.id}</td>`;
+          nodes.forEach(colNode => {
+            const connected = edges.some(([u, v]) => (u === rowNode.id && v === colNode.id) || (u === colNode.id && v === rowNode.id));
+            rowsHTML += `<td class="p-2 ${connected ? 'bg-emerald-100 text-emerald-900 font-bold' : 'text-slate-300'}">${connected ? '1' : '0'}</td>`;
+          });
+          rowsHTML += `</tr>`;
+        });
+
+        table.innerHTML = headerHTML + rowsHTML;
+        output.appendChild(table);
+      }
+      lucide.createIcons();
+    }
+
+    function distToSegment(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      if (dx === 0 && dy === 0) return Math.hypot(px - x1, py - y1);
+      let t = ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy);
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
+    function findOptimalNodePosition() {
+      let bestPos = { x: 50, y: 50 };
+      let maxScore = -1;
+
+      for (let i = 0; i < 200; i++) {
+        const cx = Math.floor(Math.random() * 70) + 15;
+        const cy = Math.floor(Math.random() * 70) + 15;
+
+        let minNodeDist = Infinity;
+        nodes.forEach(n => {
+          const d = Math.hypot(cx - n.x, cy - n.y);
+          if (d < minNodeDist) minNodeDist = d;
+        });
+
+        let minEdgeDist = Infinity;
+        edges.forEach(([fromId, toId]) => {
+          const fromNode = nodes.find(n => n.id === fromId);
+          const toNode = nodes.find(n => n.id === toId);
+          if (fromNode && toNode) {
+            const d = distToSegment(cx, cy, fromNode.x, fromNode.y, toNode.x, toNode.y);
+            if (d < minEdgeDist) minEdgeDist = d;
+          }
+        });
+
+        const score = minNodeDist * 1.5 + minEdgeDist;
+        if (score > maxScore) {
+          maxScore = score;
+          bestPos = { x: cx, y: cy };
+        }
+      }
+
+      return bestPos;
+    }
+
+    document.getElementById('btn-add-node').onclick = () => {
+      if (nodes.length >= nodeNames.length) {
+        alert('Maximale aantal van 10 knopen bereikt!');
+        return;
+      }
+      const nextId = nodeNames[nodes.length];
+      const pos = findOptimalNodePosition();
+      nodes.push({ id: nextId, x: pos.x, y: pos.y });
+      renderGraph();
+    };
+
+    document.getElementById('btn-toggle-view').onclick = () => {
+      currentRepresentationMode = currentRepresentationMode === 'list' ? 'matrix' : 'list';
+      renderRepresentation();
+    };
+
+    document.getElementById('btn-clear-graph').onclick = () => {
+      nodes = [
+        { id: 'A', x: 20, y: 30 },
+        { id: 'B', x: 75, y: 25 },
+        { id: 'C', x: 50, y: 70 },
+        { id: 'D', x: 20, y: 75 },
+        { id: 'E', x: 80, y: 70 }
+      ];
+      edges = [
+        ['A', 'B'],
+        ['B', 'C'],
+        ['C', 'D'],
+        ['D', 'A'],
+        ['A', 'C']
+      ];
+      selectedNode = null;
+      renderGraph();
+    };
+
+    function checkQuestion(qNum, answer, btn) {
+      const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.q-btn').forEach(b => {
+        b.className = 'q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors';
+      });
+
+      if (qNum === 1) {
+        if (answer === 'A') {
+          btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+          feedbackEl.textContent = "Correct! Een graaf is veel flexibeler dan een boom: knopen mogen in lussen (cycli) verbonden zijn en er is geen vaste root-knoop.";
+          feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+        } else {
+          btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+          feedbackEl.textContent = "Helaas, dat is niet juist. Het belangrijkste verschil is dat een graaf wel cycli (lussen) mag bevatten en geen hiërarchische wortel (root) vereist.";
+          feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+        }
+      } else if (qNum === 2) {
+        if (answer === 'B') {
+          btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+          feedbackEl.textContent = "Correct! Bij een 'ijle' graaf (sparse graph) voorkomt een Adjacency List dat je een enorme 2D-tabel vol met nullen in het geheugen hoeft op te slaan.";
+          feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+        } else {
+          btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+          feedbackEl.textContent = "Helaas, dat is niet juist. Als er weinig verbindingen (kanten) zijn, voorkomt een Adjacency List dat het geheugen volstroomt met nullen.";
+          feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+        }
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+
+    window.addEventListener('resize', () => {
+      renderGraph();
+      drawGraphLines();
+    });
+    window.addEventListener('load', () => {
+      renderGraph();
+      lucide.createIcons();
+    });
+
+    // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+    function getAppHeight() {
+      const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+      if (card) {
+        const cardRect = card.getBoundingClientRect();
+        const bodyStyle = window.getComputedStyle(document.body);
+        const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+        const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+        const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+        const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+        return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+      }
+      return Math.ceil(document.body.getBoundingClientRect().height);
+    }
+
+    let resizeTimeout;
+    function sendHeight() {
+      if (window.parent && window.parent !== window) {
+        const height = getAppHeight();
+        if (!height || height < 50) return;
+
+        // Same-origin direct resize
+        try {
+          const iframe = window.frameElement;
+          if (iframe) {
+            iframe.style.height = height + 'px';
+          }
+        } catch (e) {}
+
+        // Cross-origin message for index.html / custom parent listener
+        window.parent.postMessage({
+          type: 'resize-iframe',
+          height: height,
+          iframeSrc: window.location.pathname
+        }, '*');
+
+        // Cross-origin message for Moodle / standard players
+        window.parent.postMessage({
+          type: 'resize',
+          height: height
+        }, '*');
+      }
+    }
+
+    function debouncedSendHeight() {
+      sendHeight();
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(sendHeight, 60);
+    }
+
+    window.addEventListener('load', debouncedSendHeight);
+    window.addEventListener('resize', debouncedSendHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+      const resizeObserver = new ResizeObserver(debouncedSendHeight);
+      const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+      if (card) resizeObserver.observe(card);
+      resizeObserver.observe(document.body);
+    } else if (typeof MutationObserver !== 'undefined') {
+      const observer = new MutationObserver(debouncedSendHeight);
+      observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lineair search – animatie</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-hidden-bg: #adb5bd;
+            /* zachter grijs */
+            --color-hidden-text: #ffffff;
+            --color-current-bg: #74a9f7;
+            /* zachter blauw */
+            --color-current-underline: #4688e0;
+            --color-wrong-bg: #f8d7da;
+            --color-wrong-underline: #dc3545;
+            --color-found-bg: #c7f2d4;
+            /* zachter groen */
+            --color-found-underline: #2e9c5d;
+        }
+
+        body {
+            padding-top: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: .5rem;
+        }
+
+        .cell {
+            border: 1px solid #dee2e6;
+            border-radius: .5rem;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: .5rem;
+            position: relative;
+            transition: background-color .15s ease, border-color .15s ease, transform .2s ease;
+        }
+
+        .letter {
+            font-weight: 700;
+            font-size: 1.4rem;
+            display: none;
+        }
+
+        .question-mark {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--color-hidden-text);
+        }
+
+        .faded {
+            background-color: var(--color-hidden-bg);
+        }
+
+        .revealed .letter {
+            display: inline;
+        }
+
+        .revealed .question-mark {
+            display: none;
+        }
+
+        .current {
+            border-bottom: 5px solid var(--color-current-underline);
+            background-color: var(--color-current-bg);
+            color: #fff;
+        }
+
+        .wrong {
+            border-bottom: 5px solid var(--color-wrong-underline);
+            background-color: var(--color-wrong-bg);
+        }
+
+        .found {
+            border-bottom: 5px solid var(--color-found-underline);
+            background-color: var(--color-found-bg);
+        }
+
+        @keyframes foundPulse {
+            0% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.3);
+            }
+
+            50% {
+                transform: scale(0.9);
+            }
+
+            75% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .found-animate {
+            animation: foundPulse 0.6s ease;
+        }
+
+        #statusline {
+            font-weight: 500;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .info-block {
+            display: inline-block;
+            border: 2px solid #dee2e6;
+            border-radius: .5rem;
+            padding: .5rem 1rem .7rem 1rem;
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        /* Zoekletter-stijl aangepast (suggestie 1) */
+        .target-style {
+            background-color: var(--color-found-bg);
+            border-bottom: 4px solid var(--color-found-underline);
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: .4rem;
+        }
+
+        .btn-group-equal .btn {
+            flex: 1;
+        }
+
+        .example-grid .cell {
+            min-height: 44px;
+            border-radius: .4rem;
+        }
+
+        .example-grid .letter {
+            font-size: 1.0rem;
+        }
+
+        .example-grid .question-mark {
+            font-size: 1.1rem;
+        }
+
+        /* Tabbladen compacter maken */
+        .nav-tabs .nav-link {
+            padding: 0.25rem 0.5rem;
+            /* minder ruimte boven/onder en links/rechts */
+            font-size: 0.9rem;
+            /* tekst iets kleiner */
+            margin-right: 2px;
+            /* klein beetje ruimte tussen tabs */
+        }
+
+        /* Max 800px breedte voor de hele pagina */
+        body {
+            max-width: 800px !important;
+            margin: 0 auto;
+            /* centreert */
+            padding-inline: 12px;
+            /* klein beetje zijruimte op kleine schermen */
+        }
+
+        .size-btn {
+            min-width: 122px;
+            max-width: 122px;
+        }
+    </style>
+</head>
+
+<body class="container py-2">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title mb-3 text-center">Lineair search</h2>
+
+            <!-- Animatieblok -->
+            <section class="mb-2">
+                <div class="grid" id="letters-row" aria-label="Letters"></div>
+            </section>
+
+            <!-- Uitleg/status -->
+            <section class="mb-3">
+                <div id="statusline" class="alert alert-secondary" role="alert">Status: Start...</div>
+            </section>
+
+            <!-- Info blokjes naast elkaar -->
+            <section class="mb-3 info-row">
+                <div id="search-target" class="info-block">We zoeken: <span id="target-badge"
+                        class="target-style">?</span></div>
+                <div id="viewed-count" class="info-block">Aantal bekeken letters: <span id="viewed-number">0</span>
+                </div>
+            </section>
+
+            <!-- Knoppen -->
+            <section class="d-flex gap-2 justify-content-center mb-3">
+                <button type="button" id="btn-next" class="size-btn btn btn-outline-primary btn-sm">⏭ Volgende</button>
+                <button type="button" id="btn-reset" class="size-btn btn btn-outline-primary btn-sm">🔄 Reset</button>
+                <button type="button" id="btn-auto" class="size-btn btn btn-outline-primary btn-sm">▶ Autoplay</button>
+            </section>
+
+            <!-- Tabs -->
+            <section>
+                <ul class="nav nav-tabs" id="explainTabs" role="tablist">
+                    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                            data-bs-target="#beschrijving">Beschrijving</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                            data-bs-target="#algoritme">Het algoritme</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                            data-bs-target="#bestcase">Bestcase</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                            data-bs-target="#worstcase">Worstcase</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                            data-bs-target="#bruteforce">Brute force</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                            data-bs-target="#python">Python</button></li>
+                </ul>
+                <div class="tab-content pt-3">
+                    <!-- Beschrijving -->
+                    <div class="tab-pane fade show active" id="beschrijving">
+                        <p>Lineair zoeken is een <em>zoekalgoritme</em>.
+                            Het werkt heel eenvoudig: je begint bij één kant van de lijst en bekijkt de elementen één
+                            voor één, totdat je de juiste waarde hebt gevonden.
+                            Het maakt niet uit of je van links naar rechts zoekt of van rechts naar links, als je maar
+                            <em>systematisch</em> te werk gaat en geen vakjes overslaat.
+                            Omdat er in het slechtste geval alle elementen gecontroleerd moeten worden, is dit een
+                            <em>inefficiënt</em> algoritme.</p>
+                    </div>
+
+                    <!-- Algoritme -->
+                    <div class="tab-pane fade" id="algoritme">
+                        <p>Je wilt weten op welke plek het element met de waarde <em>x</em> staat. Om dit te achterhalen voer je de volgende stappen uit. Hieronder zie je de stappen om op een eenvoudige manier een <strong>linear search</strong> uit te voeren. Hierbij ga je op zoek naar de waarde <em>x</em>:</p>
+                        <ol class="mb-3">
+                            <li class="mb-2">Begin bij het meest linker element van de rij en kijk of de waarde van <em>x</em> overeenkomt met de waarde van dit element.</li>
+                            <li class="mb-2">Als <em>x</em> overeenkomt met dit element, dan heb je de zoekwaarde gevonden. Komt <em>x</em> niet overeen, dan kijk je naar de waarde van het volgende element in de rij.</li>
+                            <li>Als het laatste element ook niet de waarde van <em>x</em> heeft, dan ben je klaar met zoeken. Het element was niet aanwezig.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Best case -->
+                    <div class="tab-pane fade" id="bestcase">
+                        <p>Bij linear search bekijk je één voor één alle elementen in een lijst om te zien of het
+                            gezochte element erin zit. Het beste geval ontstaat wanneer het element helemaal vooraan
+                            staat. Dan hoef je dus alleen maar het eerste element te bekijken en heb je het element in
+                            een keer, wat een mazzel.</p>
+                        <p>Als de lijst <em>n</em> elementen heeft, moet je in het beste geval 1 keer kijken.</p>
+                        <p>In het onderstaande voorbeeld is de letter <strong>B</strong> het bestcase scenario. Je moet
+                            dan maar 1 keer kijken om het element te vinden. De rest hoef je dus niet te bekijken</p>
+                        <div class="grid example-grid mt-3">
+                            <div class="cell found revealed"><span class="letter">B</span></div>
+                            <div class="cell faded"><span class="letter">M</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">Q</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">A</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">Z</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">H</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">T</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">B</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">R</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">Y</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">C</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">E</span><span class="question-mark">?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Worst case -->
+                    <div class="tab-pane fade" id="worstcase">
+                        <p>Bij linear search bekijk je één voor één alle elementen in een lijst om te zien of het
+                            gezochte element erin zit. Het slechtste geval ontstaat wanneer het element helemaal
+                            achteraan staat. Dan moet je de hele lijst doorlopen om als laatste het gezochte element te
+                            vinden, wat een pech.</p>
+                        <p>Als de lijst <em>n</em> elementen heeft, moet je in het slechtste geval <em>n</em> keer kijken voordat je het
+                            element gevonden hebt</p>
+                        <p>In het onderstaande voorbeeld is de letter <strong>W</strong> het worstcase scenario. Je moet
+                            dan 12 keer kijken om het element te vinden.</p>
+                        <div class="grid example-grid mt-3">
+                            <div class="cell wrong revealed"><span class="letter">M</span></div>
+                            <div class="cell wrong revealed"><span class="letter">Q</span></div>
+                            <div class="cell wrong revealed"><span class="letter">A</span></div>
+                            <div class="cell wrong revealed"><span class="letter">Z</span></div>
+                            <div class="cell wrong revealed"><span class="letter">H</span></div>
+                            <div class="cell wrong revealed"><span class="letter">T</span></div>
+                            <div class="cell wrong revealed"><span class="letter">B</span></div>
+                            <div class="cell wrong revealed"><span class="letter">R</span></div>
+                            <div class="cell wrong revealed"><span class="letter">Y</span></div>
+                            <div class="cell wrong revealed"><span class="letter">C</span></div>
+                            <div class="cell wrong revealed"><span class="letter">E</span></div>
+                            <div class="cell found revealed"><span class="letter">W</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Brute force -->
+                    <div class="tab-pane fade" id="bruteforce">
+                        <p><strong>Brute force</strong> betekent: je probeert alle opties, zonder slimme sprongen.
+                            Lineair zoeken <em>is</em> brute force: je checkt elk vakje totdat het klopt. De gezochte
+                            letter zit er altijd bij en alle letters zijn uniek.</p>
+                        <div class="grid example-grid mt-3">
+                            <div class="cell wrong revealed"><span class="letter">M</span></div>
+                            <div class="cell wrong revealed"><span class="letter">Q</span></div>
+                            <div class="cell wrong revealed"><span class="letter">A</span></div>
+                            <div class="cell wrong revealed"><span class="letter">Z</span></div>
+                            <div class="cell found revealed"><span class="letter">K</span></div>
+                            <div class="cell faded"><span class="letter">H</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">T</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">B</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">R</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">Y</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">C</span><span class="question-mark">?</span>
+                            </div>
+                            <div class="cell faded"><span class="letter">E</span><span class="question-mark">?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Python -->
+                    <div class="tab-pane fade" id="python">
+                        <pre class="bg-light p-3 rounded"><code>def lineair_zoeken(lijst, doel):
+    for i, waarde in enumerate(lijst):
+        if waarde == doel:
+            return i
+    return -1
+
+# voorbeeld
+letters = ['M','Q','A','Z','H','T','B','R','Y','C','E','K']
+print(lineair_zoeken(letters, 'K'))  # → 11</code></pre>
+                        <div class="mt-2">
+                            <ul class="mb-0">
+                                <li><strong>for i, waarde in enumerate(lijst):</strong> we lopen van links naar rechts
+                                    door de lijst en kennen elke waarde een positie (<code>i</code>).</li>
+                                <li><strong>if waarde == doel:</strong> zodra de waarde gelijk is aan de gezochte
+                                    letter, geven we de positie terug.</li>
+                                <li><strong>return -1:</strong> dit zou alleen gebeuren als de letter er niet in zit (in
+                                    onze animatie zit de letter er altijd in).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const TOTAL = 12;
+            const lettersRow = document.getElementById('letters-row');
+            const targetBadge = document.getElementById('target-badge');
+            const viewedNumberEl = document.getElementById('viewed-number');
+            const statusEl = document.getElementById('statusline');
+            const btnNext = document.getElementById('btn-next');
+            const btnReset = document.getElementById('btn-reset');
+            const btnAuto = document.getElementById('btn-auto');
+
+            let letters = [];
+            let target = null;
+            let currentIndex = -1;
+            let viewed = 0;
+            let phase = 'init';
+            let autoplayId = null;
+
+            function randUniqueLetters(n) {
+                const alphabet = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
+                for (let i = alphabet.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [alphabet[i], alphabet[j]] = [alphabet[j], alphabet[i]];
+                }
+                return alphabet.slice(0, n);
+            }
+            function buildLetters() {
+                lettersRow.innerHTML = '';
+                for (let i = 0; i < TOTAL; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell faded';
+                    cell.dataset.index = i;
+                    const letterSpan = document.createElement('span');
+                    letterSpan.className = 'letter';
+                    letterSpan.textContent = letters[i];
+                    const qSpan = document.createElement('span');
+                    qSpan.className = 'question-mark';
+                    qSpan.textContent = '?';
+                    cell.appendChild(letterSpan);
+                    cell.appendChild(qSpan);
+                    lettersRow.appendChild(cell);
+                }
+            }
+            function setCellState(index, states) {
+                const cell = lettersRow.children[index];
+                if (!cell) return;
+                const base = ['cell'];
+                const classList = new Set(base);
+                states.forEach(s => classList.add(s));
+                cell.className = Array.from(classList).join(' ');
+                if (classList.has('current') || classList.has('wrong') || classList.has('found')) {
+                    cell.classList.add('revealed');
+                }
+            }
+            function getCellStates(index) {
+                const cell = lettersRow.children[index];
+                if (!cell) return new Set();
+                return new Set(cell.className.split(' ').filter(Boolean));
+            }
+            function updateHeader() {
+                targetBadge.textContent = target ?? '?';
+                viewedNumberEl.textContent = viewed;
+            }
+            function setStatus(text) { statusEl.innerHTML = "Status: " + text; }
+            function reset() {
+                letters = randUniqueLetters(TOTAL);
+                target = letters[Math.floor(Math.random() * TOTAL)];
+                currentIndex = -1;
+                viewed = 0;
+                phase = 'init';
+                buildLetters();
+                updateHeader();
+                setStatus(`Er zijn ${TOTAL} unieke letters en we zoeken <b>${target}</b>.`);
+                btnNext.disabled = false;
+                btnAuto.disabled = false;
+                btnAuto.textContent = "▶ Autoplay";
+                if (autoplayId) { clearInterval(autoplayId); autoplayId = null; }
+            }
+            function selectNextIndex() {
+                currentIndex += 1;
+                if (currentIndex >= TOTAL) {
+                    phase = 'done';
+                    btnNext.disabled = true;
+                    btnAuto.disabled = true;
+                    setStatus(`Alle letters zijn bekeken. De letter <b>${target}</b> komt niet voor.`);
+                    return;
+                }
+                const states = getCellStates(currentIndex);
+                states.delete('faded'); states.add('current'); states.add('revealed');
+                states.delete('wrong'); states.delete('found');
+                setCellState(currentIndex, Array.from(states));
+            }
+            function handleNext() {
+                if (phase === 'init') {
+                    phase = 'select';
+                    selectNextIndex();
+                    setStatus("We bekijken de eerste letter.");
+                    updateHeader();
+                    return;
+                }
+                if (phase === 'select') {
+                    phase = 'check';
+                    const letter = letters[currentIndex];
+                    viewed += 1;
+                    if (letter === target) {
+                        const cell = lettersRow.children[currentIndex];
+                        cell.classList.remove('current');
+                        cell.classList.add('found', 'found-animate');
+                        setTimeout(() => cell.classList.remove('found-animate'), 700);
+
+
+                        if (currentIndex === 0) {
+                            // Best case
+                            setStatus(`
+				<div class="alert alert-success mb-0">
+				  🎉 We hebben de <b>${target}</b> in één keer gevonden, wat een mazzel! 
+				  Dit is in dit geval dus het <strong>best case scenario</strong>.
+				</div>
+			  `);
+                        } else if (currentIndex === TOTAL - 1) {
+                            // Worst case
+                            setStatus(`
+				<div class="alert alert-danger mb-0">
+				  😓 We hebben de <b>${target}</b> pas als allerlaatste gevonden, wat een pech! 
+				  Dit is in dit geval dus het <strong>worst case scenario</strong>.
+				</div>
+			  `);
+                        } else {
+                            // Normale vondst
+                            setStatus(`We hebben de letter <b>${target}</b> gevonden!`);
+                        }
+
+
+
+
+                        btnNext.disabled = true;
+                        btnAuto.disabled = true;
+
+
+                        if (autoplayId) { clearInterval(autoplayId); autoplayId = null; btnAuto.textContent = "▶ Autoplay"; }
+                        phase = 'done';
+                    } else {
+                        const cell = lettersRow.children[currentIndex];
+                        cell.classList.remove('current'); cell.classList.add('wrong');
+                        setStatus(`Letter <b>${letter}</b> is fout, we bekijken de volgende letter.`);
+                        phase = 'select';
+                    }
+                    updateHeader();
+                    return;
+                }
+            }
+            btnNext.addEventListener('click', () => {
+                if (phase === 'select' && lettersRow.children[currentIndex]?.classList.contains('wrong')) {
+                    selectNextIndex();
+                    setStatus("We bekijken de volgende letter.");
+                    updateHeader();
+                    return;
+                }
+                handleNext();
+            });
+            btnReset.addEventListener('click', reset);
+            btnAuto.addEventListener('click', () => {
+                if (autoplayId) {
+                    clearInterval(autoplayId); autoplayId = null;
+                    btnAuto.textContent = "▶ Autoplay";
+                } else {
+                    btnAuto.textContent = "⏸ Stop";
+                    autoplayId = setInterval(() => {
+                        if (phase === 'done') { clearInterval(autoplayId); autoplayId = null; btnAuto.textContent = "▶ Autoplay"; return; }
+                        if (phase === 'select' && lettersRow.children[currentIndex]?.classList.contains('wrong')) {
+                            selectNextIndex();
+                            setStatus("We bekijken de volgende letter.");
+                            updateHeader();
+                            return;
+                        }
+                        handleNext();
+                    }, 200);
+                }
+            });
+            reset();
+
+            // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+            function getAppHeight() {
+                const card = document.querySelector('.card') || document.body.firstElementChild;
+                if (card) {
+                    const cardRect = card.getBoundingClientRect();
+                    const bodyStyle = window.getComputedStyle(document.body);
+                    const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                    const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                    const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                    const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                    return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+                }
+                return Math.ceil(document.body.getBoundingClientRect().height);
+            }
+
+            let resizeTimeout;
+            function sendHeight() {
+                if (window.parent && window.parent !== window) {
+                    const height = getAppHeight();
+                    if (!height || height < 50) return;
+
+                    // Same-origin direct resize
+                    try {
+                        const iframe = window.frameElement;
+                        if (iframe) {
+                            iframe.style.height = height + 'px';
+                        }
+                    } catch (e) {}
+
+                    // Cross-origin message for index.html / custom parent listener
+                    window.parent.postMessage({
+                        type: 'resize-iframe',
+                        height: height,
+                        iframeSrc: window.location.pathname
+                    }, '*');
+
+                    // Cross-origin message for Moodle / standard players
+                    window.parent.postMessage({
+                        type: 'resize',
+                        height: height
+                    }, '*');
+                }
+            }
+
+            function debouncedSendHeight() {
+                sendHeight();
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(sendHeight, 60);
+            }
+
+            window.addEventListener('load', debouncedSendHeight);
+            window.addEventListener('resize', debouncedSendHeight);
+            if (typeof ResizeObserver !== 'undefined') {
+                const resizeObserver = new ResizeObserver(debouncedSendHeight);
+                const card = document.querySelector('.card') || document.body.firstElementChild;
+                if (card) resizeObserver.observe(card);
+                resizeObserver.observe(document.body);
+            } else if (typeof MutationObserver !== 'undefined') {
+                const observer = new MutationObserver(debouncedSendHeight);
+                observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+            }
+        })();
+    </script>
+</body>
+
+</html>

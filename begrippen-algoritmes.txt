@@ -1,0 +1,49 @@
+# Begrippen - Algoritmen (Subdomein B2)
+
+Dit bestand bevat de geconsolideerde begrippen voor het subdomein B2 (Algoritmen) van het Havo/Vwo examenprogramma Informatica en de bijbehorende interactieve embeds.
+
+| Begrip | Categorie | Module | Definitie / Beschrijving |
+| :--- | :--- | :--- | :--- |
+| **Algoritme** | Algoritmen | B2 | Een eindige reeks van eenduidige, geordende en uitvoerbare instructies die stapsgewijs worden uitgevoerd om een probleem op te lossen of een gewenst resultaat te bereiken. |
+| **Correctheid** | Algoritmen | B2 | De eigenschap dat een algoritme voor elke geldige invoer het juiste resultaat oplevert en gegarandeerd binnen een eindig aantal stappen stopt (stoptijd). |
+| **Tijdcomplexiteit** | Complexiteit | B2 | Een Maatstaf voor de hoeveelheid tijd (het aantal computerstappen) die een algoritme nodig heeft als functie van de omvang van de invoer (n). |
+| **Ruimtecomplexiteit** | Complexiteit | B2 | De hoeveelheid extra geheugenruimte die een algoritme nodig heeft tijdens de uitvoering ten opzichte van de omvang van de invoer (n). |
+| **Big-O notatie** | Complexiteit | B2 | Een wiskundige notatie die de theoretische bovengrens (worst-case scenario) van de tijds- of ruimtecomplexiteit van een algoritme beschrijft bij een toenemende omvang van de invoer (n). |
+| **Worst-case complexiteit** | Complexiteit | B2 | Het maximaal aantal stappen dat een algoritme nodig heeft in het meest ongunstige scenario voor een gegeven invoergrootte. |
+| **Best-case complexiteit** | Complexiteit | B2 | Het minimaal aantal stappen dat een algoritme nodig heeft in het meest gunstige scenario (bijv. wanneer de gezochte waarde direct op de eerste positie staat). |
+| **Constant (O(1))** | Complexiteit | B2 | Een complexiteit waarbij de uitvoeringstijd onafhankelijk is van de omvang van de dataset; het algoritme kost altijd een vast aantal stappen (zoals direct opzoeken via Hashing). |
+| **Logaritmisch (O(log n))** | Complexiteit | B2 | Een zeer efficiënte complexiteit waarbij het aantal stappen met slechts 1 toeneemt wanneer de dataset verdubbelt (zoals bij Binair zoeken). |
+| **Lineair (O(n))** | Complexiteit | B2 | Een complexiteit waarbij het aantal stappen recht evenredig toeneemt met de grootte van de invoer n (bijv. bij Lineair zoeken). |
+| **Log-lineair (O(n log n))** | Complexiteit | B2 | De optimale complexiteit voor vergelijkingsgebaseerde sorteeralgoritmen bij grote datasets (zoals Merge Sort en Quick Sort). |
+| **Kwadratisch (O(n²))** | Complexiteit | B2 | Een inefficiënte complexiteit waarbij het aantal stappen kwadratisch stijgt met de invoergrootte; bij een 10x grotere dataset kost de uitvoering 100x zoveel stappen (zoals bij Bubble Sort). |
+| **Exponentieel (O(2ⁿ))** | Complexiteit | B2 | Een extreem snel stijgende complexiteit waarbij elke uitbreiding van de invoer met 1 het aantal stappen verdubbelt; maakt problemen bij grote n praktisch onoplosbaar (zoals Brute Force bij het Rugzakprobleem). |
+| **Factorieel (O(n!))** | Complexiteit | B2 | Een extreem snel stijgende complexiteit die optreedt bij het doorrekenen van alle mogelijke permutaties (volgordes) van een verzameling (zoals bij Bozo Sort). |
+| **Lineair zoeken** | Zoekalgoritmen | B2 | Een eenvoudig zoekalgoritme dat elk element in een lijst één voor één van begin tot eind controleert totdat het gezochte element is gevonden. Werkt ook op ongesorteerde data (O(n)). |
+| **Binair zoeken** | Zoekalgoritmen | B2 | Een snelle zoekmethode in een *gesorteerde* lijst die bij elke stap de zoekruimte halveert door de gezochte waarde te vergelijken met het middelste element (O(log n)). |
+| **Hashing** | Zoekalgoritmen | B2 | Een techniek waarbij een invoerwaarde via een wiskundige functie (hashfunctie) direct wordt omgezet in een indexadres in het geheugen, wat directe toegang oplevert (O(1) gemiddeld). |
+| **Hashfunctie** | Zoekalgoritmen | B2 | Een wiskundige functie die willekeurige invoerdata omzet in een vaste numerieke hashcode of indexwaarde. |
+| **Hash-collisie** | Zoekalgoritmen | B2 | De situatie waarin een hashfunctie voor twee verschillende invoerwaardes exact dezelfde indexwaarde genereert. |
+| **Bozo Search** | Zoekalgoritmen | B2 | Een inefficiënt en "dom" zoekalgoritme dat bij elke stap willekeurig een positie kiest zonder geheugen bij te houden, waardoor het niet gegarandeerd in eindige tijd stopt. |
+| **Bubble Sort** | Sorteeralgoritmen | B2 | Een eenvoudig sorteeralgoritme dat herhaaldelijk door de lijst loopt en opeenvolgende paren vergelijkt en omwisselt als ze verkeerd om staan (O(n²)). |
+| **Selection Sort** | Sorteeralgoritmen | B2 | Een sorteeralgoritme dat steeds het kleinste element uit het ongesorteerde deel zoekt en dit aan het einde van het reeds gesorteerde deel plaatst (O(n²)). |
+| **Insertion Sort** | Sorteeralgoritmen | B2 | Een sorteeralgoritme dat elementen één voor één pakt en invoegt op de juiste plek binnen een reeds gesorteerde sub-lijst (O(n²)). |
+| **Merge Sort** | Sorteeralgoritmen | B2 | Een efficiënt sorteeralgoritme gebaseerd op verdeel-en-heers; het splits de lijst recursief in twee helften, sorteert deze en voegt ze gesorteerd samen (O(n log n)). |
+| **Quick Sort** | Sorteeralgoritmen | B2 | Een snel sorteeralgoritme dat een spilelement (pivot) kiest, de lijst opsplitst in elementen kleiner en groter dan de pivot, en deze delen recursief sorteert (O(n log n) gemiddeld). |
+| **Verdeel-en-heers** | Algoritmen | B2 | Een algoritmische strategie waarbij een groot probleem wordt opgedeeld in kleinere subproblemen van dezelfde soort, die onafhankelijk worden opgelost en gecombineerd (bijv. Merge Sort). |
+| **Graaf** | Grafen | B2 | Een datastructuur bestaande uit een verzameling knopen (vertices) en verbindingen (edges) daartussen, gebruikt om netwerken en relaties te modelleren. |
+| **Knoop (Node)** | Grafen | B2 | Een individueel punt of een entiteit in een graaf (zoals een stad, kruispunt of toestand). |
+| **Kant (Edge)** | Grafen | B2 | De verbinding tussen twee knopen in een graaf, optioneel voorzien van een gewicht of richting. |
+| **Minimale Opspannende Boom** | Grafen | B2 | Een samenhangende subgraaf die alle knopen in een gewogen graaf verbindt met een zo laag mogelijke totale som van kantgewichten, zonder lussen (MST). |
+| **Kruskal's algoritme** | Grafen | B2 | Een gulzig algoritme om een Minimale Opspannende Boom te vinden door alle kanten op gewicht te sorteren en ze één voor één toe te voegen mits ze geen lus vormen (O(e log e)). |
+| **Reverse-Delete algoritme** | Grafen | B2 | Een algoritme voor een Minimale Opspannende Boom dat begint met alle kanten en steeds de duurste kant verwijdert zolang de graaf samenhangend blijft. |
+| **Breedte-eerst zoeken (BFS)** | Grafen | B2 | Een zoekalgoritme in een graaf dat het netwerk niveau voor niveau verkent (eerst alle directe buren); vind gegarandeerd het kortste pad qua aantal stappen. |
+| **Diepte-eerst zoeken (DFS)** | Grafen | B2 | Een zoekalgoritme in een graaf dat een pad zo ver mogelijk volgt tot het vastloopt en pas daarna terugkeert (backtracking). |
+| **Backtracking** | Algoritmen | B2 | Een oplossingsstrategie waarbij men stapsgewijs oplossingen opbouwt en zodra een pad doodloopt, de laatste stap ongedaan maakt om alternatieve opties te proberen. |
+| **Eulerpad** | Grafen | B2 | Een pad in een graaf dat elke *kant* (verbinding) exact één keer bezoekt. |
+| **Hamiltonpad** | Grafen | B2 | Een pad in een graaf dat elke *knoop* (punt) exact één keer bezoekt. |
+| **Rugzakprobleem** | Optimalisatie | B2 | Een klassiek combinatorial optimalisatieprobleem: kies uit een set items met elks een gewicht en waarde de meest waardevolle combinatie die binnen een maximaal gewicht past. |
+| **Brute Force** | Algoritmen | B2 | Een oplossingsmethode waarbij alle mogelijke combinaties of paden systematisch worden geprobeerd tot de optimale oplossing is gevonden (O(2ⁿ) bij het rugzakprobleem). |
+| **Greedy algoritme** | Algoritmen | B2 | Een algoritme dat op elk beslismoment direct de meest gunstige lokale keuze maakt (bijv. het item met de hoogste waarde per kg), in de hoop zo op een goed eindresultaat uit te komen. |
+| **Heuristiek** | Algoritmen | B2 | Een praktisch benaderingsalgoritme dat niet gegarandeerd de 100% theoretisch perfecte oplossing levert, maar wel snel en efficiënt een zeer goede benadering vindt voor complexe problemen. |
+| **Onoplosbaar probleem** | Complexiteit | B2 | Een probleem waarvoor weliswaar een oplossing bestaat, maar waarvoor geen efficiënt algoritme bekend is dat de oplossing binnen een haalbare/menselijke tijdspanne berekent bij grote datasets. |
+| **NP-compleet / NP-hard** | Complexiteit | B2 | Een categorie van zeer complexe problemen (waaronder het Rugzakprobleem) waarvoor alle bekende exacte algoritmen een exponentiële uitvoeringstijd vereisen. |

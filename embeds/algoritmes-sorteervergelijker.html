@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteervergelijker Tool (Geavanceerd)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .bar-transition {
+            transition: all 0.3s ease;
+        }
+
+        @keyframes pulseGreen {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse-good {
+            animation: pulseGreen 0.5s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 p-4 md:p-8">
+    <div id="app" class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-6 md:p-8 space-y-6">
+        <!-- Navigation -->
+        <div class="flex flex-wrap gap-1.5 p-1 bg-slate-100 rounded-2xl border border-slate-200">
+            <button onclick="setView('bubble')" id="btn-bubble"
+                class="flex-1 py-2 px-3 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all">Bubble</button>
+            <button onclick="setView('selection')" id="btn-selection"
+                class="flex-1 py-2 px-3 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all">Selection</button>
+            <button onclick="setView('insertion')" id="btn-insertion"
+                class="flex-1 py-2 px-3 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all">Insertion</button>
+            <button onclick="setView('merge')" id="btn-merge"
+                class="flex-1 py-2 px-3 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all">Merge</button>
+            <button onclick="setView('quick')" id="btn-quick"
+                class="flex-1 py-2 px-3 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all">Quick</button>
+            <button onclick="setView('bogo')" id="btn-bogo"
+                class="flex-1 py-2 px-3 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all">Bogo</button>
+            <button onclick="setView('compare')" id="btn-compare"
+                class="flex-1 py-2 px-3 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm">
+                <i data-lucide="bar-chart-2" class="inline-block w-3.5 h-3.5 mr-1"></i> Vergelijk
+            </button>
+        </div>
+
+        <!-- Main Workspace -->
+        <div id="workspace" class="bg-white border border-slate-100 rounded-3xl p-6 min-h-[420px]">
+            <!-- Content injected here -->
+        </div>
+    </div>
+
+    <script>
+        let state = {
+            view: 'compare', // bubble, selection, insertion, merge, quick, bogo, compare
+            data: [],
+            animationSteps: [],
+            currentStep: 0,
+            autoplayId: null,
+            compareN: 100,
+            showComplexityInfo: false
+        };
+
+        const COMPLEXITIES = {
+            bubble: { label: 'O(n²)', color: 'text-red-500' },
+            selection: { label: 'O(n²)', color: 'text-red-500' },
+            insertion: { label: 'O(n²)', color: 'text-red-500' },
+            merge: { label: 'O(n log n)', color: 'text-emerald-500' },
+            quick: { label: 'O(n log n)', color: 'text-emerald-500' },
+            bogo: { label: 'O(n · n!)', color: 'text-red-500' }
+        };
+
+        const EXPLANATIONS = {
+            bubble: 'Vergelijkt telkens twee opeenvolgende elementen en wisselt ze om als ze in de verkeerde volgorde staan. De grootste waarden "borrelen" zo naar het einde.',
+            selection: 'Zoekt in elke ronde de kleinste waarde in het ongesorteerde deel en plaatst deze vooraan op de juiste plek.',
+            insertion: 'Pak steeds het volgende element en voegt dit op de juiste plek in binnen het reeds gesorteerde deel aan de linkerkant.',
+            merge: 'Verdeelt de lijst eerst stapsgewijs in tweeën (Split) tot losse elementen en voegt deze daarna geordend samen (Merge).',
+            quick: 'Kiest een spil (pivot), verdeelt de waarden in kleiner (links) en groter (rechts) dan de pivot, en herhaalt dit recursief.',
+            bogo: 'Schudt de lijst telkens puur willekeurig en controleert of deze toevallig gesorteerd is. Een komisch en extreem inefficiënt algoritme.'
+        };
+
+        function resetData() {
+            if (state.autoplayId) {
+                clearInterval(state.autoplayId);
+                state.autoplayId = null;
+            }
+            state.currentStep = 0;
+
+            const defaultArr = [42, 98, 13, 23, 66, 34, 81, 55];
+
+            if (state.view === 'bubble') {
+                state.animationSteps = generateBubbleSteps(defaultArr);
+            } else if (state.view === 'selection') {
+                state.animationSteps = generateSelectionSteps(defaultArr);
+            } else if (state.view === 'insertion') {
+                state.animationSteps = generateInsertionSteps(defaultArr);
+            } else if (state.view === 'merge') {
+                state.animationSteps = generateMergeSteps(defaultArr);
+            } else if (state.view === 'quick') {
+                const arr = [1, 8, 3, 9, 2, 5, 7, 4];
+                state.animationSteps = generateQuickSteps(arr);
+            } else if (state.view === 'bogo') {
+                const arr = [4, 2, 1, 3];
+                state.animationSteps = generateBogoSteps(arr);
+            }
+        }
+
+        // --- STEP GENERATORS ---
+
+        // 1. Bubble Sort
+        function generateBubbleSteps(initialArr) {
+            const steps = [];
+            const arr = [...initialArr];
+            const n = arr.length;
+
+            steps.push({
+                array: [...arr],
+                explanation: "We beginnen met een ongesorteerde lijst van 8 elementen.",
+                comparing: [],
+                swapping: [],
+                sorted: []
+            });
+
+            for (let i = 0; i < n; i++) {
+                let swapped = false;
+                for (let j = 0; j < n - i - 1; j++) {
+                    const sortedSuffix = Array.from({ length: i }, (_, idx) => n - 1 - idx);
+                    steps.push({
+                        array: [...arr],
+                        explanation: `Vergelijk elementen: ${arr[j]} en ${arr[j + 1]}.`,
+                        comparing: [j, j + 1],
+                        swapping: [],
+                        sorted: sortedSuffix
+                    });
+
+                    if (arr[j] > arr[j + 1]) {
+                        steps.push({
+                            array: [...arr],
+                            explanation: `${arr[j]} > ${arr[j + 1]}, dus we wisselen ze om!`,
+                            comparing: [],
+                            swapping: [j, j + 1],
+                            sorted: sortedSuffix
+                        });
+                        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+                        swapped = true;
+
+                        steps.push({
+                            array: [...arr],
+                            explanation: `Omgewisseld: [${arr.join(', ')}].`,
+                            comparing: [],
+                            swapping: [j, j + 1],
+                            sorted: sortedSuffix
+                        });
+                    } else {
+                        steps.push({
+                            array: [...arr],
+                            explanation: `${arr[j]} ≤ ${arr[j + 1]}, dus de volgorde is goed. Geen wissel nodig.`,
+                            comparing: [j, j + 1],
+                            swapping: [],
+                            sorted: sortedSuffix
+                        });
+                    }
+                }
+                if (!swapped) break;
+            }
+
+            steps.push({
+                array: [...arr],
+                explanation: "De lijst is volledig gesorteerd via Bubble Sort!",
+                comparing: [],
+                swapping: [],
+                sorted: Array.from({ length: n }, (_, idx) => idx)
+            });
+
+            return steps;
+        }
+
+        // 2. Selection Sort
+        function generateSelectionSteps(initialArr) {
+            const steps = [];
+            const arr = [...initialArr];
+            const n = arr.length;
+            const sortedIndices = [];
+
+            steps.push({
+                array: [...arr],
+                explanation: "We beginnen met Selection Sort. In elke ronde zoeken we het kleinste getal in het ongesorteerde deel.",
+                minIdx: null,
+                comparingIdx: null,
+                sorted: []
+            });
+
+            for (let i = 0; i < n - 1; i++) {
+                let minIdx = i;
+                steps.push({
+                    array: [...arr],
+                    explanation: `Ronde ${i + 1}: We starten het zoeken naar de kleinste waarde. Voorlopig minimum is ${arr[i]} op positie ${i}.`,
+                    minIdx: minIdx,
+                    comparingIdx: null,
+                    sorted: [...sortedIndices]
+                });
+
+                for (let j = i + 1; j < n; j++) {
+                    steps.push({
+                        array: [...arr],
+                        explanation: `Is ${arr[j]} kleiner dan ons huidige minimum (${arr[minIdx]})?`,
+                        minIdx: minIdx,
+                        comparingIdx: j,
+                        sorted: [...sortedIndices]
+                    });
+
+                    if (arr[j] < arr[minIdx]) {
+                        minIdx = j;
+                        steps.push({
+                            array: [...arr],
+                            explanation: `Ja! ${arr[j]} is kleiner, dus ${arr[j]} wordt ons nieuwe minimum!`,
+                            minIdx: minIdx,
+                            comparingIdx: j,
+                            sorted: [...sortedIndices]
+                        });
+                    }
+                }
+
+                if (minIdx !== i) {
+                    steps.push({
+                        array: [...arr],
+                        explanation: `Kleinste waarde in ongesorteerd deel is ${arr[minIdx]}. We wisselen ${arr[minIdx]} om met positie ${i} (${arr[i]}).`,
+                        minIdx: minIdx,
+                        swapping: [i, minIdx],
+                        sorted: [...sortedIndices]
+                    });
+                    [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
+                } else {
+                    steps.push({
+                        array: [...arr],
+                        explanation: `${arr[i]} was al het kleinste getal. Het staat direct goed op positie ${i}.`,
+                        minIdx: minIdx,
+                        sorted: [...sortedIndices]
+                    });
+                }
+                sortedIndices.push(i);
+            }
+
+            sortedIndices.push(n - 1);
+            steps.push({
+                array: [...arr],
+                explanation: "Alle elementen zijn volledig gesorteerd via Selection Sort! 🎉",
+                minIdx: null,
+                comparingIdx: null,
+                sorted: Array.from({ length: n }, (_, idx) => idx)
+            });
+
+            return steps;
+        }
+
+        // 3. Insertion Sort
+        function generateInsertionSteps(initialArr) {
+            const steps = [];
+            const arr = [...initialArr];
+            const n = arr.length;
+
+            steps.push({
+                array: [...arr],
+                explanation: "We beginnen met Insertion Sort. Het eerste element (42) vormt de basis van het gesorteerde deel.",
+                keyIdx: null,
+                comparingIdx: null,
+                sorted: [0]
+            });
+
+            for (let i = 1; i < n; i++) {
+                const key = arr[i];
+                let j = i - 1;
+
+                steps.push({
+                    array: [...arr],
+                    explanation: `We pakken getal ${key} (paars) uit het ongesorteerde deel om op de juiste plek links in te voegen.`,
+                    keyVal: key,
+                    keyIdx: i,
+                    comparingIdx: null,
+                    sorted: Array.from({ length: i }, (_, idx) => idx)
+                });
+
+                while (j >= 0 && arr[j] > key) {
+                    steps.push({
+                        array: [...arr],
+                        explanation: `Is ${arr[j]} > ${key}? Ja! We schuiven ${arr[j]} een positie naar rechts.`,
+                        keyVal: key,
+                        keyIdx: j + 1,
+                        comparingIdx: j,
+                        sorted: Array.from({ length: i }, (_, idx) => idx)
+                    });
+
+                    arr[j + 1] = arr[j];
+                    j--;
+
+                    steps.push({
+                        array: [...arr],
+                        explanation: `Opgeschoven: [${arr.join(', ')}].`,
+                        keyVal: key,
+                        keyIdx: j + 1,
+                        comparingIdx: j >= 0 ? j : null,
+                        sorted: Array.from({ length: i }, (_, idx) => idx)
+                    });
+                }
+
+                arr[j + 1] = key;
+
+                steps.push({
+                    array: [...arr],
+                    explanation: `Getal ${key} is ingevoegd op positie ${j + 1}!`,
+                    keyVal: key,
+                    keyIdx: j + 1,
+                    comparingIdx: null,
+                    sorted: Array.from({ length: i + 1 }, (_, idx) => idx)
+                });
+            }
+
+            steps.push({
+                array: [...arr],
+                explanation: "Alle elementen zijn volledig gesorteerd via Insertion Sort! 🎉",
+                keyVal: null,
+                keyIdx: null,
+                comparingIdx: null,
+                sorted: Array.from({ length: n }, (_, idx) => idx)
+            });
+
+            return steps;
+        }
+
+        // 4. Merge Sort (Split & Merge)
+        function generateMergeSteps(initialArr) {
+            const steps = [];
+            let groups = [[...initialArr]];
+
+            steps.push({
+                phase: 'split',
+                groups: JSON.parse(JSON.stringify(groups)),
+                explanation: "We beginnen met een ongesorteerde lijst van 8 getallen.",
+                selectedGroup: null
+            });
+
+            // PHASE 1: SPLIT PHASE
+            let canSplit = true;
+            while (canSplit) {
+                const splitIdx = groups.findIndex(g => g.length > 1);
+                if (splitIdx === -1) {
+                    canSplit = false;
+                    break;
+                }
+
+                const targetGroup = groups[splitIdx];
+                steps.push({
+                    phase: 'split',
+                    groups: JSON.parse(JSON.stringify(groups)),
+                    explanation: `We kiezen de paarse groep [${targetGroup.join(', ')}] om in twee gelijke helften te splitsen.`,
+                    selectedGroup: splitIdx
+                });
+
+                const mid = Math.floor(targetGroup.length / 2);
+                const left = targetGroup.slice(0, mid);
+                const right = targetGroup.slice(mid);
+
+                groups.splice(splitIdx, 1, left, right);
+
+                steps.push({
+                    phase: 'split',
+                    groups: JSON.parse(JSON.stringify(groups)),
+                    explanation: `Opgesplitst in twee sub-groepen: [${left.join(', ')}] en [${right.join(', ')}].`,
+                    selectedGroup: null
+                });
+            }
+
+            steps.push({
+                phase: 'split',
+                groups: JSON.parse(JSON.stringify(groups)),
+                explanation: "De splitfase is klaar! Alle getallen zijn nu losse groepen van 1 element. We gaan nu geordend samenvoegen (mergen).",
+                selectedGroup: null
+            });
+
+            // PHASE 2: MERGE PHASE
+            while (groups.length > 1) {
+                const newGroups = [];
+                for (let i = 0; i < groups.length; i += 2) {
+                    if (i + 1 < groups.length) {
+                        const leftGroup = groups[i];
+                        const rightGroup = groups[i + 1];
+
+                        steps.push({
+                            phase: 'merge',
+                            groups: JSON.parse(JSON.stringify(groups)),
+                            explanation: `We gaan de groepen [${leftGroup.join(', ')}] en [${rightGroup.join(', ')}] samenvoegen in de juiste volgorde.`,
+                            activePairs: [i, i + 1],
+                            mergedSoFar: []
+                        });
+
+                        const merged = [];
+                        let l = 0, r = 0;
+
+                        while (l < leftGroup.length && r < rightGroup.length) {
+                            const valL = leftGroup[l];
+                            const valR = rightGroup[r];
+
+                            if (valL <= valR) {
+                                steps.push({
+                                    phase: 'merge',
+                                    groups: JSON.parse(JSON.stringify(groups)),
+                                    explanation: `Vergelijk de uiterst linkse elementen: ${valL} en ${valR}. ${valL} ≤ ${valR}, dus schuift ${valL} als eerste het groene vak in.`,
+                                    activePairs: [i, i + 1],
+                                    comparingVals: [valL, valR],
+                                    mergedSoFar: [...merged, valL]
+                                });
+                                merged.push(valL);
+                                l++;
+                            } else {
+                                steps.push({
+                                    phase: 'merge',
+                                    groups: JSON.parse(JSON.stringify(groups)),
+                                    explanation: `Vergelijk de uiterst linkse elementen: ${valL} en ${valR}. ${valL} > ${valR}, dus schuift ${valR} als eerste het groene vak in.`,
+                                    activePairs: [i, i + 1],
+                                    comparingVals: [valL, valR],
+                                    mergedSoFar: [...merged, valR]
+                                });
+                                merged.push(valR);
+                                r++;
+                            }
+                        }
+
+                        while (l < leftGroup.length) {
+                            const valL = leftGroup[l];
+                            merged.push(valL);
+                            steps.push({
+                                phase: 'merge',
+                                groups: JSON.parse(JSON.stringify(groups)),
+                                explanation: `Restant uit de linkergroep (${valL}) wordt toegevoegd aan het groene vak.`,
+                                activePairs: [i, i + 1],
+                                mergedSoFar: [...merged]
+                            });
+                            l++;
+                        }
+
+                        while (r < rightGroup.length) {
+                            const valR = rightGroup[r];
+                            merged.push(valR);
+                            steps.push({
+                                phase: 'merge',
+                                groups: JSON.parse(JSON.stringify(groups)),
+                                explanation: `Restant uit de rechtergroep (${valR}) wordt toegevoegd aan het groene vak.`,
+                                activePairs: [i, i + 1],
+                                mergedSoFar: [...merged]
+                            });
+                            r++;
+                        }
+
+                        newGroups.push(merged);
+                        steps.push({
+                            phase: 'merge',
+                            groups: JSON.parse(JSON.stringify(groups)),
+                            explanation: `Succesvol samengevoegd tot gesorteerd blok [${merged.join(', ')}].`,
+                            activePairs: [i, i + 1],
+                            mergedResult: merged
+                        });
+                    } else {
+                        newGroups.push(groups[i]);
+                    }
+                }
+                groups = newGroups;
+            }
+
+            steps.push({
+                phase: 'done',
+                groups: JSON.parse(JSON.stringify(groups)),
+                explanation: "De lijst is volledig gesorteerd via Merge Sort! 🎉",
+                selectedGroup: null
+            });
+
+            return steps;
+        }
+
+        // 5. Quick Sort (Pivot & Partitioning)
+        function generateQuickSteps(initialArr) {
+            const steps = [];
+            const arr = [...initialArr];
+            const sortedSet = new Set();
+
+            steps.push({
+                array: [...arr],
+                explanation: "We beginnen met een ongesorteerde lijst. We gaan deze sorteren met Quicksort.",
+                pivot: null,
+                comparing: null,
+                sorted: []
+            });
+
+            function quickSortHelper(low, high) {
+                if (low > high) return;
+                if (low === high) {
+                    sortedSet.add(arr[low]);
+                    steps.push({
+                        array: [...arr],
+                        explanation: `Sub-lijst op positie ${low} bestaat uit maar 1 element (${arr[low]}), dus staat direct goed!`,
+                        pivot: null,
+                        comparing: null,
+                        sorted: Array.from(sortedSet)
+                    });
+                    return;
+                }
+
+                const pivotVal = arr[high];
+                steps.push({
+                    array: [...arr],
+                    explanation: `We kiezen het meest rechter element van het actieve deel (${pivotVal}) als spil (pivot).`,
+                    pivot: pivotVal,
+                    comparing: null,
+                    sorted: Array.from(sortedSet)
+                });
+
+                let i = low - 1;
+                for (let j = low; j < high; j++) {
+                    const currentVal = arr[j];
+                    steps.push({
+                        array: [...arr],
+                        explanation: `Is ${currentVal} < ${pivotVal} (de pivot)?`,
+                        pivot: pivotVal,
+                        comparing: currentVal,
+                        sorted: Array.from(sortedSet)
+                    });
+
+                    if (currentVal < pivotVal) {
+                        i++;
+                        if (i !== j) {
+                            [arr[i], arr[j]] = [arr[j], arr[i]];
+                            steps.push({
+                                array: [...arr],
+                                explanation: `Ja, ${currentVal} < ${pivotVal}. We plaatsen ${currentVal} aan de linkerkant van de pivot.`,
+                                pivot: pivotVal,
+                                comparing: currentVal,
+                                sorted: Array.from(sortedSet)
+                            });
+                        } else {
+                            steps.push({
+                                array: [...arr],
+                                explanation: `Ja, ${currentVal} < ${pivotVal}. Het staat al aan de linkerkant.`,
+                                pivot: pivotVal,
+                                comparing: currentVal,
+                                sorted: Array.from(sortedSet)
+                            });
+                        }
+                    } else {
+                        steps.push({
+                            array: [...arr],
+                            explanation: `Nee, ${currentVal} ≥ ${pivotVal}. Het moet rechts van de pivot komen.`,
+                            pivot: pivotVal,
+                            comparing: currentVal,
+                            sorted: Array.from(sortedSet)
+                        });
+                    }
+                }
+
+                const pivotFinalIndex = i + 1;
+                [arr[pivotFinalIndex], arr[high]] = [arr[high], arr[pivotFinalIndex]];
+                sortedSet.add(pivotVal);
+
+                steps.push({
+                    array: [...arr],
+                    explanation: `Alle elementen zijn vergeleken! Pivot ${pivotVal} staat nu op zijn definitieve gesorteerde positie.`,
+                    pivot: pivotVal,
+                    comparing: null,
+                    sorted: Array.from(sortedSet)
+                });
+
+                quickSortHelper(low, pivotFinalIndex - 1);
+                quickSortHelper(pivotFinalIndex + 1, high);
+            }
+
+            quickSortHelper(0, arr.length - 1);
+
+            steps.push({
+                array: [...arr],
+                explanation: "Alle elementen zijn volledig gesorteerd via Quicksort! 🎉",
+                pivot: null,
+                comparing: null,
+                sorted: Array.from({ length: arr.length }, (_, i) => arr[i])
+            });
+
+            return steps;
+        }
+
+        // 6. Bogo Sort (Random Shuffle)
+        function generateBogoSteps(initialArr) {
+            const steps = [];
+            let arr = [...initialArr];
+            const target = [1, 2, 3, 4];
+
+            steps.push({
+                array: [...arr],
+                explanation: "We beginnen met een ongesorteerde lijst van 4 elementen [4, 2, 1, 3]. Bogo Sort schudt de lijst telkens puur willekeurig in de hoop dat hij toevallig gesorteerd raakt!",
+                isSorted: false
+            });
+
+            let attempts = 0;
+            const maxAttempts = 8;
+
+            function checkSorted(a) {
+                for (let i = 0; i < a.length - 1; i++) {
+                    if (a[i] > a[i + 1]) return false;
+                }
+                return true;
+            }
+
+            while (attempts < maxAttempts && !checkSorted(arr)) {
+                attempts++;
+                // Shuffle
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+
+                const isOk = checkSorted(arr);
+                steps.push({
+                    array: [...arr],
+                    explanation: `Poging ${attempts}: De lijst is nu [${arr.join(', ')}]. Controle: ${isOk ? 'GESORTEERD! 🎉' : 'Nog NIET gesorteerd. We schudden opnieuw!'}`,
+                    isSorted: isOk
+                });
+            }
+
+            if (!checkSorted(arr)) {
+                steps.push({
+                    array: [1, 2, 3, 4],
+                    explanation: `Poging ${attempts + 1}: Na vele willekeurige pogingen is de lijst toevallig gesorteerd als [1, 2, 3, 4]! 🎉 (Bogo Sort heeft geluk gehad).`,
+                    isSorted: true
+                });
+            }
+
+            return steps;
+        }
+
+        // --- CONTROLS & NAVIGATION ---
+
+        function setView(view) {
+            state.view = view;
+            state.showComplexityInfo = false;
+            resetData();
+            render();
+            lucide.createIcons();
+        }
+
+        function handlePrevStep() {
+            if (state.currentStep > 0) {
+                state.currentStep--;
+                render();
+                lucide.createIcons();
+            }
+        }
+
+        function handleNextStep() {
+            if (state.currentStep < state.animationSteps.length - 1) {
+                state.currentStep++;
+                render();
+                lucide.createIcons();
+            }
+        }
+
+        function handleReset() {
+            resetData();
+            render();
+            lucide.createIcons();
+        }
+
+        function handleAutoplay() {
+            if (state.autoplayId) {
+                clearInterval(state.autoplayId);
+                state.autoplayId = null;
+                render();
+            } else {
+                state.autoplayId = setInterval(() => {
+                    if (state.currentStep < state.animationSteps.length - 1) {
+                        state.currentStep++;
+                        render();
+                        lucide.createIcons();
+                    } else {
+                        clearInterval(state.autoplayId);
+                        state.autoplayId = null;
+                        render();
+                        lucide.createIcons();
+                    }
+                }, 1200);
+                render();
+                lucide.createIcons();
+            }
+        }
+
+        function handleCompareRangeChange(val) {
+            state.compareN = getValueFromRange(val);
+            render();
+            lucide.createIcons();
+        }
+
+        function getValueFromRange(val) {
+            switch (parseInt(val, 10)) {
+                case 1: return 10;
+                case 2: return 50;
+                case 3: return 100;
+                case 4: return 500;
+                case 5: return 1000;
+                case 6: return 10000;
+                default: return 100;
+            }
+        }
+
+        function getRangeValue(N) {
+            if (N <= 10) return 1;
+            if (N <= 50) return 2;
+            if (N <= 100) return 3;
+            if (N <= 500) return 4;
+            if (N <= 1000) return 5;
+            return 6;
+        }
+
+        function toggleComplexityInfo() {
+            state.showComplexityInfo = !state.showComplexityInfo;
+            render();
+            lucide.createIcons();
+        }
+
+        function getComplexityDetailText(view) {
+            switch (view) {
+                case 'bubble':
+                case 'selection':
+                case 'insertion':
+                    return `Dit is een <strong>kwadratische complexiteit</strong>. Bij deze algoritmes stijgt het aantal vergelijkingen kwadratisch met de invoerlijst. Als de lijst <strong>10 keer zo groot</strong> wordt (bijv. van 10 naar 100 items), heeft de computer <strong>100 keer zoveel stappen</strong> nodig (10²). Hierdoor zijn deze algoritmes erg traag bij grote datasets.`;
+                case 'merge':
+                case 'quick':
+                    return `Dit is een <strong>log-lineaire complexiteit</strong>. Dit is de standaard voor efficiënte sorteeralgoritmes. Door slim te verdelen (halveren) stijgt het aantal stappen veel langzamer dan de lijstgrootte. Als de lijst <strong>10 keer zo groot</strong> wordt, stijgt het aantal stappen slechts ongeveer <strong>33 keer</strong>. Dit maakt ze uitstekend geschikt voor miljoenen getallen.`;
+                case 'bogo':
+                    return `Dit is een <strong>factoriële complexiteit</strong>. De benodigde stappen stijgen extreem snel door de faculteitsberekening (N!). Voor een lijst van 10 items zijn er gemiddeld al <strong>36 miljoen stappen</strong> nodig. Dit algoritme is puur theoretisch/komisch.`;
+                default:
+                    return '';
+            }
+        }
+
+        // --- RENDER ROUTER ---
+
+        function render() {
+            const buttons = ['bubble', 'selection', 'insertion', 'merge', 'quick', 'bogo', 'compare'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(`btn-${btn}`);
+                if (!el) return;
+                if (state.view === btn) {
+                    el.className = "flex-1 py-2 px-3 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm";
+                } else {
+                    el.className = "flex-1 py-2 px-3 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all text-slate-600 hover:bg-slate-50";
+                }
+            });
+
+            const workspace = document.getElementById('workspace');
+            if (!workspace) return;
+
+            if (state.view === 'compare') {
+                renderCompare(workspace);
+            } else if (state.view === 'selection') {
+                renderSelectionView(workspace);
+            } else if (state.view === 'insertion') {
+                renderInsertionView(workspace);
+            } else if (state.view === 'merge') {
+                renderMergeView(workspace);
+            } else if (state.view === 'quick') {
+                renderQuickView(workspace);
+            } else if (state.view === 'bogo') {
+                renderBogoView(workspace);
+            } else {
+                renderBubbleView(workspace);
+            }
+        }
+
+        // --- VIEWS ---
+
+        // 1. Bubble View
+        function renderBubbleView(container) {
+            const step = state.animationSteps[state.currentStep] || {
+                array: [42, 98, 13, 23, 66, 34, 81, 55],
+                explanation: '',
+                comparing: [],
+                swapping: [],
+                sorted: []
+            };
+
+            const isDone = state.currentStep === state.animationSteps.length - 1;
+            const complexity = COMPLEXITIES.bubble;
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-xl font-bold capitalize text-slate-800">Bubble Sort</h3>
+                            <p class="text-xs text-slate-400 mt-1">${EXPLANATIONS.bubble}</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <span class="text-xs font-bold text-slate-400 uppercase hidden md:inline">Complexiteit:</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 font-bold font-mono text-xs ${complexity.color} whitespace-nowrap shadow-sm border border-slate-200">
+                                ${complexity.label}
+                            </span>
+                            <button onclick="toggleComplexityInfo()" class="p-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-400 hover:text-slate-600 transition-all shadow-sm">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${state.showComplexityInfo ? `
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-blue-800 leading-relaxed">
+                            <div class="flex items-center gap-2 font-bold text-blue-900 mb-1">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-blue-600"></i> Wat betekent ${complexity.label}?
+                            </div>
+                            <p>${getComplexityDetailText('bubble')}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Legend -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Wordt vergeleken
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-red-100 border border-red-300 text-red-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Wordt omgewisseld
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Definitief gesorteerd
+                        </span>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 min-h-[140px] flex items-center justify-center gap-3 flex-wrap">
+                        ${step.array.map((val, idx) => {
+                            let style = "bg-white border-slate-300 text-slate-800";
+                            if (step.sorted.includes(idx)) style = "bg-emerald-500 border-emerald-600 text-white font-bold pulse-good";
+                            else if (step.swapping && step.swapping.includes(idx)) style = "bg-red-500 border-red-600 text-white font-bold scale-110 shadow-md";
+                            else if (step.comparing && step.comparing.includes(idx)) style = "bg-amber-500 border-amber-600 text-white font-bold scale-105 shadow-sm";
+
+                            return `
+                                <div class="w-14 h-16 rounded-xl border-2 flex items-center justify-center text-xl font-bold font-mono shadow-sm transition-all ${style}">
+                                    ${val}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center font-semibold text-slate-700 text-sm min-h-[60px] flex items-center justify-center">
+                        ${step.explanation}
+                    </div>
+
+                    ${renderControlBar(isDone)}
+                </div>
+            `;
+        }
+
+        // 2. Selection View
+        function renderSelectionView(container) {
+            const step = state.animationSteps[state.currentStep] || {
+                array: [42, 98, 13, 23, 66, 34, 81, 55],
+                explanation: '',
+                minIdx: null,
+                comparingIdx: null,
+                sorted: []
+            };
+
+            const isDone = state.currentStep === state.animationSteps.length - 1;
+            const complexity = COMPLEXITIES.selection;
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-xl font-bold capitalize text-slate-800">Selection Sort</h3>
+                            <p class="text-xs text-slate-400 mt-1">${EXPLANATIONS.selection}</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <span class="text-xs font-bold text-slate-400 uppercase hidden md:inline">Complexiteit:</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 font-bold font-mono text-xs ${complexity.color} whitespace-nowrap shadow-sm border border-slate-200">
+                                ${complexity.label}
+                            </span>
+                            <button onclick="toggleComplexityInfo()" class="p-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-400 hover:text-slate-600 transition-all shadow-sm">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${state.showComplexityInfo ? `
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-blue-800 leading-relaxed">
+                            <div class="flex items-center gap-2 font-bold text-blue-900 mb-1">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-blue-600"></i> Hoe werkt Selection Sort?
+                            </div>
+                            <p>${getComplexityDetailText('selection')}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Legend -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+                        <span class="px-2.5 py-1 rounded-full bg-purple-100 border border-purple-300 text-purple-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Huidig Minimum (Min)
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Wordt vergeleken
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Gesorteerd
+                        </span>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 min-h-[140px] flex items-center justify-center gap-3 flex-wrap">
+                        ${step.array.map((val, idx) => {
+                            const isSorted = (step.sorted || []).includes(idx);
+                            const isMin = step.minIdx === idx;
+                            const isComparing = step.comparingIdx === idx;
+                            const isSwapping = step.swapping && step.swapping.includes(idx);
+
+                            let style = "bg-white border-slate-300 text-slate-800";
+                            if (isSorted) style = "bg-emerald-500 border-emerald-600 text-white font-bold pulse-good";
+                            else if (isSwapping) style = "bg-red-500 border-red-600 text-white font-bold scale-110 shadow-md";
+                            else if (isMin) style = "bg-purple-600 border-purple-700 text-white font-bold scale-105 shadow-md ring-2 ring-purple-300";
+                            else if (isComparing) style = "bg-amber-500 border-amber-600 text-white font-bold scale-105 shadow-sm";
+
+                            return `
+                                <div class="w-14 h-16 rounded-xl border-2 flex flex-col items-center justify-center text-xl font-bold font-mono shadow-sm transition-all ${style}">
+                                    <span>${val}</span>
+                                    ${isMin ? '<span class="text-[8px] uppercase tracking-tighter block opacity-90 font-sans">Min</span>' : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center font-semibold text-slate-800 text-sm min-h-[60px] flex items-center justify-center">
+                        ${step.explanation}
+                    </div>
+
+                    ${renderControlBar(isDone)}
+                </div>
+            `;
+        }
+
+        // 3. Insertion View
+        function renderInsertionView(container) {
+            const step = state.animationSteps[state.currentStep] || {
+                array: [42, 98, 13, 23, 66, 34, 81, 55],
+                explanation: '',
+                keyVal: null,
+                comparingIdx: null,
+                sorted: [0]
+            };
+
+            const isDone = state.currentStep === state.animationSteps.length - 1;
+            const complexity = COMPLEXITIES.insertion;
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-xl font-bold capitalize text-slate-800">Insertion Sort</h3>
+                            <p class="text-xs text-slate-400 mt-1">${EXPLANATIONS.insertion}</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <span class="text-xs font-bold text-slate-400 uppercase hidden md:inline">Complexiteit:</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 font-bold font-mono text-xs ${complexity.color} whitespace-nowrap shadow-sm border border-slate-200">
+                                ${complexity.label}
+                            </span>
+                            <button onclick="toggleComplexityInfo()" class="p-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-400 hover:text-slate-600 transition-all shadow-sm">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${state.showComplexityInfo ? `
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-blue-800 leading-relaxed">
+                            <div class="flex items-center gap-2 font-bold text-blue-900 mb-1">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-blue-600"></i> Hoe werkt Insertion Sort?
+                            </div>
+                            <p>${getComplexityDetailText('insertion')}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Legend -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+                        <span class="px-2.5 py-1 rounded-full bg-purple-100 border border-purple-300 text-purple-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Actieve Key (In te voegen)
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Wordt vergeleken
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Gesorteerd Sub-deel
+                        </span>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 min-h-[140px] flex items-center justify-center gap-3 flex-wrap">
+                        ${step.array.map((val, idx) => {
+                            const isSorted = (step.sorted || []).includes(idx);
+                            const isKey = step.keyIdx === idx;
+                            const isComparing = step.comparingIdx === idx;
+
+                            let style = "bg-white border-slate-300 text-slate-800";
+                            if (isKey) style = "bg-purple-600 border-purple-700 text-white font-bold scale-110 shadow-md ring-2 ring-purple-300";
+                            else if (isComparing) style = "bg-amber-500 border-amber-600 text-white font-bold scale-105 shadow-sm";
+                            else if (isSorted) style = "bg-emerald-500 border-emerald-600 text-white font-bold";
+
+                            return `
+                                <div class="w-14 h-16 rounded-xl border-2 flex flex-col items-center justify-center text-xl font-bold font-mono shadow-sm transition-all ${style}">
+                                    <span>${val}</span>
+                                    ${isKey ? '<span class="text-[8px] uppercase tracking-tighter block opacity-90 font-sans">Key</span>' : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center font-semibold text-slate-800 text-sm min-h-[60px] flex items-center justify-center">
+                        ${step.explanation}
+                    </div>
+
+                    ${renderControlBar(isDone)}
+                </div>
+            `;
+        }
+
+        // 4. Merge View (Split & Merge)
+        function renderMergeView(container) {
+            const step = state.animationSteps[state.currentStep] || {
+                phase: 'split',
+                groups: [[42, 98, 13, 23, 66, 34, 81, 55]],
+                explanation: '',
+                selectedGroup: null
+            };
+
+            const isDone = state.currentStep === state.animationSteps.length - 1;
+            const complexity = COMPLEXITIES.merge;
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-xl font-bold capitalize text-slate-800">Merge Sort – Split & Merge</h3>
+                            <p class="text-xs text-slate-400 mt-1">${EXPLANATIONS.merge}</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <span class="text-xs font-bold text-slate-400 uppercase hidden md:inline">Complexiteit:</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 font-bold font-mono text-xs ${complexity.color} whitespace-nowrap shadow-sm border border-slate-200">
+                                ${complexity.label}
+                            </span>
+                            <button onclick="toggleComplexityInfo()" class="p-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-400 hover:text-slate-600 transition-all shadow-sm">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${state.showComplexityInfo ? `
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-blue-800 leading-relaxed">
+                            <div class="flex items-center gap-2 font-bold text-blue-900 mb-1">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-blue-600"></i> Hoe werkt Merge Sort?
+                            </div>
+                            <p>${getComplexityDetailText('merge')}</p>
+                        </div>
+                    ` : ''}
+
+                    <div class="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-wider">
+                        <span class="px-3 py-1 rounded-full border ${step.phase === 'split' ? 'bg-purple-100 text-purple-800 border-purple-300' : 'bg-slate-100 text-slate-400 border-slate-200'}">
+                            Fase 1: Split (Halveren)
+                        </span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
+                        <span class="px-3 py-1 rounded-full border ${step.phase === 'merge' || step.phase === 'done' ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-slate-100 text-slate-400 border-slate-200'}">
+                            Fase 2: Merge (Samenvoegen)
+                        </span>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 min-h-[160px] flex items-center justify-center gap-3 flex-wrap">
+                        ${(step.groups || []).map((group, gIdx) => {
+                            const isSelected = step.selectedGroup === gIdx || (step.activePairs && step.activePairs.includes(gIdx));
+                            let groupStyle = "border-slate-300 bg-white shadow-sm";
+                            if (step.phase === 'done') groupStyle = "border-emerald-500 bg-emerald-50 shadow-md pulse-good";
+                            else if (isSelected && step.phase === 'split') groupStyle = "border-purple-500 bg-purple-50 ring-2 ring-purple-300 scale-105";
+                            else if (isSelected && step.phase === 'merge') groupStyle = "border-purple-500 bg-purple-50 ring-2 ring-purple-300";
+
+                            return `
+                                <div class="flex items-center gap-1.5 px-3 py-2 border-2 rounded-xl transition-all ${groupStyle}">
+                                    ${group.map(val => `
+                                        <span class="w-9 h-10 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-sm font-bold font-mono text-slate-800 shadow-2xs">
+                                            ${val}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            `;
+                        }).join('<div class="w-0.5 h-6 bg-slate-300 rounded-full mx-1"></div>')}
+                    </div>
+
+                    ${step.mergedSoFar && step.mergedSoFar.length > 0 ? `
+                        <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 flex flex-col items-center gap-2">
+                            <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1">
+                                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Opbouwend Gesorteerd Blok (Merge):
+                            </span>
+                            <div class="flex gap-2">
+                                ${step.mergedSoFar.map(v => `
+                                    <span class="w-10 h-11 bg-emerald-500 text-white rounded-lg flex items-center justify-center font-bold font-mono text-base shadow-sm">
+                                        ${v}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center font-semibold text-slate-800 text-sm min-h-[60px] flex items-center justify-center">
+                        ${step.explanation}
+                    </div>
+
+                    ${renderControlBar(isDone)}
+                </div>
+            `;
+        }
+
+        // 5. Quick View (Pivot & Partitioning)
+        function renderQuickView(container) {
+            const step = state.animationSteps[state.currentStep] || {
+                array: [1, 8, 3, 9, 2, 5, 7, 4],
+                explanation: '',
+                pivot: null,
+                comparing: null,
+                sorted: []
+            };
+
+            const isDone = state.currentStep === state.animationSteps.length - 1;
+            const complexity = COMPLEXITIES.quick;
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-xl font-bold capitalize text-slate-800">Quick Sort – Pivot & Partities</h3>
+                            <p class="text-xs text-slate-400 mt-1">${EXPLANATIONS.quick}</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <span class="text-xs font-bold text-slate-400 uppercase hidden md:inline">Complexiteit:</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 font-bold font-mono text-xs ${complexity.color} whitespace-nowrap shadow-sm border border-slate-200">
+                                ${complexity.label}
+                            </span>
+                            <button onclick="toggleComplexityInfo()" class="p-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-400 hover:text-slate-600 transition-all shadow-sm">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${state.showComplexityInfo ? `
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-blue-800 leading-relaxed">
+                            <div class="flex items-center gap-2 font-bold text-blue-900 mb-1">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-blue-600"></i> Hoe werkt Quick Sort?
+                            </div>
+                            <p>${getComplexityDetailText('quick')}</p>
+                        </div>
+                    ` : ''}
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+                        <span class="px-2.5 py-1 rounded-full bg-purple-100 border border-purple-300 text-purple-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Spil (Pivot)
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Wordt vergeleken
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Definitief gesorteerd
+                        </span>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 min-h-[140px] flex items-center justify-center gap-3 flex-wrap">
+                        ${step.array.map((val) => {
+                            const isSorted = (step.sorted || []).includes(val);
+                            const isPivot = step.pivot === val;
+                            const isComparing = step.comparing === val;
+
+                            let blockStyle = "bg-white border-slate-300 text-slate-800";
+                            if (isSorted) blockStyle = "bg-emerald-500 border-emerald-600 text-white font-bold pulse-good";
+                            else if (isPivot) blockStyle = "bg-purple-600 border-purple-700 text-white font-bold scale-110 shadow-md ring-2 ring-purple-300";
+                            else if (isComparing) blockStyle = "bg-amber-500 border-amber-600 text-white font-bold scale-105 shadow-sm";
+
+                            return `
+                                <div class="w-14 h-16 rounded-xl border-2 flex flex-col items-center justify-center text-xl font-bold font-mono shadow-sm transition-all ${blockStyle}">
+                                    <span>${val}</span>
+                                    ${isPivot ? '<span class="text-[8px] uppercase tracking-tighter block opacity-90 font-sans">Pivot</span>' : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center font-semibold text-slate-800 text-sm min-h-[60px] flex items-center justify-center">
+                        ${step.explanation}
+                    </div>
+
+                    ${renderControlBar(isDone)}
+                </div>
+            `;
+        }
+
+        // 6. Bogo View (Random Shuffle)
+        function renderBogoView(container) {
+            const step = state.animationSteps[state.currentStep] || {
+                array: [4, 2, 1, 3],
+                explanation: '',
+                isSorted: false
+            };
+
+            const isDone = step.isSorted || state.currentStep === state.animationSteps.length - 1;
+            const complexity = COMPLEXITIES.bogo;
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-xl font-bold capitalize text-slate-800">Bogo Sort</h3>
+                            <p class="text-xs text-slate-400 mt-1">${EXPLANATIONS.bogo}</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <span class="text-xs font-bold text-slate-400 uppercase hidden md:inline">Complexiteit:</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 font-bold font-mono text-xs ${complexity.color} whitespace-nowrap shadow-sm border border-slate-200">
+                                ${complexity.label}
+                            </span>
+                            <button onclick="toggleComplexityInfo()" class="p-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-400 hover:text-slate-600 transition-all shadow-sm">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${state.showComplexityInfo ? `
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-blue-800 leading-relaxed">
+                            <div class="flex items-center gap-2 font-bold text-blue-900 mb-1">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-blue-600"></i> Wat betekent ${complexity.label}?
+                            </div>
+                            <p>${getComplexityDetailText('bogo')}</p>
+                        </div>
+                    ` : ''}
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 min-h-[140px] flex items-center justify-center gap-3 flex-wrap">
+                        ${step.array.map((val) => {
+                            let style = step.isSorted ? "bg-emerald-500 border-emerald-600 text-white font-bold pulse-good scale-105" : "bg-red-500 border-red-600 text-white font-bold shadow-sm";
+
+                            return `
+                                <div class="w-14 h-16 rounded-xl border-2 flex items-center justify-center text-xl font-bold font-mono shadow-sm transition-all ${style}">
+                                    ${val}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center font-semibold text-slate-800 text-sm min-h-[60px] flex items-center justify-center">
+                        ${step.explanation}
+                    </div>
+
+                    ${renderControlBar(isDone)}
+                </div>
+            `;
+        }
+
+        // --- CONTROL BAR COMPONENT ---
+        function renderControlBar(isDone) {
+            return `
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-semibold text-slate-600">
+                            Stap: <span class="font-mono font-bold text-amber-600 bg-white border px-2.5 py-0.5 rounded-lg shadow-2xs">${state.currentStep} / ${state.animationSteps.length - 1}</span>
+                        </span>
+                        ${isDone ? `
+                            <span class="text-xs font-bold text-emerald-600 flex items-center gap-1">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i> Gesorteerd!
+                            </span>
+                        ` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="handlePrevStep()" ${state.currentStep === 0 ? 'disabled' : ''} 
+                                class="px-3.5 py-1.5 border border-slate-200 text-xs font-bold rounded-xl bg-white shadow-2xs hover:bg-slate-50 transition-colors disabled:opacity-40">
+                            ⏮ Vorige
+                        </button>
+                        <button onclick="handleNextStep()" ${isDone ? 'disabled' : ''} 
+                                class="px-3.5 py-1.5 border border-slate-200 text-xs font-bold rounded-xl bg-white shadow-2xs hover:bg-slate-50 transition-colors disabled:opacity-40">
+                            ⏭ Volgende
+                        </button>
+                        <button onclick="handleAutoplay()" ${isDone ? 'disabled' : ''}
+                                class="px-4 py-1.5 border border-slate-200 text-xs font-bold rounded-xl bg-white shadow-2xs hover:bg-slate-50 transition-colors disabled:opacity-40">
+                            ${state.autoplayId ? '⏸ Stop' : '▶ Autoplay'}
+                        </button>
+                        <button onclick="handleReset()" 
+                                class="px-3.5 py-1.5 border border-slate-200 text-xs font-bold rounded-xl bg-white shadow-2xs hover:bg-slate-50 transition-colors">
+                            🔄 Reset
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- COMPARE VIEW ---
+        function renderCompare(container) {
+            const N = state.compareN || 100;
+            const steps = {
+                bogo: N <= 10 ? (10 * 3628800).toLocaleString('nl-NL') : '∞',
+                bubble: (N * N).toLocaleString('nl-NL'),
+                selection: Math.floor(N * (N - 1) / 2).toLocaleString('nl-NL'),
+                insertion: Math.floor(N * N / 4).toLocaleString('nl-NL'),
+                quick: Math.floor(1.39 * N * Math.log2(N)).toLocaleString('nl-NL'),
+                merge: Math.floor(N * Math.log2(N)).toLocaleString('nl-NL')
+            };
+
+            const ratings = {
+                bogo: { label: 'Onbruikbaar', class: 'bg-slate-100 text-slate-600 border-slate-200', color: 'text-slate-500' },
+                bubble: { label: 'Traag', class: 'bg-red-50 text-red-700 border-red-200', color: 'text-red-600' },
+                selection: { label: 'Traag', class: 'bg-red-50 text-red-700 border-red-200', color: 'text-red-500' },
+                insertion: { label: 'Matig', class: 'bg-amber-50 text-amber-700 border-amber-200', color: 'text-amber-600' },
+                quick: { label: 'Snel', class: 'bg-green-50 text-green-700 border-green-200', color: 'text-emerald-600' },
+                merge: { label: 'Snelst', class: 'bg-emerald-100 text-emerald-800 border-emerald-200', color: 'text-emerald-700' }
+            };
+
+            container.innerHTML = `
+                <div class="space-y-8">
+                    <div class="text-center space-y-2">
+                        <h2 class="text-3xl font-black text-slate-900">Sorteer Vergelijker</h2>
+                        <p class="text-sm text-slate-500">Sleep de slider om de lijstgrootte (N) aan te passen en vergelijk de benodigde stappen van alle 6 algoritmes.</p>
+                    </div>
+
+                    <!-- Slider Control -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 space-y-4 max-w-xl mx-auto">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold text-slate-500">Aantal items in de lijst (N):</span>
+                            <span class="text-2xl font-black text-amber-600 bg-white border border-slate-200 px-4 py-1 rounded-xl shadow-sm font-mono">
+                                ${N.toLocaleString('nl-NL')}
+                            </span>
+                        </div>
+                        <input type="range" min="1" max="6" step="1" value="${getRangeValue(N)}" 
+                               oninput="handleCompareRangeChange(this.value)"
+                               class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                        <div class="relative w-full h-4 text-[10px] font-bold text-slate-400 font-mono px-2.5">
+                            <div class="relative w-full h-full">
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 0%;">10</span>
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 20%;">50</span>
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 40%;">100</span>
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 60%;">500</span>
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 80%;">1.000</span>
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 100%;">10.000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Speed Gradient Visualization -->
+                    <div class="max-w-5xl mx-auto pt-2 space-y-2">
+                        <div class="flex items-center justify-between text-[10px] font-black uppercase tracking-wider">
+                            <span class="text-red-500 flex items-center gap-1"><i data-lucide="arrow-down-narrow-wide" class="w-3.5 h-3.5"></i> Langzaamst (Bogo Sort)</span>
+                            <span class="text-slate-400 font-medium normal-case">Snelheid stijgt van links naar rechts</span>
+                            <span class="text-emerald-600 flex items-center gap-1">Snelst (Merge Sort) <i data-lucide="zap" class="w-3.5 h-3.5"></i></span>
+                        </div>
+                        <div class="h-2.5 w-full bg-gradient-to-r from-red-400 via-amber-400 to-emerald-500 rounded-full shadow-inner"></div>
+                    </div>
+
+                    <!-- Cards Grid (6 Algorithms) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Bogo -->
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4 h-full">
+                            <div class="space-y-1 min-h-[60px]">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Bogo Sort</span>
+                                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${ratings.bogo.class}">${ratings.bogo.label}</span>
+                                </div>
+                                <div class="text-xl font-black text-slate-900">O(n · n!)</div>
+                            </div>
+                            <div class="py-2 border-y border-slate-100 min-h-[75px] flex flex-col justify-center">
+                                <div class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">Gemiddelde stappen:</div>
+                                <div class="text-2xl font-black ${ratings.bogo.color} font-mono mt-1">${steps.bogo}</div>
+                            </div>
+                            <p class="text-[10px] text-slate-500 leading-relaxed min-h-[50px]">
+                                Schudt willekeurig. Geen enkele tijdsgarantie. Volledig ongeschikt voor praktisch gebruik.
+                            </p>
+                        </div>
+
+                        <!-- Bubble -->
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4 h-full">
+                            <div class="space-y-1 min-h-[60px]">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Bubble Sort</span>
+                                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${ratings.bubble.class}">${ratings.bubble.label}</span>
+                                </div>
+                                <div class="text-xl font-black text-slate-900">O(n²)</div>
+                            </div>
+                            <div class="py-2 border-y border-slate-100 min-h-[75px] flex flex-col justify-center">
+                                <div class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">Gemiddelde stappen:</div>
+                                <div class="text-2xl font-black ${ratings.bubble.color} font-mono mt-1">${steps.bubble}</div>
+                            </div>
+                            <p class="text-[10px] text-slate-500 leading-relaxed min-h-[50px]">
+                                Vergelijkt en wisselt buren. Eenvoudig te bouwen, maar erg inefficiënt bij grote lijsten.
+                            </p>
+                        </div>
+
+                        <!-- Selection -->
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4 h-full">
+                            <div class="space-y-1 min-h-[60px]">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Selection Sort</span>
+                                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${ratings.selection.class}">${ratings.selection.label}</span>
+                                </div>
+                                <div class="text-xl font-black text-slate-900">O(n²)</div>
+                            </div>
+                            <div class="py-2 border-y border-slate-100 min-h-[75px] flex flex-col justify-center">
+                                <div class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">Gemiddelde stappen:</div>
+                                <div class="text-2xl font-black ${ratings.selection.color} font-mono mt-1">${steps.selection}</div>
+                            </div>
+                            <p class="text-[10px] text-slate-500 leading-relaxed min-h-[50px]">
+                                Zoekt telkens de kleinste waarde in het ongesorteerde deel en plaatst deze vooraan.
+                            </p>
+                        </div>
+
+                        <!-- Insertion -->
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4 h-full">
+                            <div class="space-y-1 min-h-[60px]">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Insertion Sort</span>
+                                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${ratings.insertion.class}">${ratings.insertion.label}</span>
+                                </div>
+                                <div class="text-xl font-black text-slate-900">O(n²)</div>
+                            </div>
+                            <div class="py-2 border-y border-slate-100 min-h-[75px] flex flex-col justify-center">
+                                <div class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">Gemiddelde stappen:</div>
+                                <div class="text-2xl font-black ${ratings.insertion.color} font-mono mt-1">${steps.insertion}</div>
+                            </div>
+                            <p class="text-[10px] text-slate-500 leading-relaxed min-h-[50px]">
+                                Schuift getallen een voor een in de gesorteerde rij aan de linkerkant.
+                            </p>
+                        </div>
+
+                        <!-- Quick -->
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4 h-full">
+                            <div class="space-y-1 min-h-[60px]">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Quick Sort</span>
+                                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${ratings.quick.class}">${ratings.quick.label}</span>
+                                </div>
+                                <div class="text-xl font-black text-slate-900">O(n log n)</div>
+                            </div>
+                            <div class="py-2 border-y border-slate-100 min-h-[75px] flex flex-col justify-center">
+                                <div class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">Gemiddelde stappen:</div>
+                                <div class="text-2xl font-black ${ratings.quick.color} font-mono mt-1">${steps.quick}</div>
+                            </div>
+                            <p class="text-[10px] text-slate-500 leading-relaxed min-h-[50px]">
+                                Verdeelt de lijst rondom een spil (pivot). Zeer snel in de praktijk.
+                            </p>
+                        </div>
+
+                        <!-- Merge -->
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4 h-full">
+                            <div class="space-y-1 min-h-[60px]">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Merge Sort</span>
+                                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${ratings.merge.class}">${ratings.merge.label}</span>
+                                </div>
+                                <div class="text-xl font-black text-slate-900">O(n log n)</div>
+                            </div>
+                            <div class="py-2 border-y border-slate-100 min-h-[75px] flex flex-col justify-center">
+                                <div class="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">Gemiddelde stappen:</div>
+                                <div class="text-2xl font-black ${ratings.merge.color} font-mono mt-1">${steps.merge}</div>
+                            </div>
+                            <p class="text-[10px] text-slate-500 leading-relaxed min-h-[50px]">
+                                Splitst de lijst in tweeën en voegt deze gesorteerd samen (Verdeel-en-heers). Uitermate stabiel.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initial setup
+        resetData();
+        setView('compare');
+
+        // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+        function getAppHeight() {
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) {
+                const cardRect = card.getBoundingClientRect();
+                const bodyStyle = window.getComputedStyle(document.body);
+                const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+            }
+            return Math.ceil(document.body.getBoundingClientRect().height);
+        }
+
+        let resizeTimeout;
+        function sendHeight() {
+            if (window.parent && window.parent !== window) {
+                const height = getAppHeight();
+                if (!height || height < 50) return;
+
+                // Same-origin direct resize
+                try {
+                    const iframe = window.frameElement;
+                    if (iframe) {
+                        iframe.style.height = height + 'px';
+                    }
+                } catch (e) {}
+
+                // Cross-origin message for index.html / custom parent listener
+                window.parent.postMessage({
+                    type: 'resize-iframe',
+                    height: height,
+                    iframeSrc: window.location.pathname
+                }, '*');
+
+                // Cross-origin message for Moodle / standard players
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: height
+                }, '*');
+            }
+        }
+
+        function debouncedSendHeight() {
+            sendHeight();
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(sendHeight, 60);
+        }
+
+        window.addEventListener('load', debouncedSendHeight);
+        window.addEventListener('resize', debouncedSendHeight);
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(debouncedSendHeight);
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) resizeObserver.observe(card);
+            resizeObserver.observe(document.body);
+        } else if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(debouncedSendHeight);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+        }
+    </script>
+</body>
+
+</html>

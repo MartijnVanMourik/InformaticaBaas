@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$/top/Moodle Vragen</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>In welke situatie heb je zeker pathfinding nodig?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In welke situatie heb je zeker pathfinding nodig?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: de kortste route door een doolhof vinden. Daarbij moet een algoritme bepalen hoe je van start naar uitgang komt.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;De kortste route door een doolhof vinden&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een woordenlijst alfabetiseren&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een gemiddeld cijfer berekenen&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Controleren of een getal priem is&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een lijst met namen tellen&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>AI - Negatief</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Wat bedoelen we met een kortste pad?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Wat bedoelen we met een kortste pad?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: het pad met de minste totale stappen. Bij een ongewogen doolhof telt meestal het aantal stappen van start naar doel.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Het pad met de minste totale stappen&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het pad met de meeste bochten&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het eerste pad dat we vinden&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het langste pad&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het pad met de meeste knooppunten&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>AI - Negatief</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Welke uitspraak past bij BFS?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Welke uitspraak past bij BFS?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: BFS zoekt in lagen vanaf de start. Eerst worden alle buren dichtbij bekeken, daarna de volgende laag.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Zoekt in lagen vanaf de start&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Zoekt eerst zo diep mogelijk&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Raadt willekeurig een richting&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Werkt alleen in bomen&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Gebruikt altijd een pivot&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>AI - Negatief</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Welke uitspraak past bij DFS?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Welke uitspraak past bij DFS?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: DFS zoekt zo diep mogelijk voordat het teruggaat. Als een route doodloopt, gaat DFS terug om een andere tak te proberen.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Zoekt zo diep mogelijk voordat het teruggaat&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Zoekt altijd het kortste pad&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Gebruikt een queue&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Is hetzelfde als A*&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Zoekt altijd in lagen vanaf de start&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>AI - Negatief</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Met welk algoritme vind je in een ongewogen doolhof een kort...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Met welk algoritme vind je in een ongewogen doolhof een kortste pad?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: BFS. Omdat BFS laag voor laag zoekt, vindt het eerst het pad met de minste stappen.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;BFS&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;DFS&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Bubble sort&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Quickselect&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Bogo sort&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>AI - Negatief</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Wat gebruikt A* extra?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Wat gebruikt A* extra?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: een grove inschatting hoe ver het nog is tot het doel. Die inschatting heet een heuristiek en helpt A* slimmer richting het doel te zoeken.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Een grove inschatting hoe ver het nog is tot het doel&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Bubble sort&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Alleen extra geheugen&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een hash&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Willekeurig schudden&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>AI - Negatief</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Wanneer is DFS minder geschikt?</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Wanneer is DFS minder geschikt?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: wanneer je per se het kortste pad in een doolhof wilt. DFS kan diep een pad volgen dat niet het kortste is.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Wanneer je per se het kortste pad in een doolhof wilt&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Wanneer je weinig geheugen hebt&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Wanneer de oplossing waarschijnlijk heel diep ligt&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Wanneer je alleen wilt weten of er überhaupt een pad is&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Wanneer je een boom volledig wilt doorzoeken&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>AI-poitief</text>
+      </tag>
+    </tags>
+  </question>
+</quiz>

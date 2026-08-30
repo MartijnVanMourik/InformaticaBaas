@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binary Search Tree Visualizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @keyframes growNode {
+      0% {
+        transform: scale(0);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    .node-grow {
+      animation: growNode 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.25) forwards;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-slate-800 font-sans p-2 antialiased">
+  
+  <div class="max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- Mini-uitleg Big O / Tijdscomplexiteit Callout -->
+    <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 flex items-start gap-3 shadow-sm">
+      <div class="p-2 bg-indigo-600 text-white rounded-xl font-extrabold text-xs shrink-0 shadow-sm">
+        O(log n)
+      </div>
+      <div class="text-xs text-slate-700 space-y-1">
+        <span class="font-bold text-slate-900 block text-xs md:text-sm">
+          Korte opmerking: Wat betekent O(log n)?
+        </span>
+        <p class="leading-relaxed">
+          Met de <strong>Big O-notatie</strong> drukken we de <em>snelheid / tijdscomplexiteit</em> van bewerkingen uit. Bij een gebalanceerde Binaire Zoekboom kost het zoeken gemiddeld <strong>O(log n)</strong> tijd: doordat je bij elke stap de zoekruimte halveert, stijgt het aantal stappen heel langzaam met de lijstgrootte (<em>n</em>).
+        </p>
+        <p class="text-[11px] text-indigo-700 font-semibold pt-0.5">
+          📌 <em>Opmerking: In het volgende thema <strong>Algoritmes</strong> behandelen we de Big O-notatie en tijdscomplexiteit uitgebreid en diepgaand.</em>
+        </p>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1">
+          <i data-lucide="git-branch" class="w-4 h-4 text-orange-500"></i> Binaire Zoekboom (BST) Controls
+        </h4>
+        <p class="text-[10px] text-slate-400 leading-none">Bestaande getallen worden overgeslagen.</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input
+          id="tree-val"
+          type="number"
+          placeholder="Getal"
+          class="border rounded-lg px-2.5 py-1.5 text-xs w-20 focus:ring-2 focus:ring-orange-500 outline-none font-mono"
+        >
+        <button
+          id="btn-insert"
+          class="bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs py-1.5 px-3.5 rounded-lg flex items-center gap-0.5 shadow-sm"
+        >
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Voeg toe (Insert)
+        </button>
+        <button
+          id="btn-clear"
+          class="text-slate-500 hover:text-slate-800 font-semibold text-xs py-1.5 px-3 rounded-lg border border-slate-250 bg-white"
+        >
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 mr-0.5 inline"></i> Boom legen
+        </button>
+      </div>
+    </div>
+
+    <!-- Tree display container -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 min-h-[380px] overflow-auto flex justify-center relative shadow-sm">
+      <div id="tree-canvas-wrapper" class="relative min-w-full flex justify-center p-4">
+        <svg id="tree-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"></svg>
+        <div id="tree-canvas" class="relative z-10 flex justify-center">
+          <!-- Dynamically rendered nested tree -->
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+    <!-- Practicum Section -->
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-600"></i> Practicum: Knooppunten toevoegen in een Binaire Zoekboom
+        </h3>
+
+        <!-- Practicum Instructie 1 -->
+        <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+            <p class="font-bold text-emerald-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i> Opdracht 1: Knooppunten toevoegen &amp; vertakkingen
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-650">
+                <li>Voeg als eerste het getal <code class="font-mono font-bold">20</code> toe als wortel (Root).</li>
+                <li>Voeg daarna achtereenvolgens de getallen <code class="font-mono font-bold">10</code>, <code class="font-mono font-bold">30</code> en <code class="font-mono font-bold">5</code> toe.</li>
+                <li>Observeer de vertakkingen naar links (kleinere waarden) en naar rechts (grotere waarden).</li>
+            </ol>
+        </div>
+
+        <!-- Practicum Vraag 1 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 1: Waar bevindt het knooppunt met waarde 5 zich in de binaire zoekboom?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(1, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> In de rechtersubboom, direct onder knooppunt 30.
+                </button>
+                <button onclick="checkQuestion(1, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> In de linkersubboom, direct onder knooppunt 10.
+                </button>
+                <button onclick="checkQuestion(1, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> Direct als rechterkind van de wortel (20).
+                </button>
+                <button onclick="checkQuestion(1, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> Als de nieuwe wortel van de boom.
+                </button>
+            </div>
+            <p id="q1-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+
+        <!-- Practicum Instructie 2 -->
+        <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-xs text-slate-700 space-y-2 pt-4 border-t border-slate-200">
+            <p class="font-bold text-indigo-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-indigo-600"></i> Opdracht 2: Zoeksnelheid in een Binaire Zoekboom
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-650">
+                <li>Bedenk hoe de computer in deze boom zoekt naar een getal (bijvoorbeeld <code class="font-mono font-bold">5</code>).</li>
+                <li>Merk op dat de computer bij de wortel (<code class="font-mono font-bold">20</code>) direct de hele rechterhelft van de boom kan negeren omdat <code class="font-mono">5 &lt; 20</code>.</li>
+            </ol>
+        </div>
+
+        <!-- Practicum Vraag 2 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 2: Waarom is het zoeken in een gebalanceerde Binaire Zoekboom gemiddeld O(log n) (logaritmische tijd)?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(2, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> Omdat je bij elke stap bij een knooppunt direct de helft van de resterende zoekruimte elimineert.
+                </button>
+                <button onclick="checkQuestion(2, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> Omdat alle knooppunten strak achter elkaar op opvolgende geheugenadressen liggen.
+                </button>
+                <button onclick="checkQuestion(2, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> Omdat binaire bomen maximaal 10 knooppunten mogen bevatten.
+                </button>
+                <button onclick="checkQuestion(2, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> Omdat alle knooppunten tegelijkertijd parallel worden doorzocht.
+                </button>
+            </div>
+            <p id="q2-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    function checkQuestion(qNum, answer, btn) {
+        const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.q-btn').forEach(b => {
+            b.className = 'q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors';
+        });
+
+        if (qNum === 1) {
+            if (answer === 'B') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! Omdat 5 kleiner is dan 20 gaat hij naar links (knooppunt 10), en omdat 5 kleiner is dan 10 komt hij als linkerkind van 10 te staan.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. In een binaire zoekboom gaan kleinere waarden steeds naar links: 5 < 20 -> links naar 10, en 5 < 10 -> links onder 10.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        } else if (qNum === 2) {
+            if (answer === 'A') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! Net zoals bij binair zoeken halveer je bij elke vergelijking (kleiner of groter) de resterende zoekruimte, wat leidt tot O(log n).";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. Omdat je bij elke vertakking (links/rechts) de helft van de boom afsnijdt, is het zoeker O(log n).";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        }
+        feedbackEl.classList.remove('hidden');
+    }
+    // Tree data structure
+    let rootNode = null;
+
+    function insertNode(root, value) {
+      if (!root) {
+        return {
+          value,
+          left: null,
+          right: null
+        };
+      }
+      if (value < root.value) {
+        root.left = insertNode(root.left, value);
+      } else if (value > root.value) {
+        root.right = insertNode(root.right, value);
+      }
+      return root;
+    }
+
+    // Generate nested DOM elements representing tree nodes recursively with depth scaling
+    function buildNodeHTML(node, depth = 1) {
+      if (!node) return '';
+
+      // Scale gap & node size based on depth to prevent overlap in deep trees
+      const gapClass = depth === 1 ? 'gap-6 sm:gap-10' : depth === 2 ? 'gap-4 sm:gap-6' : depth === 3 ? 'gap-2 sm:gap-4' : depth === 4 ? 'gap-1.5 sm:gap-2' : 'gap-1';
+      const nodeSizeClass = depth > 4 ? 'w-9 h-9 text-[11px]' : 'w-10 h-10 sm:w-12 sm:h-12 text-xs sm:text-sm';
+      const spacerWidth = depth > 4 ? 'w-6 sm:w-8' : 'w-8 sm:w-12';
+
+      // Left branch div
+      let leftChildHTML = '';
+      if (node.left) {
+        leftChildHTML = `
+          <div class="flex flex-col items-center relative">
+            ${buildNodeHTML(node.left, depth + 1)}
+          </div>
+        `;
+      } else if (node.right) {
+        // Spacer if there's only a right child, to keep layout symmetric
+        leftChildHTML = `<div class="${spacerWidth}"></div>`;
+      }
+
+      // Right branch div
+      let rightChildHTML = '';
+      if (node.right) {
+        rightChildHTML = `
+          <div class="flex flex-col items-center relative">
+            ${buildNodeHTML(node.right, depth + 1)}
+          </div>
+        `;
+      } else if (node.left) {
+        // Spacer if there's only a left child, to keep layout symmetric
+        rightChildHTML = `<div class="${spacerWidth}"></div>`;
+      }
+
+      const branchHTML = (node.left || node.right) ? `
+        <div class="flex ${gapClass} relative mt-6">
+          ${leftChildHTML}
+          ${rightChildHTML}
+        </div>
+      ` : '';
+
+      return `
+        <div class="flex flex-col items-center">
+          <div id="node-circle-${node.value}" class="node-grow z-10 ${nodeSizeClass} rounded-full bg-orange-500 text-white flex items-center justify-center font-bold shadow-md border-2 border-orange-300 relative">
+            ${node.value}
+          </div>
+          ${branchHTML}
+        </div>
+      `;
+    }
+
+    // Dynamic SVG line drawing connecting circle centers exactly
+    function drawTreeLines() {
+      const svg = document.getElementById('tree-svg');
+      const wrapper = document.getElementById('tree-canvas-wrapper');
+      if (!svg || !wrapper) return;
+      svg.innerHTML = '';
+      if (!rootNode) return;
+
+      const wrapperRect = wrapper.getBoundingClientRect();
+
+      function connectNodes(node) {
+        if (!node) return;
+
+        const parentEl = document.getElementById('node-circle-' + node.value);
+        if (parentEl) {
+          const pRect = parentEl.getBoundingClientRect();
+          const px = pRect.left + pRect.width / 2 - wrapperRect.left;
+          const py = pRect.top + pRect.height / 2 - wrapperRect.top;
+
+          if (node.left) {
+            const leftEl = document.getElementById('node-circle-' + node.left.value);
+            if (leftEl) {
+              const cRect = leftEl.getBoundingClientRect();
+              const cx = cRect.left + cRect.width / 2 - wrapperRect.left;
+              const cy = cRect.top + cRect.height / 2 - wrapperRect.top;
+
+              const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+              line.setAttribute('x1', px);
+              line.setAttribute('y1', py);
+              line.setAttribute('x2', cx);
+              line.setAttribute('y2', cy);
+              line.setAttribute('stroke', '#cbd5e1');
+              line.setAttribute('stroke-width', '2.5');
+              line.setAttribute('stroke-linecap', 'round');
+              svg.appendChild(line);
+            }
+            connectNodes(node.left);
+          }
+
+          if (node.right) {
+            const rightEl = document.getElementById('node-circle-' + node.right.value);
+            if (rightEl) {
+              const cRect = rightEl.getBoundingClientRect();
+              const cx = cRect.left + cRect.width / 2 - wrapperRect.left;
+              const cy = cRect.top + cRect.height / 2 - wrapperRect.top;
+
+              const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+              line.setAttribute('x1', px);
+              line.setAttribute('y1', py);
+              line.setAttribute('x2', cx);
+              line.setAttribute('y2', cy);
+              line.setAttribute('stroke', '#cbd5e1');
+              line.setAttribute('stroke-width', '2.5');
+              line.setAttribute('stroke-linecap', 'round');
+              svg.appendChild(line);
+            }
+            connectNodes(node.right);
+          }
+        }
+      }
+
+      connectNodes(rootNode);
+    }
+
+    function renderTree() {
+      const canvas = document.getElementById('tree-canvas');
+      canvas.innerHTML = '';
+
+      if (!rootNode) {
+        canvas.innerHTML = `<div class="text-slate-400 italic text-xs font-semibold py-10">De boom is op dit moment leeg. Voeg de Root toe om te beginnen!</div>`;
+        const svg = document.getElementById('tree-svg');
+        if (svg) svg.innerHTML = '';
+      } else {
+        const treeHTML = buildNodeHTML(rootNode, 1);
+        canvas.innerHTML = treeHTML;
+        requestAnimationFrame(() => {
+          drawTreeLines();
+          setTimeout(drawTreeLines, 100);
+          setTimeout(drawTreeLines, 400);
+        });
+      }
+    }
+
+    window.addEventListener('resize', drawTreeLines);
+
+    function handleInsert() {
+      const input = document.getElementById('tree-val');
+      const val = parseInt(input.value);
+
+      if (isNaN(val)) {
+        alert('Vul een geldig getal in.');
+        return;
+      }
+
+      // Helper function to measure depth
+      function getDepth(node) {
+        if (!node) return 0;
+        return 1 + Math.max(getDepth(node.left), getDepth(node.right));
+      }
+
+      // Allow up to 7 levels deep for extensive exploration
+      if (getDepth(rootNode) >= 7) {
+        alert('De binaire boom heeft de maximale diepte van 7 niveaus bereikt! Wis de boom als je met een schone lei wilt beginnen.');
+        return;
+      }
+
+      rootNode = insertNode(rootNode, val);
+      input.value = '';
+      renderTree();
+    }
+
+    document.getElementById('btn-insert').onclick = handleInsert;
+    document.getElementById('btn-clear').onclick = () => {
+      rootNode = null;
+      renderTree();
+    };
+    document.getElementById('tree-val').onkeydown = e => {
+      if (e.key === 'Enter') handleInsert();
+    };
+
+    // Render empty first
+    renderTree();
+    lucide.createIcons();
+
+
+    // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+    function getAppHeight() {
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) {
+            const cardRect = card.getBoundingClientRect();
+            const bodyStyle = window.getComputedStyle(document.body);
+            const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+            const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+            const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+            const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+            return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+        }
+        return Math.ceil(document.body.getBoundingClientRect().height);
+    }
+
+    let resizeTimeout;
+    function sendHeight() {
+        if (window.parent && window.parent !== window) {
+            const height = getAppHeight();
+            if (!height || height < 50) return;
+
+            // Same-origin direct resize
+            try {
+                const iframe = window.frameElement;
+                if (iframe) {
+                    iframe.style.height = height + 'px';
+                }
+            } catch (e) {}
+
+            // Cross-origin message for index.html / custom parent listener
+            window.parent.postMessage({
+                type: 'resize-iframe',
+                height: height,
+                iframeSrc: window.location.pathname
+            }, '*');
+
+            // Cross-origin message for Moodle / standard players
+            window.parent.postMessage({
+                type: 'resize',
+                height: height
+            }, '*');
+        }
+    }
+
+    function debouncedSendHeight() {
+        sendHeight();
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(sendHeight, 60);
+    }
+
+    window.addEventListener('load', debouncedSendHeight);
+    window.addEventListener('resize', debouncedSendHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(debouncedSendHeight);
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) resizeObserver.observe(card);
+        resizeObserver.observe(document.body);
+    } else if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(debouncedSendHeight);
+        observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+    }
+  </script>
+</body>
+</html>

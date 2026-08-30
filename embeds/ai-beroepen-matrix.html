@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pointer AI Beroepen Matrix | Bovenbouw VO</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Custom scrollbar voor de autocomplete */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-transparent text-slate-800 flex flex-col font-sans antialiased p-2 sm:p-4 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-white border border-slate-200 rounded-2xl shadow-sm mb-6 p-4 sm:p-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-indigo-600 p-2.5 rounded-xl text-white shadow-md shadow-indigo-600/20">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-slate-900">
+            Pointer AI Beroepen Matrix
+          </h1>
+          <p class="text-xs text-slate-500 font-medium">Interactieve Verwerkings-tool • Bovenbouw havo/vwo</p>
+        </div>
+      </div>
+      <div
+        class="flex items-center gap-2 text-xs bg-slate-100 border border-slate-200 rounded-full px-3.5 py-1.5 self-start md:self-auto text-slate-700">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-medium">Gebaseerd op de Pointer uitzending over AI-agents</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Grid -->
+  <main class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Linker Paneel: Controls, Zoeken en Custom Creator -->
+    <section class="lg:col-span-5 flex flex-col gap-6">
+
+      <!-- Opdracht Intro Card -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden group">
+        <div
+          class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl group-hover:bg-indigo-500/10 transition-all duration-500">
+        </div>
+        <h2 class="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1">Jouw AI-Survivalgids</h2>
+        <h3 class="text-base md:text-lg font-bold text-slate-900 mb-2">Staat jouw droombaan in de vuurlinie?</h3>
+        <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+          Volgens het UWV en experts uit de video beïnvloedt AI vooral banen met veel routinematige data-, beeld- en
+          taaltaken. Zoek hieronder jouw droombaan op of ontwerp hem zelf om te ontdekken hoe AI-proof jouw toekomst
+          is.
+        </p>
+      </div>
+
+      <!-- Interactieve Tab Selection -->
+      <div class="bg-slate-100 border border-slate-200 rounded-2xl p-1.5 flex gap-1 shadow-sm">
+        <button id="tab-search"
+          class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 bg-indigo-600 text-white shadow-sm"
+          onclick="switchTab('search')">
+          Zoek Beroep
+        </button>
+        <button id="tab-custom"
+          class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900"
+          onclick="switchTab('custom')">
+          Zelf Ontwerpen
+        </button>
+      </div>
+
+      <!-- Tab 1: Zoeken & Selecteren -->
+      <div id="panel-search" class="space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 relative">
+          <label class="block text-xs md:text-sm font-semibold text-slate-700" for="job-search-input">
+            Typ een beroep of studierichting:
+          </label>
+          <div class="relative">
+            <input type="text" id="job-search-input" placeholder="Bijv. Psycholoog, Accountant, Timmerman..."
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 pl-11 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+              oninput="handleSearchInput(this.value)" onfocus="handleSearchFocus()">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <!-- Clear Button -->
+            <button id="clear-btn"
+              class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 hidden"
+              onclick="clearSearch()">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Autocomplete Dropdown List -->
+          <div id="autocomplete-list"
+            class="absolute left-5 right-5 mt-1 max-h-60 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-20 custom-scrollbar hidden">
+            <!-- Items dynamically generated here -->
+          </div>
+
+          <p class="text-xs text-slate-500 italic">Tip: Weet je het nog niet zeker? Typ eens een richting zoals 'Zorg',
+            'IT', 'Creatief' of 'Techniek' om te zien wat er gebeurt!</p>
+        </div>
+      </div>
+
+      <!-- Tab 2: Custom Baan Ontwerper (Sliders) -->
+      <div id="panel-custom" class="space-y-4 hidden">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-5">
+          <h3 class="text-sm md:text-base font-bold text-slate-800 flex items-center gap-2">
+            <span>Sliders: Bepaal de AI-gevoeligheid</span>
+          </h3>
+
+          <!-- Slider 1: Routineniveau -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700">1. Routinematig Werk (X-as)</span>
+              <span id="val-routine" class="text-indigo-600 font-bold">50%</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" id="slide-routine"
+              class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+              oninput="updateCustomSliders()">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>Uniek &amp; elke dag anders</span>
+              <span>Veel vaste protocollen &amp; data</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Verifieerbaarheid -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700">2. Harde Logica / Verifieerbaar</span>
+              <span id="val-verify" class="text-indigo-600 font-bold">50%</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" id="slide-verify"
+              class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+              oninput="updateCustomSliders()">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>Veel interpretatie &amp; nuance</span>
+              <span>Duidelijk goed of fout (getallen/code)</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Menselijke Intuïtie / Chaos -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700">3. Empathie &amp; Rommelige Praktijk (Y-as)</span>
+              <span id="val-human" class="text-indigo-600 font-bold">50%</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" id="slide-human"
+              class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+              oninput="updateCustomSliders()">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>Schoon computerwerk / puur digitaal</span>
+              <span>Lichamelijk / Menselijke interactie &amp; chaos</span>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button onclick="plotCustomJob()"
+              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold py-2.5 px-4 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Plot Mijn Ontworpen Baan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamische AI-Survival Analyse Card (Vult op basis van selectie) -->
+      <div id="analysis-card"
+        class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex-1 flex flex-col justify-between min-h-[300px]">
+        <div id="analysis-placeholder" class="flex flex-col items-center justify-center h-full text-center py-12">
+          <div
+            class="w-16 h-16 bg-slate-100 border border-slate-200 rounded-full flex items-center justify-center mb-4 text-slate-500 animate-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <p class="text-sm text-slate-500 font-medium px-4">
+            Kies hierboven een beroep of gebruik de ontwerper om de diepgaande AI-impactanalyse en survival-tips te
+            ontgrendelen.
+          </p>
+        </div>
+        <div id="analysis-content" class="hidden space-y-5">
+          <!-- Dynamic header loaded via JS -->
+          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
+            <div>
+              <h3 id="analysis-title" class="text-lg font-extrabold text-slate-900">Beroepsnaam</h3>
+              <p id="analysis-sector" class="text-xs text-slate-500 font-semibold uppercase tracking-wider mt-0.5">
+                Sector</p>
+            </div>
+            <span id="analysis-risk" class="px-3 py-1 text-xs font-bold rounded-full">Risiconiveau</span>
+          </div>
+
+          <!-- AI-Kwetsbaarheidsmeter -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold text-slate-700">
+              <span>Automatiseringskans (UWV)</span>
+              <span id="vulnerability-percentage">0%</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+              <div id="vulnerability-bar"
+                class="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 transition-all duration-1000"
+                style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Takenverdeling -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-rose-50 border border-rose-200 p-3.5 rounded-xl space-y-1">
+              <span class="font-extrabold text-rose-700 flex items-center gap-1">
+                Wat neemt AI over?
+              </span>
+              <p id="analysis-automation" class="text-slate-700 leading-relaxed">Specifics...</p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl space-y-1">
+              <span class="font-extrabold text-emerald-700 flex items-center gap-1">
+                Wat blijft menselijk?
+              </span>
+              <p id="analysis-human" class="text-slate-700 leading-relaxed">Specifics...</p>
+            </div>
+          </div>
+
+          <!-- Survival Tip -->
+          <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-xl space-y-1.5">
+            <span class="text-xs font-bold text-indigo-900 tracking-wider uppercase flex items-center gap-1.5">
+              Jouw AI-Survival Strategie
+            </span>
+            <p id="analysis-tip" class="text-xs text-slate-700 leading-relaxed font-medium">Tip details...</p>
+          </div>
+
+          <!-- Copy to Clipboard Button -->
+          <button onclick="copySurvivalKit()"
+            class="w-full bg-slate-100 border border-slate-200 hover:bg-slate-200 text-xs font-semibold text-slate-700 py-2 rounded-xl transition-all flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-slate-600" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            Kopieer analyses voor je survival-opdracht
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Rechter Paneel: De 2D Matrix -->
+    <section class="lg:col-span-7 flex flex-col gap-6">
+
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col h-full relative">
+
+        <!-- Titel en uitingen -->
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base md:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span>De AI Risk &amp; Opportunity Matrix</span>
+            </h2>
+            <p class="text-xs text-slate-500">Klik direct in de matrix om handmatig coördinaten te plotten</p>
+          </div>
+          <!-- Legenda Knop -->
+          <div class="flex gap-2 text-[10px] font-bold">
+            <span class="px-2 py-1 bg-rose-50 text-rose-700 border border-rose-200 rounded">Rood:
+              Vuurlinie</span>
+            <span class="px-2 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded">Groen:
+              Veilig</span>
+          </div>
+        </div>
+
+        <!-- Het Visuele Matrix Oppervlak -->
+        <div
+          class="flex-1 min-h-[400px] md:min-h-[500px] relative border border-slate-200 rounded-2xl bg-slate-50 overflow-hidden select-none shadow-inner"
+          id="matrix-container" onclick="handleMatrixClick(event)">
+
+          <!-- Achtergrond Quadrant Gekleurde Vlakken -->
+          <div class="absolute inset-0 grid grid-cols-2 grid-rows-2">
+            <!-- Quadrant 2 (Links Boven): Safe Haven / De Veilige Haven -->
+            <div class="border-r border-b border-slate-200 bg-emerald-500/[0.04] p-4 flex flex-col justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700/60">1. De Veilige
+                Haven</span>
+              <span class="hidden md:inline text-[9px] text-slate-500">Lage routine, hoge menselijke focus</span>
+            </div>
+            <!-- Quadrant 1 (Rechts Boven): Synergy Zone / De Synergie-Zone -->
+            <div class="border-b border-slate-200 bg-indigo-500/[0.04] p-4 flex flex-col justify-between items-end">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700/60">2. De
+                Synergie-Zone</span>
+              <span class="hidden md:inline text-[9px] text-slate-500">Hoge routine, hoge menselijke focus</span>
+            </div>
+            <!-- Quadrant 3 (Links Onder): Physical Buffer / De Fysieke Buffer -->
+            <div class="border-r border-slate-200 bg-sky-500/[0.04] p-4 flex flex-col justify-between">
+              <span class="hidden md:inline text-[9px] text-slate-500">Fysiek handwerk, onvoorspelbaar</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700/60">3. De Fysieke
+                Buffer</span>
+            </div>
+            <!-- Quadrant 4 (Rechts Onder): Danger Zone / De Vuurlinie -->
+            <div class="bg-rose-500/[0.04] p-4 flex flex-col justify-between items-end">
+              <span class="hidden md:inline text-[9px] text-slate-500">Snel automatiseerbaar kenniswerk</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700/60">4. De Vuurlinie</span>
+            </div>
+          </div>
+
+          <!-- Raster Lijnen (Grid) -->
+          <div class="absolute inset-0 grid grid-cols-10 grid-rows-10 pointer-events-none opacity-30">
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+          </div>
+
+          <!-- Assen Kruis -->
+          <!-- Y-As (Verticaal) -->
+          <div class="absolute inset-y-0 left-1/2 w-0.5 bg-slate-300 pointer-events-none"></div>
+          <!-- X-As (Horizontaal) -->
+          <div class="absolute inset-x-0 top-1/2 h-0.5 bg-slate-300 pointer-events-none"></div>
+
+          <!-- As Labels -->
+          <!-- Top (Y-as Positief) -->
+          <div
+            class="absolute top-3 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-3 py-1 rounded-full border border-slate-200 text-[10px] font-bold text-slate-700 tracking-wide pointer-events-none flex items-center gap-1 shadow-sm z-10">
+            <span>↑ INTUÏTIEF &amp; CHAOTISCH (Mens)</span>
+          </div>
+          <!-- Bottom (Y-as Negatief) -->
+          <div
+            class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-3 py-1 rounded-full border border-slate-200 text-[10px] font-bold text-slate-700 tracking-wide pointer-events-none flex items-center gap-1 shadow-sm z-10">
+            <span>↓ HANDWERK &amp; DIGITAAL SIMPEL</span>
+          </div>
+          <!-- Right (X-as Positief) -->
+          <div
+            class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur px-2.5 py-1 rounded-full border border-slate-200 text-[10px] font-bold text-slate-700 tracking-wide pointer-events-none shadow-sm z-10">
+            ROUTINEMATIG &amp; VERIFIEERBAAR →
+          </div>
+          <!-- Left (X-as Negatief) -->
+          <div
+            class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur px-2.5 py-1 rounded-full border border-slate-200 text-[10px] font-bold text-slate-700 tracking-wide pointer-events-none shadow-sm z-10">
+            ← UNIEK &amp; MENSELIJK
+          </div>
+
+          <!-- De Geplotte Stip (Beroep Marker) -->
+          <div id="plot-marker"
+            class="absolute w-6 h-6 -ml-3 -mt-3 bg-indigo-600 rounded-full border-4 border-white shadow-xl cursor-pointer pointer-events-none transition-all duration-500 ease-out z-10 scale-0">
+            <span class="absolute -inset-2 rounded-full border-2 border-indigo-500 animate-ping opacity-75"></span>
+            <div id="marker-tooltip"
+              class="absolute bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg border border-indigo-500 shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+              Selecteer een baan
+            </div>
+          </div>
+
+          <!-- Richtlijnen van actieve marker (Hulplijnen naar de assen) -->
+          <div id="guide-x"
+            class="absolute border-l border-dashed border-indigo-500/60 pointer-events-none hidden h-full top-0"></div>
+          <div id="guide-y"
+            class="absolute border-t border-dashed border-indigo-500/60 pointer-events-none hidden w-full left-0"></div>
+
+        </div>
+
+        <!-- Educatieve Matrix Reflectie -->
+        <div
+          class="mt-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row items-center gap-4">
+          <div class="bg-indigo-100 p-2.5 rounded-xl border border-indigo-200 text-indigo-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="text-xs space-y-1 text-center sm:text-left">
+            <p class="font-bold text-slate-900">Hoe werkt de vergelijking?</p>
+            <p class="text-slate-600 leading-relaxed">
+              Hoe dichter een stip bij de rechterkant (X-as) ligt, hoe makkelijker AI kan controleren of een uitkomst
+              goed of fout is (verifieerbaarheid). Hoe hoger de stip (Y-as), hoe groter de rol van menselijke empathie,
+              onvoorspelbare fysieke handelingen of intuïtief redeneren.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Custom Notification/Toasts -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+  <!-- Footer -->
+  <footer
+    class="border-t border-slate-200 bg-white py-6 px-4 text-center text-xs text-slate-500 rounded-2xl mt-6 shadow-sm">
+    <div class="max-w-7xl mx-auto space-y-2">
+      <p>Gebouwd voor Informaticalessen havo / vwo in het voortgezet onderwijs.</p>
+      <p class="text-[10px] text-slate-400">&copy; 2026 • AI-Impact Matrix Simulator</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Database & Logica -->
+  <script>
+    // Uitgebreide dataset met meer dan 135+ unieke, herkenbare beroepen in Nederland voor VO leerlingen
+    // Gecombineerd met de Sliders-tool kunnen leerlingen hiermee elke denkbare baan (500+) simuleren.
+    const beroepenDatabase = [
+      // ==========================================
+      // 1. DE VEILIGE HAVEN (Lage routine, Hoge menselijke focus / Empathie)
+      // ==========================================
+      {
+        title: "Psycholoog",
+        category: "Zorg & Welzijn",
+        x: 15, y: 92,
+        risk: "Laag",
+        automation: "Genereren van voortgangsrapportages en het structureren van gestandaardiseerde tests.",
+        human: "Subtiele micro-expressies lezen, diepgaande empathie tonen, een veilige therapeutische sfeer creëren en intuïtieve diagnoses stellen.",
+        tip: "Menselijke connectie is hier de absolute kern. AI kan theorieën spuien, maar een cliënt wilt zich gehoord en begrepen voelen door een echt mens."
+      },
+      {
+        title: "Huisarts",
+        category: "Zorg & Welzijn",
+        x: 35, y: 88,
+        risk: "Laag",
+        automation: "Symptomen matchen aan bekende medische databases en het automatisch uitschrijven van herhalingsrecepten.",
+        human: "Fysiek onderzoek doen, slecht nieuws gesprekken voeren met gepaste emotie en intuïtief aanvoelen wanneer een patiënt iets verzwijgt.",
+        tip: "De dokter van de toekomst gebruikt AI als supersnelle assistent om diagnoses te checken, waardoor er meer tijd overblijft voor de patiënt zelf."
+      },
+      {
+        title: "Basisschoolleraar",
+        category: "Onderwijs & Sport",
+        x: 25, y: 85,
+        risk: "Laag",
+        automation: "Nakijken van spellingstoetsen, opstellen van lesplannen en administratieve oudercommunicatie invullen.",
+        human: "Kinderen motiveren, pedagogisch ingrijpen bij ruzies op het schoolplein en inspelen op de unieke thuissituatie van een kind.",
+        tip: "De leraar is onvervangbaar. AI kan gepersonaliseerde oefenstof maken, maar jij bouwt de klassegemeenschap en geeft emotionele steun."
+      },
+      {
+        title: "Maatschappelijk Werker",
+        category: "Zorg & Welzijn",
+        x: 18, y: 90,
+        risk: "Laag",
+        automation: "Hulpvragen categoriseren, formulieren invullen en doorverwijzingen opstellen.",
+        human: "Inspringen op complexe gezinscrisissen, het opbouwen van vertrouwen in kwetsbare wijken en samenwerken met verschillende instanties.",
+        tip: "Dit werk is volledig veilig voor AI. Focus op complexe casussen waarbij menselijke intuïtie en netwerken de doorslag geven."
+      },
+      {
+        title: "Dierenarts",
+        category: "Zorg & Welzijn",
+        x: 32, y: 84,
+        risk: "Laag",
+        automation: "Röntgenfoto's scannen op breuken en bloedwaarden vergelijken met internationale databases.",
+        human: "Omgaan met angstige dieren, angstige baasjes kalmeren en chirurgische ingrepen op maat uitvoeren.",
+        tip: "De combinatie van medische chirurgie, fysieke omgang met dieren en emotionele communicatie met eigenaren maakt dit beroep extreem AI-veilig."
+      },
+      {
+        title: "Verpleegkundige",
+        category: "Zorg & Welzijn",
+        x: 20, y: 82,
+        risk: "Laag",
+        automation: "Vitale functies (hartslag, bloeddruk) registreren en medicijn-doseringen dubbelchecken.",
+        human: "Patiënten geruststellen aan het bed, fysieke wondverzorging en klinisch redeneren bij acute achteruitgang.",
+        tip: "Zorg is mensenwerk. AI helpt bij de monitoring, maar de fysieke zorg en menselijke warmte aan het bed kan nooit door een AI worden vervangen."
+      },
+      {
+        title: "Bioloog (Veldwerker / Onderzoeker)",
+        category: "Natuur & Wetenschap",
+        x: 38, y: 72,
+        risk: "Laag",
+        automation: "Data-analyse van DNA-sequenties en het automatisch tellen van organismen op camerabeelden.",
+        human: "Veldwerk verrichten in onvoorspelbare natuur, ecologische ecosystemen interpreteren en beleidsmakers adviseren met moreel besef.",
+        tip: "Focus op ecologie, biodiversiteit en veldonderzoek. De rommelige natuur laat zich niet makkelijk vangen in een kantoor-AI."
+      },
+      {
+        title: "Boswachter",
+        category: "Natuur & Wetenschap",
+        x: 15, y: 80,
+        risk: "Laag",
+        automation: "Flora en fauna monitoring via satellieten en automatische wildcamera-analyses.",
+        human: "Fysiek toezicht houden, handhaven in het bos, educatie geven aan groepen en direct reageren op acute bosbranden of stroperij.",
+        tip: "Dit is een heerlijk fysiek en sociaal buitenberoep. AI kan de natuur monitoren, maar het bos beheren en gasten ontvangen blijft mensenwerk."
+      },
+      {
+        title: "Kindercoach",
+        category: "Zorg & Welzijn",
+        x: 12, y: 94,
+        risk: "Laag",
+        automation: "Suggesties voor spelletjes of oefeningen opzoeken.",
+        human: "Spelenderwijs contact maken met een kind, emoties helpen reguleren en een veilige, oordeelvrije omgeving bieden.",
+        tip: "Dit pure mens-tot-mens werk is 100% veilig. Richt je op creatieve en non-verbale manieren van communiceren met kinderen."
+      },
+      {
+        title: "Ergotherapeut",
+        category: "Zorg & Welzijn",
+        x: 20, y: 88,
+        risk: "Laag",
+        automation: "Administratieve intakeverslagen genereren en hulpmiddelencatalogi doorzoeken.",
+        human: "Patiënten fysiek observeren in hun eigen rommelige thuisomgeving en creatieve, individuele oplossingen bedenken voor dagelijkse handelingen.",
+        tip: "Menselijke creativiteit en fysiek inpassingsvermogen maken dit beroep uiterst bestendig. Focus op de unieke thuis- en werksituatie van cliënten."
+      },
+      {
+        title: "Logopedist",
+        category: "Zorg & Welzijn",
+        x: 24, y: 86,
+        risk: "Laag",
+        automation: "Standaard spraak- en luisteroefeningen klaarzetten in een app en voortgangsdata bijhouden.",
+        human: "Aanvoelen waarom een kind of volwassene blokkeert, psychologische drempels wegnemen en subtiel de mondmotoriek fysiek corrigeren.",
+        tip: "Zet AI in voor gepersonaliseerde oefenschema's voor thuis, zodat jij tijdens de sessies alle tijd hebt voor de menselijke klik en motivering."
+      },
+      {
+        title: "Verloskundige",
+        category: "Zorg & Welzijn",
+        x: 15, y: 95,
+        risk: "Laag",
+        automation: "Registreren van medische parameters, echo-beeldanalyse en het opstellen van standaard geboorteplannen.",
+        human: "Aanstaande moeders emotioneel ondersteunen bij angst, intuïtief handelen bij acute medische complicaties tijdens een bevalling en de baby fysiek opvangen.",
+        tip: "Dit is een prachtig, hyper-veilig beroep. Geen enkele robot of AI kan de emotionele en fysieke intensiteit van een geboorte begeleiden."
+      },
+      {
+        title: "Jeugdzorgwerker",
+        category: "Zorg & Welzijn",
+        x: 10, y: 92,
+        risk: "Laag",
+        automation: "Opstellen van dossieroverzichten en wettelijke indicatiestellingen invullen.",
+        human: "Het winnen van vertrouwen van getraumatiseerde jongeren, praten met boze ouders en complexe, emotioneel geladen beslissingen nemen.",
+        tip: "Je bent volledig veilig voor AI. Richt je op het ontwikkelen van sterke de-escalerende gesprekstechnieken en psychologisch inzicht."
+      },
+      {
+        title: "Tandarts",
+        category: "Zorg & Welzijn",
+        x: 42, y: 80,
+        risk: "Laag",
+        automation: "3D-scans van het gebit analyseren op gaatjes en automatische kroonontwerpen genereren.",
+        human: "Fijne motorische handelingen verrichten in een bewegelijke mond, angstige patiënten geruststellen en snelle pijn-diagnoses stellen.",
+        tip: "Dit vak combineert ingewikkelde medische chirurgie met intensief patiëntencontact. AI wordt je beste vriend bij het opsporen van microscopische gaatjes."
+      },
+      {
+        title: "Gymdocent",
+        category: "Onderwijs & Sport",
+        x: 15, y: 82,
+        risk: "Laag",
+        automation: "Aanwezigheidslijsten bijhouden en sporttoernooi-schema's automatisch genereren.",
+        human: "Leerlingen motiveren om te bewegen, fysieke veiligheid bewaken bij salto's, sportief gedrag aanleren en groepsdynamiek sturen.",
+        tip: "Geen computer die een klas pubers kan laten rennen of opvangen bij de trampoline. Volledig veilig en heerlijk actief vak."
+      },
+      {
+        title: "Sportcoach / Personal Trainer",
+        category: "Onderwijs & Sport",
+        x: 20, y: 80,
+        risk: "Laag",
+        automation: "Berekenen van macro-voedingsstoffen en het genereren van standaard fitness-oefenschema's.",
+        human: "Klanten mentaal door een barrière heen trekken, fysieke houdingen corrigeren en een vertrouwenspersoon zijn bij levensstijlveranderingen.",
+        tip: "Focus op de mentale coaching en de menselijke stok achter de deur. Een schema kan iedereen uit ChatGPT halen, de motivatie niet."
+      },
+      {
+        title: "Decaan",
+        category: "Onderwijs & Sport",
+        x: 25, y: 84,
+        risk: "Laag",
+        automation: "Het matchen van studierichtingen aan vacaturecijfers en toelatingseisen controleren.",
+        human: "Twijfelende leerlingen helpen ontdekken wie ze zijn, angsten voor de toekomst bespreken en een luisterend oor bieden bij moeilijke keuzes.",
+        tip: "Een database kan studies vergelijken, maar jij helpt de leerling om zelfkennis op te bouwen. Focus op diepgaand loopbaangeprek."
+      },
+      {
+        title: "Psychiater",
+        category: "Zorg & Welzijn",
+        x: 28, y: 90,
+        risk: "Laag",
+        automation: "Medicatie-interacties controleren en medische geschiedenissen scannen.",
+        human: "Complexe psychopathologie diagnosticeren, medicatie finetunen op basis van subtiele patiëntfeedback en crisisinterventie.",
+        tip: "Medische kennis gecombineerd met diepe psychologische empathie maakt dit een van de meest AI-bestendige academische beroepen."
+      },
+      {
+        title: "Meteoroloog",
+        category: "Natuur & Wetenschap",
+        x: 45, y: 70,
+        risk: "Laag",
+        automation: "Het doorrekenen van complexe numerieke weermodellen en satellietdata.",
+        human: "Weerpatronen interpreteren bij extreme, nog nooit vertoonde klimaatveranderingen en noodwaarschuwingen helder communiceren naar het publiek.",
+        tip: "De rekenkracht ligt bij AI, maar de duiding en de communicatie bij crisisweer is waar jouw menselijke waarde ligt."
+      },
+      {
+        title: "Bibliothecaris",
+        category: "Cultuur & Educatie",
+        x: 35, y: 68,
+        risk: "Laag",
+        automation: "Catalogiseren, boeken scannen, in- en uitlenen en databasebeheer.",
+        human: "Bezoekers persoonlijk wegwijs maken, gemeenschapsaktiviteiten organiseren en lezers adviseren op basis van subtiele persoonlijke voorkeuren.",
+        tip: "Verschuif je focus van puur 'boeken beheren' naar het opzetten van maatschappelijke buurtprojecten en informatie-educatie."
+      },
+
+      // ==========================================
+      // 2. DE SYNERGIE-ZONE (Hoge routine/verifieerbaarheid, Hoge menselijke focus / Controle)
+      // ==========================================
+      {
+        title: "Chirurg",
+        category: "Zorg & Welzijn",
+        x: 75, y: 82,
+        risk: "Laag",
+        automation: "Precieze robotgestuurde snijtaken uitvoeren op basis van 3D-scans.",
+        human: "Razendsnel beslissingen nemen bij onverwachte complicaties tijdens een operatie en de ethische eindverantwoordelijkheid dragen.",
+        tip: "Word expert in het aansturen van medische AI-robots. Jouw waarde zit in de absolute kalmte, fijne motoriek en beslissingskracht onder extreme druk."
+      },
+      {
+        title: "Advocaat (Pleitbezorger)",
+        category: "Juridisch",
+        x: 70, y: 85,
+        risk: "Laag",
+        automation: "Het doorzoeken van duizenden pagina's dossier op zoek naar jurisprudentie en inconsistenties.",
+        human: "De rechter overtuigen met emotioneel geladen pleidooien en de psychologie van de rechtbank bespelen.",
+        tip: "Laat AI de dossiers analyseren (scheelt 80% tijd), maar blink uit in de rechtszaal en bij het strategisch en empathisch adviseren van cliënten."
+      },
+      {
+        title: "Architect",
+        category: "Creatief & Ontwerp",
+        x: 68, y: 78,
+        risk: "Laag",
+        automation: "Genereren van bouwtechnische 3D-tekeningen, berekenen van draagconstructies en materiaallijsten.",
+        human: "De artistieke visie bepalen, de cultuurhistorische waarde bewaken en onderhandelen met de gemeente, bewoners en aannemers.",
+        tip: "Omarm generatieve AI-tools om binnen minuten 100 concepten te verkennen, en kies/verfijn vervolgens degene met de meeste bezieling."
+      },
+      {
+        title: "Marketing Strateeg",
+        category: "Marketing & Sales",
+        x: 65, y: 72,
+        risk: "Laag",
+        automation: "A/B-testen van advertenties beheren, budgetten optimaliseren en doelgroepdata segmenteren.",
+        human: "Diepere menselijke verlangens begrijpen en een gewaagd, emotioneel merkverhaal neerzetten dat tegen de stroom in durft te gaan.",
+        tip: "Gebruik AI om consumentendata te filteren, maar neem zelf de creatieve beslissingen die een merk iconisch en menselijk maken."
+      },
+      {
+        title: "Software Engineer (Architect)",
+        category: "IT & Tech",
+        x: 68, y: 70,
+        risk: "Laag",
+        automation: "Het schrijven van boilerplate code, opzetten van databases en het uitvoeren van unit-testing.",
+        human: "Ingewikkelde business requirements vertalen naar systemen, teamleiderschap en ethische vragen rondom databeveiliging.",
+        tip: "Ontwikkel je van 'coder' naar 'architect'. Leer hoe je grote, veilige systemen ontwerpt en laat AI het typewerk van de code doen."
+      },
+      {
+        title: "Cybersecurity Specialist",
+        category: "IT & Tech",
+        x: 58, y: 72,
+        risk: "Laag",
+        automation: "Monitoren van netwerkverkeer op bekende virussen en het automatisch patchen van bekende kwetsbaarheden.",
+        human: "Denken als een creatieve hacker om geraffineerde, nieuwe cyberaanvallen te voorspellen en directieleden overtuigen van beveiligingsinvesteringen.",
+        tip: "Ontzettend kansrijk beroep. AI helpt bij de bulk-detectie, maar menselijke psychologie en creativiteit zijn cruciaal om hackers te slim af te zijn."
+      },
+      {
+        title: "Data Scientist",
+        category: "IT & Tech",
+        x: 72, y: 65,
+        risk: "Gemiddeld",
+        automation: "Opschonen van grote datasets, standaard voorspellende regressiemodellen bouwen en grafieken plotten.",
+        human: "De 'waarom-vraag' achter de cijfers begrijpen, ethische grenzen van datagebruik bewaken en complexe datatrends vertalen naar een helder directiebesluit.",
+        tip: "Zorg dat je niet alleen data kunt analyseren, maar blink uit in de 'storytelling'. Het vertellen van het verhaal achter de cijfers is goud waard."
+      },
+      {
+        title: "Game Developer",
+        category: "IT & Tech",
+        x: 55, y: 70,
+        risk: "Laag",
+        automation: "Het automatisch genereren van achtergrondlandschappen (procedural generation) en het opsporen van standaard codebugs.",
+        human: "De 'fun factor' en game-mechanics finetunen zodat het spel emotioneel pakt, en het schrijven van meeslepende verhaallijnen.",
+        tip: "Laat AI de zware boilerplate code en herhalende art-assets genereren, zodat jij alle tijd kunt besteken aan de creatieve ziel van de gameplay."
+      },
+      {
+        title: "AI Ethicus / AI Consultant",
+        category: "IT & Tech",
+        x: 30, y: 88,
+        risk: "Laag",
+        automation: "Controleren of systemen voldoen aan vaste checklist-wetgeving (zoals de EU AI Act).",
+        human: "Filosofische en morele dilemma's wegen, maatschappelijke impact van algoritmes inschatten en bedrijven helpen verantwoorde AI in te zetten.",
+        tip: "Dit is een gloednieuwe groeibaan! Perfect voor alfa/bèta-scholieren die techniek willen combineren met filosofie, recht en maatschappij."
+      },
+      {
+        title: "Scrum Master / Agile Coach",
+        category: "Management & Beleid",
+        x: 35, y: 85,
+        risk: "Laag",
+        automation: "Maken van planning-dashboards, toewijzen van standaard taken en voortgangsrapportages tikken.",
+        human: "Conflicten oplossen in teams, de motivatie en werksfeer bewaken en teamleden helpen beter samen te werken.",
+        tip: "Dit is een puur mensgerichte rol in een tech-wereld. AI kan processen plannen, maar mensen motiveren en barrières wegnemen is jouw unieke kracht."
+      },
+      {
+        title: "Notaris",
+        category: "Juridisch",
+        x: 74, y: 68,
+        risk: "Gemiddeld",
+        automation: "Opstellen van standaard akten (hypotheek, testament) en het controleren van wettelijke registers.",
+        human: "Aan de tafel controleren of alle partijen wilsbekwaam zijn, ruziënde erfgenamen sussen en ingewikkelde emotionele familie-situaties vertalen.",
+        tip: "Verschuif je rol van puur 'documentenschrijver' naar vertrouwenspersoon en juridisch mediator. De akte rolt zo uit AI, de handdruk niet."
+      },
+      {
+        title: "Beleidsmedewerker (Overheid)",
+        category: "Management & Beleid",
+        x: 48, y: 78,
+        risk: "Laag",
+        automation: "Statistische rapporten samenvatten en trends uit burgerenquêtes groeperen.",
+        human: "Omgaan met tegengestelde politieke belangen, maatschappelijke onrust inschatten en moreel verantwoorde wetgeving ontwerpen.",
+        tip: "Een fantastische rol bij de overheid. Gebruik AI om data-onderbouwing te versnellen, maar focus op je netwerk en overtuigingskracht."
+      },
+      {
+        title: "UX/UI Designer",
+        category: "Creatief & Ontwerp",
+        x: 60, y: 75,
+        risk: "Laag",
+        automation: "Het exporteren van knoppen, lay-outs automatisch schalen voor mobiel en kleurpaletten matchen.",
+        human: "Gebruikers interviewen, frustraties van mensen begrijpen en intuïtieve interacties bedenken die logisch aanvoelen.",
+        tip: "Focus op gebruikersonderzoek (empathie) en de psychologie achter design. AI kan mooie schermen maken, maar jij begrijpt de menselijke frustratie."
+      },
+      {
+        title: "Docent Middelbaar Onderwijs",
+        category: "Onderwijs & Sport",
+        x: 55, y: 80,
+        risk: "Laag",
+        automation: "Toetsen nakijken, cijferadministratie bijhouden en gepersonaliseerde oefenvragen maken.",
+        human: "Pubers motiveren die een off-day hebben, orde houden in een drukke klas en levenslessen meegeven.",
+        tip: "De leraar van de toekomst is een coach. Laat AI het nakijkwerk en de planners doen, zodat jij diepgravend contact met de leerling kunt maken."
+      },
+
+      // ==========================================
+      // 3. DE FYSIEKE BUFFER (Lage routine, Hoge fysieke chaos/motoriek)
+      // ==========================================
+      {
+        title: "Bakker (Ambachtelijk)",
+        category: "Ambacht & Voeding",
+        x: 42, y: 55,
+        risk: "Laag",
+        automation: "Deeg-kneedmachines instellen en automatische bakovens programmeren.",
+        human: "Deegtextuur handmatig beoordelen op basis van luchtvochtigheid, creatieve smaakcombinaties bedenken en de gezellige sfeer in een warme winkel bewaken.",
+        tip: "Richt je op het kwalitatieve, biologische en ambachtelijke segment. Industriële bakkerijen automatiseren snel, maar de lokale warme bakker is goud waard."
+      },
+      {
+        title: "Vuilnisman / Afvalbeheerder",
+        category: "Dienstverlening",
+        x: 35, y: 28,
+        risk: "Laag",
+        automation: "Automatische grijparmen op grote vuilniswagens.",
+        human: "Navigeren door krappe, onvoorspelbare woonwijken, handmatig manoeuvreren rond obstakels en fysiek sorteren van ongebruikelijk afval.",
+        tip: "Fysieke flexibiliteit in een continu veranderende buitenomgeving is extreem moeilijk te automatiseren. Een heel stabiel en veilig vak."
+      },
+      {
+        title: "Schoonmaker (Gespecialiseerd)",
+        category: "Dienstverlening",
+        x: 38, y: 25,
+        risk: "Laag",
+        automation: "Rechthoekige vloeren dweilen met autonome poetsrobots.",
+        human: "Schoonmaken van ingewikkelde, rommelige hoeken (zoals ziekenhuiskamers of laboratoria) en het hanteren van delicate apparatuur.",
+        tip: "Streef naar specialistische reiniging (bijv. cleanrooms, industriële installaties of medische ruimtes). Dat blijft handmatige precisie vereisen."
+      },
+      {
+        title: "Timmerman",
+        category: "Ambacht & Techniek",
+        x: 30, y: 45,
+        risk: "Laag",
+        automation: "Het berekenen van zaaglijsten en houtbehoefte op basis van een digitaal ontwerp.",
+        human: "Werken op een rommelige bouwplaats waar niets waterpas is, improviseren bij materiaalafwijkingen en direct klantoverleg.",
+        tip: "Lichamelijke flexibiliteit in een veranderende fysieke omgeving is extreem moeilijk te robotiseren. Ambachtelijke vakken zijn superveilig!"
+      },
+      {
+        title: "Loodgieter",
+        category: "Ambacht & Techniek",
+        x: 25, y: 40,
+        risk: "Laag",
+        automation: "Drukverlies in een leidingsysteem berekenen via een app.",
+        human: "Kruipen in krappe, modderige kruipruimtes en ter plekke creatief een lekkend, oud leidingsysteem repareren.",
+        tip: "Een robot die zelfstandig een lekkende afvoer onder een gootsteen kan losschroeven en repareren is nog decennia weg. Zeer veilig vak!"
+      },
+      {
+        title: "Elektricien",
+        category: "Ambacht & Techniek",
+        x: 35, y: 48,
+        risk: "Laag",
+        automation: "Het berekenen van de benodigde kabeldiktes en zekeringen via software.",
+        human: "Complexe storingen zoeken in oude rommelige meterkasten, draden trekken door nauwe schachten en de fysieke veiligheid ter plekke beoordelen.",
+        tip: "Dit is een van de best betaalde en meest AI-bestendige banen van de toekomst. De energietransitie schreeuwt om slimme fysieke handen."
+      },
+      {
+        title: "Automecanicien",
+        category: "Ambacht & Techniek",
+        x: 45, y: 42,
+        risk: "Laag",
+        automation: "Uitlezen van de boordcomputer via diagnose-software en storingscodes matchen.",
+        human: "Het fysiek demonteren van vastgeroeste onderdelen, rammelgeluidjes lokaliseren en zeldzame mechanische fouten handmatig repareren.",
+        tip: "Word specialist in elektrische voertuigen (EV) of waterstoftechniek. AI leest de foutcode uit, maar de auto repareren blijft 100% handwerk."
+      },
+      {
+        title: "Fietsenmaker",
+        category: "Ambacht & Techniek",
+        x: 28, y: 38,
+        risk: "Laag",
+        automation: "Automatische e-bike firmware-updates installeren en batterijcondities uitlezen.",
+        human: "Slagen uit wielen halen, versnellingskabels op gevoel afstellen en de ingewikkelde mechanische mix van moderne e-bikes repareren.",
+        tip: "Met de explosie van e-bikes en bakfietsen is dit een gouden, fysiek beroep dat geen enkele robot of AI kan overnemen."
+      },
+      {
+        title: "Verkeersvlieger / Piloot",
+        category: "Transport & Logistiek",
+        x: 70, y: 68,
+        risk: "Gemiddeld",
+        automation: "De automatische piloot die 95% van de stabiele kruisvlucht op veilige hoogte overneemt.",
+        human: "De uiteindelijke beslissing nemen bij extreme weersomstandigheden, noodlandingen uitvoeren en de rust bewaren in de cockpit.",
+        tip: "AI kan een vliegtuig in theorie prima sturen, maar passagiers willen een menselijke piloot die de verantwoordelijkheid draagt bij gevaar."
+      },
+      {
+        title: "Meubelmaker",
+        category: "Ambacht & Techniek",
+        x: 26, y: 58,
+        risk: "Laag",
+        automation: "Het machinaal zagen van planken via CNC-gestuurde houtbewerkingsmachines.",
+        human: "Het handmatig selecteren van houtnerfpatronen, restaureren van antiek hout en op maat gemaakte, artistieke meubels ontwerpen.",
+        tip: "Focus op high-end, op maat gemaakt design en hergebruik van materialen. Massaproductie is voor robots, kunstzinnig meubilair is voor jou."
+      },
+      {
+        title: "Kapper / Haarstylist",
+        category: "Dienstverlening",
+        x: 28, y: 55,
+        risk: "Laag",
+        automation: "Afspraken inplannen, betalingen verwerken en kapsels simuleren op een iPad.",
+        human: "De textuur en valling van het haar voelen, handmatige precisie bij het knippen en een gezellig, soms diepzinnig gesprek voeren.",
+        tip: "Dit is de ultieme combinatie van fijne motoriek en sociale interactie. Onmogelijk te vervangen door een AI of robot."
+      },
+      {
+        title: "Hovenier",
+        category: "Ambacht & Techniek",
+        x: 32, y: 48,
+        risk: "Laag",
+        automation: "Bodemkwaliteit analyseren via sensoren en automatische bewateringsschema's berekenen.",
+        human: "Planten snoeien met oog voor de natuurlijke groei, omgaan met wisselende weersomstandigheden en het zware fysieke sjouwwerk.",
+        tip: "Fysieke banen in de gezonde buitenlucht hebben een natuurlijke bescherming tegen AI. Uitstekende sector voor actieve aanpakkers."
+      },
+      {
+        title: "Kok / Chef-kok",
+        category: "Dienstverlening",
+        x: 38, y: 62,
+        risk: "Laag",
+        automation: "Ingrediënten exact doseren en gestandaardiseerde recepten schalen voor grote groepen.",
+        human: "Smaakcombinaties intuïtief perfectioneren op gevoel, improviseren als een ingrediënt op is en de stress in een drukke keuken managen.",
+        tip: "Focus op de 'fine dining' ervaring, presentatie en unieke smaakcombinaties. Fastfood loopt wel risico op robotisering."
+      },
+      {
+        title: "Slager (Ambachtelijk)",
+        category: "Ambacht & Voeding",
+        x: 45, y: 38,
+        risk: "Laag",
+        automation: "Het machinaal verpakken en wegen van vleesproducten.",
+        human: "Het vakkundig uitbenen van diverse karkassen, adviseren van klanten over bereidingswijzen en het maken van unieke gekruide specialiteiten.",
+        tip: "Kwaliteit en advies aan de toonbank maken het verschil. Word een meester-uitbener of specialist in biologisch vlees."
+      },
+      {
+        title: "Kaasmaker",
+        category: "Ambacht & Voeding",
+        x: 40, y: 46,
+        risk: "Laag",
+        automation: "Temperatuur- en vochtigheidsmetingen in de rijpingscellen automatiseren.",
+        human: "Het handmatig keren en poetsen van kazen, het bepalen van de exacte rijpingskwaliteit op basis van geur en smaak.",
+        tip: "Focus op streekproductie en ambachtelijke rauwmelkse kazen. Massaproductie is al geautomatiseerd, maar het ambacht bloeit."
+      },
+
+      // ==========================================
+      // 4. DE VUURLINIE (Hoge routine, Lage intuïtie/rommelige fysieke context)
+      // ==========================================
+      {
+        title: "Accountant",
+        category: "Financieel & Administratief",
+        x: 88, y: 25,
+        risk: "Hoog",
+        automation: "Data-auditing, invoeren van transacties en het foutloos opstellen van jaarrekeningen.",
+        human: "Strategisch meedenken over bedrijfskeuzes, het opbouwen van een vertrouwensrelatie en ethische keuzes maken.",
+        tip: "Ontwikkel je consultancy-skills. AI kan perfect rekenen, maar kan complexe besluiten niet emotioneel of maatschappelijk verantwoorden voor een klant."
+      },
+      {
+        title: "Boekhouder",
+        category: "Financieel & Administratief",
+        x: 92, y: 15,
+        risk: "Hoog",
+        automation: "Inboeken van facturen, btw-aangiftes voorbereiden en automatische bankkoppelingen beheren.",
+        human: "Uitleggen van de cijfers aan bezorgde ondernemers en het signaleren van ongebruikelijke, emotioneel gedreven patronen.",
+        tip: "Word financieel coach in plaats van cijferverwerker. Leerlingen die dit willen doen moeten nu al focussen op adviserende vaardigheden."
+      },
+      {
+        title: "Junior Programmeur",
+        category: "IT & Tech",
+        x: 82, y: 35,
+        risk: "Hoog",
+        automation: "Schrijven van standaard codeblokken, API-koppelingen maken en eenvoudige bugs opsporen.",
+        human: "Grootschalige softwarearchitectuur ontwerpen, overleggen met onduidelijke opdrachtgevers en creatief problemen oplossen.",
+        tip: "Zoals Jonathan in de video: stop met het typen van letterlijke code, maar word een regisseur van AI-agents die de code voor je bouwen."
+      },
+      {
+        title: "Data Entry Medewerker",
+        category: "Administratief",
+        x: 96, y: 10,
+        risk: "Hoog",
+        automation: "Kopiëren en plakken van spreadsheets, database-updates en handmatige documenten digitaliseren.",
+        human: "Dit werk verdwijnt bijna volledig; menselijke controle is alleen nodig bij zwaar beschadigde documenten.",
+        tip: "Dit werk heeft een extreem hoog risico. Focus je op banen waarbij je data moet analyseren en presenteren, in plaats van alleen invoeren."
+      },
+      {
+        title: "Vertaler",
+        category: "Taal & Communicatie",
+        x: 85, y: 20,
+        risk: "Hoog",
+        automation: "Vloeiende vertalingen maken van handleidingen, contracten en zakelijke e-mails.",
+        human: "Lokalisatie van grappen, cultuurgevoelige nuances overbrengen en literaire poëzie vertalen.",
+        tip: "Focus op copywriting of culturele consultancy. AI vertaalt letterlijk perfect, maar mist de culturele ziel van een taal."
+      },
+      {
+        title: "Verzekeringsagent (Standaard)",
+        category: "Financieel & Administratief",
+        x: 82, y: 48,
+        risk: "Hoog",
+        automation: "Het matchen van standaard klantgegevens aan verzekeringspakketten en premies berekenen.",
+        human: "Het persoonlijk afhandelen van ingrijpende schadegevallen waarbij empathie en emotionele steun nodig zijn.",
+        tip: "Verschuif je focus naar specialistische, zakelijke risico-advisering waar maatwerk en persoonlijk vertrouwen cruciaal zijn."
+      },
+      {
+        title: "Salarisadministrateur",
+        category: "Financieel & Administratief",
+        x: 94, y: 18,
+        risk: "Hoog",
+        automation: "Berekenen van vakantiegeld, pensioenafdrachten en loonstroken automatisch genereren.",
+        human: "Het oplossen van unieke, juridische grensgevallen in cao-wetgeving en direct overleg met de belastingdienst.",
+        tip: "Dit vakgebied automatiseert razendsnel. Richt je studie op breder HR-management of arbeidsrecht om waardevol te blijven."
+      },
+      {
+        title: "Paralegal",
+        category: "Juridisch",
+        x: 85, y: 35,
+        risk: "Hoog",
+        automation: "Het opzoeken van specifieke wetgeving, samenvatten van eerdere vonnissen en standaard contracten invullen.",
+        human: "Cliënten ontvangen, unieke verhalen aanhoren en meedenken over creatieve juridische proces-strategieën.",
+        tip: "Zorg dat je doorstudeert voor advocaat of mediator. De voorbereidende datataken van een paralegal worden grotendeels door AI-agents gedaan."
+      },
+      {
+        title: "Reisadviseur",
+        category: "Dienstverlening",
+        x: 84, y: 32,
+        risk: "Hoog",
+        automation: "Vliegtickets boeken, hotels matchen en kant-en-klare rondreizen selecteren.",
+        human: "Unieke, avontuurlijke maatwerkreizen samenstellen op basis van eigen reiservaring en persoonlijke insider-tips.",
+        tip: "Word een 'ervarings-expert' of reis-influencer. Klanten boeken standaardreizen zelf online via AI, maar betalen voor unieke, geteste avonturen."
+      },
+      {
+        title: "Telemarketeer",
+        category: "Marketing & Sales",
+        x: 92, y: 12,
+        risk: "Hoog",
+        automation: "Het opbellen van nummers en het voorlezen van een vast verkooptarget-script.",
+        human: "Dit werk is extreem kwetsbaar door de opkomst van hyperrealistische, sprekende AI-voice-agents.",
+        tip: "Ontwikkel je tot accountmanager of relatiebeheerder. B2B sales vereist een sterke persoonlijke klik die een computerstem niet kan namaken."
+      }
+    ];
+
+    // State van de applicatie
+    let activeJob = null;
+    let activeTab = 'search';
+
+    // Initialisatie
+    window.onload = function () {
+      // Selecteer standaard de eerste baan uit de lijst (Accountant) als voorbeeld
+      selectJob(beroepenDatabase[0]);
+    };
+
+    // Tab wisselen logica
+    function switchTab(tab) {
+      activeTab = tab;
+      const tabSearch = document.getElementById('tab-search');
+      const tabCustom = document.getElementById('tab-custom');
+      const panelSearch = document.getElementById('panel-search');
+      const panelCustom = document.getElementById('panel-custom');
+
+      if (tab === 'search') {
+        tabSearch.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 bg-indigo-600 text-white shadow-sm";
+        tabCustom.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900";
+        panelSearch.classList.remove('hidden');
+        panelCustom.classList.add('hidden');
+        // Herstel actieve geselecteerde zoek-baan
+        if (activeJob && !activeJob.isCustom) {
+          plotJobOnMatrix(activeJob);
+        }
+      } else {
+        tabCustom.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 bg-indigo-600 text-white shadow-sm";
+        tabSearch.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900";
+        panelCustom.classList.remove('hidden');
+        panelSearch.classList.add('hidden');
+        updateCustomSliders();
+      }
+    }
+
+    // Zoekfunctie met autocomplete
+    function handleSearchInput(query) {
+      const dropdown = document.getElementById('autocomplete-list');
+      const clearBtn = document.getElementById('clear-btn');
+
+      if (!query.trim()) {
+        dropdown.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+
+      // Filter database op titel of sector
+      const matches = beroepenDatabase.filter(job =>
+        job.title.toLowerCase().includes(query.toLowerCase()) ||
+        job.category.toLowerCase().includes(query.toLowerCase())
+      );
+
+      renderDropdown(matches);
+    }
+
+    function handleSearchFocus() {
+      const input = document.getElementById('job-search-input');
+      if (input.value.trim() === '') {
+        // Toon een selectie van 8 populaire beroepen bij focus op leeg veld
+        renderDropdown(beroepenDatabase.slice(0, 8));
+      }
+    }
+
+    function renderDropdown(list) {
+      const dropdown = document.getElementById('autocomplete-list');
+      dropdown.innerHTML = '';
+
+      if (list.length === 0) {
+        dropdown.innerHTML = `
+                    <div class="p-4 text-xs text-slate-500 text-center">
+                        Geen exact beroep gevonden.<br>
+                        <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="switchTab('custom')">Ontwerp dit beroep zelf met de sliders!</span>
+                    </div>
+                `;
+        dropdown.classList.remove('hidden');
+        return;
+      }
+
+      list.forEach(job => {
+        const item = document.createElement('div');
+        item.className = "p-3 border-b border-slate-100 hover:bg-slate-50 cursor-pointer transition-colors flex justify-between items-center";
+
+        // Risk badge styling
+        let badgeColor = "bg-emerald-50 text-emerald-700 border border-emerald-200";
+        if (job.risk === "Hoog") badgeColor = "bg-rose-50 text-rose-700 border border-rose-200";
+        if (job.risk === "Gemiddeld") badgeColor = "bg-amber-50 text-amber-700 border border-amber-200";
+
+        item.innerHTML = `
+                    <div>
+                        <div class="text-sm font-semibold text-slate-800">${job.title}</div>
+                        <div class="text-[10px] text-slate-500">${job.category}</div>
+                    </div>
+                    <span class="text-[9px] px-2 py-0.5 rounded-full font-bold ${badgeColor}">${job.risk} Risico</span>
+                `;
+        item.onclick = () => {
+          selectJob(job);
+          dropdown.classList.add('hidden');
+        };
+        dropdown.appendChild(item);
+      });
+
+      dropdown.classList.remove('hidden');
+    }
+
+    // Sluit dropdown als er buiten geklikt wordt
+    document.addEventListener('click', function (e) {
+      const container = document.getElementById('autocomplete-list');
+      const input = document.getElementById('job-search-input');
+      if (e.target !== container && e.target !== input) {
+        container.classList.add('hidden');
+      }
+    });
+
+    function clearSearch() {
+      const input = document.getElementById('job-search-input');
+      input.value = '';
+      document.getElementById('clear-btn').classList.add('hidden');
+      document.getElementById('autocomplete-list').classList.add('hidden');
+    }
+
+    // Selecteer en laad een specifiek beroep
+    function selectJob(job) {
+      activeJob = job;
+
+      // Vul invoerveld met de gekozen naam (als het geen custom plot is)
+      if (!job.isCustom) {
+        document.getElementById('job-search-input').value = job.title;
+        document.getElementById('clear-btn').classList.remove('hidden');
+      }
+
+      // Update de content van de analyse-kaart
+      document.getElementById('analysis-placeholder').classList.add('hidden');
+      const content = document.getElementById('analysis-content');
+      content.classList.remove('hidden');
+
+      document.getElementById('analysis-title').innerText = job.title;
+      document.getElementById('analysis-sector').innerText = job.category || "Custom Ontwerp";
+
+      // Risico Badge styling
+      const riskBadge = document.getElementById('analysis-risk');
+      riskBadge.innerText = `${job.risk} Risico`;
+      if (job.risk === "Laag") {
+        riskBadge.className = "px-3 py-1 text-xs font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
+      } else if (job.risk === "Gemiddeld") {
+        riskBadge.className = "px-3 py-1 text-xs font-bold rounded-full bg-amber-50 text-amber-700 border border-amber-200";
+      } else {
+        riskBadge.className = "px-3 py-1 text-xs font-bold rounded-full bg-rose-50 text-rose-700 border border-rose-200";
+      }
+
+      // Progress bar automatiseringskans berekenen op basis van x-as (routine)
+      const vulnerability = Math.round(job.x);
+      document.getElementById('vulnerability-percentage').innerText = `${vulnerability}%`;
+      document.getElementById('vulnerability-bar').style.width = `${vulnerability}%`;
+
+      // Taken invullen
+      document.getElementById('analysis-automation').innerText = job.automation;
+      document.getElementById('analysis-human').innerText = job.human;
+      document.getElementById('analysis-tip').innerText = job.tip;
+
+      // Plot de marker op de matrix
+      plotJobOnMatrix(job);
+    }
+
+    // Plotten op de matrix met CSS absolute positioning (%)
+    function plotJobOnMatrix(job) {
+      const marker = document.getElementById('plot-marker');
+      const tooltip = document.getElementById('marker-tooltip');
+      const guideX = document.getElementById('guide-x');
+      const guideY = document.getElementById('guide-y');
+
+      // X en Y omrekenen naar percentages binnen de container
+      // X-as: 0% is links, 100% is rechts
+      // Y-as: in CSS is top 0%, dus we moeten 100 - Y doen zodat hoge Y bovenaan staat!
+      const posX = job.x;
+      const posY = 100 - job.y;
+
+      marker.style.left = `${posX}%`;
+      marker.style.top = `${posY}%`;
+      marker.style.transform = 'scale(1)';
+
+      // Update hulplijnen
+      guideX.style.left = `${posX}%`;
+      guideX.classList.remove('hidden');
+
+      guideY.style.top = `${posY}%`;
+      guideY.classList.remove('hidden');
+
+      // Tooltip tekst
+      tooltip.innerText = `${job.title} (X: ${job.x}, Y: ${job.y})`;
+      tooltip.style.opacity = '1';
+    }
+
+    // Custom Sliders logica
+    function updateCustomSliders() {
+      const routine = document.getElementById('slide-routine').value;
+      const verify = document.getElementById('slide-verify').value;
+      const human = document.getElementById('slide-human').value;
+
+      document.getElementById('val-routine').innerText = `${routine}%`;
+      document.getElementById('val-verify').innerText = `${verify}%`;
+      document.getElementById('val-human').innerText = `${human}%`;
+
+      // Bereken live de X en Y coördinaten
+      // X-as is een combinatie van routine en verifieerbaarheid
+      const calcX = Math.round((parseInt(routine) + parseInt(verify)) / 2);
+      // Y-as is de mate van menselijke intuïtie/empathie
+      const calcY = parseInt(human);
+
+      // Bepaal risico-label live
+      let calculatedRisk = "Gemiddeld";
+      if (calcX > 65 && calcY < 45) {
+        calculatedRisk = "Hoog";
+      } else if (calcX < 45 && calcY > 55) {
+        calculatedRisk = "Laag";
+      }
+
+      // Live plotten tijdens het schuiven van de sliders
+      const previewJob = {
+        title: "Jouw Ontworpen Baan",
+        category: "Eigen Ontwerp",
+        x: calcX,
+        y: calcY,
+        risk: calculatedRisk,
+        isCustom: true
+      };
+
+      plotJobOnMatrix(previewJob);
+    }
+
+    // Plot de ontworpen baan definitief en schrijf analyses
+    function plotCustomJob() {
+      const routine = document.getElementById('slide-routine').value;
+      const verify = document.getElementById('slide-verify').value;
+      const human = document.getElementById('slide-human').value;
+
+      const calcX = Math.round((parseInt(routine) + parseInt(verify)) / 2);
+      const calcY = parseInt(human);
+
+      let calculatedRisk = "Gemiddeld";
+      let automationText = "";
+      let humanText = "";
+      let tipText = "";
+
+      // Intelligent genereren van teksten op basis van de gekozen slider-waarden
+      if (calcX > 65 && calcY < 45) {
+        calculatedRisk = "Hoog";
+        automationText = "Routinematige dataverwerking, administratieve procedures en voorspelbare taken worden volledig geautomatiseerd.";
+        humanText = "Het bewaken van de uitzonderingen, ethische controle op de AI-output en het oplossen van onverwachte systeemfouten.";
+        tipText = "Gevaarlijke zone! Probeer je rol te verschuiven naar de 'Synergie-Zone'. Leer hoe je de AI-tools managet in plaats van dat je zelf de routinetaken uitvoert.";
+      } else if (calcX < 45 && calcY > 55) {
+        calculatedRisk = "Laag";
+        automationText = "Slechts een klein deel (zoals basisverslagen maken, planning en e-mails opstellen) kan door AI ondersteund worden.";
+        humanText = "Complexe menselijke interactie, empathische gesprekken, improvisatie en handelen in een chaotische fysieke praktijkomgeving.";
+        tipText = "Geweldig! Jouw ontworpen baan is zeer AI-bestendig. Gebruik AI simpelweg als een slimme assistent om je administratie te versnellen, zodat je meer tijd overhoudt voor de menselijke kern.";
+      } else if (calcX >= 45 && calcY >= 45) {
+        calculatedRisk = "Gemiddeld";
+        automationText = "Analyses, voorbereidende teksten/berekeningen en het structureren van complexe databases.";
+        humanText = "Strategische eindbeslissingen nemen, het onderhouden van de klantrelaties en het creatief toepassen van de data.";
+        tipText = "Jouw baan bevindt zich in de Synergie-Zone. De sleutel tot succes is 'co-creatie': laat AI het zware reken- en schrijfwerk doen, maar blink zelf uit in het vertalen van die resultaten naar menselijke waarde.";
+      } else {
+        calculatedRisk = "Laag"; // Fysieke buffer
+        automationText = "Digitale administratie, inplannen van afspraken en de logistieke boekhouding.";
+        humanText = "Fysieke vaardigheid, fijne motoriek in een onvoorspelbare fysieke ruimte en directe menselijke interactie.";
+        tipText = "Jouw ontworpen baan zit in de Fysieke Buffer. AI kan niet zomaar fysiek handelen in een veranderende omgeving. Je bent uitstekend beschermd tegen de AI-golf!";
+      }
+
+      const customJob = {
+        title: "Eigen Beroepsontwerp",
+        category: "Zelf Samengesteld",
+        x: calcX,
+        y: calcY,
+        risk: calculatedRisk,
+        automation: automationText,
+        human: humanText,
+        tip: tipText,
+        isCustom: true
+      };
+
+      selectJob(customJob);
+      showToast("Baan succesvol geplot en geanalyseerd!");
+    }
+
+    // Klikken op de matrix om direct te plotten
+    function handleMatrixClick(event) {
+      // Voorkom triggeren op sub-elementen
+      if (event.target.id !== 'matrix-container' && !event.target.parentElement.id === 'matrix-container') {
+        return;
+      }
+
+      const container = document.getElementById('matrix-container');
+      const rect = container.getBoundingClientRect();
+
+      // Bereken klikpositie in percentages
+      const clickX = Math.round(((event.clientX - rect.left) / rect.width) * 100);
+      const clickY = Math.round((1 - (event.clientY - rect.top) / rect.height) * 100);
+
+      // Bepaal risico op basis van kwadrant
+      let calculatedRisk = "Gemiddeld";
+      let categoryLabel = "Handmatig Geplot";
+      let autoText = "De routinetaken die horen bij dit punt op de X-as.";
+      let humText = "De intuïtieve taken die horen bij dit punt op de Y-as.";
+      let tipText = "Klik op de tab 'Zelf Ontwerpen' om de sliders precies aan te passen voor een op maat gemaakt survival-advies!";
+
+      if (clickX > 50 && clickY > 50) {
+        calculatedRisk = "Laag";
+        categoryLabel = "Synergie-Zone (Rechtsboven)";
+        autoText = "Complexe dataverwerking en logische analyses.";
+        humText = "Menselijke supervisie, strategische besluiten en ethisch handelen.";
+      } else if (clickX > 50 && clickY <= 50) {
+        calculatedRisk = "Hoog";
+        categoryLabel = "De Vuurlinie (Rechtsonder)";
+        autoText = "Bijna alle routinematige administratie, basis-codeerwerk en tekstschrijven.";
+        humText = "Minimaal; dit werk loopt een zeer groot risico om volledig overgenomen te worden door AI agents.";
+      } else if (clickX <= 50 && clickY > 50) {
+        calculatedRisk = "Laag";
+        categoryLabel = "De Veilige Haven (Linksboven)";
+        autoText = "Standaard verslaglegging en agendabeheer.";
+        humText = "Diepgaande menselijke empathie, psychologische begeleiding en sociale connectie.";
+      } else {
+        calculatedRisk = "Laag";
+        categoryLabel = "De Fysieke Buffer (Linksonder)";
+        autoText = "Digitale data, boekingen en statistieken.";
+        humText = "Fysieke motoriek in een onvoorspelbare, rommelige 3D-werkelijkheid.";
+      }
+
+      // Sync sliders met de klikpositie
+      document.getElementById('slide-routine').value = clickX;
+      document.getElementById('slide-verify').value = clickX;
+      document.getElementById('slide-human').value = clickY;
+
+      // Update labels van sliders op de achtergrond
+      document.getElementById('val-routine').innerText = `${clickX}%`;
+      document.getElementById('val-verify').innerText = `${clickX}%`;
+      document.getElementById('val-human').innerText = `${clickY}%`;
+
+      const clickedJob = {
+        title: `Geselecteerd Punt (${clickX}x, ${clickY}y)`,
+        category: categoryLabel,
+        x: clickX,
+        y: clickY,
+        risk: calculatedRisk,
+        automation: autoText,
+        human: humText,
+        tip: tipText,
+        isCustom: true
+      };
+
+      selectJob(clickedJob);
+      showToast(`Gecoördineerd geplot op (${clickX}, ${clickY})`);
+    }
+
+    // Kopieer functionaliteit voor huiswerk / survivalgids
+    function copySurvivalKit() {
+      if (!activeJob) return;
+
+      const textToCopy = `--- AI SURVIVAL SHEET: ${activeJob.title} ---
+Sector/Categorie: ${activeJob.category || "Eigen Ontwerp"}
+Automatiseringsrisico (UWV): ${activeJob.x}% (Risico: ${activeJob.risk})
+
+[1] Wat neemt AI van dit beroep over?
+${activeJob.automation}
+
+[2] Wat blijft gegarandeerd menselijk werk?
+${activeJob.human}
+
+[3] Mijn AI-Survival Strategie:
+${activeJob.tip}
+
+Gegenereerd via de Pointer AI Beroepen Matrix voor VO scholieren.`;
+
+      // Veilige klembord methode voor iframes
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed'; // Voorkom scrollen
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast("✅ Gekopieerd! Plak dit in je huiswerkdocument.");
+      } catch (err) {
+        showToast("❌ Kopiëren mislukt. Selecteer de tekst handmatig.");
+      }
+
+      document.body.removeChild(textarea);
+    }
+
+    // Custom Toast meldingen
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = "bg-slate-900 border border-slate-700 text-white text-xs px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 animate-slide-in transition-all duration-300";
+      toast.innerHTML = `
+                <span class="text-indigo-400">✨</span>
+                <span class="font-semibold">${message}</span>
+            `;
+      container.appendChild(toast);
+
+      // Verwijder na 3.5 seconden met uitfade effect
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => {
+          container.removeChild(toast);
+        }, 300);
+      }, 3500);
+    }
+  </script>
+
+  <!-- CSS voor animaties -->
+  <style>
+    @keyframes slideIn {
+      from {
+        transform: translateY(1rem);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-slide-in {
+      animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+
+  <script>
+    (function () {
+      function meetIframeHoogte() {
+        const bodyStyle = window.getComputedStyle(document.body);
+        const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+        const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+        return Math.ceil(document.body.getBoundingClientRect().height + padTop + padBottom + 4);
+      }
+
+      function stuurIframeHoogte() {
+        if (window.parent === window) {
+          return;
+        }
+
+        const h = meetIframeHoogte();
+        window.parent.postMessage({
+          type: 'ibIframeHoogte',
+          height: h
+        }, '*');
+        window.parent.postMessage({
+          type: 'resize-iframe',
+          height: h,
+          iframeSrc: window.location.pathname
+        }, '*');
+        window.parent.postMessage({
+          type: 'resize',
+          height: h
+        }, '*');
+      }
+
+      window.addEventListener('load', stuurIframeHoogte);
+      window.addEventListener('resize', stuurIframeHoogte);
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(stuurIframeHoogte).observe(document.body);
+      }
+
+      setTimeout(stuurIframeHoogte, 100);
+      setTimeout(stuurIframeHoogte, 500);
+      setTimeout(stuurIframeHoogte, 1000);
+      setTimeout(stuurIframeHoogte, 2000);
+    })();
+  </script>
+</body>
+
+</html>

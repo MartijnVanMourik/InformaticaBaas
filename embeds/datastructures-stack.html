@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stack Visualizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Keyframe animations for push and pop effects */
+    @keyframes pushAnim {
+      0% {
+        transform: translateY(-100px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    @keyframes popAnim {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-60px) scale(0.85);
+        opacity: 0;
+      }
+    }
+    .node-enter {
+      animation: pushAnim 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    .node-exit {
+      animation: popAnim 0.3s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-slate-800 font-sans p-2 antialiased">
+  
+  <div class="max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- Control panel -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+      <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1">
+        <i data-lucide="layers" class="w-4 h-4 text-blue-500"></i> Stack (Stapel) Besturingspaneel
+      </h4>
+
+      <div class="flex flex-wrap gap-2.5">
+        <input
+          id="stack-input"
+          type="number"
+          placeholder="Getal..."
+          class="border rounded-lg px-3 py-2 text-xs w-28 focus:ring-2 focus:ring-blue-500 outline-none font-mono"
+        >
+        <button
+          id="btn-push"
+          class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2 px-3.5 rounded-lg flex items-center gap-1 shadow-sm shadow-blue-100"
+        >
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Push (Duw op)
+        </button>
+        <button
+          id="btn-pop"
+          disabled
+          class="bg-red-500 hover:bg-red-650 disabled:bg-slate-100 disabled:text-slate-400 text-white font-bold text-xs py-2 px-3.5 rounded-lg flex items-center gap-1 shadow-sm transition-colors"
+        >
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Pop (Haal af)
+        </button>
+      </div>
+    </div>
+
+    <!-- The actual Stack tube visualization -->
+    <div class="flex flex-col items-center justify-center p-4">
+      
+      <!-- Inside tube -->
+      <div id="stack-tube" class="relative w-64 h-[290px] border-l-4 border-r-4 border-b-4 border-slate-300 rounded-b-xl flex flex-col-reverse items-center justify-start overflow-hidden bg-white shadow-inner p-1">
+        <div id="stack-empty-placeholder" class="absolute inset-0 flex items-center justify-center text-slate-450 text-xs italic font-semibold select-none">
+          Stack is leeg
+        </div>
+        <!-- Elements will be appended dynamically or rendered inside -->
+      </div>
+
+    </div>
+
+    <!-- Practicum Section -->
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-600"></i> Practicum: Push &amp; Pop op de Stack
+        </h3>
+
+        <!-- Practicum Instructie 1 -->
+        <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+            <p class="font-bold text-emerald-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i> Opdracht 1: Push &amp; Pop bewerkingen
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-650">
+                <li>Push achtereenvolgens de getallen <code class="font-mono font-bold">15</code>, <code class="font-mono font-bold">30</code> en <code class="font-mono font-bold">45</code> op de Stack.</li>
+                <li>Klik daarna <strong>1 keer op "Pop (-)"</strong>.</li>
+            </ol>
+        </div>
+
+        <!-- Practicum Vraag 1 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 1: Welk getal bevindt zich nu op de Top van de Stack nadat je 15, 30 en 45 hebt gepusht en vervolgens 1 keer hebt gepopt?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(1, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> 45
+                </button>
+                <button onclick="checkQuestion(1, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> 15
+                </button>
+                <button onclick="checkQuestion(1, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> 30
+                </button>
+                <button onclick="checkQuestion(1, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> De stack is leeg.
+                </button>
+            </div>
+            <p id="q1-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+
+        <!-- Practicum Instructie 2 -->
+        <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-xs text-slate-700 space-y-2 pt-4 border-t border-slate-200">
+            <p class="font-bold text-indigo-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-indigo-600"></i> Opdracht 2: Volgorde van elementen verwijderen
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-650">
+                <li>Maak de Stack leeg (pop alle elementen eruit).</li>
+                <li>Push nu de letters <code class="font-mono font-bold">'A'</code>, <code class="font-mono font-bold">'B'</code> en <code class="font-mono font-bold">'C'</code> (in die volgorde). Observeer welke letter bovenaan ligt.</li>
+            </ol>
+        </div>
+
+        <!-- Practicum Vraag 2 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 2: In welke volgorde komen de elementen 'A', 'B' en 'C' weer van de Stack als je ze er één voor één af popt?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(2, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> 'A', 'B', 'C'
+                </button>
+                <button onclick="checkQuestion(2, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> 'B', 'A', 'C'
+                </button>
+                <button onclick="checkQuestion(2, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> 'C', 'B', 'A'
+                </button>
+                <button onclick="checkQuestion(2, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> 'A', 'C', 'B'
+                </button>
+            </div>
+            <p id="q2-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    function checkQuestion(qNum, answer, btn) {
+        const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.q-btn').forEach(b => {
+            b.className = 'q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors';
+        });
+
+        if (qNum === 1) {
+            if (answer === 'C') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! Het getal 45 is er via Pop afgehaald (LIFO). Het getal 30 is daardoor de nieuwe Top van de stapel.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. 45 werd gepopt (verwijderd), dus de waarde daaronder (30) is nu de Top.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        } else if (qNum === 2) {
+            if (answer === 'C') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! Omdat 'C' als laatste werd gepusht, komt deze er bij LIFO (Last In, First Out) als eerste weer af: 'C', 'B', 'A'.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. Een Stack werkt volgens LIFO: het laatst toegevoegde element ('C') komt er als eerste uit.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        }
+        feedbackEl.classList.remove('hidden');
+    }
+    let stackItems = [];
+
+    function renderStack() {
+      const tube = document.getElementById('stack-tube');
+      const placeholder = document.getElementById('stack-empty-placeholder');
+      const btnPop = document.getElementById('btn-pop');
+
+      // Clear all children except placeholder
+      const existingItems = tube.querySelectorAll('.stack-node');
+      existingItems.forEach(el => el.remove());
+
+      if (stackItems.length === 0) {
+        placeholder.classList.remove('hidden');
+        btnPop.disabled = true;
+      } else {
+        placeholder.classList.add('hidden');
+        btnPop.disabled = false;
+
+        stackItems.forEach((val, index) => {
+          const node = document.createElement('div');
+          
+          // Identify if it is the Top item
+          const isTop = index === stackItems.length - 1;
+          const topLabel = isTop ? `
+            <div class="absolute -right-[68px] top-4 text-[10px] font-bold text-slate-500 flex items-center pointer-events-none">
+              <i data-lucide="arrow-left" class="w-4 h-4 mr-1 text-red-500"></i> Top [${index}]
+            </div>
+          ` : '';
+
+          node.className = 'stack-node w-28 h-12 mb-1.5 bg-blue-500 text-white rounded-lg flex items-center justify-center font-bold font-mono text-base shadow-md border-2 border-blue-400 relative shrink-0 node-enter';
+          node.innerHTML = `
+            <span>${val}</span>
+            ${topLabel}
+          `;
+
+          tube.appendChild(node);
+        });
+
+        // Initialize newly appended arrow icons
+        try {
+          lucide.createIcons();
+        } catch (e) {}
+      }
+    }
+
+    function handlePush() {
+      const input = document.getElementById('stack-input');
+      const val = parseInt(input.value);
+
+      if (isNaN(val)) {
+        alert('Vul een geldig cijfer in om te pushen.');
+        return;
+      }
+
+      // Check max limits to fit nicely
+      if (stackItems.length >= 5) {
+        alert('De visualisatie is vol! Pop eerst wat elementen weg om ruimte te maken.');
+        return;
+      }
+
+      stackItems.push(val);
+      input.value = '';
+      renderStack();
+    }
+
+    function handlePop() {
+      if (stackItems.length === 0) return;
+
+      const tube = document.getElementById('stack-tube');
+      const nodes = tube.querySelectorAll('.stack-node');
+      const topNode = nodes[nodes.length - 1];
+
+      // Trigger exit animation
+      if (topNode) {
+        topNode.classList.remove('node-enter');
+        topNode.classList.add('node-exit');
+        
+        // Wait for exit transition to clean up array and re-render
+        setTimeout(() => {
+          stackItems.pop();
+          renderStack();
+        }, 250);
+      }
+    }
+
+    document.getElementById('btn-push').onclick = handlePush;
+    document.getElementById('btn-pop').onclick = handlePop;
+    document.getElementById('stack-input').onkeydown = (e) => {
+      if (e.key === 'Enter') handlePush();
+    };
+
+    renderStack();
+    lucide.createIcons();
+
+
+    // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+    function getAppHeight() {
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) {
+            const cardRect = card.getBoundingClientRect();
+            const bodyStyle = window.getComputedStyle(document.body);
+            const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+            const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+            const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+            const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+            return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+        }
+        return Math.ceil(document.body.getBoundingClientRect().height);
+    }
+
+    let resizeTimeout;
+    function sendHeight() {
+        if (window.parent && window.parent !== window) {
+            const height = getAppHeight();
+            if (!height || height < 50) return;
+
+            // Same-origin direct resize
+            try {
+                const iframe = window.frameElement;
+                if (iframe) {
+                    iframe.style.height = height + 'px';
+                }
+            } catch (e) {}
+
+            // Cross-origin message for index.html / custom parent listener
+            window.parent.postMessage({
+                type: 'resize-iframe',
+                height: height,
+                iframeSrc: window.location.pathname
+            }, '*');
+
+            // Cross-origin message for Moodle / standard players
+            window.parent.postMessage({
+                type: 'resize',
+                height: height
+            }, '*');
+        }
+    }
+
+    function debouncedSendHeight() {
+        sendHeight();
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(sendHeight, 60);
+    }
+
+    window.addEventListener('load', debouncedSendHeight);
+    window.addEventListener('resize', debouncedSendHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(debouncedSendHeight);
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) resizeObserver.observe(card);
+        resizeObserver.observe(document.body);
+    } else if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(debouncedSendHeight);
+        observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+    }
+  </script>
+</body>
+</html>

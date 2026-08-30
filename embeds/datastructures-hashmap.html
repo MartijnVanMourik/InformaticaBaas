@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datastructuur: Hashmap / Dictionary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes pulse-highlight {
+      0%, 100% { transform: scale(1); border-color: rgba(99, 102, 241, 0.4); }
+      50% { transform: scale(1.02); border-color: rgba(99, 102, 241, 1); box-shadow: 0 0 15px rgba(99, 102, 241, 0.3); }
+    }
+    .highlight-slot {
+      animation: pulse-highlight 1.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-6">
+  <div id="app" class="max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- Mini-uitleg Big O / Tijdscomplexiteit Callout -->
+    <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 flex items-start gap-3 shadow-sm">
+      <div class="p-2 bg-indigo-600 text-white rounded-xl font-extrabold text-xs shrink-0 shadow-sm font-mono">
+        O(1)
+      </div>
+      <div class="text-xs text-slate-700 space-y-1">
+        <span class="font-bold text-slate-900 block text-xs md:text-sm">
+          Korte opmerking: Wat betekent O(1)?
+        </span>
+        <p class="leading-relaxed">
+          Met de <strong>Big O-notatie</strong> drukken we de <em>snelheid / tijdscomplexiteit</em> van bewerkingen uit. <strong>O(1)</strong> betekent dat een actie direct (in 1 vaste stap) gebeurt, ongeacht hoe groot de datastructuur is. Bij een <strong>Hashmap (of Python Dictionary)</strong> verlopen invoegen, opzoeken én verwijderen allemaal gemiddeld in <strong>O(1)</strong> tijd!
+        </p>
+        <p class="text-[11px] text-indigo-700 font-semibold pt-0.5">
+          📌 <em>Opmerking: In het volgende thema <strong>Algoritmes</strong> behandelen we de Big O-notatie en tijdscomplexiteit uitgebreid en diepgaand.</em>
+        </p>
+      </div>
+    </div>
+
+    <!-- Controls Header Card -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5 font-sans">
+          <i data-lucide="key" class="w-4 h-4 text-indigo-600"></i> Datastructuur: Hashmap / Dictionary Explorer
+        </h4>
+        <p class="text-xs text-slate-500">Beheer <code>Key ➔ Value</code> paren in de Hashtabel. Test hoe snel invoegen, opzoeken en verwijderen in O(1) verlopen.</p>
+      </div>
+
+      <!-- Quick Preset Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-bold text-slate-400 uppercase">Snel toevoegen:</span>
+        <button onclick="presetAdd('naam', 'Alice')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs py-1.5 px-3 rounded-xl border border-indigo-200 transition-all">
+          "naam" ➔ "Alice"
+        </button>
+        <button onclick="presetAdd('leeftijd', '17')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs py-1.5 px-3 rounded-xl border border-indigo-200 transition-all">
+          "leeftijd" ➔ "17"
+        </button>
+        <button onclick="presetAdd('stad', 'Utrecht')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs py-1.5 px-3 rounded-xl border border-indigo-200 transition-all">
+          "stad" ➔ "Utrecht"
+        </button>
+        <button onclick="resetHashmap()" class="text-slate-500 hover:text-slate-800 font-semibold text-xs py-1.5 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-all ml-1">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 inline"></i> Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left Panel: Input Controls & Python Code Preview -->
+      <div class="lg:col-span-5 space-y-4">
+        
+        <!-- Key-Value Operations Form -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+            <i data-lucide="edit-3" class="w-4 h-4 text-indigo-600"></i> Key ➔ Value Operaties (O(1))
+          </h5>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Sleutel (Key)</label>
+              <input id="input-key" type="text" placeholder="bijv. 'naam' of 'cijfer'" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-indigo-500 outline-none font-mono">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Waarde (Value)</label>
+              <input id="input-val" type="text" placeholder="bijv. 'Alice' of '8.5'" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
+            </div>
+
+            <!-- Action Buttons: Insert, Search, Delete -->
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button onclick="handleInsert()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2 px-2.5 rounded-xl flex items-center justify-center gap-1 shadow-sm transition-all" title="Voeg nieuw paar toe of werk waarde bij in O(1)">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Invoegen
+              </button>
+              <button onclick="handleSearch()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-2.5 rounded-xl flex items-center justify-center gap-1 shadow-sm transition-all" title="Zoek waarde op via sleutel in O(1)">
+                <i data-lucide="search" class="w-3.5 h-3.5"></i> Zoeken
+              </button>
+              <button onclick="handleDelete()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-2 px-2.5 rounded-xl flex items-center justify-center gap-1 shadow-sm transition-all" title="Verwijder paar via sleutel in O(1)">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Verwijderen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hash Calculation & Python Code Display -->
+        <div id="hash-calc-box" class="bg-slate-900 text-slate-100 p-5 rounded-2xl shadow-md border border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1">
+              <i data-lucide="code" class="w-4 h-4"></i> Python Equivalent &amp; RAM Adres
+            </span>
+            <span class="text-[10px] bg-slate-800 text-slate-400 font-mono px-2 py-0.5 rounded-md">dict (Python)</span>
+          </div>
+
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 space-y-1.5">
+            <div id="calc-step-1" class="text-indigo-300 font-bold"># Python dictionary operatie</div>
+            <div id="calc-step-2" class="text-amber-300 font-bold">leerling = {}</div>
+            <div id="calc-step-3" class="text-emerald-400 font-bold"></div>
+          </div>
+
+          <p id="calc-explanation" class="text-[11px] text-slate-400 leading-relaxed italic">
+            De hashfunctie berekent automatisch de exacte RAM-locatie voor de sleutel. Invoegen, opzoeken én verwijderen kosten allemaal <strong>O(1)</strong> tijd!
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Right Panel: Hashtable / Dictionary RAM Visualizer -->
+      <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="database" class="w-4 h-4 text-indigo-600"></i> Geheugen (RAM): Key ➔ Value Hashtabel
+            </h4>
+            <span id="map-size-badge" class="text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono font-bold px-2.5 py-0.5 rounded-full">
+              Elementen: 0
+            </span>
+          </div>
+
+          <!-- Slots Container -->
+          <div id="buckets-container" class="space-y-2">
+            <!-- Dynamically rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Footnote Legend & O(1) badges -->
+        <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 space-y-2">
+          <div class="font-bold text-slate-800 flex items-center justify-between text-[11px] uppercase tracking-wider">
+            <span>Snelheidsoverzicht (Tijdscomplexiteit):</span>
+            <span class="font-mono text-indigo-600">O(1) = Constante tijd</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
+            <div class="bg-white p-1.5 rounded-lg border border-slate-200 shadow-2xs">
+              <span class="text-slate-400 block text-[9px] uppercase font-sans font-semibold">Invoegen (Insert)</span>
+              <strong class="text-indigo-600">O(1)</strong>
+            </div>
+            <div class="bg-white p-1.5 rounded-lg border border-slate-200 shadow-2xs">
+              <span class="text-slate-400 block text-[9px] uppercase font-sans font-semibold">Opzoeken (Lookup)</span>
+              <strong class="text-emerald-600">O(1)</strong>
+            </div>
+            <div class="bg-white p-1.5 rounded-lg border border-slate-200 shadow-2xs">
+              <span class="text-slate-400 block text-[9px] uppercase font-sans font-semibold">Verwijderen (Delete)</span>
+              <strong class="text-rose-600">O(1)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Practica Vragen Section -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+      <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
+        <i data-lucide="flask-conical" class="w-4.5 h-4.5 text-emerald-600"></i> Practicum: Key-Value Operaties in Hashmaps
+      </h3>
+
+      <!-- Practicum Instructie 1 -->
+      <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+        <p class="font-bold text-emerald-900 flex items-center gap-1.5">
+          <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i> Opdracht 1: Sleutels toevoegen &amp; overschrijven
+        </p>
+        <ol class="list-decimal list-inside space-y-1 text-slate-650">
+          <li>Voeg de sleutel <code class="font-mono font-bold text-slate-800">'naam'</code> in met waarde <code class="font-mono font-bold text-slate-800">'Alice'</code>.</li>
+          <li>Voeg daarna dezelfde sleutel <code class="font-mono font-bold text-slate-800">'naam'</code> opnieuw in met de nieuwe waarde <code class="font-mono font-bold text-slate-800">'Bob'</code>. Observeer wat er in het geheugen gebeurt.</li>
+        </ol>
+      </div>
+
+      <!-- Practicum Vraag 1 (Unieke sleutels) -->
+      <div class="space-y-3">
+        <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">
+          Practicumvraag 1: Wat gebeurt er als je in een Python Dictionary <code class="font-mono bg-slate-100 px-1 py-0.5 rounded">d = { "naam": "Alice" }</code> de sleutel <code class="font-mono bg-slate-100 px-1 py-0.5 rounded">"naam"</code> opnieuw toewijst via <code class="font-mono bg-slate-100 px-1 py-0.5 rounded">d["naam"] = "Bob"</code>?
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <button onclick="checkQuestion(1, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>A.</strong> Er ontstaat een foutmelding omdat sleutels maar 1 keer gebruikt mogen worden.
+          </button>
+          <button onclick="checkQuestion(1, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>B.</strong> Omdat sleutels uniek zijn, wordt de waarde bij sleutel "naam" in O(1) tijd direct overschreven met "Bob".
+          </button>
+          <button onclick="checkQuestion(1, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>C.</strong> Er wordt een tweede, dubbele sleutel "naam" aan het einde van de dictionary toegevoegd.
+          </button>
+          <button onclick="checkQuestion(1, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>D.</strong> De hele dictionary wordt geleegd en opnieuw opgebouwd.
+          </button>
+        </div>
+        <p id="q1-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+      </div>
+
+      <!-- Practicum Instructie 2 -->
+      <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-xs text-slate-700 space-y-2 pt-4 border-t border-slate-200">
+        <p class="font-bold text-indigo-900 flex items-center gap-1.5">
+          <i data-lucide="play-circle" class="w-4 h-4 text-indigo-600"></i> Opdracht 2: Snelheid van operaties testen
+        </p>
+        <ol class="list-decimal list-inside space-y-1 text-slate-650">
+          <li>Klik op <strong>Zoeken</strong> om een sleutel op te vragen en klik daarna op <strong>Verwijderen</strong>.</li>
+          <li>Let op hoe de hashfunctie de RAM-locatie direct in 1 vaste stap (O(1)) lokaliseert.</li>
+        </ol>
+      </div>
+
+      <!-- Practicum Vraag 2 (O(1) snelheid) -->
+      <div class="space-y-3">
+        <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">
+          Practicumvraag 2: Waarom duren invoegen, opzoeken én verwijderen in een Hashmap (Python Dictionary) gemiddeld alle drie O(1) tijd?
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <button onclick="checkQuestion(2, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>A.</strong> Omdat het geheugen alle elementen continu alfabetisch opvolgend sorteert.
+          </button>
+          <button onclick="checkQuestion(2, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>B.</strong> Omdat de hashfunctie uit de sleutel direct het exacte RAM-adres berekent, zonder de rest van de lijst af te zoeken.
+          </button>
+          <button onclick="checkQuestion(2, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>C.</strong> Omdat een Dictionary maximaal 5 elementen tegelijkertijd in het geheugen mag opslaan.
+          </button>
+          <button onclick="checkQuestion(2, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+            <strong>D.</strong> Omdat de computer een lus gebruikt om vanaf het begin alle sleutels af te lopen.
+          </button>
+        </div>
+        <p id="q2-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const BUCKET_COUNT = 8;
+    // Map storing key -> value
+    let mapData = new Map();
+    let highlightedKey = null;
+
+    // Hash function: Simple ASCII sum modulo BUCKET_COUNT
+    function computeHash(key) {
+      if (!key) return 0;
+      let sum = 0;
+      for (let i = 0; i < key.length; i++) {
+        sum += key.charCodeAt(i);
+      }
+      return {
+        sum: sum,
+        index: sum % BUCKET_COUNT
+      };
+    }
+
+    function renderSlots() {
+      const container = document.getElementById('buckets-container');
+      container.innerHTML = '';
+
+      const entries = Array.from(mapData.entries());
+
+      for (let i = 0; i < BUCKET_COUNT; i++) {
+        const hexAddr = "0x7FFF" + (i * 4).toString(16).toUpperCase().padStart(2, '0');
+        const entry = entries[i]; // display entry at slot index if present
+
+        const isHighlighted = entry && (entry[0] === highlightedKey);
+
+        const slotEl = document.createElement('div');
+        slotEl.className = `p-3 rounded-xl border flex items-center justify-between gap-3 transition-all ${
+          isHighlighted ? 'bg-indigo-50/90 border-indigo-500 shadow-md highlight-slot' : 'bg-slate-50 border-slate-200'
+        }`;
+
+        if (entry) {
+          const [key, val] = entry;
+          slotEl.innerHTML = `
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white font-mono font-bold text-xs flex items-center justify-center shadow-2xs">
+                ${i}
+              </span>
+              <span class="text-[10px] font-mono text-slate-400 font-semibold">${hexAddr}</span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-1 font-mono text-xs overflow-hidden">
+              <span class="font-extrabold text-indigo-950 bg-white px-2.5 py-1 rounded-lg border border-indigo-100 shadow-2xs truncate">
+                Key: "${key}"
+              </span>
+              <span class="text-indigo-400 font-bold">➔</span>
+              <span class="font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 truncate">
+                Value: "${val}"
+              </span>
+            </div>
+
+            <button onclick="deleteSingleKey('${key}')" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition-colors shrink-0" title="Verwijder in O(1)">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          `;
+        } else {
+          slotEl.innerHTML = `
+            <div class="flex items-center gap-2.5 shrink-0 opacity-50">
+              <span class="w-6 h-6 rounded-lg bg-slate-300 text-slate-600 font-mono font-bold text-xs flex items-center justify-center">
+                ${i}
+              </span>
+              <span class="text-[10px] font-mono text-slate-400">${hexAddr}</span>
+            </div>
+
+            <div class="flex-1 text-slate-400 italic text-xs">
+              [ Leeg RAM slot ]
+            </div>
+          `;
+        }
+
+        container.appendChild(slotEl);
+      }
+
+      document.getElementById('map-size-badge').textContent = `Elementen: ${mapData.size}`;
+      lucide.createIcons();
+    }
+
+    function handleInsert() {
+      const keyInput = document.getElementById('input-key');
+      const valInput = document.getElementById('input-val');
+      const key = keyInput.value.trim();
+      const val = valInput.value.trim() || 'waarde';
+
+      if (!key) {
+        alert('Voer een sleutel (Key) in!');
+        return;
+      }
+
+      const isUpdate = mapData.has(key);
+      mapData.set(key, val);
+      highlightedKey = key;
+
+      const hashRes = computeHash(key);
+
+      document.getElementById('calc-step-1').textContent = `# Python dictionary in te voegen / bij te werken`;
+      document.getElementById('calc-step-2').textContent = `dict["${key}"] = "${val}"`;
+      document.getElementById('calc-step-3').textContent = isUpdate 
+        ? `⚡ O(1) Bijgewerkt! Oude waarde overschreven`
+        : `⚡ O(1) Ingevoegd! Sleutel "${key}" gekoppeld aan "${val}"`;
+
+      document.getElementById('calc-explanation').textContent = isUpdate
+        ? `Sleutel "${key}" bestond al. De waarde is in O(1) constante tijd direct overschreven met "${val}".`
+        : `Sleutel "${key}" is via de hashfunctie direct in O(1) tijd opgeslagen in het RAM.`;
+
+      renderSlots();
+      keyInput.value = '';
+      valInput.value = '';
+    }
+
+    function handleSearch() {
+      const keyInput = document.getElementById('input-key');
+      const key = keyInput.value.trim();
+
+      if (!key) {
+        alert('Voer een sleutel in om te zoeken!');
+        return;
+      }
+
+      highlightedKey = key;
+
+      document.getElementById('calc-step-1').textContent = `# Python dictionary opzoeken`;
+      document.getElementById('calc-step-2').textContent = `waarde = dict.get("${key}")`;
+
+      if (mapData.has(key)) {
+        const val = mapData.get(key);
+        document.getElementById('calc-step-3').textContent = `✅ O(1) Gevonden: "${val}"`;
+        document.getElementById('calc-explanation').textContent = `Sleutel "${key}" is in 1 stap gevonden (O(1)). Waarde is "${val}".`;
+      } else {
+        document.getElementById('calc-step-3').textContent = `❌ NIET gevonden in dict`;
+        document.getElementById('calc-explanation').textContent = `Sleutel "${key}" bestaat niet in deze Dictionary.`;
+      }
+
+      renderSlots();
+    }
+
+    function handleDelete() {
+      const keyInput = document.getElementById('input-key');
+      const key = keyInput.value.trim();
+
+      if (!key) {
+        alert('Voer een sleutel in om te verwijderen!');
+        return;
+      }
+
+      deleteSingleKey(key);
+      keyInput.value = '';
+    }
+
+    function deleteSingleKey(key) {
+      document.getElementById('calc-step-1').textContent = `# Python dictionary verwijderen`;
+      document.getElementById('calc-step-2').textContent = `del dict["${key}"]`;
+
+      if (mapData.has(key)) {
+        mapData.delete(key);
+        highlightedKey = null;
+        document.getElementById('calc-step-3').textContent = `🗑️ O(1) Verwijderd!`;
+        document.getElementById('calc-explanation').textContent = `Sleutel "${key}" is in O(1) constante tijd direct uit het RAM verwijderd.`;
+      } else {
+        document.getElementById('calc-step-3').textContent = `❌ Sleutel niet aanwezig`;
+        document.getElementById('calc-explanation').textContent = `Kan "${key}" niet verwijderen omdat deze sleutel niet bestaat.`;
+      }
+
+      renderSlots();
+    }
+
+    function presetAdd(key, val) {
+      document.getElementById('input-key').value = key;
+      document.getElementById('input-val').value = val;
+      handleInsert();
+    }
+
+    function resetHashmap() {
+      mapData.clear();
+      highlightedKey = null;
+      document.getElementById('calc-step-1').textContent = '# Python dictionary operatie';
+      document.getElementById('calc-step-2').textContent = 'leerling = {}';
+      document.getElementById('calc-step-3').textContent = '';
+      document.getElementById('calc-explanation').textContent = 'De hashfunctie berekent automatisch de exacte RAM-locatie voor de sleutel. Invoegen, opzoeken én verwijderen kosten allemaal O(1) tijd!';
+      renderSlots();
+    }
+
+    function checkQuestion(qNum, answer, btn) {
+      const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.q-btn').forEach(b => {
+        b.className = 'q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors';
+      });
+
+      if (qNum === 1) {
+        if (answer === 'B') {
+          btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+          feedbackEl.textContent = "Correct! Sleutels in een Dictionary / Hashmap zijn uniek. Als je een bestaande sleutel een nieuwe waarde geeft, wordt de oude waarde direct in O(1) overschreven.";
+          feedbackEl.className = "text-xs font-semibold mt-2.5 text-emerald-600 block";
+        } else {
+          btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+          feedbackEl.textContent = "Helaas, dat is niet juist. Sleutels zijn uniek: het opnieuw toewijzen van een bestaande sleutel overschrijft de oude waarde direct in O(1) tijd.";
+          feedbackEl.className = "text-xs font-semibold mt-2.5 text-red-600 block";
+        }
+      } else if (qNum === 2) {
+        if (answer === 'B') {
+          btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+          feedbackEl.textContent = "Correct! De hashfunctie berekent uit de sleutel direct het exacte RAM-adres. Daardoor duren invoegen, opzoeken én verwijderen allemaal O(1) constante tijd.";
+          feedbackEl.className = "text-xs font-semibold mt-2.5 text-emerald-600 block";
+        } else {
+          btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+          feedbackEl.textContent = "Helaas, dat is niet juist. De kracht van een Hashmap / Dictionary is de hashfunctie die de sleutel omrekent naar een direct adres (O(1)).";
+          feedbackEl.className = "text-xs font-semibold mt-2.5 text-red-600 block";
+        }
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+
+    // Pre-populate initial state
+    mapData.set("naam", "Alice");
+    mapData.set("leeftijd", "17");
+    mapData.set("stad", "Utrecht");
+    renderSlots();
+
+    // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+    function getAppHeight() {
+      const card = document.getElementById('app') || document.body.firstElementChild;
+      if (card) {
+        const cardRect = card.getBoundingClientRect();
+        const bodyStyle = window.getComputedStyle(document.body);
+        const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+        const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+        const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+        const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+        return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+      }
+      return Math.ceil(document.body.getBoundingClientRect().height);
+    }
+
+    let resizeTimeout;
+    function sendHeight() {
+      if (window.parent && window.parent !== window) {
+        const height = getAppHeight();
+        if (!height || height < 50) return;
+
+        // Same-origin direct resize
+        try {
+          const iframe = window.frameElement;
+          if (iframe) {
+            iframe.style.height = height + 'px';
+          }
+        } catch (e) {}
+
+        // Cross-origin message for index.html / custom parent listener
+        window.parent.postMessage({
+          type: 'resize-iframe',
+          height: height,
+          iframeSrc: window.location.pathname
+        }, '*');
+
+        // Cross-origin message for Moodle / standard players
+        window.parent.postMessage({
+          type: 'resize',
+          height: height
+        }, '*');
+      }
+    }
+
+    function debouncedSendHeight() {
+      sendHeight();
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(sendHeight, 60);
+    }
+
+    window.addEventListener('load', debouncedSendHeight);
+    window.addEventListener('resize', debouncedSendHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+      const resizeObserver = new ResizeObserver(debouncedSendHeight);
+      const card = document.getElementById('app') || document.body.firstElementChild;
+      if (card) resizeObserver.observe(card);
+      resizeObserver.observe(document.body);
+    } else if (typeof MutationObserver !== 'undefined') {
+      const observer = new MutationObserver(debouncedSendHeight);
+      observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+    }
+  </script>
+</body>
+</html>

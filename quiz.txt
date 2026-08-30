@@ -1,0 +1,175 @@
+========================================================================
+                      QUIZ: DATASTRUCTUREN & GEHEUGEN
+========================================================================
+
+------------------------------------------------------------------------
+DEEL 1: VON NEUMANN-ARCHITECTUUR (1 VRAAG)
+------------------------------------------------------------------------
+
+Vraag 1: Welk onderdeel binnen de Von Neumann-architectuur haalt de instructies ophaalt uit het geheugen en regisseert de stappen (Fetch-Decode-Execute)?
+A. Het rekenorgaan (ALU)
+B. Het besturingsorgaan (Control Unit)
+C. De invoereenheid
+D. Het flash-geheugen
+
+Correct antwoord: B
+Uitleg: Het besturingsorgaan is de regisseur die instructies ophaalt uit het geheugen, decodeert en signalen stuurt naar de andere componenten (zoals de ALU of het rekenorgaan) om deze uit te voeren.
+
+------------------------------------------------------------------------
+DEEL 2: RAM & GEHEUGEN (5 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 2: Waar staat de afkorting RAM voor en wat is de belangrijkste eigenschap van dit geheugen?
+A. Random Access Memory; het geheugen is vluchtig en verliest gegevens als de stroom uitvalt.
+B. Read Access Memory; de processor kan er alleen uit lezen, niet in schrijven.
+C. Rapid Allocation Module; het deelt automatisch geheugenadressen uit op bit-niveau.
+D. Run Active Module; het slaat permanent het besturingssysteem op.
+
+Correct antwoord: A
+Uitleg: RAM (Random Access Memory) is het vluchtige werkgeheugen van de computer: zodra de computer wordt uitgeschakeld, verdwijnen alle gegevens die erin stonden.
+
+Vraag 3: Als een computer een integer van 1 byte (8 bits) gebruikt om uitsluitend positieve getallen op te slaan, wat is dan het maximale getal dat erin past?
+A. 127
+B. 255
+C. 256
+D. 65535
+
+Correct antwoord: B
+Uitleg: Met 8 bits kun je 2^8 = 256 verschillende waarden representeren. Voor uitsluitend positieve getallen (unsigned) loopt het bereik van 0 t/m 255.
+
+Vraag 4: Waarom is de bytevolgorde (Endianness) belangrijk bij de communicatie tussen verschillende computersystemen?
+A. Omdat het bepaalt of een string eindigt met een Null-terminator.
+B. Omdat systemen die Big Endian gebruiken getallen andersom in het geheugen leggen (meest significante byte eerst) dan Little Endian systemen.
+C. Omdat computers met Big Endian alleen integers kunnen verwerken en geen floats.
+D. Omdat Little Endian systemen geen geheugenadressen in hexadecimale vorm kunnen lezen.
+
+Correct antwoord: B
+Uitleg: Verschillende processoren leggen de bytes van getallen in verschillende volgorde in het geheugen. Bij uitwisseling van ruwe bytes kan een getal verkeerd geïnterpreteerd worden als de endianness (Big vs. Little Endian) verschilt.
+
+Vraag 5: Hoeveel bytes neemt de ASCII-string "Informatica" inclusief de Null-terminator (\0) in beslag in het geheugen?
+A. 11 bytes
+B. 12 bytes
+C. 22 bytes
+D. 44 bytes
+
+Correct antwoord: B
+Uitleg: De tekst "Informatica" heeft 11 karakters. Elk ASCII-karakter kost 1 byte. De Null-terminator voegt 1 extra stop-byte toe, wat het totaal op 12 bytes brengt.
+
+Vraag 6: Hoe slaat een computer een negatief getal (zoals -5) op als een signed integer in het geheugen?
+A. Door simpelweg een minteken-karakter voor het binaire getal te plakken.
+B. Met behulp van de 'two's complement' (tweedencomplement) methode.
+C. Door alle bits op 0 te zetten behalve de meest significante bit.
+D. Negatieve getallen kunnen niet in het RAM worden opgeslagen.
+
+Correct antwoord: B
+Uitleg: Computers gebruiken tweedencomplement (two's complement) om negatieve integers binair weer te geven en hiermee wiskundige bewerkingen makkelijk te kunnen uitvoeren op hardwareniveau.
+
+------------------------------------------------------------------------
+DEEL 3: DE ARRAY (TABEL) (2 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 7: Een Array van 10 doubles (elementgrootte: 8 bytes per double) begint op basisadres 0x3000. Wat is het geheugenadres van het element op index 5?
+A. 0x3005
+B. 0x3028
+C. 0x3040
+D. 0x3080
+
+Correct antwoord: B
+Uitleg: Adres = Basisadres + (index * elementgrootte) = 0x3000 + (5 * 8) = 0x3000 + 40 (decimaal). 40 in hexadecimaal is 0x28, dus het resulterende adres is 0x3028.
+
+Vraag 8: Wat is het grootste nadeel van een statische Array vergeleken met dynamische datastructuren?
+A. Het opzoeken van een element via index kost O(N) tijd.
+B. De grootte (capaciteit) ligt vast bij het aanmaken; uitbreiden kost een dure kopieerslag (herallocatie).
+C. Elementen liggen verspreid in het geheugen waardoor cache-misses optreden.
+D. Er kunnen alleen strings in worden opgeslagen, geen integers of floats.
+
+Correct antwoord: B
+Uitleg: Een statische array heeft een vaste grootte. Als de array vol zit, moet er een nieuwe grotere array in het RAM worden aangemaakt en moeten alle bestaande elementen worden overgekopieerd.
+
+------------------------------------------------------------------------
+DEEL 4: DE STACK (STAPEL) (2 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 9: Welke van de volgende toepassingen maakt gebruik van de LIFO-werking van een Stack?
+A. De wachtrij van een printer die printtaken verwerkt.
+B. Het 'ongedaan maken' (Undo / Ctrl+Z) van acties in een tekstverwerker.
+C. Een database die records zoekt op alfabetische volgorde.
+D. Het routeren van netwerkpakketjes in een switch.
+
+Correct antwoord: B
+Uitleg: De laatst uitgevoerde actie wordt bovenop de stapel gelegd. Bij 'Undo' haal je die actie er als eerste weer af om deze terug te draaien (Last In, First Out).
+
+Vraag 10: Wat gebeurt er als je een element probeert te poppen van een Stack die al helemaal leeg is?
+A. Stack Overflow
+B. Stack Underflow
+C. Null Reference Exception
+D. De stack wordt automatisch gereset.
+
+Correct antwoord: B
+Uitleg: Het weghalen of opvragen van een element uit een stapel die al leeg is, resulteert in een fout genaamd 'stack underflow'.
+
+------------------------------------------------------------------------
+DEEL 5: DE QUEUE (WACHTRIJ) (2 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 11: Wat is de tijdcomplexiteit van de enqueue- en dequeue-operaties in een efficiënt geïmplementeerde Queue?
+A. Beide operaties kosten O(1) tijd.
+B. Beide operaties kosten O(N) tijd.
+C. Enqueue kost O(1) tijd, Dequeue kost O(N) tijd.
+D. Enqueue kost O(log N) tijd, Dequeue kost O(1) tijd.
+
+Correct antwoord: A
+Uitleg: In een efficiënte wachtrij (bijvoorbeeld met pointers of een circulaire array) kunnen elementen aan de achterkant toegevoegd (enqueue) en aan de voorkant weggehaald worden (dequeue) in constante tijd O(1).
+
+Vraag 12: In welke van de volgende situaties is een Queue de meest logische datastructuur?
+A. Bij het verwerken van binnenkomende berichten in een chatserver die op volgorde van binnenkomst moeten worden afgehandeld.
+B. Bij het berekenen van de kortste route in een binaire zoekboom.
+C. Bij het opslaan van variabelen die direct via een index moeten worden geadresseerd.
+D. Bij het bijhouden van de nestingsvolgorde van haakjes in wiskundige formules.
+
+Correct antwoord: A
+Uitleg: Berichten die het eerst binnenkomen moeten als eerste worden verwerkt. Dit is de FIFO-werking (First In, First Out) van een Queue.
+
+------------------------------------------------------------------------
+DEEL 6: DE GELINKTE RIJ (LINKED LIST) (2 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 13: Wat is een belangrijk voordeel van een Linked List ten opzichte van een Array bij het toevoegen van elementen?
+A. Je kunt elementen in constante tijd O(1) toevoegen aan het begin van de lijst zonder andere elementen op te schuiven.
+B. Je kunt elk element direct opzoeken via een index-formule in O(1) tijd.
+C. Het gebruikt minder geheugen per opgeslagen waarde.
+D. Het garandeert dat alle data aaneengesloten in het RAM-geheugen ligt.
+
+Correct antwoord: A
+Uitleg: Omdat nodes in een Linked List met pointers aan elkaar gelinkt zijn, hoef je bij het invoegen aan de kop (Head) alleen de pointer om te zetten. Dit kost O(1) tijd en er hoeft niets verschoven te worden.
+
+Vraag 14: Wat is een 'double linked list' (dubbel gelinkte lijst) vergeleken met een 'single linked list'?
+A. Een lijst waarin elke node twee waarden (data) opslaat in plaats van één.
+B. Een lijst waarin elke node zowel een pointer naar de volgende node als naar de vorige node heeft.
+C. Een lijst die tweemaal zoveel geheugenruimte reserveert om crashes te voorkomen.
+D. Een lijst die zowel als stack en als queue gebruikt kan worden.
+
+Correct antwoord: B
+Uitleg: In een dubbel gelinkte lijst heeft elke node een `next` pointer én een `prev` (previous) pointer, waardoor je zowel vooruit als achteruit door de lijst kunt wandelen.
+
+------------------------------------------------------------------------
+DEEL 7: DE BINAIRE ZOEKBOOM (BINARY TREE) (2 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 15: Welke eigenschap geldt voor alle nodes in een Binaire Zoekboom (Binary Search Tree)?
+A. Alle nodes hebben exact twee kinderen.
+B. De linkersubboom van een node bevat alleen waarden kleiner dan de node, en de rechtersubboom bevat alleen waarden groter dan de node.
+C. Alle bladeren (leaf nodes) bevinden zich op exact dezelfde diepte.
+D. Waarden worden willekeurig verdeeld om de boom in balans te houden.
+
+Correct antwoord: B
+Uitleg: Dit is de fundamentele structuurregel van een Binaire Zoekboom: links is kleiner, rechts is groter dan de ouder-node (parent). Dit maakt gericht zoeken mogelijk.
+
+Vraag 16: In een Binaire Zoekboom voegen we achtereenvolgens de getallen 10, 12, 14, 16 en 18 in. Wat is het nadeel van de resulterende boom?
+A. De boom wordt extreem diep en gedraagt zich als een Linked List, waardoor de zoektijd verslechtert naar O(N).
+B. De boom weigert waarden groter dan 10 te accepteren.
+C. Er ontstaat een oneindige loop bij het zoeken naar getallen.
+D. De wortel (Root Node) wordt automatisch verwijderd.
+
+Correct antwoord: A
+Uitleg: Omdat de getallen gesorteerd worden ingevoerd, krijgt elke nieuwe node alleen een rechterkind. De boom raakt volledig uit balans (scheef) en de zoektijd degradeert van logaritmisch O(log N) naar lineair O(N).

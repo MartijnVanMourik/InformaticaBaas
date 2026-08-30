@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Von Neumann Visualizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @keyframes flowRight {
+      0% { transform: translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(64px); opacity: 0; }
+    }
+    @keyframes flowDown {
+      0% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(40px); opacity: 0; }
+    }
+    @keyframes flowUp {
+      0% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-40px); opacity: 0; }
+    }
+    .flow-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background-color: #3b82f6;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .flow-right { animation: flowRight 1.5s linear infinite; }
+    .flow-down { animation: flowDown 1.5s linear infinite; }
+    .flow-up { animation: flowUp 1.5s linear infinite; }
+  </style>
+</head>
+<body class="bg-transparent text-slate-800 font-sans p-2 antialiased">
+
+  <div class="max-w-7xl mx-auto w-full space-y-6">
+    
+    <!-- Visualizer Card -->
+    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden flex flex-col items-center">
+      
+      <!-- Diagram and Lines Wrapper -->
+      <div class="relative w-full max-w-2xl py-4">
+        
+        <!-- Main Components Layout -->
+        <div class="flex items-start justify-center gap-1.5 relative z-10">
+          
+          <!-- INVOER -->
+          <div class="w-24 h-20 border-2 border-slate-300 bg-white flex items-center justify-center text-sm font-bold text-slate-700 shadow-sm rounded-lg shrink-0 mt-[52px]">
+            Invoer
+          </div>
+
+          <!-- Arrow: Invoer to Processor -->
+          <div class="flex-grow max-w-[64px] h-0.5 bg-slate-300 relative mt-[92px] shrink-0">
+             <!-- Flow dot -->
+             <div class="flow-dot flow-right" style="left: 0; top: -3px;"></div>
+             <!-- Arrow Head -->
+             <div class="absolute right-0 -top-[4px] w-2 h-2 border-t-2 border-r-2 border-slate-400 rotate-45"></div>
+          </div>
+
+          <!-- CENTRAL UNIT (PROCESSOR + GEHEUGEN (RAM)) -->
+          <div class="bg-[#044c38] p-5 rounded-2xl w-[280px] sm:w-[300px] flex flex-col items-center justify-start shadow-xl shrink-0">
+            
+            <!-- PROCESSOR BOX -->
+            <div class="bg-white p-4 rounded-xl border border-white/20 space-y-3 w-full relative">
+              <div class="text-center font-bold text-slate-800 text-[10px] mb-2 uppercase tracking-[0.2em] opacity-60">Processor</div>
+              
+              <div class="space-y-2">
+                <div class="bg-[#f97316] text-white py-2.5 px-3 rounded-lg font-bold text-[11px] text-center shadow-sm">
+                  Besturingsorgaan (Control Unit)
+                </div>
+                <div class="bg-[#f97316] text-white py-2.5 px-3 rounded-lg font-bold text-[11px] text-center shadow-sm">
+                  Rekenorgaan (ALU)
+                </div>
+              </div>
+            </div>
+
+            <!-- Connective Vertical Arrows -->
+            <div class="flex justify-around items-center h-10 relative w-full px-12 shrink-0">
+              <!-- Down Arrow (Processor to RAM) -->
+              <div class="w-0.5 h-10 bg-slate-200/80 relative">
+                <!-- Dot flowing down -->
+                <div class="flow-dot flow-down" style="left: -3px; top: 0;"></div>
+                <!-- Arrow head pointing down -->
+                <div class="absolute bottom-0 -left-[4px] w-2 h-2 border-b-2 border-r-2 border-slate-300 rotate-45"></div>
+              </div>
+
+              <!-- Up Arrow (RAM to Processor) -->
+              <div class="w-0.5 h-10 bg-slate-200/80 relative">
+                <!-- Dot flowing up -->
+                <div class="flow-dot flow-up" style="left: -3px; bottom: 0;"></div>
+                <!-- Arrow head pointing up -->
+                <div class="absolute top-0 -left-[4px] w-2 h-2 border-t-2 border-l-2 border-slate-300 rotate-45"></div>
+              </div>
+            </div>
+
+            <!-- RAM BOX -->
+            <div class="bg-white p-1 rounded-xl flex flex-col items-center justify-center w-full">
+                <div class="w-full text-center font-mono font-bold text-slate-800 py-3 border-2 border-slate-200 border-dashed rounded-lg text-sm bg-slate-50/50">
+                    Geheugen (RAM)
+                </div>
+            </div>
+
+          </div>
+
+          <!-- Arrow: Processor to Output -->
+          <div class="flex-grow max-w-[64px] h-0.5 bg-slate-300 relative mt-[92px] shrink-0">
+             <!-- Flow dot -->
+             <div class="flow-dot flow-right" style="left: 0; top: -3px;"></div>
+             <!-- Arrow Head -->
+             <div class="absolute right-0 -top-[4px] w-2 h-2 border-t-2 border-r-2 border-slate-400 rotate-45"></div>
+          </div>
+
+          <!-- UITVOER -->
+          <div class="w-24 h-20 border-2 border-slate-300 bg-white flex items-center justify-center text-sm font-bold text-slate-700 shadow-sm rounded-lg shrink-0 mt-[52px]">
+            Uitvoer
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tooltip Overlay for interaction -->
+      <div class="w-full max-w-2xl mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 text-[11px] text-slate-500 font-medium bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <div class="flex items-start gap-2">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-500 shrink-0"></i>
+              <span><strong>Besturingsorgaan (Control Unit):</strong> De regisseur die instructies ophaalt en bepaalt waar gegevens heen moeten.</span>
+          </div>
+          <div class="flex items-start gap-2">
+              <i data-lucide="calculator" class="w-4 h-4 text-blue-500 shrink-0"></i>
+              <span><strong>Rekenorgaan (ALU):</strong> Voert de daadwerkelijke sommen en logische vergelijkingen uit.</span>
+          </div>
+          <div class="flex items-start gap-2">
+              <i data-lucide="database" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+              <span><strong>Geheugen (RAM):</strong> De plek waar zowel de instructies (recepten) als de gegevens (ingrediënten) staan.</span>
+          </div>
+          <div class="flex items-start gap-2">
+              <i data-lucide="arrow-right-left" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+              <span><strong>Bussen:</strong> De verbindingswegen waarlangs alle digitale informatie door het systeem stroomt.</span>
+      </div>
+
+    </div>
+
+    <!-- Fetch-Decode-Execute Cyclus Card -->
+    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+      <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+        <div class="bg-indigo-100 p-2 rounded-xl text-indigo-600">
+          <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm md:text-base font-bold text-slate-900 leading-tight">De Fetch-Decode-Execute-cyclus</h3>
+          <p class="text-xs text-slate-500">De vaste stappenreeks die de processor miljarden keren per seconde doorloopt</p>
+        </div>
+      </div>
+      
+      <p class="text-xs md:text-sm text-slate-650 leading-relaxed">
+        Vrijwel elke computer voert continu hetzelfde <strong>stappenverloop</strong> uit om programma-instructies uit te voeren:
+      </p>
+
+      <!-- Visual Step Flow Pipeline -->
+      <div class="p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl">
+        <div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-semibold text-slate-700">
+          <span class="bg-white px-2 py-1 rounded-md border border-slate-200 shadow-2xs text-indigo-900">Instructieadres in CPU</span>
+          <span class="text-slate-400 font-bold">&rarr;</span>
+          <span class="bg-amber-100/80 px-2 py-1 rounded-md border border-amber-200 text-amber-950 font-bold">Fetch (Ophalen)</span>
+          <span class="text-slate-400 font-bold">&rarr;</span>
+          <span class="bg-blue-100/80 px-2 py-1 rounded-md border border-blue-200 text-blue-950 font-bold">Decode (Decoderen)</span>
+          <span class="text-slate-400 font-bold">&rarr;</span>
+          <span class="bg-sky-100/80 px-2 py-1 rounded-md border border-sky-200 text-sky-950 font-bold">Gegevens ophalen</span>
+          <span class="text-slate-400 font-bold">&rarr;</span>
+          <span class="bg-emerald-100/80 px-2 py-1 rounded-md border border-emerald-200 text-emerald-950 font-bold">Execute (Uitvoeren)</span>
+          <span class="text-slate-400 font-bold">&rarr;</span>
+          <span class="bg-teal-100/80 px-2 py-1 rounded-md border border-teal-200 text-teal-950 font-bold">Resultaat opslaan</span>
+          <span class="text-slate-400 font-bold">&rarr;</span>
+          <span class="bg-slate-200/80 px-2 py-1 rounded-md border border-slate-300 text-slate-800">Volgende instructie</span>
+        </div>
+      </div>
+
+      <!-- Detailed 3-Phase Cards with Full 7-Step Context -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+        
+        <!-- Phase 1: Fetch -->
+        <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-amber-900">
+              <span class="w-5 h-5 bg-amber-500 text-white rounded-full flex items-center justify-center text-[10px] font-black">1</span>
+              Fetch (Ophalen)
+            </div>
+            <p class="text-[11px] text-slate-650 leading-relaxed">
+              De CPU leest de teller met het <strong>instructieadres</strong>. Het <strong>Besturingsorgaan (Control Unit)</strong> haalt de bijbehorende instructie via de adres- en databus op uit het werkgeheugen (RAM).
+            </p>
+          </div>
+          <div class="text-[10px] font-bold text-amber-800 bg-amber-100/60 px-2 py-1 rounded border border-amber-200/50">
+            Adres in CPU &rarr; Instructie uit RAM
+          </div>
+        </div>
+
+        <!-- Phase 2: Decode & Fetch Operands -->
+        <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-blue-900">
+              <span class="w-5 h-5 bg-blue-500 text-white rounded-full flex items-center justify-center text-[10px] font-black">2</span>
+              Decode (Vertaal &amp; Gegevens)
+            </div>
+            <p class="text-[11px] text-slate-650 leading-relaxed">
+              Het Besturingsorgaan <strong>decodeert</strong> de binaire instructie om te bepalen welke actie nodig is. Indien nodig worden vervolgens de benodigde <strong>gegevens (variabelen)</strong> uit het RAM opgehaald.
+            </p>
+          </div>
+          <div class="text-[10px] font-bold text-blue-800 bg-blue-100/60 px-2 py-1 rounded border border-blue-200/50">
+            Decoderen &rarr; Gegevens ophalen
+          </div>
+        </div>
+
+        <!-- Phase 3: Execute & Writeback -->
+        <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-900">
+              <span class="w-5 h-5 bg-emerald-500 text-white rounded-full flex items-center justify-center text-[10px] font-black">3</span>
+              Execute (Uitvoeren &amp; Opslaan)
+            </div>
+            <p class="text-[11px] text-slate-650 leading-relaxed">
+              Het <strong>Rekenorgaan (ALU)</strong> voert de bewerking uit. Het resultaat wordt opgeslagen in het RAM. Daarna wordt het adres verhoogd om door te gaan naar de <strong>volgende instructie</strong>.
+            </p>
+          </div>
+          <div class="text-[10px] font-bold text-emerald-800 bg-emerald-100/60 px-2 py-1 rounded border border-emerald-200/50">
+            Bewerking &rarr; Opslaan &rarr; Volgende
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Practicum Section -->
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-600"></i> Practicum: Von Neumann-architectuur
+        </h3>
+
+        <!-- Practicum Instructie 1 -->
+        <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-4 text-xs text-slate-700 space-y-1.5">
+            <p class="font-bold text-emerald-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i> Opdracht 1: Datastroom observeren
+            </p>
+            <p>Bekijk het Von Neumann-diagram hierboven aandachtig. Volg de blauwe gegevensstippen tussen Invoer, de Processor (Besturingsorgaan en Rekenorgaan ALU), het Geheugen (RAM) en Uitvoer. Beantwoord daarna de onderstaande practicumvraag.</p>
+        </div>
+
+        <!-- Practicum Vraag 1 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 1: Welk onderdeel binnen de Processor (CPU) haalt de instructie op uit het RAM-geheugen (Fetch) en stuurt de overige onderdelen aan?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(1, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> Het Rekenorgaan (ALU).
+                </button>
+                <button onclick="checkQuestion(1, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> Het Besturingsorgaan (Control Unit).
+                </button>
+                <button onclick="checkQuestion(1, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> Het Uitvoerscherm.
+                </button>
+                <button onclick="checkQuestion(1, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> De Invoer-bus.
+                </button>
+            </div>
+            <p id="q1-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+
+        <!-- Practicum Instructie 2 -->
+        <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-xs text-slate-700 space-y-1.5 pt-4 border-t border-slate-200">
+            <p class="font-bold text-indigo-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-indigo-600"></i> Opdracht 2: Verwerkingen binnen de Processor
+            </p>
+            <p>Bekijk de oranje component in het processor-blok van het diagram. Bedenk welke specifieke verwerkingen hier plaatsvinden zodra gegevens vanuit het geheugen worden aangevoerd.</p>
+        </div>
+
+        <!-- Practicum Vraag 2 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 2: Welke specifieke taak voert het Rekenorgaan (ALU) uit binnen het systeem?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(2, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> Het opslaan van langdurige bestanden.
+                </button>
+                <button onclick="checkQuestion(2, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> Het verzenden van kloksignalen naar de monitor.
+                </button>
+                <button onclick="checkQuestion(2, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> Het uitvoeren van rekenkundige bewerkingen (sommen) en logische vergelijkingen.
+                </button>
+                <button onclick="checkQuestion(2, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> Het sturen van stroom naar de harde schijf.
+                </button>
+            </div>
+            <p id="q2-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function checkQuestion(qNum, answer, btn) {
+        const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.q-btn').forEach(b => {
+            b.className = 'q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors';
+        });
+
+        if (qNum === 1) {
+            if (answer === 'B') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! Het Besturingsorgaan (Control Unit) is de regisseur die instructies ophaalt (fetch) uit het Geheugen (RAM) en bepaalt welke acties uitgevoerd worden.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. Het Besturingsorgaan (Control Unit) is de regisseur die instructies ophaalt en de verwerking aanstuurt.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        } else if (qNum === 2) {
+            if (answer === 'C') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! De ALU (Arithmetic Logic Unit) voert alle wiskundige sommen (zoals + en -) en binaire vergelijkingen (zoals < en >) uit.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. De ALU (Rekenorgaan) voert de wiskundige sommen en logische vergelijkingen uit.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        }
+        feedbackEl.classList.remove('hidden');
+    }
+
+    // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+    function getAppHeight() {
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) {
+            const cardRect = card.getBoundingClientRect();
+            const bodyStyle = window.getComputedStyle(document.body);
+            const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+            const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+            const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+            const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+            return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+        }
+        return Math.ceil(document.body.getBoundingClientRect().height);
+    }
+
+    let resizeTimeout;
+    function sendHeight() {
+        if (window.parent && window.parent !== window) {
+            const height = getAppHeight();
+            if (!height || height < 50) return;
+
+            // Same-origin direct resize
+            try {
+                const iframe = window.frameElement;
+                if (iframe) {
+                    iframe.style.height = height + 'px';
+                }
+            } catch (e) {}
+
+            // Cross-origin message for index.html / custom parent listener
+            window.parent.postMessage({
+                type: 'resize-iframe',
+                height: height,
+                iframeSrc: window.location.pathname
+            }, '*');
+
+            // Cross-origin message for Moodle / standard players
+            window.parent.postMessage({
+                type: 'resize',
+                height: height
+            }, '*');
+        }
+    }
+
+    function debouncedSendHeight() {
+        sendHeight();
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(sendHeight, 60);
+    }
+
+    window.addEventListener('load', debouncedSendHeight);
+    window.addEventListener('resize', debouncedSendHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(debouncedSendHeight);
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) resizeObserver.observe(card);
+        resizeObserver.observe(document.body);
+    } else if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(debouncedSendHeight);
+        observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+    }
+  </script>
+</body>
+</html>

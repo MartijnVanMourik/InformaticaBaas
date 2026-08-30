@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hashing search – animatie</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-hidden-bg: #adb5bd;      /* zachter grijs */
+            --color-hidden-text: #ffffff;
+            --color-current-bg: #74a9f7;     /* zachter blauw */
+            --color-current-underline: #4688e0;
+            --color-wrong-bg: #f8d7da;
+            --color-wrong-underline: #dc3545;
+            --color-found-bg: #c7f2d4;       /* zachter groen */
+            --color-found-underline: #2e9c5d;
+        }
+
+        body {
+            padding-top: 2px;
+        }
+
+        .buckets-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: .5rem;
+        }
+        @media(min-width: 768px) {
+            .buckets-grid {
+                grid-template-columns: repeat(10, 1fr);
+            }
+        }
+
+        .bucket-card {
+            border: 1px solid #dee2e6;
+            border-radius: .5rem;
+            padding: .4rem;
+            background-color: #fff;
+            transition: all .25s ease;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+        }
+        .bucket-header {
+            text-align: center;
+            font-weight: 700;
+            font-size: .8rem;
+            padding: .2rem;
+            border-radius: .4rem;
+            background-color: #f1f3f5;
+            color: #495057;
+            margin-bottom: .4rem;
+            transition: all .25s ease;
+        }
+        .bucket-ships {
+            display: flex;
+            flex-direction: column;
+            gap: .3rem;
+            flex-grow: 1;
+        }
+
+        .ship-card {
+            border: 1px solid #dee2e6;
+            border-radius: .3rem;
+            padding: .2rem;
+            text-align: center;
+            font-family: var(--bs-font-monospace);
+            font-size: .65rem;
+            background-color: #fff;
+            transition: all .25s ease;
+        }
+        .ship-name {
+            font-family: var(--bs-font-sans-serif);
+            font-weight: 700;
+            display: block;
+            font-size: .75rem;
+        }
+
+        /* Highlighting states */
+        .bucket-highlighted {
+            border-color: #ffc107 !important;
+            background-color: #fffbeb !important;
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.25);
+        }
+        .bucket-highlighted .bucket-header {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .ship-highlighted {
+            border-color: #ffc107 !important;
+            background-color: #ffc107 !important;
+            color: #000 !important;
+            font-weight: bold;
+            transform: scale(1.05);
+        }
+        .ship-found {
+            border-color: #2e9c5d !important;
+            background-color: var(--color-found-bg) !important;
+            color: #0f5132 !important;
+            font-weight: 900;
+            transform: scale(1.08);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+        }
+
+        @keyframes foundBounce {
+            0%, 100% { transform: scale(1.08) translateY(0); }
+            50% { transform: scale(1.08) translateY(-6px); }
+        }
+        .animate-bounce-ship {
+            animation: foundBounce 0.6s ease infinite;
+        }
+
+        #statusline {
+            font-weight: 500;
+            min-height: 64px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .info-block {
+            display: inline-block;
+            border: 2px solid #dee2e6;
+            border-radius: .5rem;
+            padding: .5rem 1rem .7rem 1rem;
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .target-style {
+            background-color: var(--color-found-bg);
+            border-bottom: 4px solid var(--color-found-underline);
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: .4rem;
+        }
+
+        .size-btn {
+            min-width: 130px;
+            max-width: 130px;
+        }
+
+        .nav-tabs .nav-link {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.9rem;
+            margin-right: 2px;
+        }
+
+        body {
+            max-width: 800px !important;
+            margin: 0 auto;
+            padding-inline: 12px;
+        }
+    </style>
+</head>
+
+<body class="container py-2">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title mb-3 text-center">Hashing</h2>
+
+            <!-- Buckets Grid -->
+            <section class="mb-3 bg-light p-3 rounded-3 border">
+                <div class="text-center text-secondary small fw-bold uppercase tracking-wider mb-2">Sublijsten (Buckets 0-9)</div>
+                <div class="buckets-grid" id="buckets-container"></div>
+            </section>
+
+            <!-- Uitleg/status -->
+            <section class="mb-3">
+                <div id="statusline" class="alert alert-secondary" role="alert">Status: Start...</div>
+            </section>
+
+            <!-- Info blokjes naast elkaar -->
+            <section class="mb-3 info-row">
+                <div id="search-target" class="info-block">We zoeken schip: <span id="target-badge"
+                        class="target-style">?</span></div>
+                <div id="viewed-count" class="info-block">Aantal stappen: <span id="viewed-number">0</span>
+                </div>
+            </section>
+
+            <!-- Knoppen -->
+            <section class="d-flex gap-2 justify-content-center mb-3">
+                <button type="button" id="btn-next" class="size-btn btn btn-outline-primary btn-sm">⏭ Volgende stap</button>
+                <button type="button" id="btn-reset" class="size-btn btn btn-outline-primary btn-sm">🔄 Nieuw schip</button>
+            </section>
+
+            <!-- Tabs -->
+            <section>
+                <ul class="nav nav-tabs" id="explainTabs" role="tablist">
+                    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                            data-bs-target="#beschrijving">Beschrijving</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                            data-bs-target="#algoritme">Het algoritme</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                            data-bs-target="#bestcase">Bestcase</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                            data-bs-target="#worstcase">Worstcase</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                            data-bs-target="#python">Python</button></li>
+                </ul>
+                <div class="tab-content pt-3">
+                    <!-- Beschrijving -->
+                    <div class="tab-pane fade show active" id="beschrijving">
+                        <p>Een strategie om data te vinden is <em>hashing</em> (groeperen). De informatie wordt gegroepeerd opgeslagen volgens een van tevoren bepaalde methode of functie.</p>
+                        <p>Bij het zoeken wordt de hash-key (zoeksleutel) aangepast om de groep (dus de locatie) te vinden. Bijvoorbeeld: als de zoeksleutel een telefoonnummer is, kan je alle cijfers van het nummer bij elkaar optellen en de uitkomst vervolgens door elf delen. Vervolgens neem je het restgetal; de computer hoeft nu nog alleen maar te zoeken op de locatie van dit laatste getal om daar de juiste gegevens te vinden.</p>
+                        <p>Deze techniek combineer je met bijvoorbeeld binary search waardoor het zoeken veel sneller kan gaan. Dit is vooral het geval bij grote datasets.</p>
+                    </div>
+
+                    <!-- Het algoritme -->
+                    <div class="tab-pane fade" id="algoritme">
+                        <p>Bij hashing hoef je niet door de hele lijst te lopen. In plaats daarvan bereken je direct de locatie waar de gegevens horen te staan:</p>
+                        <ol class="mb-3">
+                            <li class="mb-2"><strong>Bereken de hash-key (sleutel)</strong> van het zoekelement met een hash-functie (bijvoorbeeld de som van de cijfers modulo 10).</li>
+                            <li class="mb-2"><strong>Spring direct naar de bijbehorende sublijst (bucket)</strong>.</li>
+                            <li><strong>Zoek binnen deze specifieke sublijst</strong> naar het element (met lineair of binair zoeken).</li>
+                        </ol>
+                        <p>Omdat de sublijsten heel klein zijn, vind je de waarde vrijwel direct. Hashing heeft hierdoor een complexiteit van <strong>O(1)</strong> in het gemiddelde geval.</p>
+                    </div>
+
+                    <!-- Best case -->
+                    <div class="tab-pane fade" id="bestcase">
+                        <p>Het beste geval (bestcase) bij hashing is wanneer de berekende sublijst (bucket) direct het gezochte element bevat als enige of eerste item. 
+                        Je hoeft dan na de hashberekening direct maar <strong>1 vergelijking</strong> uit te voeren.</p>
+                    </div>
+
+                    <!-- Worst case -->
+                    <div class="tab-pane fade" id="worstcase">
+                        <p>Het slechtste geval (worstcase) bij hashing treedt op wanneer alle elementen door een ongelukkige verdeling in <strong>dezelfde sublijst</strong> terechtkomen (dit noemen we een <em>collisie</em>). 
+                        In dat geval moet je alsnog de hele sublijst doorzoeken, waardoor de complexiteit in het allerslechtste geval terugvalt naar <strong>O(n)</strong>.</p>
+                    </div>
+
+                    <!-- Python -->
+                    <div class="tab-pane fade" id="python">
+                        <pre class="bg-light p-3 rounded"><code># Een eenvoudige hash-functie: som van de cijfers modulo 10
+def hash_functie(getal):
+    som = sum(int(cijfer) for cijfer in str(getal))
+    return som % 10
+
+# De database met schepen gegroepeerd in 10 buckets
+database = {i: [] for i in range(10)}
+schepen = [("A", 9047), ("B", 1829), ("C", 3080)]
+
+# Opslaan (hashing)
+for naam, val in schepen:
+    bucket = hash_functie(val)
+    database[bucket].append((naam, val))
+
+# Zoeken naar schip met waarde 1829
+doel = 1829
+bucket_nr = hash_functie(doel)
+sublijst = database[bucket_nr]
+gevonden = [schip for schip in sublijst if schip[1] == doel]
+print(f"Gevonden in bucket {bucket_nr}: {gevonden}")</code></pre>
+                        <div class="mt-2">
+                            <ul class="mb-0">
+                                <li><strong>hash_functie:</strong> berekent op basis van het scheepsnummer direct het unieke bucketnummer (de hash-key).</li>
+                                <li><strong>database[bucket]:</strong> slaat schepen op onder hun specifieke hash-key.</li>
+                                <li><strong>database[bucket_nr]:</strong> springt bij het zoeken direct naar de juiste sublijst zonder andere buckets te bekijken.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const HASH_SHIPS = [
+                { name: 'A', val: 9047, bucket: 0 },
+                { name: 'B', val: 1829, bucket: 0 },
+                { name: 'C', val: 3080, bucket: 1 },
+                { name: 'D', val: 9994, bucket: 1 },
+                { name: 'E', val: 5125, bucket: 3 },
+                { name: 'F', val: 1480, bucket: 3 },
+                { name: 'G', val: 8212, bucket: 3 },
+                { name: 'H', val: 8051, bucket: 4 },
+                { name: 'I', val: 1481, bucket: 4 },
+                { name: 'J', val: 4712, bucket: 4 },
+                { name: 'K', val: 6422, bucket: 4 },
+                { name: 'L', val: 7116, bucket: 5 },
+                { name: 'M', val: 8944, bucket: 5 },
+                { name: 'N', val: 4128, bucket: 5 },
+                { name: 'O', val: 6000, bucket: 6 },
+                { name: 'P', val: 7432, bucket: 6 },
+                { name: 'Q', val: 4110, bucket: 6 },
+                { name: 'R', val: 9891, bucket: 7 },
+                { name: 'S', val: 1989, bucket: 7 },
+                { name: 'T', val: 2050, bucket: 7 },
+                { name: 'U', val: 8199, bucket: 7 },
+                { name: 'V', val: 4392, bucket: 8 },
+                { name: 'W', val: 1062, bucket: 9 },
+                { name: 'X', val: 2106, bucket: 9 },
+                { name: 'Y', val: 5842, bucket: 9 },
+                { name: 'Z', val: 7057, bucket: 9 }
+            ];
+
+            const bucketsContainer = document.getElementById('buckets-container');
+            const targetBadge = document.getElementById('target-badge');
+            const viewedNumberEl = document.getElementById('viewed-number');
+            const statusEl = document.getElementById('statusline');
+            const btnNext = document.getElementById('btn-next');
+            const btnReset = document.getElementById('btn-reset');
+
+            let targetShip = null;
+            let currentStep = 0; // 0: init, 1: hash calc, 2: bucket search, 3: found/done
+            let steps = 0;
+
+            function buildBoard() {
+                bucketsContainer.innerHTML = '';
+                for (let colIdx = 0; colIdx < 10; colIdx++) {
+                    const bucketCard = document.createElement('div');
+                    bucketCard.className = 'bucket-card';
+                    bucketCard.id = `bucket-${colIdx}`;
+
+                    const header = document.createElement('div');
+                    header.className = 'bucket-header';
+                    header.textContent = colIdx;
+                    bucketCard.appendChild(header);
+
+                    const shipsContainer = document.createElement('div');
+                    shipsContainer.className = 'bucket-ships';
+
+                    const bucketShips = HASH_SHIPS.filter(s => s.bucket === colIdx);
+                    bucketShips.forEach(ship => {
+                        const shipDiv = document.createElement('div');
+                        shipDiv.className = 'ship-card';
+                        shipDiv.id = `ship-${ship.val}`;
+
+                        const nameSpan = document.createElement('span');
+                        nameSpan.className = 'ship-name';
+                        nameSpan.textContent = ship.name;
+
+                        const valSpan = document.createElement('span');
+                        valSpan.textContent = ship.val;
+
+                        shipDiv.appendChild(nameSpan);
+                        shipDiv.appendChild(valSpan);
+                        shipsContainer.appendChild(shipDiv);
+                    });
+
+                    bucketCard.appendChild(shipsContainer);
+                    bucketsContainer.appendChild(bucketCard);
+                }
+            }
+
+            function setStatus(text) { statusEl.innerHTML = "Status: " + text; }
+
+            function updateHeader() {
+                if (targetShip) {
+                    targetBadge.innerHTML = `${targetShip.name} <span class="badge bg-secondary font-mono">${targetShip.val}</span>`;
+                } else {
+                    targetBadge.textContent = '?';
+                }
+                viewedNumberEl.textContent = steps;
+            }
+
+            function reset() {
+                targetShip = HASH_SHIPS[Math.floor(Math.random() * HASH_SHIPS.length)];
+                currentStep = 0;
+                steps = 0;
+                btnNext.disabled = false;
+                btnNext.textContent = '⏭ Volgende stap';
+
+                buildBoard();
+                updateHeader();
+                setStatus(`Kies een schip om te zoeken. We gaan op zoek naar schip <b>${targetShip.name} (${targetShip.val})</b>.`);
+            }
+
+            function handleNext() {
+                if (currentStep === 0) {
+                    // Step 1: Calculate hash key
+                    currentStep = 1;
+                    steps = 1;
+
+                    const valStr = String(targetShip.val);
+                    const digits = valStr.split('');
+                    const sum = digits.reduce((a, b) => a + parseInt(b, 10), 0);
+                    const bucketIndex = targetShip.bucket;
+
+                    // Highlight the correct bucket
+                    const card = document.getElementById(`bucket-${bucketIndex}`);
+                    if (card) card.classList.add('bucket-highlighted');
+
+                    setStatus(`
+                        <strong>Stap 1: Bereken de hash-key (zoeksleutel)</strong><br/>
+                        We tellen de cijfers van het nummer van het schip (${targetShip.name}: ${targetShip.val}) op:<br/>
+                        <code class="bg-warning-subtle text-warning-emphasis px-2 py-0.5 rounded border border-warning-subtle">${digits.join(' + ')} = ${sum}</code>.<br/>
+                        Vervolgens nemen we het laatste cijfer van deze som (modulo 10): 
+                        <code class="bg-warning-subtle text-warning-emphasis px-2 py-0.5 rounded border border-warning-subtle">${sum} % 10 = ${bucketIndex}</code>.<br/>
+                        We springen direct naar <strong>bucket ${bucketIndex}</strong>!
+                    `);
+                    updateHeader();
+                    return;
+                }
+
+                if (currentStep === 1) {
+                    // Step 2: Highlight sublist and explain short search
+                    currentStep = 2;
+                    steps = 2;
+
+                    const bucketIndex = targetShip.bucket;
+                    const bucketShips = HASH_SHIPS.filter(s => s.bucket === bucketIndex);
+
+                    // Highlight all ships in this bucket as scanning
+                    bucketShips.forEach(s => {
+                        const shipEl = document.getElementById(`ship-${s.val}`);
+                        if (shipEl) {
+                            if (s.val === targetShip.val) {
+                                shipEl.classList.add('ship-highlighted');
+                            } else {
+                                shipEl.style.opacity = '0.7';
+                            }
+                        }
+                    });
+
+                    setStatus(`
+                        <strong>Stap 2: Zoeken binnen sublijst ${bucketIndex}</strong><br/>
+                        In sublijst ${bucketIndex} liggen slechts ${bucketShips.length} schepen: 
+                        <b>${bucketShips.map(s => `${s.name} (${s.val})`).join(', ')}</b>.<br/>
+                        We hoeven nu alleen nog maar in deze kleine sublijst te zoeken (bijvoorbeeld met lineair zoeken).
+                    `);
+                    updateHeader();
+                    return;
+                }
+
+                if (currentStep === 2) {
+                    // Step 3: Target found
+                    currentStep = 3;
+                    steps = 3;
+
+                    const shipEl = document.getElementById(`ship-${targetShip.val}`);
+                    if (shipEl) {
+                        shipEl.classList.remove('ship-highlighted');
+                        shipEl.classList.add('ship-found', 'animate-bounce-ship');
+                    }
+
+                    setStatus(`
+                        <div class="alert alert-success mb-0 py-2">
+                            🎉 <strong>Schip ${targetShip.name} (${targetShip.val}) gevonden!</strong><br/>
+                            Totale stappen: <b>${steps} stappen</b> (1 hashberekening + korte zoekactie). dit is vele malen sneller dan de hele lijst van 26 schepen doorlopen!
+                        </div>
+                    `);
+                    btnNext.disabled = true;
+                    btnNext.textContent = 'Gevonden!';
+                    updateHeader();
+                    return;
+                }
+            }
+
+            btnNext.addEventListener('click', handleNext);
+            btnReset.addEventListener('click', reset);
+
+            reset();
+
+            // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+            function getAppHeight() {
+                const card = document.querySelector('.card') || document.body.firstElementChild;
+                if (card) {
+                    const cardRect = card.getBoundingClientRect();
+                    const bodyStyle = window.getComputedStyle(document.body);
+                    const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                    const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                    const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                    const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                    return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+                }
+                return Math.ceil(document.body.getBoundingClientRect().height);
+            }
+
+            let resizeTimeout;
+            function sendHeight() {
+                if (window.parent && window.parent !== window) {
+                    const height = getAppHeight();
+                    if (!height || height < 50) return;
+
+                    // Same-origin direct resize
+                    try {
+                        const iframe = window.frameElement;
+                        if (iframe) {
+                            iframe.style.height = height + 'px';
+                        }
+                    } catch (e) {}
+
+                    // Cross-origin message for index.html / custom parent listener
+                    window.parent.postMessage({
+                        type: 'resize-iframe',
+                        height: height,
+                        iframeSrc: window.location.pathname
+                    }, '*');
+
+                    // Cross-origin message for Moodle / standard players
+                    window.parent.postMessage({
+                        type: 'resize',
+                        height: height
+                    }, '*');
+                }
+            }
+
+            function debouncedSendHeight() {
+                sendHeight();
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(sendHeight, 60);
+            }
+
+            window.addEventListener('load', debouncedSendHeight);
+            window.addEventListener('resize', debouncedSendHeight);
+            if (typeof ResizeObserver !== 'undefined') {
+                const resizeObserver = new ResizeObserver(debouncedSendHeight);
+                const card = document.querySelector('.card') || document.body.firstElementChild;
+                if (card) resizeObserver.observe(card);
+                resizeObserver.observe(document.body);
+            } else if (typeof MutationObserver !== 'undefined') {
+                const observer = new MutationObserver(debouncedSendHeight);
+                observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+            }
+        })();
+    </script>
+</body>
+
+</html>

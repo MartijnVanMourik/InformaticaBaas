@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$/top/Algoritmes Stadsgids Paardensprong</text>
+    </category>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Stadsgids en Paardensprong - Vraag 1]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Wat zijn de twee basisonderdelen van een graaf?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Een graaf bestaat uit knooppunten (nodes) en verbindingen (edges) die aangeven welke knooppunten aan elkaar gerelateerd zijn.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is juist.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is gedeeltelijk juist.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is niet juist.</p>]]></text>
+    </incorrectfeedback>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Rijen en kolommen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Knooppunten (nodes) en verbindingen (edges)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Variabelen en functies</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Pixels en coördinaten</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Stadsgids en Paardensprong - Vraag 2]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Wat is de opdracht bij de eerste uitdaging (de Stadsgids)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>De eerste uitdaging is: zoek een route die bij het hotel begint en eindigt, en precies één keer langs alle attracties leidt.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is juist.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is gedeeltelijk juist.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is niet juist.</p>]]></text>
+    </incorrectfeedback>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Zo snel mogelijk bij één specifieke attractie komen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Een route vinden die bij het hotel begint en eindigt, en precies één keer langs alle attracties leidt</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Zoveel mogelijk attracties bezoeken binnen een tijdslimiet</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>De kortste afstand tussen twee attracties berekenen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Stadsgids en Paardensprong - Vraag 3]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In de Stadsgids-werkvorm wordt het probleem gemodelleerd als een graaf. Wat stellen de knooppunten en de verbindingen hier concreet voor?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Door de attracties als knooppunten en de straten als verbindingen te definiëren, wordt het stratenplan geabstraheerd naar een netwerkmodel.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is juist.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is gedeeltelijk juist.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is niet juist.</p>]]></text>
+    </incorrectfeedback>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Knooppunten zijn de attracties (en het hotel); verbindingen zijn de begaanbare straten daartussen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Knooppunten zijn de toeristen; verbindingen zijn hun loopsnelheden</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Knooppunten zijn de schaakstukken; verbindingen zijn de spelregels van schaken</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Knooppunten zijn vertrektijden; verbindingen zijn de reistijden in minuten</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Stadsgids en Paardensprong - Vraag 4]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Hoe springt het paard bij de tweede uitdaging (de Paardensprong)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Een paard springt in een L-vorm: twee stappen in één richting, dan één stap opzij (of andersom).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is juist.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is gedeeltelijk juist.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is niet juist.</p>]]></text>
+    </incorrectfeedback>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Eén vakje in elke richting, net als een koning</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>In een rechte lijn, zo ver als het wil</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>In een L-vorm: twee stappen in één richting, dan één stap opzij</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Diagonaal, precies twee vakjes</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Stadsgids en Paardensprong - Vraag 5]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Wat ontdek je als je de graaf van alle mogelijke paardsprongen op een andere manier tekent?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Als je de graaf van alle mogelijke paardsprongen anders tekent (de knooppunten herschikt, zonder de verbindingen te veranderen), blijkt hij er precies zo uit te zien als de graaf van de Stadsgids.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is juist.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is gedeeltelijk juist.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is niet juist.</p>]]></text>
+    </incorrectfeedback>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>De graaf krijgt er automatisch extra knooppunten bij</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>De graaf blijkt er, anders getekend, precies zo uit te zien als de graaf van de Stadsgids</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Er blijkt geen enkele oplossing te bestaan voor de Paardensprong</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>De graaf wordt juist ingewikkelder dan de tekening van het schaakbord</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Stadsgids en Paardensprong - Vraag 6]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Hoe wordt het verschijnsel genoemd waarbij twee ogenschijnlijk verschillende structuren onderliggend exact dezelfde opbouw hebben?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Isomorfisme (Grieks voor 'gelijke vorm') betekent dat twee structuren, ondanks een andere weergave, wiskundig gezien identiek zijn opgebouwd.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is juist.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is gedeeltelijk juist.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is niet juist.</p>]]></text>
+    </incorrectfeedback>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Algoritme</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Isomorfisme</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Recursie</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Complexiteit</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Stadsgids en Paardensprong - Vraag 7]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Waarom werd het makkelijker om een oplossing voor de Paardensprong te vinden nadat deze als graaf getekend was?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Het schaakbord met zijn L-vormige sprongen is lastiger te overzien dan een graaf met simpele lijnen tussen knooppunten — dezelfde informatie, maar overzichtelijker weergegeven.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is juist.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is gedeeltelijk juist.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is niet juist.</p>]]></text>
+    </incorrectfeedback>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Omdat het schaakbord meer vakjes heeft dan de kaart met attracties</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Omdat de L-vormige sprongen op een schaakbord minder overzichtelijk zijn dan directe verbindingslijnen in een graaf</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Omdat er bij de Paardensprong geen oplossing bestaat</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Omdat het schaakbord alleen bruikbaar is voor schaakspelers</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Stadsgids en Paardensprong - Vraag 8]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Wat is de conclusie van deze werkvorm?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>De conclusie van deze werkvorm is: soms kun je een probleem eenvoudiger maken door het anders te representeren, bijvoorbeeld als graaf.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is juist.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is gedeeltelijk juist.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is niet juist.</p>]]></text>
+    </incorrectfeedback>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Elk probleem moet als een schaakbord getekend worden</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Soms kun je een probleem eenvoudiger maken door het op een andere manier te representeren</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Grafen zijn alleen bruikbaar voor spelletjes</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Representatie heeft geen invloed op hoe makkelijk een probleem op te lossen is</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Stadsgids en Paardensprong - Vraag 9]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In de grafentheorie noemt men een route die bij een knooppunt start, elk knooppunt van de graaf precies één keer bezoekt, en vervolgens terugkeert naar het startpunt, een specifieke naam. Welke van onderstaande termen is, puur gezien de klank en herkomst van het woord, het meest logische antwoord voor zo'n rondgaande route?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Deze naam komt niet letterlijk in de werkvorm voor, maar beschrijft exact de opdracht bij zowel de Stadsgids als de Paardensprong: begin ergens, bezoek alles precies één keer, en keer terug naar het begin.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is juist.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is gedeeltelijk juist.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is niet juist.</p>]]></text>
+    </incorrectfeedback>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Een binaire boom</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Een Hamiltoncircuit</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Een stapel (stack)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Een hashtabel</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text><![CDATA[Stadsgids en Paardensprong - Vraag 10]]></text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Waarom is het herkennen van isomorfismen (zoals tussen deze twee puzzels) in de praktijk van de informatica nuttig?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Als je herkent dat twee problemen isomorf zijn, kun je een bekende oplossingsmethode voor het ene probleem direct toepassen op het andere — dat bespaart werk en geeft nieuw inzicht.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is juist.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is gedeeltelijk juist.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Het antwoord is niet juist.</p>]]></text>
+    </incorrectfeedback>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Omdat je dan een oplossing die je al kent voor het ene probleem, direct kunt hergebruiken voor het andere, ogenschijnlijk andere probleem</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Omdat het de code sneller laat draaien, ongeacht het probleem</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Omdat het altijd betekent dat een probleem geen oplossing heeft</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Omdat het alleen relevant is voor schaakproblemen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Stadsgids Paardensprong</text>
+      </tag>
+    </tags>
+  </question>
+</quiz>

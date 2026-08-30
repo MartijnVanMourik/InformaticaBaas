@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getallenraadspel Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        /* Custom scrollbar for history */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 p-4 md:p-8">
+    <div id="app" class="w-full max-w-lg mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-6 md:p-8">
+        <!-- Navigation Tabs -->
+        <div id="nav-tabs" class="flex p-1 bg-slate-100 rounded-2xl mb-6 border border-slate-200">
+            <button onclick="setTab('linear')" id="tab-linear"
+                class="flex-1 py-2.5 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all">
+                Lineair (O(n))
+            </button>
+            <button onclick="setTab('log')" id="tab-log"
+                class="flex-1 py-2.5 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all">
+                Logaritmisch (O(log n))
+            </button>
+            <button onclick="setTab('info')" id="tab-info"
+                class="w-12 flex items-center justify-center rounded-xl transition-all">
+                <i data-lucide="info" size="16"></i>
+            </button>
+        </div>
+
+        <div id="content" class="animate-fadeIn">
+            <!-- Content will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let state = {
+            activeTab: 'linear', // linear, log, info
+            view: 'idle', // idle, guessing, success, impossible
+            searchType: 'linear', // linear, binary
+            rangeMax: 100,
+            low: 1,
+            high: 100,
+            guess: 50,
+            steps: 0,
+            history: []
+        };
+
+        function setState(newState) {
+            state = { ...state, ...newState };
+            render();
+            lucide.createIcons();
+        }
+
+        function setTab(tab) {
+            if (tab === 'info') {
+                setState({ activeTab: 'info', view: 'info' });
+            } else {
+                setState({
+                    activeTab: tab,
+                    view: 'idle',
+                    searchType: tab === 'linear' ? 'linear' : 'binary'
+                });
+            }
+        }
+
+        function startGuesser(max) {
+            const initialGuess = state.searchType === 'linear' ? 1 : Math.floor((1 + max) / 2);
+            setState({
+                view: 'guessing',
+                rangeMax: max,
+                low: 1,
+                high: max,
+                guess: initialGuess,
+                steps: 1,
+                history: []
+            });
+        }
+
+        function handleFeedback(feedback) {
+            if (feedback === 'correct') {
+                setState({
+                    view: 'success',
+                    history: [...state.history, { step: state.steps, guess: state.guess, feedback: 'Correct!' }]
+                });
+                return;
+            }
+
+            if (state.searchType === 'linear') {
+                // Linear logic: just increment
+                if (feedback === 'too_high') {
+                    // In linear mode starting from 1, if it's too high, the user is lying or made a mistake
+                    setState({ view: 'impossible' });
+                } else {
+                    const nextGuess = state.guess + 1;
+                    if (nextGuess > state.rangeMax) {
+                        setState({ view: 'impossible' });
+                    } else {
+                        setState({
+                            guess: nextGuess,
+                            steps: state.steps + 1,
+                            history: [...state.history, { step: state.steps, guess: state.guess, feedback: 'Te laag' }]
+                        });
+                    }
+                }
+                return;
+            }
+
+            // Binary logic
+            let newLow = state.low;
+            let newHigh = state.high;
+
+            if (feedback === 'too_high') {
+                newHigh = state.guess - 1;
+            } else {
+                newLow = state.guess + 1;
+            }
+
+            if (newLow > newHigh) {
+                setState({ view: 'impossible' });
+                return;
+            }
+
+            const nextGuess = Math.floor((newLow + newHigh) / 2);
+
+            setState({
+                low: newLow,
+                high: newHigh,
+                guess: nextGuess,
+                steps: state.steps + 1,
+                history: [
+                    ...state.history,
+                    {
+                        step: state.steps,
+                        guess: state.guess,
+                        feedback: feedback === 'too_high' ? 'Te hoog' : 'Te laag'
+                    }
+                ]
+            });
+        }
+
+        function reset() {
+            setState({
+                view: 'idle',
+                history: [],
+                steps: 0
+            });
+        }
+
+        function render() {
+            const content = document.getElementById('content');
+
+            // Update tabs UI
+            const tabLinear = document.getElementById('tab-linear');
+            const tabLog = document.getElementById('tab-log');
+            const tabInfo = document.getElementById('tab-info');
+
+            [tabLinear, tabLog, tabInfo].forEach(t => t.className = t.className.replace('bg-white shadow-sm text-amber-600', 'text-slate-500 hover:text-slate-700'));
+
+            if (state.activeTab === 'linear') tabLinear.className += ' bg-white shadow-sm text-amber-600';
+            if (state.activeTab === 'log') tabLog.className += ' bg-white shadow-sm text-amber-600';
+            if (state.activeTab === 'info') tabInfo.className += ' bg-white shadow-sm text-amber-600';
+
+            let html = '';
+
+            if (state.view === 'info') {
+                html = `
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                            <div class="w-10 h-10 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center">
+                                <i data-lucide="brain" size="20"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900">Complexiteit Uitleg</h3>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 gap-4">
+                            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
+                                <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                                    <span class="px-2 py-0.5 bg-slate-200 text-slate-700 rounded text-[10px] font-mono">O(n)</span>
+                                    Lineair Zoeken
+                                </h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    De computer begint bij 1 en telt steeds 1 op. Bij 1.000.000 getallen heeft hij in het ergste geval <strong>1.000.000 stappen</strong> nodig. Dit groeit recht evenredig met de lijst.
+                                </p>
+                            </div>
+                            
+                            <div class="p-4 bg-amber-50 rounded-2xl border border-amber-100 space-y-2">
+                                <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                                    <span class="px-2 py-0.5 bg-amber-200 text-amber-700 rounded text-[10px] font-mono">O(log n)</span>
+                                    Logaritmisch Zoeken
+                                </h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    De computer halveert de zoekruimte bij elke stap. Bij 1.000.000 getallen heeft hij slechts <strong>20 stappen</strong> nodig. Dit is extreem efficiënt voor grote datasets.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button onclick="setTab('log')" class="w-full py-3 bg-slate-900 text-white rounded-xl font-bold text-sm shadow-md transition-all active:scale-95">
+                            Terug naar het spel
+                        </button>
+                    </div>
+                `;
+            } else if (state.view === 'idle') {
+                html = `
+                    <div class="text-center py-8 space-y-6">
+                        <div class="w-16 h-16 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mx-auto shadow-sm">
+                            <i data-lucide="${state.searchType === 'linear' ? 'list' : 'search'}" size="32"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-2xl font-extrabold text-slate-900 tracking-tight">
+                                ${state.searchType === 'linear' ? 'Lineair' : 'Logaritmisch'} Raadspel
+                            </h3>
+                            <p class="text-slate-500 text-sm max-w-sm mx-auto leading-relaxed">
+                                ${state.searchType === 'linear'
+                        ? 'In deze modus raadt de computer "dom" door bij 1 te beginnen en telkens één getal op te tellen.'
+                        : 'In deze modus raadt de computer slim door telkens het midden te kiezen.'}
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 ${state.searchType === 'linear' ? '' : 'sm:grid-cols-3'} gap-3 pt-4">
+                            <button onclick="startGuesser(100)" class="group px-6 py-4 bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-700 font-semibold rounded-2xl border border-slate-200 hover:border-amber-200 shadow-sm transition-all text-sm flex flex-col items-center gap-1">
+                                <i data-lucide="dice-1" class="text-amber-500 mb-1"></i>
+                                1 tot 100
+                                <span class="text-[10px] text-slate-400 font-normal group-hover:text-amber-500">
+                                    ${state.searchType === 'linear' ? 'Max 100 stappen' : 'Max 7 stappen'}
+                                </span>
+                            </button>
+                            ${state.searchType === 'binary' ? `
+                                <button onclick="startGuesser(1000)" class="group px-6 py-4 bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-700 font-semibold rounded-2xl border border-slate-200 hover:border-amber-200 shadow-sm transition-all text-sm flex flex-col items-center gap-1">
+                                    <i data-lucide="dice-2" class="text-amber-500 mb-1"></i>
+                                    1 tot 1000
+                                    <span class="text-[10px] text-slate-400 font-normal group-hover:text-amber-500">Max 10 stappen</span>
+                                </button>
+                                <button onclick="startGuesser(1000000)" class="group px-6 py-4 bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-700 font-semibold rounded-2xl border border-slate-200 hover:border-amber-200 shadow-sm transition-all text-sm flex flex-col items-center gap-1">
+                                    <i data-lucide="dice-3" class="text-amber-500 mb-1"></i>
+                                    1 tot 1.000.000
+                                    <span class="text-[10px] text-slate-400 font-normal group-hover:text-amber-500">Max 20 stappen</span>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            } else if (state.view === 'guessing') {
+                const isLinear = state.searchType === 'linear';
+                const progressLow = isLinear
+                    ? ((state.guess - 1) / state.rangeMax) * 100
+                    : ((state.low - 1) / state.rangeMax) * 100;
+
+                const progressWidth = isLinear
+                    ? ((state.rangeMax - state.guess + 1) / state.rangeMax) * 100
+                    : ((state.high - state.low + 1) / state.rangeMax) * 100;
+
+                const guessPos = (state.guess / state.rangeMax) * 100;
+
+                html = `
+                    <div class="space-y-8">
+                        <div class="text-center space-y-4">
+                            <div class="flex justify-center">
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold px-3 py-1 bg-slate-100 text-slate-500 rounded-full border border-slate-200 uppercase tracking-wider">
+                                    ${isLinear ? 'Lineair (O(n))' : 'Binair (O(log n))'} &bull; Stap ${state.steps}
+                                </span>
+                            </div>
+                            <div class="relative inline-block mx-auto">
+                                <h1 class="text-8xl font-black text-slate-900 tracking-tighter py-2">
+                                    ${state.guess}
+                                </h1>
+                                <div class="absolute -inset-4 bg-amber-500 rounded-full blur-2xl opacity-10 -z-10 animate-pulse"></div>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800">Is dit jouw getal?</h4>
+                        </div>
+
+                        <div class="space-y-3 px-2">
+                            <div class="flex justify-between text-[10px] font-bold text-slate-400 px-1 uppercase tracking-widest">
+                                <span>1</span>
+                                <span>${state.rangeMax}</span>
+                            </div>
+                            <div class="h-3 bg-red-100 rounded-full overflow-hidden flex relative border border-slate-200/50">
+                                <div class="absolute inset-0 bg-amber-400 transition-all duration-500" style="left: ${progressLow}%; width: ${progressWidth}%"></div>
+                                <div class="absolute top-0 bottom-0 w-1 bg-slate-900 shadow-[0_0_10px_rgba(0,0,0,0.2)] transition-all duration-500" style="left: ${guessPos}%"></div>
+                            </div>
+                            <div class="flex justify-center gap-4 text-[9px] font-bold uppercase tracking-tighter text-slate-400">
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Zoekgebied</span>
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-100"></span> Geëlimineerd</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button onclick="handleFeedback('too_low')" class="flex-1 py-4 px-4 bg-white hover:bg-blue-50 text-blue-600 border border-blue-200 rounded-2xl font-extrabold text-sm shadow-sm transition-all active:scale-95">
+                                ⬆️ TE LAAG
+                            </button>
+                            <button onclick="handleFeedback('correct')" class="flex-1 py-4 px-4 bg-amber-500 hover:bg-amber-400 text-white rounded-2xl font-extrabold text-sm shadow-lg shadow-amber-200 transition-all active:scale-95">
+                                🎉 CORRECT!
+                            </button>
+                            ${state.searchType === 'binary' ? `
+                                <button onclick="handleFeedback('too_high')" class="flex-1 py-4 px-4 bg-white hover:bg-red-50 text-red-600 border border-red-200 rounded-2xl font-extrabold text-sm shadow-sm transition-all active:scale-95">
+                                    ⬇️ TE HOOG
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        ${state.history.length > 0 ? `
+                            <div class="bg-slate-50/50 rounded-2xl p-4 border border-slate-100">
+                                <h5 class="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] mb-3">Geschiedenis</h5>
+                                <div class="max-h-24 overflow-y-auto space-y-2 pr-2">
+                                    ${state.history.slice().reverse().map(item => `
+                                        <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
+                                            <span class="flex items-center gap-2">
+                                                <span class="w-5 h-5 flex items-center justify-center bg-white border border-slate-100 rounded text-[9px] font-bold text-slate-400">${item.step}</span>
+                                                Gok: <span class="text-slate-900 font-bold">${item.guess}</span>
+                                            </span>
+                                            <span class="px-2 py-0.5 rounded ${item.feedback === 'Correct!' ? 'bg-green-100 text-green-700' : 'bg-blue-50 text-blue-600'}">
+                                                ${item.feedback}
+                                            </span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            } else if (state.view === 'impossible') {
+                html = `
+                    <div class="text-center py-10 space-y-6">
+                        <div class="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto shadow-sm">
+                            <i data-lucide="alert-circle" size="32"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-2xl font-black text-slate-900">Oeps!</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+                                Er is iets misgegaan. Heb je een foutje gemaakt bij de feedback?
+                            </p>
+                        </div>
+                        <button onclick="reset()" class="px-8 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition-all shadow-md active:scale-95">
+                            Opnieuw proberen
+                        </button>
+                    </div>
+                `;
+            } else if (state.view === 'success') {
+                html = `
+                    <div class="text-center py-10 space-y-6 animate-fadeIn">
+                        <div class="w-20 h-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto shadow-md">
+                            <i data-lucide="check-circle" size="40"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-4xl font-black text-slate-900 tracking-tighter">Gevonden!</h3>
+                            <p class="text-slate-500 font-medium">
+                                Ik had <span class="text-amber-600 font-black text-2xl">${state.steps}</span> stappen nodig via de <span class="underline decoration-amber-500">${state.searchType === 'linear' ? 'lineaire' : 'logaritmische'}</span> methode.
+                            </p>
+                        </div>
+                        <div class="pt-4">
+                            <button onclick="reset()" class="px-10 py-4 bg-amber-500 hover:bg-amber-400 text-white font-black rounded-2xl transition-all shadow-xl shadow-amber-200 text-lg active:scale-95">
+                                NOG EEN KEER!
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            content.innerHTML = html;
+        }
+
+        // Initial render
+        render();
+        lucide.createIcons();
+
+        // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+        function getAppHeight() {
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) {
+                const cardRect = card.getBoundingClientRect();
+                const bodyStyle = window.getComputedStyle(document.body);
+                const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+            }
+            return Math.ceil(document.body.getBoundingClientRect().height);
+        }
+
+        let resizeTimeout;
+        function sendHeight() {
+            if (window.parent && window.parent !== window) {
+                const height = getAppHeight();
+                if (!height || height < 50) return;
+
+                // Same-origin direct resize
+                try {
+                    const iframe = window.frameElement;
+                    if (iframe) {
+                        iframe.style.height = height + 'px';
+                    }
+                } catch (e) {}
+
+                // Cross-origin message for index.html / custom parent listener
+                window.parent.postMessage({
+                    type: 'resize-iframe',
+                    height: height,
+                    iframeSrc: window.location.pathname
+                }, '*');
+
+                // Cross-origin message for Moodle / standard players
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: height
+                }, '*');
+            }
+        }
+
+        function debouncedSendHeight() {
+            sendHeight();
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(sendHeight, 60);
+        }
+
+        window.addEventListener('load', debouncedSendHeight);
+        window.addEventListener('resize', debouncedSendHeight);
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(debouncedSendHeight);
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) resizeObserver.observe(card);
+            resizeObserver.observe(document.body);
+        } else if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(debouncedSendHeight);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+        }
+    </script>
+</body>
+
+</html>

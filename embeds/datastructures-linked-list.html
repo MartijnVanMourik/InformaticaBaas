@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linked List Visualizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @keyframes nodeJoin {
+      0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    @keyframes nodeUnjoin {
+      0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.6) translateY(-20px);
+      }
+    }
+    .node-join {
+      animation: nodeJoin 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+    }
+    .node-unjoin {
+      animation: nodeUnjoin 0.3s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-slate-800 font-sans p-2 antialiased">
+  
+  <div class="max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- Mini-uitleg Big O / Tijdscomplexiteit Callout -->
+    <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 flex items-start gap-3 shadow-sm">
+      <div class="p-2 bg-indigo-600 text-white rounded-xl font-extrabold text-xs shrink-0 shadow-sm">
+        O(1)
+      </div>
+      <div class="text-xs text-slate-700 space-y-1">
+        <span class="font-bold text-slate-900 block text-xs md:text-sm">
+          Korte opmerking: Wat betekent O(1) of O(<span>n</span>)?
+        </span>
+        <p class="leading-relaxed">
+          Met de <strong>Big O-notatie</strong> drukken we de <em>snelheid / tijdscomplexiteit</em> van bewerkingen uit. 
+          <strong>O(1)</strong> betekent dat een actie direct (in 1 vaste stap) gebeurt, terwijl <strong>O(<span>n</span>)</strong> betekent dat de benodigde tijd meegroeit met het aantal elementen (<em>n</em>).
+        </p>
+        <p class="text-[11px] text-indigo-700 font-semibold pt-0.5">
+          📌 <em>Opmerking: In het volgende thema <strong>Algoritmes</strong> behandelen we de Big O-notatie en tijdscomplexiteit uitgebreid en diepgaand.</em>
+        </p>
+      </div>
+    </div>
+
+    <!-- Actions Panel -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+      <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1">
+        <i data-lucide="list" class="w-4 h-4 text-indigo-500"></i> Linked List (Gelinkte Rij) Besturing
+      </h4>
+
+      <div class="flex flex-wrap gap-2">
+        <input
+          id="node-input"
+          type="number"
+          placeholder="Getal..."
+          class="border rounded-lg px-2.5 py-1.5 text-xs w-20 focus:ring-2 focus:ring-indigo-500 outline-none font-mono"
+        >
+        <button
+          id="btn-add-tail"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-1.5 px-3 rounded-lg flex items-center gap-0.5 shadow-sm"
+        >
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Voeg toe aan achterant (Tail)
+        </button>
+        <button
+          id="btn-remove-tail"
+          disabled
+          class="bg-red-550 border border-slate-200 text-slate-700 disabled:bg-slate-100 disabled:text-slate-400 font-bold text-xs py-1.5 px-3 rounded-lg flex items-center gap-0.5 shadow-sm transition-colors"
+        >
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Tail weghalen
+        </button>
+        <button
+          id="btn-remove-head"
+          disabled
+          class="bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs py-1.5 px-3 rounded-lg flex items-center gap-0.5 shadow-sm transition-colors"
+        >
+          <i data-lucide="trash" class="w-3.5 h-3.5"></i> Head (eerste) weghalen
+        </button>
+      </div>
+    </div>
+
+    <!-- Linked List chain visual -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 min-h-[180px] flex items-center overflow-x-auto">
+      
+      <div id="list-container" class="flex flex-wrap items-center justify-start gap-y-4 py-4 w-full">
+        <!-- Rendered dynamically -->
+        <div id="list-empty-placeholder" class="text-slate-400 italic text-xs font-semibold w-full text-center py-6">
+          Lijst is momenteel leeg. Head &rarr; NULL
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Practicum Section -->
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-600"></i> Practicum: Nodes &amp; Pointers in een Linked List
+        </h3>
+
+        <!-- Practicum Instructie 1 -->
+        <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+            <p class="font-bold text-emerald-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i> Opdracht 1: Voeg een Head-node toe &amp; bekijk de Next-pointer
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-650">
+                <li>Vul in de visualizer hierboven een waarde in (bijv. <code class="font-mono font-bold">42</code>).</li>
+                <li>Klik op de knop <strong>"Head toevoegen (+)"</strong>.</li>
+                <li>Observeer hoe de paarse Node is opgebouwd: het linkergedeelte bevat de <code class="font-mono font-bold">DATA</code> en het rechtergedeelte bevat de <code class="font-mono font-bold">NEXT</code> pointer (geheugenadres van de volgende node).</li>
+            </ol>
+        </div>
+
+        <!-- Practicum Vraag 1 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 1: Wat bevat het NEXT-veld van de nieuw toegevoegde Head-node als er al bestaande elementen in de lijst stonden?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(1, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> Altijd de waarde NULL.
+                </button>
+                <button onclick="checkQuestion(1, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> Het geheugenadres van de oude Head-node (die nu het tweede element is).
+                </button>
+                <button onclick="checkQuestion(1, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> Het totale aantal nodes in het geheugen.
+                </button>
+                <button onclick="checkQuestion(1, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> De index van het element in een Array.
+                </button>
+            </div>
+            <p id="q1-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+
+        <!-- Practicum Instructie 2 -->
+        <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-xs text-slate-700 space-y-2 pt-4 border-t border-slate-200">
+            <p class="font-bold text-indigo-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-indigo-600"></i> Opdracht 2: Head-node verwijderen
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-650">
+                <li>Zorg dat er minstens 2 elementen in de lijst staan.</li>
+                <li>Klik op de knop <strong>"Head verwijderen (-)"</strong>. Observeer dat de eerste node direct verdwijnt en de Head-pointer direct naar de 2e node springt.</li>
+            </ol>
+        </div>
+
+        <!-- Practicum Vraag 2 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 2: Waarom vraagt het verwijderen van de Head-node in een Linked List slechts O(1) tijd (constante tijd)?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(2, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> Omdat we direct de Head-pointer kunnen omzetten naar het adres uit het NEXT-veld van de 1e node, zonder andere nodes te hoeven verplaatsen.
+                </button>
+                <button onclick="checkQuestion(2, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> Omdat de Head-node geen geheugen inneemt in het RAM.
+                </button>
+                <button onclick="checkQuestion(2, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> Omdat alle overige nodes automatisch fysiek opschuiven.
+                </button>
+                <button onclick="checkQuestion(2, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> Omdat de computer een index-tabel gebruikt om de Head te zoeken.
+                </button>
+            </div>
+            <p id="q2-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    function checkQuestion(qNum, answer, btn) {
+        const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.q-btn').forEach(b => {
+            b.className = 'q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors';
+        });
+
+        if (qNum === 1) {
+            if (answer === 'B') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! De nieuwe Head-node wijst via zijn NEXT-pointer direct door naar de vorige Head-node.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. De NEXT-pointer van de nieuwe Head krijgt het geheugenadres van de vorige Head-node.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        } else if (qNum === 2) {
+            if (answer === 'A') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! We hoeven alleen de startpointer (Head) te verhangen naar het adres in het NEXT-veld van de verwijderde node. Geen enkele andere node hoeft te bewegen (O(1)).";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. Omdat er geen elementen opgeschoven hoeven te worden in het RAM, kost het omhangen van de Head-pointer constante tijd O(1).";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        }
+        feedbackEl.classList.remove('hidden');
+    }
+    let listNodes = [];
+
+    function generateId() {
+      return Math.floor(Math.random() * 65535).toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function renderList() {
+      const container = document.getElementById('list-container');
+      const placeholder = document.getElementById('list-empty-placeholder');
+      const btnRemoveTail = document.getElementById('btn-remove-tail');
+      const btnRemoveHead = document.getElementById('btn-remove-head');
+
+      // Clear existing node elements
+      const existing = container.querySelectorAll('.list-linked-node');
+      existing.forEach(el => el.remove());
+
+      if (listNodes.length === 0) {
+        placeholder.classList.remove('hidden');
+        btnRemoveTail.disabled = true;
+        btnRemoveHead.disabled = true;
+        btnRemoveTail.className = 'bg-slate-100 text-slate-400 font-bold text-xs py-1.5 px-3 rounded-lg flex items-center gap-0.5 border border-slate-200';
+      } else {
+        placeholder.classList.add('hidden');
+        btnRemoveTail.disabled = false;
+        btnRemoveHead.disabled = false;
+        btnRemoveTail.className = 'bg-red-500 hover:bg-red-600 text-white font-bold text-xs py-1.5 px-3 rounded-lg flex items-center gap-0.5 shadow-sm';
+
+        listNodes.forEach((node, index) => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'list-linked-node flex items-center mb-1 mr-1 node-join';
+          
+          let nextLabel = '';
+          if (index < listNodes.length - 1) {
+            nextLabel = `0x${listNodes[index+1].id}`;
+          } else {
+            nextLabel = 'NULL';
+          }
+
+          // HTML structure representing Node (Value on the left, next pointer reference on the right)
+          let elements = `
+            <div class="flex flex-col items-center">
+              <div class="w-24 h-16 bg-indigo-505 bg-indigo-500 text-white rounded-md flex shadow-md border border-indigo-400 overflow-hidden shrink-0">
+                
+                <!-- Data area -->
+                <div class="flex-1 flex flex-col justify-center items-center font-bold text-lg border-r border-indigo-400 bg-indigo-650" title="Data/Waarde">
+                  <span class="text-[8px] font-normal opacity-50 tracking-wide uppercase select-none">DATA</span>
+                  <span>${node.value}</span>
+                </div>
+
+                <!-- Next pointer area -->
+                <div class="w-10 bg-indigo-400 flex flex-col justify-center items-center font-mono text-[9px]" title="Pointer naar volgende Node">
+                  <span class="text-[7px] font-normal opacity-60 tracking-wider">NEXT</span>
+                  <div class="w-2.5 h-2.5 bg-white rounded-full flex items-center justify-center my-0.5">
+                    <div class="w-1 h-1 bg-indigo-500 rounded-full"></div>
+                  </div>
+                  <span class="font-bold scale-90 opacity-80">${nextLabel !== 'NULL' ? '0x' + node.nextId : 'NULL'}</span>
+                </div>
+
+              </div>
+              <span class="text-[10px] text-slate-400 mt-1 font-mono">Adres: 0x${node.id}</span>
+            </div>
+
+            <!-- Connector arrow -->
+            <div class="mx-2 flex items-center justify-center text-slate-450 shrink-0 pointer-events-none">
+              <div class="relative w-10 h-[2px] bg-slate-450">
+                 <i data-lucide="chevron-right" class="absolute -right-2 -top-1.5 w-4.5 h-4.5 text-slate-450"></i>
+              </div>
+            </div>
+          `;
+
+          wrapper.innerHTML = elements;
+          container.appendChild(wrapper);
+        });
+
+        // Add trailing NULL box
+        const nullNode = document.createElement('div');
+        nullNode.className = 'list-linked-node flex flex-col items-center shrink-0 mb-1 pointer-events-none';
+        nullNode.innerHTML = `
+          <div class="w-16 h-16 border-2 border-dashed border-slate-350 rounded-md flex items-center justify-center text-slate-400 font-bold bg-white/60 text-xs">
+            NULL
+          </div>
+          <span class="text-[10px] text-transparent mt-1 font-mono">NULL</span>
+        `;
+        container.appendChild(nullNode);
+
+        try {
+          lucide.createIcons();
+        } catch (e) {}
+      }
+    }
+
+    function handleAddTail() {
+      const input = document.getElementById('node-input');
+      const val = parseInt(input.value);
+
+      if (isNaN(val)) {
+        alert('Vul een getal in.');
+        return;
+      }
+
+      if (listNodes.length >= 6) {
+        alert('De lijst-visualisatie is vol! Verwijder een element om te experimenteren.');
+        return;
+      }
+
+      const id = generateId();
+      const node = {
+        id,
+        value: val,
+        nextId: 'NULL'
+      };
+
+      // update previously last node's Pointer ID link
+      if (listNodes.length > 0) {
+        listNodes[listNodes.length - 1].nextId = id;
+      }
+
+      listNodes.push(node);
+      input.value = '';
+      renderList();
+    }
+
+    function handleRemoveTail() {
+      if (listNodes.length === 0) return;
+
+      const container = document.getElementById('list-container');
+      const nodes = container.querySelectorAll('.list-linked-node');
+      const lastWrapper = nodes[nodes.length - 2]; // index-2 because index-1 is the static NULL box
+
+      if (lastWrapper) {
+        lastWrapper.classList.remove('node-join');
+        lastWrapper.classList.add('node-unjoin');
+        
+        setTimeout(() => {
+          listNodes.pop();
+          if (listNodes.length > 0) {
+            listNodes[listNodes.length - 1].nextId = 'NULL';
+          }
+          renderList();
+        }, 220);
+      }
+    }
+
+    function handleRemoveHead() {
+      if (listNodes.length === 0) return;
+
+      const container = document.getElementById('list-container');
+      const firstWrapper = container.querySelector('.list-linked-node');
+
+      if (firstWrapper) {
+        firstWrapper.classList.remove('node-join');
+        firstWrapper.classList.add('node-unjoin');
+
+        setTimeout(() => {
+          listNodes.shift();
+          renderList();
+        }, 220);
+      }
+    }
+
+    document.getElementById('btn-add-tail').onclick = handleAddTail;
+    document.getElementById('btn-remove-tail').onclick = handleRemoveTail;
+    document.getElementById('btn-remove-head').onclick = handleRemoveHead;
+    document.getElementById('node-input').onkeydown = e => {
+      if (e.key === 'Enter') handleAddTail();
+    };
+
+    renderList();
+    lucide.createIcons();
+
+
+    // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+    function getAppHeight() {
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) {
+            const cardRect = card.getBoundingClientRect();
+            const bodyStyle = window.getComputedStyle(document.body);
+            const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+            const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+            const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+            const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+            return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+        }
+        return Math.ceil(document.body.getBoundingClientRect().height);
+    }
+
+    let resizeTimeout;
+    function sendHeight() {
+        if (window.parent && window.parent !== window) {
+            const height = getAppHeight();
+            if (!height || height < 50) return;
+
+            // Same-origin direct resize
+            try {
+                const iframe = window.frameElement;
+                if (iframe) {
+                    iframe.style.height = height + 'px';
+                }
+            } catch (e) {}
+
+            // Cross-origin message for index.html / custom parent listener
+            window.parent.postMessage({
+                type: 'resize-iframe',
+                height: height,
+                iframeSrc: window.location.pathname
+            }, '*');
+
+            // Cross-origin message for Moodle / standard players
+            window.parent.postMessage({
+                type: 'resize',
+                height: height
+            }, '*');
+        }
+    }
+
+    function debouncedSendHeight() {
+        sendHeight();
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(sendHeight, 60);
+    }
+
+    window.addEventListener('load', debouncedSendHeight);
+    window.addEventListener('resize', debouncedSendHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(debouncedSendHeight);
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) resizeObserver.observe(card);
+        resizeObserver.observe(document.body);
+    } else if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(debouncedSendHeight);
+        observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+    }
+  </script>
+</body>
+</html>

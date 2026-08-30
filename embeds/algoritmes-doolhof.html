@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doolhof Algoritmes - BFS & DFS Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .maze-wall {
+            stroke: #0f172a;
+            stroke-width: 4;
+            stroke-linecap: round;
+        }
+
+        .trail-line {
+            stroke: #f97316;
+            stroke-width: 3;
+            stroke-dasharray: 4 3;
+            fill: none;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+        }
+
+        .path-line {
+            stroke: #10b981;
+            stroke-width: 5;
+            fill: none;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+            animation: pulse-line 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-line {
+
+            0%,
+            100% {
+                stroke-width: 5px;
+                opacity: 1;
+            }
+
+            50% {
+                stroke-width: 7px;
+                opacity: 0.85;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 p-4 md:p-8">
+    <div id="app"
+        class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-6 md:p-8 space-y-6">
+
+        <!-- Header -->
+        <div class="text-center space-y-2 pb-4 border-b border-slate-100">
+            <h2 class="text-3xl font-black text-slate-900">Doolhoven & Zoekalgoritmes</h2>
+            <p class="text-sm text-slate-500 max-w-xl mx-auto">
+                Ontdek hoe computers doolhoven verkennen met Breadth-First Search (BFS), Depth-First Search (DFS) en het
+                Muur-volger algoritme.
+            </p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 p-1 bg-slate-100 rounded-2xl border border-slate-200">
+            <button onclick="setView('uitleg')" id="btn-uitleg"
+                class="flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm">
+                <i data-lucide="book-open" class="inline-block w-3.5 h-3.5 mr-1"></i> Uitleg & Complexiteit
+            </button>
+            <button onclick="setView('puzzel1')" id="btn-puzzel1"
+                class="flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all text-slate-600 hover:bg-slate-50">
+                <i data-lucide="sparkles" class="inline-block w-3.5 h-3.5 mr-1"></i> Puzzel 1: Automatisch Doolhof
+            </button>
+            <button onclick="setView('puzzel2')" id="btn-puzzel2"
+                class="flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all text-slate-600 hover:bg-slate-50">
+                <i data-lucide="alert-triangle" class="inline-block w-3.5 h-3.5 mr-1"></i> Puzzel 2: Onvolledige
+                Doolhoven
+            </button>
+        </div>
+
+        <!-- Main Workspace -->
+        <div id="workspace" class="bg-white border border-slate-100 rounded-3xl p-4 md:p-6 min-h-[450px]"></div>
+
+    </div>
+
+    <!-- Concrete Complexity Info Modal -->
+    <div id="modal-complexity"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div
+            class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 space-y-6 shadow-2xl border border-slate-100 relative animate-fadeIn">
+            <button onclick="toggleComplexityModal()"
+                class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-2">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="space-y-2 border-b pb-4">
+                <span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest block">Tijdscomplexiteit
+                    Analyse</span>
+                <h3 class="text-2xl font-black text-slate-900">Complexiteit in het Doolhof</h3>
+            </div>
+
+            <div id="modal-complexity-body">
+                <!-- Dynamically injected concrete stats -->
+            </div>
+
+            <button onclick="toggleComplexityModal()"
+                class="w-full py-3 bg-slate-900 text-white rounded-xl font-bold text-xs shadow hover:bg-slate-800 transition-all">
+                Begrepen, sluit venster
+            </button>
+        </div>
+    </div>
+
+    <!-- Graph Visualization Modal -->
+    <div id="modal-graph"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div
+            class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 space-y-6 shadow-2xl border border-slate-100 relative animate-fadeIn">
+            <button onclick="toggleGraphModal()"
+                class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-2">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="space-y-2 border-b pb-4">
+                <span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest block">Graaf Representatie</span>
+                <h3 class="text-2xl font-black text-slate-900">Doolhof als Wiskundige Graaf</h3>
+            </div>
+
+            <div id="modal-graph-body">
+                <!-- Dynamically injected graph SVG -->
+            </div>
+
+            <button onclick="toggleGraphModal()"
+                class="w-full py-3 bg-slate-900 text-white rounded-xl font-bold text-xs shadow hover:bg-slate-800 transition-all">
+                Begrepen, sluit venster
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        let state = {
+            view: 'uitleg', // 'uitleg', 'puzzel1', 'puzzel2'
+
+            // Puzzel 1 Settings
+            p1Size: 13, // 7, 13, 21
+            p1Mode: 'free', // 'free', 'bfs', 'dfs', 'wall'
+            p1Grid: [],
+            p1SizeActual: 13,
+            p1Start: { r: 1, c: 1 },
+            p1Target: { r: 11, c: 11 },
+            p1Car: { r: 1, c: 1, dir: 0 },
+            p1Trail: [],
+
+            // Puzzel 1 Animation Execution Plan
+            p1Running: false,
+            p1Interval: null,
+            p1Speed: 80,
+            p1StepIndex: 0,
+            p1Plan: null,
+            p1Status: 'Kies een algoritme of gebruik de pijltoetsen om vrij te spelen.',
+            p1StatusClass: 'bg-slate-50 text-slate-600 border-slate-200',
+            p1Stats: {
+                steps: 0,
+                exploredCount: 0,
+                maxFrontier: 0,
+                pathLength: 0
+            },
+
+            // Puzzel 2 Settings (Incomplete/Unsolvable Mazes)
+            p2ActivePreset: 'island', // 'island', 'blocked'
+            p2Mode: 'wall', // 'wall', 'bfs', 'dfs'
+            p2Car: { r: 5, c: 9, dir: 0 },
+            p2Trail: [],
+            p2Running: false,
+            p2Interval: null,
+            p2Speed: 150,
+            p2StepIndex: 0,
+            p2Plan: null,
+            p2Status: 'Druk op Speel Af om de muur-volger te testen op dit onvolledige doolhof.',
+            p2StatusClass: 'bg-slate-50 text-slate-600 border-slate-200',
+
+            showComplexityInfo: false
+        };
+
+        // --- Maze Graph Calculator (Nodes v & Edges e) ---
+        function getMazeGraphStats(grid, size) {
+            let v = 0;
+            let e = 0;
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (grid[r][c] !== 1) {
+                        v++;
+                        if (c + 1 < size && grid[r][c + 1] !== 1) e++;
+                        if (r + 1 < size && grid[r + 1][c] !== 1) e++;
+                    }
+                }
+            }
+            return { v, e, maxOps: v + e };
+        }
+
+        // --- Maze Generation (Recursive Backtracker) ---
+        function generateMaze(size) {
+            const N = size % 2 === 0 ? size + 1 : size;
+            let grid = Array.from({ length: N }, () => Array(N).fill(1));
+
+            function carve(r, c) {
+                grid[r][c] = 0;
+                const dirs = [
+                    [-2, 0], [2, 0], [0, -2], [0, 2]
+                ].sort(() => Math.random() - 0.5);
+
+                for (let [dr, dc] of dirs) {
+                    let nr = r + dr;
+                    let nc = c + dc;
+                    if (nr > 0 && nr < N - 1 && nc > 0 && nc < N - 1 && grid[nr][nc] === 1) {
+                        grid[r + dr / 2][c + dc / 2] = 0;
+                        carve(nr, nc);
+                    }
+                }
+            }
+
+            carve(1, 1);
+
+            let start = { r: 1, c: 1 };
+            let target = { r: N - 2, c: N - 2 };
+
+            grid[start.r][start.c] = 2;
+            grid[target.r][target.c] = 3;
+
+            return { grid, start, target, size: N };
+        }
+
+        // --- Algorithms Execution Plan Builders ---
+        function buildBFSPlan(grid, start, target, size) {
+            let queue = [{ r: start.r, c: start.c }];
+            let visited = new Set([`${start.r},${start.c}`]);
+            let parent = {};
+            let history = [];
+            let maxFrontier = 1;
+            let found = false;
+
+            while (queue.length > 0) {
+                maxFrontier = Math.max(maxFrontier, queue.length);
+                let curr = queue.shift();
+
+                history.push({
+                    curr,
+                    queue: [...queue],
+                    visited: new Set(visited)
+                });
+
+                if (curr.r === target.r && curr.c === target.c) {
+                    found = true;
+                    break;
+                }
+
+                const dirs = [
+                    { r: curr.r - 1, c: curr.c },
+                    { r: curr.r, c: curr.c + 1 },
+                    { r: curr.r + 1, c: curr.c },
+                    { r: curr.r, c: curr.c - 1 }
+                ];
+
+                for (let n of dirs) {
+                    if (n.r >= 0 && n.r < size && n.c >= 0 && n.c < size && grid[n.r][n.c] !== 1) {
+                        let key = `${n.r},${n.c}`;
+                        if (!visited.has(key)) {
+                            visited.add(key);
+                            parent[key] = `${curr.r},${curr.c}`;
+                            queue.push(n);
+                        }
+                    }
+                }
+            }
+
+            let path = [];
+            if (found) {
+                let k = `${target.r},${target.c}`;
+                while (k) {
+                    let [r, c] = k.split(',').map(Number);
+                    path.unshift({ r, c });
+                    k = parent[k];
+                }
+            }
+
+            return { history, parent, path, found, maxFrontier, totalVisited: visited.size };
+        }
+
+        function buildDFSPlan(grid, start, target, size) {
+            let stack = [{ r: start.r, c: start.c }];
+            let visited = new Set([`${start.r},${start.c}`]);
+            let parent = {};
+            let history = [];
+            let maxFrontier = 1;
+            let found = false;
+
+            while (stack.length > 0) {
+                maxFrontier = Math.max(maxFrontier, stack.length);
+                let curr = stack.pop();
+
+                history.push({
+                    curr,
+                    stack: [...stack],
+                    visited: new Set(visited)
+                });
+
+                if (curr.r === target.r && curr.c === target.c) {
+                    found = true;
+                    break;
+                }
+
+                // Reverse order [West, South, East, North] so stack.pop() processes in [North, East, South, West] priority
+                const dirs = [
+                    { r: curr.r, c: curr.c - 1 }, // West (pushed 1st -> popped 4th)
+                    { r: curr.r + 1, c: curr.c }, // South (pushed 2nd -> popped 3rd)
+                    { r: curr.r, c: curr.c + 1 }, // East (pushed 3rd -> popped 2nd)
+                    { r: curr.r - 1, c: curr.c }  // North (pushed 4th -> popped 1st)
+                ];
+
+                for (let n of dirs) {
+                    if (n.r >= 0 && n.r < size && n.c >= 0 && n.c < size && grid[n.r][n.c] !== 1) {
+                        let key = `${n.r},${n.c}`;
+                        if (!visited.has(key)) {
+                            visited.add(key);
+                            parent[key] = `${curr.r},${curr.c}`;
+                            stack.push(n);
+                        }
+                    }
+                }
+            }
+
+            let path = [];
+            if (found) {
+                let k = `${target.r},${target.c}`;
+                while (k) {
+                    let [r, c] = k.split(',').map(Number);
+                    path.unshift({ r, c });
+                    k = parent[k];
+                }
+            }
+
+            return { history, parent, path, found, maxFrontier, totalVisited: visited.size };
+        }
+
+        function buildWallFollowerPlan(grid, start, target, size) {
+            let history = [];
+            let curr = { ...start, dir: 0 };
+            let visitedStates = new Set([`${curr.r},${curr.c},${curr.dir}`]);
+            let found = false;
+            let loop = false;
+
+            function checkWall(r, c, dir) {
+                let nr = r, nc = c;
+                if (dir === 0) nr--;
+                else if (dir === 1) nc++;
+                else if (dir === 2) nr++;
+                else if (dir === 3) nc--;
+                if (nr < 0 || nr >= size || nc < 0 || nc >= size) return true;
+                return grid[nr][nc] === 1;
+            }
+
+            let steps = 0;
+            while (steps < 1000) {
+                steps++;
+                history.push({ curr: { r: curr.r, c: curr.c, dir: curr.dir } });
+
+                if (curr.r === target.r && curr.c === target.c) {
+                    found = true;
+                    break;
+                }
+
+                let newDir = (curr.dir + 1) % 4; // Right
+                let limit = 0;
+                while (checkWall(curr.r, curr.c, newDir) && limit < 4) {
+                    newDir = (newDir - 1 + 4) % 4; // Turn left
+                    limit++;
+                }
+
+                if (limit === 4) break; // Trapped
+
+                let nextR = curr.r, nextC = curr.c;
+                if (newDir === 0) nextR--;
+                else if (newDir === 1) nextC++;
+                else if (newDir === 2) nextR++;
+                else if (newDir === 3) nextC--;
+
+                curr = { r: nextR, c: nextC, dir: newDir };
+
+                let stateKey = `${curr.r},${curr.c},${curr.dir}`;
+                if (visitedStates.has(stateKey)) {
+                    loop = true;
+                    break;
+                }
+                visitedStates.add(stateKey);
+            }
+
+            return { history, found, loop, totalVisited: visitedStates.size };
+        }
+
+        // --- Puzzel 2 Presets (Incomplete Mazes) ---
+        const P2_PRESETS = {
+            island: {
+                title: "Doolhof C: Zwevend Eiland",
+                description: "De muur-volger raakt vast in een oneindige lus om het losstaande eiland.",
+                grid: [
+                    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+                    [1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1],
+                    [1, 0, 1, 0, 1, 3, 1, 0, 1, 0, 1],
+                    [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
+                    [1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+                    [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+                    [1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+                    [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
+                    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+                    [1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1]
+                ],
+                start: { r: 10, c: 5 },
+                target: { r: 3, c: 5 },
+                size: 11
+            },
+            blocked: {
+                title: "Ommuurd Doel (Onbereikbaar)",
+                description: "Het doel is omringd door muren. BFS/DFS verkennen het hele doolhof in O(v + e) stappen.",
+                grid: [
+                    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+                    [1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1],
+                    [1, 0, 1, 0, 1, 3, 1, 0, 1, 0, 1],
+                    [1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1],
+                    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+                    [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+                    [1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+                    [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
+                    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+                    [1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1]
+                ],
+                start: { r: 10, c: 5 },
+                target: { r: 3, c: 5 },
+                size: 11
+            }
+        };
+
+        // --- Lifecycle & Controls ---
+        function initPuzzel1() {
+            stopP1Animation();
+            const { grid, start, target, size } = generateMaze(state.p1Size);
+            state.p1Grid = grid;
+            state.p1Start = start;
+            state.p1Target = target;
+            state.p1SizeActual = size;
+            resetP1State();
+        }
+
+        function resetP1State() {
+            stopP1Animation();
+            state.p1Car = { ...state.p1Start, dir: 0 };
+            state.p1Trail = [{ r: state.p1Start.r, c: state.p1Start.c }];
+            state.p1StepIndex = 0;
+            state.p1Stats = { steps: 0, exploredCount: 0, maxFrontier: 0, pathLength: 0 };
+
+            if (state.p1Mode === 'bfs') {
+                state.p1Plan = buildBFSPlan(state.p1Grid, state.p1Start, state.p1Target, state.p1SizeActual);
+                state.p1Status = 'BFS (Breadth-First Search) klaargezet. Druk op Speel Af.';
+            } else if (state.p1Mode === 'dfs') {
+                state.p1Plan = buildDFSPlan(state.p1Grid, state.p1Start, state.p1Target, state.p1SizeActual);
+                state.p1Status = 'DFS (Depth-First Search) klaargezet. Druk op Speel Af.';
+            } else if (state.p1Mode === 'wall') {
+                state.p1Plan = buildWallFollowerPlan(state.p1Grid, state.p1Start, state.p1Target, state.p1SizeActual);
+                state.p1Status = 'Muur-volger algoritme klaargezet. Druk op Speel Af.';
+            } else {
+                state.p1Plan = null;
+                state.p1Status = 'Vrij spelen geactiveerd! Gebruik de pijltoetsen om naar de rode stip te navigeren.';
+            }
+            state.p1StatusClass = 'bg-slate-50 text-slate-600 border-slate-200';
+            render();
+            lucide.createIcons();
+        }
+
+        function changeP1Size(newSize) {
+            state.p1Size = newSize;
+            initPuzzel1();
+        }
+
+        function changeP1Mode(newMode) {
+            state.p1Mode = newMode;
+            resetP1State();
+        }
+
+        function toggleP1Animation() {
+            if (state.p1Running) stopP1Animation();
+            else startP1Animation();
+            render();
+            lucide.createIcons();
+        }
+
+        function startP1Animation() {
+            if (!state.p1Plan) return;
+            state.p1Running = true;
+            state.p1Interval = setInterval(stepP1Animation, state.p1Speed);
+        }
+
+        function stopP1Animation() {
+            state.p1Running = false;
+            if (state.p1Interval) {
+                clearInterval(state.p1Interval);
+                state.p1Interval = null;
+            }
+        }
+
+        function stepP1Animation() {
+            if (!state.p1Plan || state.p1StepIndex >= state.p1Plan.history.length) {
+                stopP1Animation();
+                if (state.p1Plan && state.p1Plan.found) {
+                    state.p1Status = `🎉 Succes! Doel bereikt in ${state.p1StepIndex} stappen (Kortste pad: ${state.p1Plan.path ? state.p1Plan.path.length : state.p1StepIndex}).`;
+                    state.p1StatusClass = 'bg-emerald-50 text-emerald-800 border-emerald-200 font-bold';
+                    if (state.p1Plan.path) state.p1Stats.pathLength = state.p1Plan.path.length;
+                } else if (state.p1Plan && state.p1Plan.loop) {
+                    state.p1Status = '⚠️ Infinite Loop gedetecteerd! De muur-volger blijft rondjes draaien.';
+                    state.p1StatusClass = 'bg-amber-50 text-amber-800 border-amber-200 font-medium';
+                }
+                render();
+                return;
+            }
+
+            const step = state.p1Plan.history[state.p1StepIndex];
+            state.p1Car = { ...step.curr, dir: step.curr.dir || 0 };
+            state.p1Trail.push({ r: step.curr.r, c: step.curr.c });
+
+            state.p1Stats.steps = state.p1StepIndex + 1;
+            if (state.p1Plan.totalVisited) state.p1Stats.exploredCount = state.p1Plan.visited ? step.visited.size : state.p1StepIndex;
+            if (state.p1Plan.maxFrontier) state.p1Stats.maxFrontier = state.p1Plan.maxFrontier;
+
+            state.p1StepIndex++;
+            render();
+        }
+
+        function moveManualP1(direction) {
+            if (state.p1Mode !== 'free') return;
+            let targetDir = direction === 'north' ? 0 : direction === 'east' ? 1 : direction === 'south' ? 2 : 3;
+            let nr = state.p1Car.r, nc = state.p1Car.c;
+            if (targetDir === 0) nr--;
+            else if (targetDir === 1) nc++;
+            else if (targetDir === 2) nr++;
+            else if (targetDir === 3) nc--;
+
+            if (nr < 0 || nr >= state.p1SizeActual || nc < 0 || nc >= state.p1SizeActual || state.p1Grid[nr][nc] === 1) {
+                state.p1Status = 'Boem! Daar staat een muur.';
+                state.p1StatusClass = 'bg-red-50 text-red-800 border-red-200';
+                render();
+                return;
+            }
+
+            state.p1Car = { r: nr, c: nc, dir: targetDir };
+            state.p1Trail.push({ r: nr, c: nc });
+            state.p1Stats.steps++;
+
+            if (nr === state.p1Target.r && nc === state.p1Target.c) {
+                state.p1Status = '🎉 Gefeliciteerd! Je hebt de rode stip handmatig bereikt!';
+                state.p1StatusClass = 'bg-emerald-50 text-emerald-800 border-emerald-200 font-bold';
+            } else {
+                state.p1Status = `Positie: (${nr}, ${nc}) | Stappen: ${state.p1Stats.steps}`;
+                state.p1StatusClass = 'bg-slate-50 text-slate-600 border-slate-200';
+            }
+            render();
+        }
+
+        // --- Keyboard Controls ---
+        window.addEventListener('keydown', (e) => {
+            if (state.view === 'puzzel1' && state.p1Mode === 'free') {
+                if (e.key === 'ArrowUp') moveManualP1('north');
+                else if (e.key === 'ArrowRight') moveManualP1('east');
+                else if (e.key === 'ArrowDown') moveManualP1('south');
+                else if (e.key === 'ArrowLeft') moveManualP1('west');
+            }
+        });
+
+        // --- Puzzel 2 Controls ---
+        function changeP2Preset(presetKey) {
+            state.p2ActivePreset = presetKey;
+            resetP2State();
+        }
+
+        function changeP2Mode(modeKey) {
+            state.p2Mode = modeKey;
+            resetP2State();
+        }
+
+        function resetP2State() {
+            stopP2Animation();
+            const p = P2_PRESETS[state.p2ActivePreset];
+            state.p2Car = { ...p.start, dir: 0 };
+            state.p2Trail = [{ r: p.start.r, c: p.start.c }];
+            state.p2StepIndex = 0;
+
+            if (state.p2Mode === 'bfs') {
+                state.p2Plan = buildBFSPlan(p.grid, p.start, p.target, p.size);
+                state.p2Status = 'BFS zal het doolhof doorzoeken in O(v + e) stappen.';
+            } else if (state.p2Mode === 'dfs') {
+                state.p2Plan = buildDFSPlan(p.grid, p.start, p.target, p.size);
+                state.p2Status = 'DFS zal de diepte verkennen in O(v + e) stappen.';
+            } else {
+                state.p2Plan = buildWallFollowerPlan(p.grid, p.start, p.target, p.size);
+                state.p2Status = 'Muur-volger klaargezet om lussen of knelpunten te testen.';
+            }
+            state.p2StatusClass = 'bg-slate-50 text-slate-600 border-slate-200';
+            render();
+            lucide.createIcons();
+        }
+
+        function toggleP2Animation() {
+            if (state.p2Running) stopP2Animation();
+            else startP2Animation();
+            render();
+            lucide.createIcons();
+        }
+
+        function startP2Animation() {
+            if (!state.p2Plan) return;
+            state.p2Running = true;
+            state.p2Interval = setInterval(stepP2Animation, state.p2Speed);
+        }
+
+        function stopP2Animation() {
+            state.p2Running = false;
+            if (state.p2Interval) {
+                clearInterval(state.p2Interval);
+                state.p2Interval = null;
+            }
+        }
+
+        function stepP2Animation() {
+            if (!state.p2Plan || state.p2StepIndex >= state.p2Plan.history.length) {
+                stopP2Animation();
+                if (state.p2Plan && state.p2Plan.found) {
+                    state.p2Status = `🎉 Doel bereikt in ${state.p2StepIndex} stappen!`;
+                    state.p2StatusClass = 'bg-emerald-50 text-emerald-800 border-emerald-200 font-bold';
+                } else if (state.p2Plan && state.p2Plan.loop) {
+                    state.p2Status = '⚠️ Infinite Loop gedetecteerd! De muur-volger blijft rondjes draaien in het zwevende eiland.';
+                    state.p2StatusClass = 'bg-amber-50 text-amber-800 border-amber-200 font-bold';
+                } else {
+                    state.p2Status = `⚠️ Geen pad mogelijk! Alle bereikbare knopen (${state.p2Plan.totalVisited || state.p2StepIndex}) zijn verkend in O(v + e) stappen.`;
+                    state.p2StatusClass = 'bg-indigo-50 text-indigo-900 border-indigo-200 font-bold';
+                }
+                render();
+                return;
+            }
+
+            const step = state.p2Plan.history[state.p2StepIndex];
+            state.p2Car = { ...step.curr, dir: step.curr.dir || 0 };
+            state.p2Trail.push({ r: step.curr.r, c: step.curr.c });
+            state.p2StepIndex++;
+            render();
+        }
+
+        function setView(view) {
+            state.view = view;
+            stopP1Animation();
+            stopP2Animation();
+            if (view === 'puzzel1') initPuzzel1();
+            if (view === 'puzzel2') resetP2State();
+            render();
+            lucide.createIcons();
+        }
+
+        function toggleComplexityModal() {
+            state.showComplexityInfo = !state.showComplexityInfo;
+            const m = document.getElementById('modal-complexity');
+            if (state.showComplexityInfo) m.classList.remove('hidden');
+            else m.classList.add('hidden');
+        }
+
+        function showConcreteComplexityModal() {
+            let grid, size, explored = 0;
+            if (state.view === 'puzzel2') {
+                const preset = P2_PRESETS[state.p2ActivePreset];
+                grid = preset.grid;
+                size = preset.size;
+                explored = state.p2StepIndex;
+            } else {
+                grid = state.p1Grid;
+                size = state.p1SizeActual;
+                explored = state.p1Stats.exploredCount || state.p1StepIndex;
+            }
+
+            const { v, e, maxOps } = getMazeGraphStats(grid, size);
+            const modalBody = document.getElementById('modal-complexity-body');
+            if (modalBody) {
+                modalBody.innerHTML = `
+                    <div class="space-y-4 text-xs leading-relaxed text-slate-600">
+                        <p class="text-xs font-semibold text-slate-700">
+                            Concrete uitwerking voor het <strong>huidige doolhof (${size}×${size})</strong>:
+                        </p>
+                        
+                        <div class="bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4 space-y-2.5 font-mono">
+                            <div class="flex justify-between items-center text-indigo-950 border-b border-indigo-200/60 pb-2">
+                                <span>Open gang-cellen / knopen (v):</span>
+                                <strong class="text-indigo-600 text-sm font-bold">${v}</strong>
+                            </div>
+                            <div class="flex justify-between items-center text-indigo-950 border-b border-indigo-200/60 pb-2">
+                                <span>Doorgangen tussen cellen / kanten (e):</span>
+                                <strong class="text-indigo-600 text-sm font-bold">${e}</strong>
+                            </div>
+                            <div class="flex justify-between items-center text-slate-900 pt-1">
+                                <span>Max. stappen O(v + e) = v + e:</span>
+                                <strong class="text-emerald-600 text-sm font-extrabold">${v} + ${e} = ${maxOps} stappen</strong>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-2">
+                            <div class="font-bold text-slate-800 flex items-center justify-between text-xs">
+                                <span>Actueel verkende knopen:</span>
+                                <span class="text-indigo-600 font-mono text-sm font-bold">${explored} van de ${v}</span>
+                            </div>
+                            <p class="text-slate-500 text-[11px] leading-relaxed">
+                                Omdat elk veld en elke doorgang in een zoekalgoritme (BFS of DFS) hooguit 1 keer bezocht wordt, stopt de zoektocht <strong>gegarandeerd binnen maximaal ${maxOps} stappen</strong>, zelfs als het doel onbereikbaar is!
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+            toggleComplexityModal();
+        }
+
+        function showGeneralComplexityModal() {
+            const modalBody = document.getElementById('modal-complexity-body');
+            if (modalBody) {
+                modalBody.innerHTML = `
+                    <div class="space-y-4 text-xs leading-relaxed text-slate-600">
+                        <p>
+                            Een doolhof wordt voorgesteld als een graaf <strong>G = (V, E)</strong>, waarbij <strong>V (v)</strong> staat voor het aantal knopen (de open cellen) en <strong>E (e)</strong> voor het aantal lijnen/doorgangen.
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="font-bold text-slate-800 text-sm">Tijdscomplexiteit: O(v + e)</div>
+                            <p class="text-slate-500 text-[11px]">
+                                In het slechtste geval moeten BFS en DFS elke bereikbare knoop (v) en lijn (e) precies één keer bezoeken.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 bg-indigo-50 border border-indigo-100 rounded-xl space-y-1">
+                                <div class="font-bold text-indigo-900">BFS Geheugen</div>
+                                <div class="text-[11px] text-indigo-700">Wachtrij (Queue) slaat het hele verdelingsfront op. Hoge geheugenlast op brede doolhoven.</div>
+                            </div>
+                            <div class="p-3 bg-violet-50 border border-violet-100 rounded-xl space-y-1">
+                                <div class="font-bold text-violet-900">DFS Geheugen</div>
+                                <div class="text-[11px] text-violet-700">Stapel (Stack) slaat alleen de huidige tak op. Geheugenefficiënt op smalle doolhoven.</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            toggleComplexityModal();
+        }
+
+        function toggleGraphModal() {
+            state.showGraphInfo = !state.showGraphInfo;
+            const m = document.getElementById('modal-graph');
+            if (state.showGraphInfo) m.classList.remove('hidden');
+            else m.classList.add('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function showGraphVisualizationModal() {
+            let grid = state.p1Grid;
+            let size = state.p1SizeActual;
+            let start = state.p1Start;
+            let target = state.p1Target;
+
+            if (state.view === 'puzzel2') {
+                const preset = P2_PRESETS[state.p2ActivePreset];
+                grid = preset.grid;
+                size = preset.size;
+                start = preset.start;
+                target = preset.target;
+            }
+
+            let nodes = [];
+            let edges = [];
+            let nodeMap = {};
+
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (grid[r][c] !== 1) {
+                        let id = nodes.length;
+                        let isStart = (r === start.r && c === start.c);
+                        let isTarget = (r === target.r && c === target.c);
+                        let nodeObj = { id, r, c, isStart, isTarget };
+                        nodes.push(nodeObj);
+                        nodeMap[`${r},${c}`] = nodeObj;
+                    }
+                }
+            }
+
+            for (let n of nodes) {
+                if (nodeMap[`${n.r},${n.c + 1}`]) {
+                    edges.push({ u: n, v: nodeMap[`${n.r},${n.c + 1}`] });
+                }
+                if (nodeMap[`${n.r + 1},${n.c}`]) {
+                    edges.push({ u: n, v: nodeMap[`${n.r + 1},${n.c}`] });
+                }
+            }
+
+            const cellSize = Math.floor(320 / size);
+            const width = size * cellSize;
+            const height = size * cellSize;
+
+            let edgesSvg = edges.map(e => `
+                <line x1="${e.u.c * cellSize + cellSize / 2}" y1="${e.u.r * cellSize + cellSize / 2}"
+                      x2="${e.v.c * cellSize + cellSize / 2}" y2="${e.v.r * cellSize + cellSize / 2}"
+                      stroke="#475569" stroke-width="2.5" stroke-linecap="round" />
+            `).join('');
+
+            let nodesSvg = nodes.map(n => {
+                let cx = n.c * cellSize + cellSize / 2;
+                let cy = n.r * cellSize + cellSize / 2;
+                let baseRadius = Math.max(4, Math.floor(cellSize * 0.28));
+                let color = '#64748b'; // Neutral slate for regular nodes
+                let stroke = '#334155';
+                let strokeWidth = '1';
+                let radius = baseRadius;
+
+                if (n.isStart) {
+                    color = '#0284c7'; // Bright Sky Blue
+                    stroke = '#ffffff';
+                    strokeWidth = '2.5';
+                    radius = baseRadius + 3;
+                } else if (n.isTarget) {
+                    color = '#ef4444'; // Bright Red
+                    stroke = '#ffffff';
+                    strokeWidth = '2.5';
+                    radius = baseRadius + 3;
+                }
+
+                return `
+                    <g>
+                        ${(n.isStart || n.isTarget) ? `<circle cx="${cx}" cy="${cy}" r="${radius + 3}" fill="${color}" opacity="0.35" />` : ''}
+                        <circle cx="${cx}" cy="${cy}" r="${radius}" fill="${color}" stroke="${stroke}" stroke-width="${strokeWidth}" />
+                        ${size <= 7 ? `<text x="${cx}" y="${cy + 3}" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="bold">${n.r},${n.c}</text>` : ''}
+                    </g>
+                `;
+            }).join('');
+
+            const modalBody = document.getElementById('modal-graph-body');
+            if (modalBody) {
+                modalBody.innerHTML = `
+                    <div class="space-y-4">
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Hieronder zie je het <strong>huidige doolhof omgezet naar een wiskundige graaf</strong>. Elke open cel is een <strong>knoop (v)</strong> en elke doorgang tussen twee cellen is een <strong>kant (e)</strong>.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-around gap-2 text-[11px] font-bold p-3 bg-slate-50 border rounded-2xl">
+                            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-sky-600 inline-block border-2 border-white shadow-sm"></span> Start (${start.r},${start.c})</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-red-500 inline-block border-2 border-white shadow-sm"></span> Doel (${target.r},${target.c})</span>
+                            <span class="flex items-center gap-1.5 text-slate-700"><span class="w-3 h-3 rounded-full bg-slate-500 inline-block"></span> Knopen v: ${nodes.length} | Kanten e: ${edges.length}</span>
+                        </div>
+                        <div class="flex justify-center bg-slate-900 rounded-3xl p-4 shadow-inner relative overflow-hidden">
+                            <svg class="w-full max-w-[320px] aspect-square overflow-visible" viewBox="0 0 ${width} ${height}">
+                                <rect x="0" y="0" width="${width}" height="${height}" fill="#0f172a" rx="12" />
+                                ${edgesSvg}
+                                ${nodesSvg}
+                            </svg>
+                        </div>
+                    </div>
+                `;
+            }
+            toggleGraphModal();
+        }
+
+        // --- Render Functions ---
+        function render() {
+            const container = document.getElementById('workspace');
+
+            // Update Tab UI
+            ['uitleg', 'puzzel1', 'puzzel2'].forEach(v => {
+                const btn = document.getElementById(`btn-${v}`);
+                if (btn) {
+                    if (state.view === v) {
+                        btn.className = "flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm";
+                    } else {
+                        btn.className = "flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all text-slate-600 hover:bg-slate-50";
+                    }
+                }
+            });
+
+            if (state.view === 'uitleg') renderUitleg(container);
+            else if (state.view === 'puzzel1') renderPuzzel1(container);
+            else if (state.view === 'puzzel2') renderPuzzel2(container);
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function renderUitleg(container) {
+            container.innerHTML = `
+                <div class="space-y-6 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="space-y-4 flex-1">
+                            <h3 class="text-2xl font-black text-slate-800">Doolhoven & Zoekalgoritmes</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Een doolhof is wiskundig gezien een <strong>graaf G = (V, E)</strong>. Elke splitsing of gang is een <strong>knoop (v)</strong> en elke vrije verbinding is een <strong>lijn (e)</strong>.
+                            </p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Om het snelste pad of een mogelijke uitweg te vinden, gebruiken informatici zoekalgoritmes zoals <strong>Breadth-First Search (BFS)</strong> en <strong>Depth-First Search (DFS)</strong>.
+                            </p>
+                            <button onclick="showGeneralComplexityModal()" class="py-2.5 px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl font-bold text-xs border border-indigo-200 transition-all flex items-center gap-2">
+                                <i data-lucide="info" class="w-4 h-4"></i> Bekijk Tijdscomplexiteit O(v + e)
+                            </button>
+                        </div>
+
+                        <div class="w-full md:w-80 bg-slate-50 border rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shrink-0">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Vergelijking Zoekstrategieën</span>
+                            <div class="text-[11px] space-y-2 font-mono text-slate-700 bg-white border rounded-xl p-3 w-full">
+                                <div class="border-b pb-1.5"><strong class="text-indigo-600">BFS (Breedte-eerst):</strong><br>Slaat front op in Queue. Vindt <em>altijd</em> het kortste pad.</div>
+                                <div class="border-b pb-1.5"><strong class="text-violet-600">DFS (Diepte-eerst):</strong><br>Slaat tak op in Stack. Duikt diep tot doodlopend spoor en backtrackt.</div>
+                                <div><strong class="text-amber-600">Muur-volger:</strong><br>Heuristisch. Eenvoudig, maar kan vastlopen in zwevende lussen.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 space-y-2">
+                            <h4 class="font-bold text-indigo-900 flex items-center gap-1.5 text-sm">
+                                <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i> Breadth-First (BFS)
+                            </h4>
+                            <p class="text-xs text-indigo-950 leading-relaxed">
+                                Verkent alle buren op afstand 1, dan afstand 2, etc. Werkt volgens het <strong>FIFO</strong> principe (First-In, First-Out).
+                            </p>
+                        </div>
+
+                        <div class="bg-violet-50 border border-violet-200 rounded-2xl p-5 space-y-2">
+                            <h4 class="font-bold text-violet-900 flex items-center gap-1.5 text-sm">
+                                <i data-lucide="git-commit" class="w-4 h-4 text-violet-600"></i> Depth-First (DFS)
+                            </h4>
+                            <p class="text-xs text-violet-950 leading-relaxed">
+                                Kiest steeds één pad en volgt dit tot het einde. Werkt volgens het <strong>LIFO</strong> principe (Last-In, First-Out).
+                            </p>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-2">
+                            <h4 class="font-bold text-amber-900 flex items-center gap-1.5 text-sm">
+                                <i data-lucide="compass" class="w-4 h-4 text-amber-600"></i> Muur-Volger Regel
+                            </h4>
+                            <p class="text-xs text-amber-950 leading-relaxed">
+                                Blijft continu met de rechterhand de muur aanraken. Werkt op simpele doolhoven, maar slaagt niet bij zwevende lussen.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPuzzel1(container) {
+            const size = state.p1SizeActual;
+            const cellSize = Math.floor(340 / size);
+            const gridWidth = size * cellSize;
+            const gridHeight = size * cellSize;
+
+            // Render Cells
+            let cellsHtml = '';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    let cellVal = state.p1Grid[r][c];
+                    let cellKey = `${r},${c}`;
+                    let fill = '#ffffff';
+
+                    if (cellVal === 1) fill = '#0f172a'; // Wall
+                    else if (state.p1Plan && state.p1Plan.path && state.p1Plan.path.some(p => p.r === r && p.c === c)) {
+                        fill = '#a7f3d0'; // Shortest Path (Emerald)
+                    } else if (state.p1Plan && state.p1Plan.history && state.p1StepIndex > 0) {
+                        let step = state.p1Plan.history[Math.min(state.p1StepIndex - 1, state.p1Plan.history.length - 1)];
+                        if (step.visited && step.visited.has(cellKey)) fill = '#e0e7ff'; // Visited (Indigo)
+                        if (step.queue && step.queue.some(q => q.r === r && q.c === c)) fill = '#bae6fd'; // BFS Frontier (Sky)
+                        if (step.stack && step.stack.some(s => s.r === r && s.c === c)) fill = '#ddd6fe'; // DFS Stack (Violet)
+                    }
+
+                    cellsHtml += `<rect x="${c * cellSize}" y="${r * cellSize}" width="${cellSize}" height="${cellSize}" fill="${fill}" stroke="#f1f5f9" stroke-width="0.5" />`;
+                }
+            }
+
+            // Render Trail
+            let trailHtml = '';
+            if (state.p1Trail.length > 1) {
+                let d = `M ${state.p1Trail[0].c * cellSize + cellSize / 2} ${state.p1Trail[0].r * cellSize + cellSize / 2}`;
+                for (let i = 1; i < state.p1Trail.length; i++) {
+                    d += ` L ${state.p1Trail[i].c * cellSize + cellSize / 2} ${state.p1Trail[i].r * cellSize + cellSize / 2}`;
+                }
+                trailHtml = `<path d="${d}" class="trail-line" />`;
+            }
+
+            // Render Final Path Line
+            let pathLineHtml = '';
+            if (state.p1Plan && state.p1Plan.path && state.p1StepIndex >= state.p1Plan.history.length) {
+                let d = `M ${state.p1Plan.path[0].c * cellSize + cellSize / 2} ${state.p1Plan.path[0].r * cellSize + cellSize / 2}`;
+                for (let i = 1; i < state.p1Plan.path.length; i++) {
+                    d += ` L ${state.p1Plan.path[i].c * cellSize + cellSize / 2} ${state.p1Plan.path[i].r * cellSize + cellSize / 2}`;
+                }
+                pathLineHtml = `<path d="${d}" class="path-line" />`;
+            }
+
+            const targetX = state.p1Target.c * cellSize + cellSize / 2;
+            const targetY = state.p1Target.r * cellSize + cellSize / 2;
+
+            const carX = state.p1Car.c * cellSize + cellSize / 2;
+            const carY = state.p1Car.r * cellSize + cellSize / 2;
+            const angle = state.p1Car.dir * 90;
+            const carRadius = Math.max(5, Math.floor(cellSize * 0.3));
+
+            container.innerHTML = `
+                <div class="space-y-6 animate-fadeIn">
+                    <!-- Controls Bar -->
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-4 border-b">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Grootte:</span>
+                            ${[
+                    { label: 'Klein (7x7)', size: 7 },
+                    { label: 'Middel (13x13)', size: 13 },
+                    { label: 'Groot (21x21)', size: 21 }
+                ].map(s => `
+                                <button onclick="changeP1Size(${s.size})" class="py-1.5 px-3 text-xs font-bold rounded-xl transition-all ${state.p1Size === s.size ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                                    ${s.label}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <button onclick="initPuzzel1()" class="py-1.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shadow transition-all flex items-center gap-1.5">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Genereer Nieuw Doolhof
+                        </button>
+                    </div>
+
+                    <!-- Mode Bar -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                        ${[
+                    { id: 'free', label: '🎮 Vrij Spelen', color: 'slate' },
+                    { id: 'bfs', label: '🌊 BFS (Breedte-eerst)', color: 'indigo' },
+                    { id: 'dfs', label: '🔍 DFS (Diepte-eerst)', color: 'violet' },
+                    { id: 'wall', label: '🧭 Muur-volger', color: 'amber' }
+                ].map(m => `
+                            <button onclick="changeP1Mode('${m.id}')" class="py-2.5 px-3 rounded-2xl font-bold text-xs transition-all border ${state.p1Mode === m.id ? 'bg-slate-900 text-white border-slate-900 shadow-md' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}">
+                                ${m.label}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                        <!-- Left Panel: Controls & Status -->
+                        <div class="md:col-span-4 flex flex-col justify-between bg-slate-50 border rounded-3xl p-5 space-y-5">
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                                    <i data-lucide="cpu" class="w-4 h-4 text-slate-500"></i> Besturing & Feedback
+                                </h4>
+                                <div class="p-3.5 border rounded-2xl text-xs leading-relaxed transition-all ${state.p1StatusClass}">
+                                    ${state.p1Status}
+                                </div>
+                            </div>
+
+                            ${state.p1Mode !== 'free' ? `
+                                <div class="space-y-3 pt-4 border-t">
+                                    <div class="flex gap-2">
+                                        <button onclick="toggleP1Animation()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow transition-colors flex items-center justify-center gap-1.5">
+                                            ${state.p1Running ? '<i data-lucide="pause" class="w-4 h-4"></i> Pauzeer' : '<i data-lucide="play" class="w-4 h-4"></i> Speel Af'}
+                                        </button>
+                                        <button onclick="stepP1Animation()" class="px-4 py-2.5 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-bold text-xs shadow-sm transition-colors flex items-center justify-center gap-1.5">
+                                            <i data-lucide="arrow-right-to-line" class="w-4 h-4"></i> Stap
+                                        </button>
+                                    </div>
+                                    <button onclick="resetP1State()" class="w-full py-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-bold text-xs shadow-sm transition-colors flex items-center justify-center gap-1.5">
+                                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+                                    </button>
+                                </div>
+                            ` : `
+                                <div class="space-y-3 pt-4 border-t text-center">
+                                    <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Toetsenbord & D-Pad</span>
+                                    <div class="grid grid-cols-3 gap-2 w-32 mx-auto relative">
+                                        <div></div>
+                                        <button onclick="moveManualP1('north')" class="w-10 h-10 bg-white border rounded-xl flex items-center justify-center hover:bg-slate-100"><i data-lucide="chevron-up"></i></button>
+                                        <div></div>
+                                        <button onclick="moveManualP1('west')" class="w-10 h-10 bg-white border rounded-xl flex items-center justify-center hover:bg-slate-100"><i data-lucide="chevron-left"></i></button>
+                                        <div class="w-10 h-10 flex items-center justify-center text-[9px] font-bold text-slate-300">PAD</div>
+                                        <button onclick="moveManualP1('east')" class="w-10 h-10 bg-white border rounded-xl flex items-center justify-center hover:bg-slate-100"><i data-lucide="chevron-right"></i></button>
+                                        <div></div>
+                                        <button onclick="moveManualP1('south')" class="w-10 h-10 bg-white border rounded-xl flex items-center justify-center hover:bg-slate-100"><i data-lucide="chevron-down"></i></button>
+                                        <div></div>
+                                    </div>
+                                </div>
+                            `}
+                        </div>
+
+                        <!-- Center Canvas -->
+                        <div class="md:col-span-5 flex items-center justify-center bg-slate-100 border border-slate-200 rounded-3xl p-4 shadow-inner relative min-h-[340px]">
+                            <!-- Info Buttons inside Maze Canvas -->
+                            <div class="absolute top-3 right-3 flex gap-1.5 z-10">
+                                <button onclick="showGraphVisualizationModal()" title="Bekijk dit doolhof als een wiskundige graaf" class="p-2 bg-white/90 backdrop-blur-sm border border-slate-200 shadow-md rounded-xl hover:bg-indigo-50 hover:border-indigo-300 text-indigo-600 transition-all flex items-center gap-1 font-bold text-xs">
+                                    <i data-lucide="network" class="w-4 h-4 text-indigo-600"></i>
+                                    <span class="hidden sm:inline">Graaf</span>
+                                </button>
+                                <button onclick="showConcreteComplexityModal()" title="Bekijk concrete tijdscomplexiteit van dit doolhof" class="p-2 bg-white/90 backdrop-blur-sm border border-slate-200 shadow-md rounded-xl hover:bg-indigo-50 hover:border-indigo-300 text-indigo-600 transition-all flex items-center gap-1 font-bold text-xs">
+                                    <i data-lucide="info" class="w-4 h-4 text-indigo-600"></i>
+                                    <span class="hidden sm:inline">Complexiteit</span>
+                                </button>
+                            </div>
+
+                            <svg class="w-full max-w-[340px] aspect-square overflow-visible" viewBox="0 0 ${gridWidth} ${gridHeight}">
+                                <rect x="0" y="0" width="${gridWidth}" height="${gridHeight}" fill="#ffffff" rx="12" />
+                                ${cellsHtml}
+                                ${trailHtml}
+                                ${pathLineHtml}
+                                <g class="animate-pulse">
+                                    <circle cx="${targetX}" cy="${targetY}" r="${Math.max(6, carRadius + 2)}" fill="#ef4444" opacity="0.4" />
+                                    <circle cx="${targetX}" cy="${targetY}" r="${Math.max(3, carRadius - 2)}" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                                </g>
+                                <g transform="translate(${carX}, ${carY}) rotate(${angle})">
+                                    <circle cx="0" cy="0" r="${carRadius}" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+                                    <polygon points="0,-${carRadius + 2} -${Math.floor(carRadius * 0.6)},-${Math.floor(carRadius * 0.3)} ${Math.floor(carRadius * 0.6)},-${Math.floor(carRadius * 0.3)}" fill="#ffffff" />
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Right Panel: Realtime Stats -->
+                        <div class="md:col-span-3 flex flex-col justify-between bg-slate-50 border rounded-3xl p-5 space-y-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Live Statistieken</span>
+                            
+                            <div class="space-y-3 text-xs">
+                                <div class="p-3 bg-white border rounded-2xl flex justify-between items-center">
+                                    <span class="text-slate-500 font-medium">Stappen:</span>
+                                    <span class="font-bold text-slate-900 font-mono text-sm">${state.p1Stats.steps}</span>
+                                </div>
+
+                                <div class="p-3 bg-white border rounded-2xl flex justify-between items-center">
+                                    <span class="text-slate-500 font-medium">Verkend (Knopen):</span>
+                                    <span class="font-bold text-indigo-600 font-mono text-sm">${state.p1Stats.exploredCount}</span>
+                                </div>
+
+                                <div class="p-3 bg-white border rounded-2xl flex justify-between items-center">
+                                    <span class="text-slate-500 font-medium">Max Frontier/Queue:</span>
+                                    <span class="font-bold text-violet-600 font-mono text-sm">${state.p1Stats.maxFrontier}</span>
+                                </div>
+
+                                <div class="p-3 bg-white border rounded-2xl flex justify-between items-center">
+                                    <span class="text-slate-500 font-medium">Kortste Pad:</span>
+                                    <span class="font-bold text-emerald-600 font-mono text-sm">${state.p1Stats.pathLength || '-'}</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3 bg-indigo-50/60 border border-indigo-100 rounded-2xl text-[11px] text-indigo-900 space-y-1">
+                                <strong class="font-bold block text-indigo-950">💡 Tip</strong>
+                                Klik op de <i data-lucide="info" class="inline-block w-3.5 h-3.5 text-indigo-600"></i>-knop in het doolhof om de exacte berekening van O(v+e) te zien!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPuzzel2(container) {
+            const preset = P2_PRESETS[state.p2ActivePreset];
+            const size = preset.size;
+            const cellSize = Math.floor(340 / size);
+            const gridWidth = size * cellSize;
+            const gridHeight = size * cellSize;
+
+            // Render Cells
+            let cellsHtml = '';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    let cellVal = preset.grid[r][c];
+                    let cellKey = `${r},${c}`;
+                    let fill = '#ffffff';
+
+                    if (cellVal === 1) fill = '#0f172a'; // Wall
+                    else if (state.p2Plan && state.p2Plan.history && state.p2StepIndex > 0) {
+                        let step = state.p2Plan.history[Math.min(state.p2StepIndex - 1, state.p2Plan.history.length - 1)];
+                        if (step.visited && step.visited.has(cellKey)) fill = '#e0e7ff';
+                        if (step.queue && step.queue.some(q => q.r === r && q.c === c)) fill = '#bae6fd';
+                        if (step.stack && step.stack.some(s => s.r === r && s.c === c)) fill = '#ddd6fe';
+                    }
+
+                    cellsHtml += `<rect x="${c * cellSize}" y="${r * cellSize}" width="${cellSize}" height="${cellSize}" fill="${fill}" stroke="#f1f5f9" stroke-width="0.5" />`;
+                }
+            }
+
+            // Render Trail
+            let trailHtml = '';
+            if (state.p2Trail.length > 1) {
+                let d = `M ${state.p2Trail[0].c * cellSize + cellSize / 2} ${state.p2Trail[0].r * cellSize + cellSize / 2}`;
+                for (let i = 1; i < state.p2Trail.length; i++) {
+                    d += ` L ${state.p2Trail[i].c * cellSize + cellSize / 2} ${state.p2Trail[i].r * cellSize + cellSize / 2}`;
+                }
+                trailHtml = `<path d="${d}" class="trail-line" />`;
+            }
+
+            const targetX = preset.target.c * cellSize + cellSize / 2;
+            const targetY = preset.target.r * cellSize + cellSize / 2;
+
+            const carX = state.p2Car.c * cellSize + cellSize / 2;
+            const carY = state.p2Car.r * cellSize + cellSize / 2;
+            const angle = state.p2Car.dir * 90;
+            const carRadius = Math.max(5, Math.floor(cellSize * 0.3));
+
+            container.innerHTML = `
+                <div class="space-y-6 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-4 border-b">
+                        <div>
+                            <h3 class="text-2xl font-black text-slate-800">Oefening 2: Onvolledige Doolhoven</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Onderzoek hoe zoekalgoritmes omgaan met lussen en onbereikbare doelen.</p>
+                        </div>
+                        <div class="flex gap-2 p-1 bg-slate-100 border rounded-2xl shrink-0">
+                            ${[
+                    { id: 'island', label: '1. Zwevend Eiland' },
+                    { id: 'blocked', label: '2. Ommuurd Doel' }
+                ].map(p => `
+                                <button onclick="changeP2Preset('${p.id}')" class="py-1.5 px-3 text-xs font-bold rounded-xl transition-all ${state.p2ActivePreset === p.id ? 'bg-white text-slate-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:bg-slate-50'}">
+                                    ${p.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Mode Selector -->
+                    <div class="grid grid-cols-3 gap-2">
+                        ${[
+                    { id: 'wall', label: '🧭 Muur-volger (Test Lussen)' },
+                    { id: 'bfs', label: '🌊 BFS (Vindt Oplossing/Eindigt)' },
+                    { id: 'dfs', label: '🔍 DFS (Vindt Oplossing/Eindigt)' }
+                ].map(m => `
+                            <button onclick="changeP2Mode('${m.id}')" class="py-2.5 px-3 rounded-2xl font-bold text-xs transition-all border ${state.p2Mode === m.id ? 'bg-slate-900 text-white border-slate-900 shadow-md' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}">
+                                ${m.label}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                        <div class="md:col-span-4 flex flex-col justify-between bg-slate-50 border rounded-3xl p-5 space-y-5">
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                                    <i data-lucide="cpu" class="w-4 h-4 text-slate-500"></i> Besturing & Feedback
+                                </h4>
+                                <div class="p-3.5 border rounded-2xl text-xs leading-relaxed transition-all ${state.p2StatusClass}">
+                                    ${state.p2Status}
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 pt-4 border-t">
+                                <div class="flex gap-2">
+                                    <button onclick="toggleP2Animation()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow transition-colors flex items-center justify-center gap-1.5">
+                                        ${state.p2Running ? '<i data-lucide="pause" class="w-4 h-4"></i> Pauzeer' : '<i data-lucide="play" class="w-4 h-4"></i> Speel Af'}
+                                    </button>
+                                    <button onclick="stepP2Animation()" class="px-4 py-2.5 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-bold text-xs shadow-sm transition-colors flex items-center justify-center gap-1.5">
+                                        <i data-lucide="arrow-right-to-line" class="w-4 h-4"></i> Stap
+                                    </button>
+                                </div>
+                                <button onclick="resetP2State()" class="w-full py-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-bold text-xs shadow-sm transition-colors flex items-center justify-center gap-1.5">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Canvas -->
+                        <div class="md:col-span-5 flex items-center justify-center bg-slate-100 border border-slate-200 rounded-3xl p-4 shadow-inner relative min-h-[340px]">
+                            <!-- Info Buttons inside Maze Canvas -->
+                            <div class="absolute top-3 right-3 flex gap-1.5 z-10">
+                                <button onclick="showGraphVisualizationModal()" title="Bekijk dit doolhof als een wiskundige graaf" class="p-2 bg-white/90 backdrop-blur-sm border border-slate-200 shadow-md rounded-xl hover:bg-indigo-50 hover:border-indigo-300 text-indigo-600 transition-all flex items-center gap-1 font-bold text-xs">
+                                    <i data-lucide="network" class="w-4 h-4 text-indigo-600"></i>
+                                    <span class="hidden sm:inline">Graaf</span>
+                                </button>
+                                <button onclick="showConcreteComplexityModal()" title="Bekijk concrete tijdscomplexiteit van dit doolhof" class="p-2 bg-white/90 backdrop-blur-sm border border-slate-200 shadow-md rounded-xl hover:bg-indigo-50 hover:border-indigo-300 text-indigo-600 transition-all flex items-center gap-1 font-bold text-xs">
+                                    <i data-lucide="info" class="w-4 h-4 text-indigo-600"></i>
+                                    <span class="hidden sm:inline">Complexiteit</span>
+                                </button>
+                            </div>
+
+                            <svg class="w-full max-w-[340px] aspect-square overflow-visible" viewBox="0 0 ${gridWidth} ${gridHeight}">
+                                <rect x="0" y="0" width="${gridWidth}" height="${gridHeight}" fill="#ffffff" rx="12" />
+                                ${cellsHtml}
+                                ${trailHtml}
+                                <g class="animate-pulse">
+                                    <circle cx="${targetX}" cy="${targetY}" r="${Math.max(6, carRadius + 2)}" fill="#ef4444" opacity="0.4" />
+                                    <circle cx="${targetX}" cy="${targetY}" r="${Math.max(3, carRadius - 2)}" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                                </g>
+                                <g transform="translate(${carX}, ${carY}) rotate(${angle})">
+                                    <circle cx="0" cy="0" r="${carRadius}" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+                                    <polygon points="0,-${carRadius + 2} -${Math.floor(carRadius * 0.6)},-${Math.floor(carRadius * 0.3)} ${Math.floor(carRadius * 0.6)},-${Math.floor(carRadius * 0.3)}" fill="#ffffff" />
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="md:col-span-3 flex flex-col justify-between bg-slate-50 border rounded-3xl p-5 space-y-4">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Theorie Inzicht</span>
+                            <div class="text-xs text-slate-600 leading-relaxed bg-white border rounded-2xl p-3.5 space-y-2">
+                                <strong class="text-slate-800 block">${preset.title}</strong>
+                                <p class="text-[11px] text-slate-500">${preset.description}</p>
+                            </div>
+                            <div class="p-3 bg-indigo-50/60 border border-indigo-100 rounded-2xl text-[11px] text-indigo-900 space-y-1">
+                                <strong class="font-bold block text-indigo-950">💡 Waarom BFS/DFS?</strong>
+                                Omdat BFS en DFS elke cel maximaal 1x bezoeken, raakt de computer nooit in een oneindige lus!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Initial Load ---
+        initPuzzel1();
+
+        // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+        function getAppHeight() {
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) {
+                const cardRect = card.getBoundingClientRect();
+                const bodyStyle = window.getComputedStyle(document.body);
+                const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+            }
+            return Math.ceil(document.body.getBoundingClientRect().height);
+        }
+
+        let resizeTimeout;
+        function sendHeight() {
+            if (window.parent && window.parent !== window) {
+                const height = getAppHeight();
+                if (!height || height < 50) return;
+
+                // Same-origin direct resize
+                try {
+                    const iframe = window.frameElement;
+                    if (iframe) {
+                        iframe.style.height = height + 'px';
+                    }
+                } catch (e) {}
+
+                // Cross-origin message for index.html / custom parent listener
+                window.parent.postMessage({
+                    type: 'resize-iframe',
+                    height: height,
+                    iframeSrc: window.location.pathname
+                }, '*');
+
+                // Cross-origin message for Moodle / standard players
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: height
+                }, '*');
+            }
+        }
+
+        function debouncedSendHeight() {
+            sendHeight();
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(sendHeight, 60);
+        }
+
+        window.addEventListener('load', debouncedSendHeight);
+        window.addEventListener('resize', debouncedSendHeight);
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(debouncedSendHeight);
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) resizeObserver.observe(card);
+            resizeObserver.observe(document.body);
+        } else if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(debouncedSendHeight);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,140 @@
+// ============================================
+// Cursusstijl: Grondslagen — hfm-prefix
+// Plakken in: Site administration > Appearance > Themes > Boost > Advanced settings > Raw SCSS
+// Alles genest onder .hfm-les zodat tag-selectors (h3, code) niet sitebreed lekken.
+// Gebruik: wrap je paginacontent in <div class="hfm-les">...</div>
+// ============================================
+
+.hfm-les {
+
+    h3 {
+        color: #1e3a8a;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 6px;
+        margin-top: 32px;
+    }
+
+    code {
+        background-color: #f1f5f9;
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+    }
+
+    .hfm-term {
+        color: #1e3a8a;
+        font-weight: 700;
+    }
+
+    // --- Callouts ---
+    .hfm-callout {
+        padding: 14px 18px;
+        margin: 20px 0;
+        border-radius: 0 6px 6px 0;
+        border-left: 4px solid #2563eb;
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .hfm-callout-title {
+        margin: 0 0 4px 0;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .hfm-callout-def {
+        background-color: #eff6ff;
+        border-color: #2563eb;
+
+        .hfm-callout-title {
+            color: #1e3a8a;
+        }
+    }
+
+    .hfm-callout-example {
+        background-color: #fffbeb;
+        border-color: #d97706;
+
+        .hfm-callout-title {
+            color: #92400e;
+        }
+    }
+
+    .hfm-callout-interactive {
+        background-color: #f0fdf4;
+        border-color: #16a34a;
+
+        .hfm-callout-title {
+            color: #166534;
+        }
+    }
+
+    // --- Afbeelding met bijschrift ---
+    .hfm-figuur {
+        text-align: center;
+        margin: 20px 0;
+
+        img {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+
+        figcaption {
+            font-size: 0.85em;
+            color: #64748b;
+            margin-top: 6px;
+        }
+    }
+
+    // --- Vorm-kaartjes (stroomdiagram-legenda) ---
+    .hfm-vormen {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 16px 0;
+    }
+
+    .hfm-vorm-kaart {
+        flex: 1 1 220px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 14px;
+
+        .hfm-icon {
+            font-size: 1.4em;
+            margin-right: 6px;
+        }
+
+        strong {
+            color: #1e3a8a;
+        }
+    }
+
+    // --- Criteria-kaartjes ---
+    .hfm-criteria {
+        display: grid;
+        gap: 14px;
+        margin: 16px 0;
+    }
+
+    .hfm-criterium {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid #2563eb;
+        border-radius: 0 6px 6px 0;
+        padding: 12px 16px;
+
+        h4 {
+            margin: 0 0 4px 0;
+            color: #1e3a8a;
+        }
+    }
+}

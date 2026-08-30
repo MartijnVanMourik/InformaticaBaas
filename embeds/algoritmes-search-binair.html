@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary search – animatie</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --color-hidden-bg: #adb5bd;      /* zachter grijs */
+      --color-hidden-text: #ffffff;
+      --color-current-bg: #74a9f7;     /* zachter blauw */
+      --color-current-underline: #4688e0;
+      --color-wrong-bg: #f8d7da;
+      --color-wrong-underline: #dc3545;
+      --color-found-bg: #c7f2d4;       /* zachter groen */
+      --color-found-underline: #2e9c5d;
+    }
+    body { padding-top: 2px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: .5rem;
+    }
+    .cell {
+      border: 1px solid #dee2e6;
+      border-radius: .5rem;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: .5rem;
+      position: relative;
+      transition: background-color .15s ease, border-color .15s ease, transform .2s ease, opacity .15s ease;
+    }
+    .letter {
+      font-weight: 700;
+      font-size: 1.4rem;
+      display: none;
+    }
+    .question-mark {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-hidden-text);
+    }
+    .faded { background-color: var(--color-hidden-bg); }
+    .revealed .letter { display: inline; }
+    .revealed .question-mark { display: none; }
+    .current {
+      border-bottom: 5px solid var(--color-current-underline);
+      background-color: var(--color-current-bg);
+      color: #fff;
+    }
+    .wrong {
+      border-bottom: 5px solid var(--color-wrong-underline);
+      background-color: var(--color-wrong-bg);
+    }
+    .found {
+      border-bottom: 5px solid var(--color-found-underline);
+      background-color: var(--color-found-bg);
+    }
+    .eliminated {
+      background-color: #e9ecef;
+      color: #6c757d;
+      opacity: 0.4;
+      border: 1px dashed #ced4da;
+    }
+    @keyframes foundPulse {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.3); }
+      50% { transform: scale(0.9); }
+      75% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .found-animate { animation: foundPulse 0.6s ease; }
+    #statusline { font-weight: 500; }
+    .info-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .info-block {
+      display: inline-block;
+      border: 2px solid #dee2e6;
+      border-radius: .5rem;
+      padding: .5rem 1rem .7rem 1rem;
+      background-color: #f8f9fa;
+      font-weight: 600;
+    }
+    .target-style {
+      background-color: var(--color-found-bg);
+      border-bottom: 4px solid var(--color-found-underline);
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: .4rem;
+    }
+    .btn-group-equal .btn { flex: 1; }
+    .example-grid .cell { min-height: 44px; border-radius: .4rem; }
+    .example-grid .letter { font-size: 1.0rem; }
+    .example-grid .question-mark { font-size: 1.1rem; }
+    
+    .nav-tabs .nav-link {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.9rem;
+      margin-right: 2px;
+    }
+    body {
+      max-width: 800px !important;
+      margin: 0 auto;
+      padding-inline: 12px;
+    }
+    .size-btn {
+      min-width: 122px;
+      max-width: 122px;
+    }
+  </style>
+</head>
+<body class="container py-2">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title mb-3 text-center">Binary search</h2>
+
+      <!-- Animatieblok -->
+      <section class="mb-2">
+        <div class="grid" id="letters-row" aria-label="Letters"></div>
+      </section>
+
+      <!-- Uitleg/status -->
+      <section class="mb-3">
+        <div id="statusline" class="alert alert-secondary" role="alert">Status: Start...</div>
+      </section>
+
+      <!-- Info blokjes naast elkaar -->
+      <section class="mb-3 info-row">
+        <div id="search-target" class="info-block">We zoeken: <span id="target-badge" class="target-style">?</span></div>
+        <div id="viewed-count" class="info-block">Aantal stappen: <span id="viewed-number">0</span></div>
+      </section>
+
+      <!-- Knoppen -->
+      <section class="d-flex gap-2 justify-content-center mb-3">
+        <button type="button" id="btn-next" class="size-btn btn btn-outline-primary btn-sm">⏭ Volgende</button>
+        <button type="button" id="btn-reset" class="size-btn btn btn-outline-primary btn-sm">🔄 Reset</button>
+        <button type="button" id="btn-auto" class="size-btn btn btn-outline-primary btn-sm">▶ Autoplay</button>
+      </section>
+
+      <!-- Tabs -->
+      <section>
+        <ul class="nav nav-tabs" id="explainTabs" role="tablist">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#beschrijving">Beschrijving</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#algoritme">Het algoritme</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#bestcase">Bestcase</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#worstcase">Worstcase</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#halvering">Halvering</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#python">Python</button></li>
+        </ul>
+        <div class="tab-content pt-3">
+          <!-- Beschrijving -->
+          <div class="tab-pane fade show active" id="beschrijving">
+            <p>Binary search (binair zoeken) is een efficiënt zoekalgoritme. 
+            Het werkt <strong>alleen op gesorteerde lijsten</strong>. 
+            Het algoritme vergelijkt de gezochte waarde met het middelste element van de lijst. 
+            Is de gezochte waarde groter? Dan hoef je alleen nog maar in de rechterhelft te zoeken. Is de waarde kleiner? Dan zoek je in de linkerhelft. 
+            Zo halveer je bij elke stap de zoekruimte. Hierdoor is het algoritme extreem snel, zelfs bij gigantische lijsten.</p>
+          </div>
+
+          <!-- Het algoritme -->
+          <div class="tab-pane fade" id="algoritme">
+            <p>Je wilt weten op welke plek het element met de waarde <em>x</em> staat. Hieronder zie je de stappen (het algoritme) om op een eenvoudige manier een binary search uit te voeren. Let op: binary search werkt alleen in een <strong>gesorteerde lijst</strong>.</p>
+            <ol class="mb-3">
+              <li class="mb-2">Je begint door het middelste element in de rij te vergelijken met <em>x</em>. Als <em>x</em> overeenkomt met het middelste element ben je klaar.</li>
+              <li class="mb-2">Als <em>x</em> kleiner is dan het middelste element, gaat het zoeken verder in de linkerhelft van de rij (stap 1). Als <em>x</em> groter is dan het middelste element, gaat het zoeken verder in de rechterhelft van de rij (stap 1). Voer bovenstaande stap net zolang uit totdat je het element <em>x</em> hebt gevonden.</li>
+            </ol>
+            <p>Door dit te doen, elimineert het algoritme steeds de helft waarin <em>x</em> niet kan zijn.</p>
+          </div>
+
+          <!-- Best case -->
+          <div class="tab-pane fade" id="bestcase">
+            <p>Bij binary search is het beste geval (bestcase) wanneer de gezochte waarde zich **exact in het midden** van de lijst bevindt. 
+            Het algoritme berekent in de allereerste stap het midden, ziet dat dit de juiste waarde is, en is direct klaar.</p>
+            <p>Als de lijst <em>n</em> elementen heeft, hoef je in het beste geval dus maar <strong>1 keer</strong> te kijken.</p>
+            <p>In het onderstaande voorbeeld is de letter <strong>M</strong> het bestcase scenario (bij 12 elementen is de index &lfloor;(0+11)/2&rfloor; = 5 het midden).</p>
+            <div class="grid example-grid mt-3">
+              <div class="cell faded"><span class="letter">A</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">C</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">E</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">H</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">K</span><span class="question-mark">?</span></div>
+              <div class="cell found revealed"><span class="letter">M</span></div>
+              <div class="cell faded"><span class="letter">Q</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">R</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">T</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">V</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">Y</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">Z</span><span class="question-mark">?</span></div>
+            </div>
+          </div>
+
+          <!-- Worst case -->
+          <div class="tab-pane fade" id="worstcase">
+            <p>Het slechtste geval (worstcase) ontstaat wanneer de gezochte waarde helemaal aan de randen staat, of helemaal niet in de lijst voorkomt. 
+            Je moet dan de zoekruimte blijven halveren totdat er nog maar 1 element overblijft.</p>
+            <p>Bij een lijst van 12 elementen is het maximale aantal stappen <strong>4 stappen</strong> (in het algemeen &lceil;log<sub>2</sub>(<em>n</em>)&rceil;).</p>
+            <p>Hieronder zie je het worstcase scenario voor de letter <strong>C</strong>. Na 4 stappen (waarbij achtereenvolgens index 5, 2, 0 en tot slot 1 worden gecontroleerd) is het doel pas gevonden.</p>
+            <div class="grid example-grid mt-3">
+              <div class="cell wrong revealed"><span class="letter">A</span></div>
+              <div class="cell found revealed"><span class="letter">C</span></div>
+              <div class="cell wrong revealed"><span class="letter">E</span></div>
+              <div class="cell eliminated"><span class="letter">H</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">K</span><span class="question-mark">?</span></div>
+              <div class="cell wrong revealed"><span class="letter">M</span></div>
+              <div class="cell eliminated"><span class="letter">Q</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">R</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">T</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">V</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">Y</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">Z</span><span class="question-mark">?</span></div>
+            </div>
+          </div>
+
+          <!-- Halvering -->
+          <div class="tab-pane fade" id="halvering">
+            <p>Bij elke stap die binary search zet, wordt de zoekruimte <strong>gehalveerd</strong>. 
+            Nadat het midden is gecontroleerd, kan de helft waar het doel gegarandeerd <em>niet</em> ligt direct worden weggecijferd (geëlimineerd).</p>
+            <p>Hieronder zie je hoe na één stap direct de rechterhelft (posities 6 t/m 11) grijs is weggestreept, omdat de gezochte letter kleiner bleek dan het midden.</p>
+            <div class="grid example-grid mt-3">
+              <div class="cell faded"><span class="letter">A</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">C</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">E</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">H</span><span class="question-mark">?</span></div>
+              <div class="cell faded"><span class="letter">K</span><span class="question-mark">?</span></div>
+              <div class="cell wrong revealed"><span class="letter">M</span></div>
+              <div class="cell eliminated"><span class="letter">Q</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">R</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">T</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">V</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">Y</span><span class="question-mark">?</span></div>
+              <div class="cell eliminated"><span class="letter">Z</span><span class="question-mark">?</span></div>
+            </div>
+          </div>
+
+          <!-- Python -->
+          <div class="tab-pane fade" id="python">
+            <pre class="bg-light p-3 rounded"><code>def binair_zoeken(lijst, doel):
+    laag = 0
+    hoog = len(lijst) - 1
+    
+    while laag <= hoog:
+        midden = (laag + hoog) // 2
+        waarde = lijst[midden]
+        
+        if waarde == doel:
+            return midden
+        elif waarde < doel:
+            laag = midden + 1
+        else:
+            hoog = midden - 1
+    return -1
+
+# voorbeeld (moet gesorteerd zijn!)
+letters = ['A','C','E','H','K','M','Q','R','T','V','Y','Z']
+print(binair_zoeken(letters, 'K'))  # → 4</code></pre>
+            <div class="mt-2">
+              <ul class="mb-0">
+                <li><strong>laag = 0, hoog = len(lijst) - 1:</strong> we stellen de grenzen in van de actieve zoekruimte.</li>
+                <li><strong>midden = (laag + hoog) // 2:</strong> we berekenen het indexmidden (met geheeltallige deling).</li>
+                <li><strong>if waarde == doel:</strong> doel gevonden, geef de positie terug.</li>
+                <li><strong>elif waarde < doel:</strong> het doel is groter, dus we schuiven de ondergrens (<code>laag</code>) op naar rechts.</li>
+                <li><strong>else:</strong> het doel is kleiner, dus we schuiven de bovengrens (<code>hoog</code>) op links.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function(){
+      const TOTAL = 12;
+      const lettersRow = document.getElementById('letters-row');
+      const targetBadge = document.getElementById('target-badge');
+      const viewedNumberEl = document.getElementById('viewed-number');
+      const statusEl = document.getElementById('statusline');
+      const btnNext = document.getElementById('btn-next');
+      const btnReset = document.getElementById('btn-reset');
+      const btnAuto = document.getElementById('btn-auto');
+
+      let letters = [];
+      let target = null;
+      let low = 0;
+      let high = TOTAL - 1;
+      let mid = -1;
+      let viewed = 0;
+      let phase = 'init'; // 'init', 'compare', 'eliminate', 'done'
+      let autoplayId = null;
+
+      function randSortedLetters(n) {
+        const alphabet = Array.from({length: 26}, (_, i) => String.fromCharCode(65 + i));
+        // Shuffle
+        for (let i = alphabet.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [alphabet[i], alphabet[j]] = [alphabet[j], alphabet[i]];
+        }
+        // Take N and sort them alphabetically
+        const selection = alphabet.slice(0, n);
+        selection.sort();
+        return selection;
+      }
+
+      function buildLetters() {
+        lettersRow.innerHTML = '';
+        for (let i = 0; i < TOTAL; i++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell faded';
+          cell.dataset.index = i;
+          
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'letter';
+          letterSpan.textContent = letters[i];
+          
+          const qSpan = document.createElement('span');
+          qSpan.className = 'question-mark';
+          qSpan.textContent = '?';
+          
+          cell.appendChild(letterSpan);
+          cell.appendChild(qSpan);
+          lettersRow.appendChild(cell);
+        }
+      }
+
+      function updateBoard() {
+        for (let i = 0; i < TOTAL; i++) {
+          const cell = lettersRow.children[i];
+          if (!cell) continue;
+          
+          cell.className = 'cell';
+          
+          if (phase === 'init') {
+            cell.classList.add('faded');
+          } else if (phase === 'compare') {
+            if (i === mid) {
+              cell.classList.add('current', 'revealed');
+            } else if (i < low || i > high) {
+              cell.classList.add('eliminated', 'revealed');
+            } else {
+              cell.classList.add('faded');
+            }
+          } else if (phase === 'eliminate') {
+            if (i === mid) {
+              cell.classList.add('wrong', 'revealed');
+            } else if (i < low || i > high) {
+              cell.classList.add('eliminated', 'revealed');
+            } else {
+              cell.classList.add('faded');
+            }
+          } else if (phase === 'done') {
+            if (letters[i] === target && letters[mid] === target) {
+              cell.classList.add('found', 'revealed');
+            } else if (i === mid) {
+              cell.classList.add('wrong', 'revealed');
+            } else if (i < low || i > high) {
+              cell.classList.add('eliminated', 'revealed');
+            } else {
+              cell.classList.add('faded');
+            }
+          }
+        }
+      }
+
+      // Replaced old $ and ** formatting in Bestcase text during copy
+      function updateHeader() {
+        targetBadge.textContent = target ?? '?';
+        viewedNumberEl.textContent = viewed;
+      }
+
+      function setStatus(text) { statusEl.innerHTML = "Status: " + text; }
+
+      function reset() {
+        letters = randSortedLetters(TOTAL);
+        target = letters[Math.floor(Math.random() * TOTAL)];
+        low = 0;
+        high = TOTAL - 1;
+        mid = -1;
+        viewed = 0;
+        phase = 'init';
+        buildLetters();
+        updateBoard();
+        updateHeader();
+        setStatus(`Er zijn ${TOTAL} unieke, <b>gesorteerde</b> letters en we zoeken <b>${target}</b>.`);
+        btnNext.disabled = false;
+        btnAuto.disabled = false;
+        btnAuto.textContent = "▶ Autoplay";
+        if (autoplayId) { clearInterval(autoplayId); autoplayId = null; }
+      }
+
+      function handleNext() {
+        if (phase === 'init') {
+          mid = Math.floor((low + high) / 2);
+          viewed += 1;
+          phase = 'compare';
+          updateBoard();
+          setStatus(`Stap ${viewed}: We bepalen het midden van het actieve zoekgebied (tussen positie ${low} en ${high}). Dat is positie <b>${mid}</b> (letter: <b>${letters[mid]}</b>).`);
+          updateHeader();
+          return;
+        }
+
+        if (phase === 'compare') {
+          if (letters[mid] === target) {
+            phase = 'done';
+            updateBoard();
+            const cell = lettersRow.children[mid];
+            cell.classList.add('found-animate');
+            setTimeout(() => cell.classList.remove('found-animate'), 700);
+
+            if (viewed === 1) {
+              setStatus(`
+                <div class="alert alert-success mb-0">
+                  🎉 We hebben de <b>${target}</b> in één keer gevonden! 
+                  Dit is het <strong>best case scenario</strong>.
+                </div>
+              `);
+            } else {
+              setStatus(`🎉 Gevonden! De letter <b>${target}</b> staat op positie <b>${mid}</b>.`);
+            }
+            btnNext.disabled = true;
+            btnAuto.disabled = true;
+            if (autoplayId) { clearInterval(autoplayId); autoplayId = null; btnAuto.textContent = "▶ Autoplay"; }
+          } else {
+            phase = 'eliminate';
+            if (letters[mid] < target) {
+              setStatus(`De letter <b>${letters[mid]}</b> op positie ${mid} is <strong>kleiner</strong> dan <b>${target}</b>.<br/>We kunnen de linkerhelft (posities ${low} t/m ${mid}) wegstrepen.`);
+              low = mid + 1;
+            } else {
+              setStatus(`De letter <b>${letters[mid]}</b> op positie ${mid} is <strong>groter</strong> dan <b>${target}</b>.<br/>We kunnen de rechterhelft (posities ${mid} t/m ${high}) wegstrepen.`);
+              high = mid - 1;
+            }
+            updateBoard();
+          }
+          updateHeader();
+          return;
+        }
+
+        if (phase === 'eliminate') {
+          if (low > high) {
+            phase = 'done';
+            setStatus(`De zoekruimte is leeg (positie ${low} > ${high}). De letter <b>${target}</b> zit niet in de lijst.`);
+            btnNext.disabled = true;
+            btnAuto.disabled = true;
+            if (autoplayId) { clearInterval(autoplayId); autoplayId = null; btnAuto.textContent = "▶ Autoplay"; }
+          } else {
+            mid = Math.floor((low + high) / 2);
+            viewed += 1;
+            phase = 'compare';
+            updateBoard();
+            setStatus(`Stap ${viewed}: We bepalen het nieuwe midden van het actieve zoekgebied (tussen positie ${low} en ${high}). Dat is positie <b>${mid}</b> (letter: <b>${letters[mid]}</b>).`);
+          }
+          updateHeader();
+          return;
+        }
+      }
+
+      btnNext.addEventListener('click', handleNext);
+      btnReset.addEventListener('click', reset);
+      btnAuto.addEventListener('click', () => {
+        if (autoplayId) {
+          clearInterval(autoplayId); autoplayId = null;
+          btnAuto.textContent = "▶ Autoplay";
+        } else {
+          btnAuto.textContent = "⏸ Stop";
+          autoplayId = setInterval(() => {
+            if (phase === 'done') { clearInterval(autoplayId); autoplayId = null; btnAuto.textContent = "▶ Autoplay"; return; }
+            handleNext();
+          }, 1500); // 1.5 seconds step time
+        }
+      });
+
+      reset();
+
+      // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+      function getAppHeight() {
+        const card = document.querySelector('.card') || document.body.firstElementChild;
+        if (card) {
+          const cardRect = card.getBoundingClientRect();
+          const bodyStyle = window.getComputedStyle(document.body);
+          const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+          const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+          const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+          const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+          return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+        }
+        return Math.ceil(document.body.getBoundingClientRect().height);
+      }
+
+      let resizeTimeout;
+      function sendHeight() {
+        if (window.parent && window.parent !== window) {
+          const height = getAppHeight();
+          if (!height || height < 50) return;
+
+          // Same-origin direct resize
+          try {
+            const iframe = window.frameElement;
+            if (iframe) {
+              iframe.style.height = height + 'px';
+            }
+          } catch (e) {}
+
+          // Cross-origin message for index.html / custom parent listener
+          window.parent.postMessage({
+            type: 'resize-iframe',
+            height: height,
+            iframeSrc: window.location.pathname
+          }, '*');
+
+          // Cross-origin message for Moodle / standard players
+          window.parent.postMessage({
+            type: 'resize',
+            height: height
+          }, '*');
+        }
+      }
+
+      function debouncedSendHeight() {
+        sendHeight();
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(sendHeight, 60);
+      }
+
+      window.addEventListener('load', debouncedSendHeight);
+      window.addEventListener('resize', debouncedSendHeight);
+      if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(debouncedSendHeight);
+        const card = document.querySelector('.card') || document.body.firstElementChild;
+        if (card) resizeObserver.observe(card);
+        resizeObserver.observe(document.body);
+      } else if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(debouncedSendHeight);
+        observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+      }
+    })();
+  </script>
+</body>
+</html>

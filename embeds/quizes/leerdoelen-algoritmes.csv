@@ -1,0 +1,7 @@
+idnumber,shortname,description
+ALG-01,Algoritme Definitie & Werking,"Ik kan uitleggen wat een algoritme is en beredeneren of een stappenplan voor elke invoer correct werkt en binnen eindige tijd stopt."
+ALG-02,Tijdcomplexiteit & Big-O,"Ik kan de efficiëntie van algoritmen uitdrukken in Big-O notatie en bepalen welk algoritme het beste schaalt bij grote hoeveelheden data."
+ALG-03,Zoekalgoritmen & Hashing,"Ik kan het verschil in werking en snelheid uitleggen tussen lineair zoeken (O(n)), binair zoeken in gesorteerde data (O(log n)) en direct opzoeken via hashing (O(1))."
+ALG-04,Sorteeralgoritmen,"Ik kan het verschil in stappen en prestatie demonstreren tussen eenvoudige sorteermethoden zoals Bubble Sort (O(n^2)) en snellere verdeel-en-heersmethoden zoals Merge Sort (O(n log n))."
+ALG-05,Graaf- & Route-algoritmen,"Ik kan een netwerk modelleren als een graaf en stapsgewijs het kortste pad of de minimale opspannende boom bepalen met algoritmen zoals Dijkstra, BFS of Kruskal."
+ALG-06,Rugzakprobleem & Heuristieken,"Ik kan bij het rugzakprobleem het verschil uitleggen tussen exacte oplossingen (Brute Force, O(2^n)) en snelle benaderingen (Greedy/Heuristiek), en beredeneren waarom NP-problemen praktisch onoplosbaar worden bij grote datasets."

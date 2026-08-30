@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modderdorp - Spanning Trees</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .edge-line {
+            transition: stroke 0.3s ease, stroke-width 0.3s ease;
+        }
+
+        .node-g circle {
+            transition: fill 0.3s ease, stroke 0.3s ease, r 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 p-4 md:p-8">
+    <div id="app"
+        class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-6 md:p-8 space-y-6">
+
+        <!-- Header -->
+        <div class="text-center space-y-2 pb-4 border-b border-slate-100">
+            <h2 class="text-3xl font-black text-slate-900">Modderdorp & Spanning Trees</h2>
+            <p class="text-sm text-slate-500 max-w-xl mx-auto">
+                Help de burgemeester om alle huizen zo goedkoop mogelijk te verbinden met geasfalteerde wegen!
+            </p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 p-1 bg-slate-100 rounded-2xl border border-slate-200">
+            <button onclick="setView('uitleg')" id="btn-uitleg"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm">
+                <i data-lucide="book-open" class="inline-block w-3.5 h-3.5 mr-1"></i> Uitleg & Complexiteit
+            </button>
+            <button onclick="setView('puzzel1')" id="btn-puzzel1"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all">
+                <i data-lucide="map" class="inline-block w-3.5 h-3.5 mr-1"></i> Puzzel 1: Modderdorp
+            </button>
+            <button onclick="setView('puzzel2')" id="btn-puzzel2"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all">
+                <i data-lucide="home" class="inline-block w-3.5 h-3.5 mr-1"></i> Puzzel 2: Ronddorp
+            </button>
+            <button onclick="setView('puzzel3')" id="btn-puzzel3"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all">
+                <i data-lucide="network" class="inline-block w-3.5 h-3.5 mr-1"></i> Puzzel 3: Graafdorp
+            </button>
+        </div>
+
+        <!-- Main Workspace -->
+        <div id="workspace" class="bg-white border border-slate-100 rounded-3xl p-4 md:p-6 min-h-[450px]">
+            <!-- Content dynamically injected here -->
+        </div>
+
+    </div>
+
+    <script>
+        // State management
+        let state = {
+            view: 'uitleg', // uitleg, puzzel1, puzzel2, puzzel3
+            // Game settings for active puzzle
+            mode: 'free', // free (vrij spelen), strat1 (eliminatie), strat2 (aanleggen)
+            activeEdges: new Set(), // Set of active (paved) edge IDs
+            stratStep: 0, // step index for strategy modes
+            stratEdgesOrder: [], // sorted edges list for strategy
+            feedbackClass: 'hidden',
+            showSolutionCheck: false,
+            showComplexityInfo: false
+        };
+
+        // Graph Definitions
+        const PUZZLES = {
+            puzzel1: {
+                title: "Puzzel 1: Het Modderdorp",
+                targetCost: 23,
+                nodes: {
+                    A: { label: 'A', x: 180, y: 70 },
+                    B: { label: 'B', x: 380, y: 70 },
+                    C: { label: 'C', x: 550, y: 120 },
+                    D: { label: 'D', x: 120, y: 200 },
+                    E: { label: 'E', x: 280, y: 180 },
+                    F: { label: 'F', x: 420, y: 180 },
+                    G: { label: 'G', x: 110, y: 330 },
+                    H: { label: 'H', x: 260, y: 330 },
+                    I: { label: 'I', x: 440, y: 330 },
+                    J: { label: 'J', x: 580, y: 230 }
+                },
+                edges: [
+                    { id: 1, u: 'A', v: 'B', w: 5 },
+                    { id: 2, u: 'A', v: 'D', w: 4 },
+                    { id: 3, u: 'A', v: 'E', w: 3 },
+                    { id: 4, u: 'B', v: 'E', w: 3 },
+                    { id: 5, u: 'B', v: 'F', w: 2 },
+                    { id: 6, u: 'B', v: 'C', w: 3 },
+                    { id: 7, u: 'C', v: 'F', w: 4 },
+                    { id: 8, u: 'C', v: 'J', w: 2 },
+                    { id: 9, u: 'D', v: 'G', w: 2 },
+                    { id: 10, u: 'D', v: 'H', w: 3 },
+                    { id: 11, u: 'D', v: 'E', w: 4 },
+                    { id: 12, u: 'E', v: 'F', w: 3 },
+                    { id: 13, u: 'E', v: 'H', w: 4 },
+                    { id: 14, u: 'E', v: 'I', w: 3 },
+                    { id: 15, u: 'F', v: 'I', w: 3 },
+                    { id: 16, u: 'F', v: 'J', w: 4 },
+                    { id: 17, u: 'G', v: 'H', w: 4 },
+                    { id: 18, u: 'H', v: 'I', w: 2 },
+                    { id: 19, u: 'I', v: 'J', w: 4 }
+                ]
+            },
+            puzzel2: {
+                title: "Puzzel 2: Het Ronddorp",
+                targetCost: 24,
+                nodes: {
+                    1: { label: '1', x: 150, y: 80 },
+                    2: { label: '2', x: 350, y: 60 },
+                    3: { label: '3', x: 550, y: 80 },
+                    4: { label: '4', x: 600, y: 180 },
+                    5: { label: '5', x: 100, y: 180 },
+                    6: { label: '6', x: 350, y: 180 },
+                    7: { label: '7', x: 500, y: 180 },
+                    8: { label: '8', x: 150, y: 300 },
+                    9: { label: '9', x: 300, y: 300 },
+                    10: { label: '10', x: 550, y: 300 }
+                },
+                edges: [
+                    { id: 1, u: '1', v: '2', w: 4 },
+                    { id: 2, u: '1', v: '5', w: 3 },
+                    { id: 3, u: '1', v: '6', w: 5 },
+                    { id: 4, u: '2', v: '3', w: 3 },
+                    { id: 5, u: '2', v: '6', w: 2 },
+                    { id: 6, u: '3', v: '4', w: 4 },
+                    { id: 7, u: '3', v: '7', w: 3 },
+                    { id: 8, u: '4', v: '7', w: 2 },
+                    { id: 9, u: '4', v: '10', w: 5 },
+                    { id: 10, u: '5', v: '8', w: 4 },
+                    { id: 11, u: '5', v: '6', w: 3 },
+                    { id: 12, u: '6', v: '7', w: 4 },
+                    { id: 13, u: '6', v: '9', w: 3 },
+                    { id: 14, u: '7', v: '10', w: 3 },
+                    { id: 15, u: '8', v: '9', w: 2 },
+                    { id: 16, u: '9', v: '10', w: 4 }
+                ]
+            },
+            puzzel3: {
+                title: "Puzzel 3: Graafdorp",
+                targetCost: 39,
+                nodes: {
+                    A: { label: 'A', x: 180, y: 90 },
+                    B: { label: 'B', x: 350, y: 130 },
+                    C: { label: 'C', x: 520, y: 90 },
+                    D: { label: 'D', x: 180, y: 220 },
+                    E: { label: 'E', x: 490, y: 220 },
+                    F: { label: 'F', x: 350, y: 300 },
+                    G: { label: 'G', x: 520, y: 310 }
+                },
+                edges: [
+                    { id: 1, u: 'A', v: 'B', w: 7 },
+                    { id: 2, u: 'A', v: 'D', w: 5 },
+                    { id: 3, u: 'B', v: 'D', w: 9 },
+                    { id: 4, u: 'B', v: 'C', w: 8 },
+                    { id: 5, u: 'B', v: 'E', w: 7 },
+                    { id: 6, u: 'C', v: 'E', w: 5 },
+                    { id: 7, u: 'D', v: 'E', w: 15 },
+                    { id: 8, u: 'D', v: 'F', w: 6 },
+                    { id: 9, u: 'E', v: 'F', w: 8 },
+                    { id: 10, u: 'E', v: 'G', w: 9 },
+                    { id: 11, u: 'F', v: 'G', w: 11 }
+                ]
+            }
+        };
+
+        // --- Navigation ---
+
+        function setView(view) {
+            state.view = view;
+            if (view !== 'uitleg') {
+                resetPuzzle();
+            }
+            render();
+            lucide.createIcons();
+        }
+
+        // --- Game Initialization ---
+
+        function resetPuzzle() {
+            const puzzle = PUZZLES[state.view];
+            if (!puzzle) return;
+
+            state.mode = 'free';
+            state.activeEdges.clear();
+            state.feedbackText = '';
+            state.feedbackClass = 'hidden';
+            state.showSolutionCheck = false;
+            state.showComplexityInfo = false;
+
+            // Default for Free and Strat2 is empty active edges, Strat1 starts with ALL active edges
+            if (state.mode === 'strat1') {
+                puzzle.edges.forEach(e => state.activeEdges.add(e.id));
+            }
+
+            render();
+            lucide.createIcons();
+        }
+
+        function setMode(mode) {
+            state.mode = mode;
+            state.feedbackText = '';
+            state.feedbackClass = 'hidden';
+            state.stratStep = 0;
+            state.activeEdges.clear();
+            state.showSolutionCheck = false;
+            state.showComplexityInfo = false;
+
+            const puzzle = PUZZLES[state.view];
+            if (mode === 'strat1') {
+                // Eliminate: start with ALL paved
+                puzzle.edges.forEach(e => state.activeEdges.add(e.id));
+                // Sort descending (most expensive first)
+                state.stratEdgesOrder = [...puzzle.edges].sort((a, b) => b.w - a.w);
+            } else if (mode === 'strat2') {
+                // Kruskal: sort ascending (cheapest first)
+                state.stratEdgesOrder = [...puzzle.edges].sort((a, b) => a.w - b.w);
+            }
+
+            render();
+            lucide.createIcons();
+        }
+
+        // --- BFS Helper: Graph Connectivity ---
+
+        function isGraphConnected(nodes, edges, activeEdgeIds) {
+            const visited = new Set();
+            const adj = {};
+            for (let nodeId in nodes) {
+                adj[nodeId] = [];
+            }
+            edges.forEach(edge => {
+                if (activeEdgeIds.has(edge.id)) {
+                    adj[edge.u].push(edge.v);
+                    adj[edge.v].push(edge.u);
+                }
+            });
+
+            const nodeList = Object.keys(nodes);
+            if (nodeList.length === 0) return true;
+
+            const queue = [nodeList[0]];
+            visited.add(nodeList[0]);
+
+            while (queue.length > 0) {
+                const u = queue.shift();
+                adj[u].forEach(v => {
+                    if (!visited.has(v)) {
+                        visited.add(v);
+                        queue.push(v);
+                    }
+                });
+            }
+
+            return visited.size === nodeList.length;
+        }
+
+        // --- BFS Helper: Cycle Detection (are u and v already connected?) ---
+
+        function areNodesConnected(u, v, nodes, edges, activeEdgeIds) {
+            const visited = new Set();
+            const adj = {};
+            for (let nodeId in nodes) {
+                adj[nodeId] = [];
+            }
+            edges.forEach(edge => {
+                if (activeEdgeIds.has(edge.id)) {
+                    adj[edge.u].push(edge.v);
+                    adj[edge.v].push(edge.u);
+                }
+            });
+
+            const queue = [u];
+            visited.add(u);
+
+            while (queue.length > 0) {
+                const curr = queue.shift();
+                if (curr === v) return true;
+                adj[curr].forEach(neighbor => {
+                    if (!visited.has(neighbor)) {
+                        visited.add(neighbor);
+                        queue.push(neighbor);
+                    }
+                });
+            }
+            return false;
+        }
+
+        // --- Logic Handlers ---
+
+        function handleEdgeClick(edgeId) {
+            if (state.mode !== 'free') return; // Click toggling is only for free play
+
+            const puzzle = PUZZLES[state.view];
+            if (state.activeEdges.has(edgeId)) {
+                state.activeEdges.delete(edgeId);
+            } else {
+                state.activeEdges.add(edgeId);
+            }
+            state.showSolutionCheck = false; // Hide check when they modify the solution
+            render();
+            lucide.createIcons();
+        }
+
+        function checkSolution() {
+            state.showSolutionCheck = true;
+            render();
+            lucide.createIcons();
+        }
+
+        function clearAllEdges() {
+            if (state.mode !== 'free') return;
+            state.activeEdges.clear();
+            state.showSolutionCheck = false;
+            render();
+            lucide.createIcons();
+        }
+
+        function paveAllEdges() {
+            if (state.mode !== 'free') return;
+            const puzzle = PUZZLES[state.view];
+            puzzle.edges.forEach(e => state.activeEdges.add(e.id));
+            state.showSolutionCheck = false;
+            render();
+            lucide.createIcons();
+        }
+
+        function toggleComplexityInfo() {
+            state.showComplexityInfo = !state.showComplexityInfo;
+            render();
+            lucide.createIcons();
+        }
+
+        // Strategy 1 (Eliminate) choices
+        function handleStrat1Choice(keep) {
+            const puzzle = PUZZLES[state.view];
+            const currentEdge = state.stratEdgesOrder[state.stratStep];
+            if (!currentEdge) return;
+
+            // Check if removing it disconnects the graph
+            const testActive = new Set(state.activeEdges);
+            testActive.delete(currentEdge.id);
+            const staysConnected = isGraphConnected(puzzle.nodes, puzzle.edges, testActive);
+
+            if (keep) {
+                if (!staysConnected) {
+                    // Correct: must keep it to prevent disconnection
+                    state.feedbackText = `Correct! Weg ${currentEdge.u}-${currentEdge.v} (kost: ${currentEdge.w}) moet behouden blijven, anders raakt het dorp losgekoppeld.`;
+                    state.feedbackClass = 'bg-green-50 border border-green-200 text-green-800';
+                    state.stratStep++;
+                } else {
+                    // Incorrect: we could have deleted it
+                    state.feedbackText = `Niet optimaal. Weg ${currentEdge.u}-${currentEdge.v} kan veilig verwijderd worden, want er blijft een andere route bestaan.`;
+                    state.feedbackClass = 'bg-red-50 border border-red-200 text-red-800';
+                }
+            } else { // Delete
+                if (staysConnected) {
+                    // Correct: can safely remove
+                    state.activeEdges.delete(currentEdge.id);
+                    state.feedbackText = `Correct! Weg ${currentEdge.u}-${currentEdge.v} (kost: ${currentEdge.w}) is veilig verwijderd.`;
+                    state.feedbackClass = 'bg-green-50 border border-green-200 text-green-800';
+                    state.stratStep++;
+                } else {
+                    // Incorrect: removing would disconnect
+                    state.feedbackText = `Fout! Als je weg ${currentEdge.u}-${currentEdge.v} verwijdert, raakt het dorp losgekoppeld! We moeten deze behouden.`;
+                    state.feedbackClass = 'bg-red-50 border border-red-200 text-red-800';
+                }
+            }
+
+            // Check if finished
+            checkStrategyCompletion(puzzle);
+            render();
+            lucide.createIcons();
+        }
+
+        // Strategy 2 (Kruskal) choices
+        function handleStrat2Choice(pave) {
+            const puzzle = PUZZLES[state.view];
+            const currentEdge = state.stratEdgesOrder[state.stratStep];
+            if (!currentEdge) return;
+
+            // Check if adding it forms a cycle (already connected)
+            const alreadyConnected = areNodesConnected(currentEdge.u, currentEdge.v, puzzle.nodes, puzzle.edges, state.activeEdges);
+
+            if (pave) {
+                if (!alreadyConnected) {
+                    // Correct: joins disconnected components
+                    state.activeEdges.add(currentEdge.id);
+                    state.feedbackText = `Correct! Weg ${currentEdge.u}-${currentEdge.v} (kost: ${currentEdge.w}) verbindt twee losse delen. We asfalteren deze!`;
+                    state.feedbackClass = 'bg-green-50 border border-green-200 text-green-800';
+                    state.stratStep++;
+                } else {
+                    // Incorrect: forms cycle
+                    state.feedbackText = `Fout! Weg ${currentEdge.u}-${currentEdge.v} is overbodig. Deze huizen zijn al via een andere geasfalteerde weg verbonden (lus voorkomen).`;
+                    state.feedbackClass = 'bg-red-50 border border-red-200 text-red-800';
+                }
+            } else { // Skip
+                if (alreadyConnected) {
+                    // Correct: skipping forms cycle
+                    state.feedbackText = `Correct! We slaan weg ${currentEdge.u}-${currentEdge.v} (kost: ${currentEdge.w}) over om lussen te voorkomen en geld te besparen.`;
+                    state.feedbackClass = 'bg-green-50 border border-green-200 text-green-800';
+                    state.stratStep++;
+                } else {
+                    // Incorrect: skipping disconnects
+                    state.feedbackText = `Fout! We moeten weg ${currentEdge.u}-${currentEdge.v} juist asfalteren, want deze huizen zijn nog niet met elkaar verbonden.`;
+                    state.feedbackClass = 'bg-red-50 border border-red-200 text-red-800';
+                }
+            }
+
+            checkStrategyCompletion(puzzle);
+            render();
+            lucide.createIcons();
+        }
+
+        function checkStrategyCompletion(puzzle) {
+            if (state.stratStep >= state.stratEdgesOrder.length) {
+                const connected = isGraphConnected(puzzle.nodes, puzzle.edges, state.activeEdges);
+                const cost = calculateTotalCost(puzzle);
+                if (connected && cost === puzzle.targetCost) {
+                    state.feedbackText = `Geweldig! Je hebt het algoritme succesvol doorlopen en de optimale Spanning Tree gevonden met kosten € ${cost}.000!`;
+                    state.feedbackClass = 'bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold';
+                } else {
+                    state.feedbackText = `Klaar! Je hebt alle stappen doorlopen. Huidige kosten: € ${cost}.000.`;
+                    state.feedbackClass = 'bg-amber-50 border border-amber-200 text-amber-800';
+                }
+            }
+        }
+
+        function calculateTotalCost(puzzle) {
+            let total = 0;
+            puzzle.edges.forEach(e => {
+                if (state.activeEdges.has(e.id)) {
+                    total += e.w;
+                }
+            });
+            return total;
+        }
+
+        // --- Render Helpers ---
+
+        function render() {
+            // Update active nav styles
+            const tabs = ['uitleg', 'puzzel1', 'puzzel2', 'puzzel3'];
+            tabs.forEach(tab => {
+                const el = document.getElementById(`btn-${tab}`);
+                if (!el) return;
+                if (state.view === tab) {
+                    el.className = "flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm";
+                } else {
+                    el.className = "flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all text-slate-600 hover:bg-slate-50";
+                }
+            });
+
+            const workspace = document.getElementById('workspace');
+            if (!workspace) return;
+
+            if (state.view === 'uitleg') {
+                renderUitleg(workspace);
+            } else {
+                renderPuzzleView(workspace);
+            }
+        }
+
+        function renderUitleg(container) {
+            container.innerHTML = `
+                <div class="space-y-6 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="space-y-4 flex-1">
+                            <h3 class="text-2xl font-black text-slate-800">Modderdorp & Minimale Opspannende Boom</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                In <strong>Modderdorp</strong> liggen alle huizen aan onbegaanbare modderige wegen. Om het dorp bereikbaar te maken, wil de burgemeester wegen laten asfalteren zodat elk huis vanaf elk ander huis te bereiken is. Omdat asfalteren erg duur is, moet dit gebeuren voor de <strong>laagst mogelijke totale kosten</strong>.
+                            </p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Net als bij de <em>Stadsgids</em> modelleren we dit probleem als een <strong>graaf</strong>. De huizen zijn de <strong>knooppunten</strong> en de modderige wegen zijn de <strong>verbindingen</strong>. Het aantal blokjes wegasfalt stelt het <strong>gewicht</strong> (de kosten) van de verbinding voor.
+                            </p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                De burgemeester wil alle knooppunten verbinden voor de laagst mogelijke kosten, zonder gesloten lussen (want dit zijn overbodige kosten). Dit heet in de informatica een <strong>Minimale Opspannende Boom (Minimum Spanning Tree - MST)</strong>.
+                            </p>
+                        </div>
+                        <div class="w-full md:w-80 bg-slate-50 border rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shrink-0">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Spanning Tree Concept</span>
+                            <svg width="220" height="130" class="overflow-visible">
+                                <!-- Dashed non-MST edges -->
+                                <line x1="40" y1="65" x2="110" y2="25" stroke="#cbd5e1" stroke-dasharray="3" stroke-width="2.5" />
+                                <line x1="110" y1="25" x2="110" y2="105" stroke="#cbd5e1" stroke-dasharray="3" stroke-width="2.5" />
+                                
+                                <!-- Active MST edges -->
+                                <line x1="40" y1="65" x2="110" y2="105" stroke="#e11d48" stroke-width="5.5" stroke-linecap="round" />
+                                <line x1="110" y1="25" x2="180" y2="65" stroke="#e11d48" stroke-width="5.5" stroke-linecap="round" />
+                                <line x1="110" y1="105" x2="180" y2="65" stroke="#e11d48" stroke-width="5.5" stroke-linecap="round" />
+                                
+                                <circle cx="40" cy="65" r="16" fill="#1e293b" />
+                                <text x="40" y="69" fill="white" font-size="11" font-weight="bold" text-anchor="middle">A</text>
+                                
+                                <circle cx="110" cy="25" r="16" fill="#1e293b" />
+                                <text x="110" y="29" fill="white" font-size="11" font-weight="bold" text-anchor="middle">B</text>
+                                
+                                <circle cx="110" cy="105" r="16" fill="#1e293b" />
+                                <text x="110" y="109" fill="white" font-size="11" font-weight="bold" text-anchor="middle">C</text>
+                                
+                                <circle cx="180" cy="65" r="16" fill="#1e293b" />
+                                <text x="180" y="69" fill="white" font-size="11" font-weight="bold" text-anchor="middle">D</text>
+                            </svg>
+                            <span class="text-[9px] text-slate-400 font-mono text-center">Rode lijnen = Spanning Tree (alles is verbonden)</span>
+                        </div>
+                    </div>
+
+                    <!-- Algorithms & Complexity Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 space-y-2">
+                            <h4 class="font-bold text-indigo-900 flex items-center gap-1.5 text-sm">
+                                <i data-lucide="scissors" class="w-4 h-4 text-indigo-600"></i> Strategie 1: Dure wegen elimineren
+                            </h4>
+                            <p class="text-xs text-indigo-950 leading-relaxed">
+                                Dit staat bekend als het <strong>Reverse-Delete algoritme</strong>. Je begint met alle wegen geasfalteerd. Je sorteert de wegen van duur naar goedkoop en controleert ze één voor één: als je een weg kunt weghalen zonder dat het dorp losgekoppeld raakt, verwijder je deze. Anders behoud je hem.
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-2">
+                            <h4 class="font-bold text-emerald-900 flex items-center gap-1.5 text-sm">
+                                <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-600"></i> Strategie 2: Goedkope wegen aanleggen
+                            </h4>
+                            <p class="text-xs text-emerald-950 leading-relaxed">
+                                Dit staat bekend als <strong>Kruskal's algoritme</strong>. Je begint met een modderige kaart zonder asfalt. Je sorteert de wegen van goedkoop naar duur en legt ze één voor één aan, <em>tenzij</em> de twee huizen al verbonden zijn via een andere weg. Zo voorkom je lussen (cycles).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Complexity Card -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-3">
+                        <h4 class="font-bold text-amber-900 flex items-center gap-2 text-sm">
+                            <i data-lucide="clock" class="w-5 h-5 text-amber-600"></i>
+                            Tijdscomplexiteit: Worst-case is O(e log e)
+                        </h4>
+                        <p class="text-xs text-amber-950 leading-relaxed">
+                            Voor grote netwerken (zoals internetkabels onder de oceaan of elektriciteitsnetten) is de efficiëntie van het algoritme cruciaal.
+                        </p>
+                        <p class="text-xs text-amber-900 leading-relaxed">
+                            Stel dat <em>e</em> het aantal wegen (edges) is. Kruskal's algoritme moet eerst alle wegen sorteren op kosten. Sorteren kost wiskundig gezien <strong>O(e log e)</strong> stappen. We hebben eerder immers gezien dat de snelst mogelijke sorteeralgoritmes een complexiteit van <em>n</em> log <em>n</em> hebben, wat hier dus vertaalt naar <em>e</em> log <em>e</em>. Het aflopen van de gesorteerde lijst kost daarna <strong>O(e)</strong> stappen. Omdat sorteren het meeste werk is, is de totale complexiteit van dit algoritme <strong>O(e log e)</strong>. Dit maakt het zeer efficiënt, zelfs bij miljoenen knopen en lijnen!
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPuzzleView(container) {
+            const puzzle = PUZZLES[state.view];
+            const currentCost = calculateTotalCost(puzzle);
+            const isConnected = isGraphConnected(puzzle.nodes, puzzle.edges, state.activeEdges);
+            const isOptimal = isConnected && currentCost === puzzle.targetCost;
+
+            // Generate edges layout HTML
+            let edgesHtml = '';
+            let edgesLabelsHtml = '';
+            puzzle.edges.forEach(edge => {
+                const nu = puzzle.nodes[edge.u];
+                const nv = puzzle.nodes[edge.v];
+
+                const isActive = state.activeEdges.has(edge.id);
+
+                // Highlight edge if it's currently focused in step-by-step strategy mode
+                let isHighlighted = false;
+                if (state.mode !== 'free' && state.stratStep < state.stratEdgesOrder.length) {
+                    isHighlighted = state.stratEdgesOrder[state.stratStep].id === edge.id;
+                }
+
+                let strokeColor = '#cbd5e1'; // Muddy unpaved gray
+                let strokeWidth = '5';
+                let strokeDash = '4,4';
+
+                if (isActive) {
+                    strokeColor = '#1e293b'; // Paved dark asphalt
+                    strokeWidth = '7.5';
+                    strokeDash = '';
+                }
+
+                if (isHighlighted) {
+                    strokeColor = '#f59e0b'; // Gold focus highlight
+                    strokeWidth = '9';
+                }
+
+                const clickHandler = state.mode === 'free' ? `onclick="handleEdgeClick(${edge.id})"` : '';
+                const cursorClass = state.mode === 'free' ? 'cursor-pointer' : 'pointer-events-none';
+
+                edgesHtml += `
+                    <line x1="${nu.x}" y1="${nu.y}" x2="${nv.x}" y2="${nv.y}" 
+                          stroke="${strokeColor}" stroke-width="${strokeWidth}" 
+                          stroke-dasharray="${strokeDash}" class="edge-line" />
+                    <line x1="${nu.x}" y1="${nu.y}" x2="${nv.x}" y2="${nv.y}" 
+                          stroke="transparent" stroke-width="24" class="${cursorClass}" 
+                          ${clickHandler} />
+                `;
+
+                // Add paved yellow dash marking inside active asphalt roads
+                if (isActive && !isHighlighted) {
+                    edgesHtml += `
+                        <line x1="${nu.x}" y1="${nu.y}" x2="${nv.x}" y2="${nv.y}" 
+                              stroke="#fde047" stroke-width="1.5" 
+                              stroke-dasharray="8,6" class="pointer-events-none" />
+                    `;
+                }
+
+                // Place edge weights text labels
+                const mx = (nu.x + nv.x) / 2;
+                const my = (nu.y + nv.y) / 2;
+
+                edgesLabelsHtml += `
+                    <g class="pointer-events-none">
+                        <circle cx="${mx}" cy="${my}" r="11" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                        <text x="${mx}" y="${my + 3.5}" font-size="9.5" font-weight="900" font-family="'JetBrains Mono', monospace" fill="#475569" text-anchor="middle">${edge.w}</text>
+                    </g>
+                `;
+            });
+
+            // Generate nodes layout HTML
+            let nodesHtml = '';
+            for (let id in puzzle.nodes) {
+                const node = puzzle.nodes[id];
+                nodesHtml += `
+                    <g class="node-g pointer-events-none">
+                        <circle cx="${node.x}" cy="${node.y}" r="18" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3" />
+                        <text x="${node.x}" y="${node.y + 4}" fill="#ffffff" font-size="11.5" font-weight="900" font-family="'Inter', sans-serif" text-anchor="middle">${node.label}</text>
+                    </g>
+                `;
+            }
+
+            // Strategy Control Interface
+            let strategyPanel = '';
+            if (state.mode === 'strat1') {
+                const currentEdge = state.stratEdgesOrder[state.stratStep];
+                if (currentEdge) {
+                    strategyPanel = `
+                        <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 flex flex-col md:flex-row justify-between items-center gap-4 animate-fadeIn">
+                            <div class="space-y-1 text-center md:text-left">
+                                <span class="text-[9px] font-black text-indigo-500 uppercase tracking-widest block">Strategie 1: Eliminatie (Stap ${state.stratStep + 1}/${state.stratEdgesOrder.length})</span>
+                                <h5 class="text-sm font-bold text-slate-800">Moet weg ${currentEdge.u}-${currentEdge.v} (kosten: € ${currentEdge.w}.000) behouden worden?</h5>
+                                <p class="text-xs text-slate-500">Controleer: raakt het dorp losgekoppeld als we deze weg weghalen?</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="handleStrat1Choice(true)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow transition-colors flex items-center gap-1">
+                                    📌 Behouden
+                                </button>
+                                <button onclick="handleStrat1Choice(false)" class="px-4 py-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-bold text-xs shadow-sm transition-colors flex items-center gap-1">
+                                    ✂ Verwijderen
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            } else if (state.mode === 'strat2') {
+                const currentEdge = state.stratEdgesOrder[state.stratStep];
+                if (currentEdge) {
+                    strategyPanel = `
+                        <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex flex-col md:flex-row justify-between items-center gap-4 animate-fadeIn">
+                            <div class="space-y-1 text-center md:text-left">
+                                <span class="text-[9px] font-black text-emerald-500 uppercase tracking-widest block">Strategie 2: Kruskal (Stap ${state.stratStep + 1}/${state.stratEdgesOrder.length})</span>
+                                <h5 class="text-sm font-bold text-slate-800">Moet weg ${currentEdge.u}-${currentEdge.v} (kosten: € ${currentEdge.w}.000) geasfalteerd worden?</h5>
+                                <p class="text-xs text-slate-500">Controleer: zijn ${currentEdge.u} en ${currentEdge.v} al verbonden via een andere geasfalteerde weg?</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="handleStrat2Choice(true)" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow transition-colors flex items-center gap-1">
+                                    🚜 Asfalteren
+                                </button>
+                                <button onclick="handleStrat2Choice(false)" class="px-4 py-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-bold text-xs shadow-sm transition-colors flex items-center gap-1">
+                                    ⏭ Overslaan
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            // Conditional header description (hide target cost in free mode)
+            const targetCostText = state.mode === 'free'
+                ? 'Vind de goedkoopste Spanning Tree (alles moet verbonden zijn).'
+                : `Vind de goedkoopste Spanning Tree. Doelkosten: <strong>€ ${puzzle.targetCost}.000</strong>.`;
+
+            // Calculate live complexity values for this graph
+            const E = puzzle.edges.length;
+            const ElogE = Math.round(E * Math.log2(E));
+            const complexityText = `Tijdscomplexiteit voor deze kaart: met <strong>e = ${E}</strong> wegen kost het sorteren worst-case <strong>e log₂ e ≈ ${ElogE}</strong> stappen.`;
+
+            // Feedback Alert Banner
+            let feedbackText = state.feedbackText;
+            let feedbackClass = state.feedbackClass;
+
+            if (state.mode === 'free') {
+                if (state.showSolutionCheck) {
+                    if (!isConnected) {
+                        feedbackText = `<span class="flex items-center gap-1.5"><i data-lucide="x-circle" class="w-4 h-4 text-red-500"></i> Nog niet alle huizen zijn verbonden! Zorg dat er een geasfalteerde route is tussen alle huizen.</span>`;
+                        feedbackClass = 'bg-red-50 border border-red-200 text-red-800 font-semibold';
+                    } else if (!isOptimal) {
+                        feedbackText = `<span class="flex items-center gap-1.5"><i data-lucide="info" class="w-4 h-4 text-amber-500"></i> Goed op weg! Alle huizen zijn verbonden (kosten: € ${currentCost}.000). Maar... er is een goedkopere oplossing mogelijk! Probeer duurdere wegen te vervangen door goedkopere.</span>`;
+                        feedbackClass = 'bg-amber-50 border border-amber-200 text-amber-800 font-semibold';
+                    } else {
+                        feedbackText = `<span class="flex items-center gap-1.5"><i data-lucide="party-popper" class="w-4 h-4 text-emerald-500 animate-bounce"></i> Super! Dit is de meest optimale Spanning Tree met kosten € ${currentCost}.000! Geen enkele oplossing is goedkoper.</span>`;
+                        feedbackClass = 'bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold';
+                    }
+                } else {
+                    feedbackText = '';
+                    feedbackClass = 'hidden';
+                }
+            }
+
+            container.innerHTML = `
+                <div class="space-y-6 animate-fadeIn">
+                    
+                    <!-- Header layout of individual puzzle -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-slate-100">
+                        <div class="space-y-1">
+                            <h3 class="text-2xl font-black text-slate-800 capitalize">${puzzle.title}</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">${targetCostText}</p>
+                        </div>
+                        <div class="flex gap-2 p-1 bg-slate-100 border rounded-2xl shrink-0">
+                            <button onclick="setMode('free')" class="px-3 py-1.5 text-[10px] font-bold uppercase rounded-xl transition-all ${state.mode === 'free' ? 'bg-white text-slate-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:bg-slate-50'}">Vrij Spelen</button>
+                            <button onclick="setMode('strat1')" class="px-3 py-1.5 text-[10px] font-bold uppercase rounded-xl transition-all ${state.mode === 'strat1' ? 'bg-white text-slate-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:bg-slate-50'}">Strategie 1</button>
+                            <button onclick="setMode('strat2')" class="px-3 py-1.5 text-[10px] font-bold uppercase rounded-xl transition-all ${state.mode === 'strat2' ? 'bg-white text-slate-800 shadow-sm border border-slate-200' : 'text-slate-600 hover:bg-slate-50'}">Strategie 2</button>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Alert Banner -->
+                    <div class="p-3.5 rounded-2xl text-xs transition-all ${feedbackClass}">
+                        ${feedbackText}
+                    </div>
+
+                    <!-- Strategy Action Block -->
+                    ${strategyPanel}
+
+                    <!-- SVG Canvas Container -->
+                    <div class="relative w-full max-w-2xl mx-auto h-[400px] bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden shadow-inner flex items-center justify-center">
+                        <!-- Info Button (Complexity) -->
+                        <button onclick="toggleComplexityInfo()" class="absolute top-4 right-4 z-10 p-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-amber-600 hover:text-amber-700 transition-colors flex items-center justify-center gap-1.5" title="Tijdscomplexiteit info">
+                            <i data-lucide="info" class="w-4 h-4"></i>
+                            <span class="text-[10px] font-black uppercase tracking-wider pr-0.5">Complexiteit</span>
+                        </button>
+
+                        <svg class="w-full h-full p-6 overflow-visible" viewBox="0 0 700 400">
+                            <!-- Edges lines -->
+                            ${edgesHtml}
+                            <!-- Edges labels weights background and text -->
+                            ${edgesLabelsHtml}
+                            <!-- Nodes layout -->
+                            ${nodesHtml}
+                        </svg>
+
+                        <!-- Complexity Info Overlay Box -->
+                        ${state.showComplexityInfo ? `
+                            <div class="absolute inset-0 bg-slate-900/90 backdrop-blur-sm z-20 flex items-center justify-center p-6 animate-fadeIn">
+                                <div class="bg-white rounded-2xl p-6 w-full max-w-sm space-y-4 shadow-xl border border-slate-100 text-left">
+                                    <div class="flex justify-between items-center pb-2 border-b">
+                                        <h4 class="font-black text-slate-800 text-sm flex items-center gap-1.5">
+                                            <i data-lucide="clock" class="w-4 h-4 text-amber-500"></i> Tijdscomplexiteit Berekening
+                                        </h4>
+                                        <button onclick="toggleComplexityInfo()" class="p-1 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600 transition-colors">
+                                            <i data-lucide="x" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Kruskal's algoritme moet eerst alle wegen sorteren. Sorteren kost wiskundig gezien <strong>O(e log e)</strong> stappen.
+                                    </p>
+                                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 space-y-1 font-mono text-[11px] text-amber-800">
+                                        <div class="font-bold border-b border-amber-200/50 pb-1 mb-1 text-[10px] uppercase text-amber-600 tracking-wider">Voor deze graaf:</div>
+                                        <div>Aantal wegen (e) = <strong>${E}</strong></div>
+                                        <div>Berekening: <strong>e log₂ e</strong></div>
+                                        <div>Stappen: ${E} × log₂(${E}) ≈ <strong>${ElogE} stappen</strong></div>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400 leading-relaxed">
+                                        Dit toont aan dat het algoritme zeer efficiënt is: zelfs met ${E} wegen hoeft de computer maar ongeveer ${ElogE} stappen te doorlopen om de goedkoopste route te vinden!
+                                    </p>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Statistics bar -->
+                    <div class="flex flex-col gap-3 bg-slate-50 rounded-2xl p-4 border border-slate-100 shadow-sm">
+                        <!-- Top Row: Stats -->
+                        <div class="flex flex-wrap items-center justify-start gap-6 pb-3 border-b border-slate-200/60 text-sm font-semibold text-slate-600">
+                            <span class="whitespace-nowrap flex items-center gap-1.5">
+                                Kosten: <span class="font-mono font-bold text-amber-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-lg shadow-sm">€ ${currentCost}.000</span>
+                            </span>
+                            <span class="flex items-center gap-1.5 whitespace-nowrap">
+                                Verbonden: 
+                                ${isConnected ? `
+                                    <span class="text-emerald-600 flex items-center gap-1 font-bold"><i data-lucide="check-circle" class="w-4 h-4"></i> Ja</span>
+                                ` : `
+                                    <span class="text-red-500 flex items-center gap-1 font-bold"><i data-lucide="x-circle" class="w-4 h-4"></i> Nee</span>
+                                `}
+                            </span>
+                        </div>
+
+                        <!-- Bottom Row: Action controls -->
+                        <div class="flex flex-wrap items-center justify-end gap-2">
+                            ${state.mode === 'free' ? `
+                                <button onclick="clearAllEdges()" class="px-3 py-1.5 border border-slate-200 text-xs font-bold rounded-xl bg-white hover:bg-slate-50 shadow-sm transition-colors text-slate-700 whitespace-nowrap flex items-center gap-1.5">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Alles leeg
+                                </button>
+                                <button onclick="paveAllEdges()" class="px-3 py-1.5 border border-slate-200 text-xs font-bold rounded-xl bg-white hover:bg-slate-50 shadow-sm transition-colors text-slate-700 whitespace-nowrap flex items-center gap-1.5">
+                                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Alles vol
+                                </button>
+                                <button onclick="checkSolution()" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i> Controleer
+                                </button>
+                            ` : ''}
+                            ${state.mode !== 'free' && isOptimal ? `
+                                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-1.5 animate-bounce whitespace-nowrap">
+                                    <i data-lucide="party-popper" class="w-4 h-4 animate-spin"></i> Optimale Spanning Tree!
+                                </span>
+                            ` : ''}
+                            <button onclick="resetPuzzle()" class="px-4 py-1.5 border border-slate-200 text-xs font-bold rounded-xl bg-white shadow-sm hover:bg-slate-50 transition-colors whitespace-nowrap flex items-center gap-1.5">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            `;
+        }
+
+        // Initial setup
+        setView('uitleg');
+
+        // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+        function getAppHeight() {
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) {
+                const cardRect = card.getBoundingClientRect();
+                const bodyStyle = window.getComputedStyle(document.body);
+                const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+            }
+            return Math.ceil(document.body.getBoundingClientRect().height);
+        }
+
+        let resizeTimeout;
+        function sendHeight() {
+            if (window.parent && window.parent !== window) {
+                const height = getAppHeight();
+                if (!height || height < 50) return;
+
+                // Same-origin direct resize
+                try {
+                    const iframe = window.frameElement;
+                    if (iframe) {
+                        iframe.style.height = height + 'px';
+                    }
+                } catch (e) {}
+
+                // Cross-origin message for index.html / custom parent listener
+                window.parent.postMessage({
+                    type: 'resize-iframe',
+                    height: height,
+                    iframeSrc: window.location.pathname
+                }, '*');
+
+                // Cross-origin message for Moodle / standard players
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: height
+                }, '*');
+            }
+        }
+
+        function debouncedSendHeight() {
+            sendHeight();
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(sendHeight, 60);
+        }
+
+        window.addEventListener('load', debouncedSendHeight);
+        window.addEventListener('resize', debouncedSendHeight);
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(debouncedSendHeight);
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) resizeObserver.observe(card);
+            resizeObserver.observe(document.body);
+        } else if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(debouncedSendHeight);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+        }
+    </script>
+</body>
+
+</html>

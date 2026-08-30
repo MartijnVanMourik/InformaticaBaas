@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queue Visualizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @keyframes enqueueAnim {
+      0% {
+        transform: scale(0.6) translateX(80px);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1) translateX(0);
+        opacity: 1;
+      }
+    }
+    @keyframes dequeueAnim {
+      0% {
+        transform: scale(1) translateX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.6) translateX(-80px);
+        opacity: 0;
+        background-color: #ef4444;
+      }
+    }
+    .node-enter {
+      animation: enqueueAnim 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+    }
+    .node-exit {
+      animation: dequeueAnim 0.3s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-slate-800 font-sans p-2 antialiased">
+  
+  <div class="max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- Besturing -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+      <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1">
+        <i data-lucide="arrow-right-left" class="w-4 h-4 text-emerald-500"></i> Queue (Wachtrij) Besturing
+      </h4>
+
+      <div class="flex flex-wrap gap-2.5">
+        <input
+          id="queue-input"
+          type="number"
+          placeholder="Getal..."
+          class="border rounded-lg px-3 py-2 text-xs w-28 focus:ring-2 focus:ring-emerald-500 outline-none font-mono"
+        >
+        <button
+          id="btn-enqueue"
+          class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-3.5 rounded-lg flex items-center gap-1 shadow-sm shadow-emerald-100"
+        >
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Enqueue (Sluit achteraan)
+        </button>
+        <button
+          id="btn-dequeue"
+          disabled
+          class="bg-red-500 hover:bg-red-600 disabled:bg-slate-100 disabled:text-slate-400 text-white font-bold text-xs py-2 px-3.5 rounded-lg flex items-center gap-1 shadow-sm transition-colors"
+        >
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Dequeue (Help voorste)
+        </button>
+      </div>
+    </div>
+
+    <!-- Visualize waiting line -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200">
+      
+      <!-- Side layout directions -->
+      <div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-4">
+        <span class="flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5 text-red-500"></i> Front (Uitgang)</span>
+        <span class="flex items-center gap-1">Back (Ingang) <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-emerald-500"></i></span>
+      </div>
+
+      <!-- Container -->
+      <div id="queue-container" class="flex items-center gap-2 overflow-x-auto p-4 min-h-[120px] bg-slate-50 rounded-xl border border-dashed border-slate-200 relative">
+        <div id="queue-empty-placeholder" class="w-full text-center text-slate-400 italic text-xs font-semibold py-8">
+          De wachtrij is momenteel leeg.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Practicum Section -->
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-600"></i> Practicum: Enqueue &amp; Dequeue in de Wachtrij
+        </h3>
+
+        <!-- Practicum Instructie 1 -->
+        <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+            <p class="font-bold text-emerald-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i> Opdracht 1: Enqueue &amp; Dequeue bewerkingen
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-650">
+                <li>Enqueue achtereenvolgens de getallen <code class="font-mono font-bold">5</code>, <code class="font-mono font-bold">10</code> en <code class="font-mono font-bold">15</code> via de groene knop.</li>
+                <li>Observeer welk element de badge <code class="font-mono font-bold">FRONT</code> heeft en welk element <code class="font-mono font-bold">BACK</code> heeft.</li>
+                <li>Voer daarna precies <strong>1 keer Dequeue</strong> uit via de rode knop.</li>
+            </ol>
+        </div>
+
+        <!-- Practicum Vraag 1 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 1: Welk getal staat er nu op de FRONT-positie nadat je 5, 10 en 15 hebt ge-enqueued en vervolgens 1 keer hebt ge-dequeued?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(1, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> 10
+                </button>
+                <button onclick="checkQuestion(1, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> 5
+                </button>
+                <button onclick="checkQuestion(1, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> 15
+                </button>
+                <button onclick="checkQuestion(1, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> 0
+                </button>
+            </div>
+            <p id="q1-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+
+        <!-- Practicum Instructie 2 -->
+        <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-xs text-slate-700 space-y-2 pt-4 border-t border-slate-200">
+            <p class="font-bold text-indigo-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-indigo-600"></i> Opdracht 2: Wachtrijen in de praktijk
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-650">
+                <li>Enqueue achtereenvolgens de getallen <code class="font-mono font-bold">100</code>, <code class="font-mono font-bold">200</code> en <code class="font-mono font-bold">300</code>.</li>
+                <li>Vergelijk de werking van de wachtrij met een kassa-rij in een winkel.</li>
+            </ol>
+        </div>
+
+        <!-- Practicum Vraag 2 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 2: Waarom wordt een Queue aangeduid als een FIFO-datastructuur (First In, First Out)?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(2, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> Omdat het nieuwst toegevoegde element direct als eerste weer verwijderd wordt.
+                </button>
+                <button onclick="checkQuestion(2, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> Omdat het oudste element dat het langst in de rij staat als eerste geholpen/verwerkt wordt.
+                </button>
+                <button onclick="checkQuestion(2, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> Omdat elementen automatisch van groot naar klein gesorteerd worden.
+                </button>
+                <button onclick="checkQuestion(2, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> Omdat elementen in het midden van de rij verwijderd worden.
+                </button>
+            </div>
+            <p id="q2-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    function checkQuestion(qNum, answer, btn) {
+        const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.q-btn').forEach(b => {
+            b.className = 'q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors';
+        });
+
+        if (qNum === 1) {
+            if (answer === 'A') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! Het getal 5 stond vooraan en werd via Dequeue geholpen (FIFO). Daardoor is 10 nu het nieuwe FRONT-element.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. Omdat een Queue via First In First Out (FIFO) werkt, verdween 5 en werd 10 het nieuwe FRONT.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        } else if (qNum === 2) {
+            if (answer === 'B') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! FIFO betekent dat het element dat er het eerste in ging (het oudste element) er ook het eerste weer uit gaat.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. FIFO staat voor First In, First Out: de oudste waarde wordt als eerste verwerkt.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        }
+        feedbackEl.classList.remove('hidden');
+    }
+    let queueItems = [];
+
+    function renderQueue() {
+      const container = document.getElementById('queue-container');
+      const placeholder = document.getElementById('queue-empty-placeholder');
+      const btnDequeue = document.getElementById('btn-dequeue');
+
+      // Clear nodes
+      const existing = container.querySelectorAll('.queue-node');
+      existing.forEach(el => el.remove());
+
+      if (queueItems.length === 0) {
+        placeholder.classList.remove('hidden');
+        btnDequeue.disabled = true;
+      } else {
+        placeholder.classList.add('hidden');
+        btnDequeue.disabled = false;
+
+        queueItems.forEach((val, idx) => {
+          // Wrapper div
+          const wrapper = document.createElement('div');
+          wrapper.className = 'queue-node flex items-center shrink-0 node-enter';
+          
+          let subContent = `
+            <div class="relative w-16 h-16 bg-emerald-500 text-white rounded-lg flex flex-col justify-center items-center font-bold font-mono text-lg shadow-md border-2 border-emerald-400 z-10">
+              <span class="text-xs absolute top-1.5 opacity-55 text-emerald-100 uppercase tracking-widest font-sans font-extrabold select-none">
+                ${idx === 0 ? 'FRONT' : idx === queueItems.length - 1 ? 'BACK' : `[${idx}]`}
+              </span>
+              <span class="mt-2.5">${val}</span>
+            </div>
+          `;
+
+          // Connector line between nodes
+          if (idx < queueItems.length - 1) {
+            subContent += `<div class="h-1 w-8 bg-slate-350 mx-1 shrink-0"></div>`;
+          }
+
+          wrapper.innerHTML = subContent;
+          container.appendChild(wrapper);
+        });
+      }
+    }
+
+    function handleEnqueue() {
+      const input = document.getElementById('queue-input');
+      const val = parseInt(input.value);
+
+      if (isNaN(val)) {
+        alert('Vul een geldig cijfer in.');
+        return;
+      }
+
+      if (queueItems.length >= 7) {
+        alert('De wachtrij-visualisatie is vol! Voer een dequeue uit om ruimte te maken.');
+        return;
+      }
+
+      queueItems.push(val);
+      input.value = '';
+      renderQueue();
+    }
+
+    function handleDequeue() {
+      if (queueItems.length === 0) return;
+
+      const container = document.getElementById('queue-container');
+      const firstWrapper = container.querySelector('.queue-node');
+
+      if (firstWrapper) {
+        // Exit animation
+        firstWrapper.classList.remove('node-enter');
+        firstWrapper.classList.add('node-exit');
+
+        setTimeout(() => {
+          queueItems.shift();
+          renderQueue();
+        }, 300);
+      }
+    }
+
+    document.getElementById('btn-enqueue').onclick = handleEnqueue;
+    document.getElementById('btn-dequeue').onclick = handleDequeue;
+    document.getElementById('queue-input').onkeydown = e => {
+      if (e.key === 'Enter') handleEnqueue();
+    };
+
+    renderQueue();
+    lucide.createIcons();
+
+
+    // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+    function getAppHeight() {
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) {
+            const cardRect = card.getBoundingClientRect();
+            const bodyStyle = window.getComputedStyle(document.body);
+            const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+            const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+            const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+            const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+            return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+        }
+        return Math.ceil(document.body.getBoundingClientRect().height);
+    }
+
+    let resizeTimeout;
+    function sendHeight() {
+        if (window.parent && window.parent !== window) {
+            const height = getAppHeight();
+            if (!height || height < 50) return;
+
+            // Same-origin direct resize
+            try {
+                const iframe = window.frameElement;
+                if (iframe) {
+                    iframe.style.height = height + 'px';
+                }
+            } catch (e) {}
+
+            // Cross-origin message for index.html / custom parent listener
+            window.parent.postMessage({
+                type: 'resize-iframe',
+                height: height,
+                iframeSrc: window.location.pathname
+            }, '*');
+
+            // Cross-origin message for Moodle / standard players
+            window.parent.postMessage({
+                type: 'resize',
+                height: height
+            }, '*');
+        }
+    }
+
+    function debouncedSendHeight() {
+        sendHeight();
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(sendHeight, 60);
+    }
+
+    window.addEventListener('load', debouncedSendHeight);
+    window.addEventListener('resize', debouncedSendHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(debouncedSendHeight);
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) resizeObserver.observe(card);
+        resizeObserver.observe(document.body);
+    } else if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(debouncedSendHeight);
+        observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+    }
+  </script>
+</body>
+</html>

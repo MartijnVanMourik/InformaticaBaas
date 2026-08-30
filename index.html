@@ -63,11 +63,14 @@
 
                 <!-- Module Switcher -->
                 <div class="flex items-center bg-slate-100 p-1 rounded-xl h-10 my-auto">
+                    <button onclick="switchModule('b2')" id="btn-module-b2"
+                        class="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700">B2:
+                        Datastructuren</button>
                     <button onclick="switchModule('b3')" id="btn-module-b3"
-                        class="px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-teal-600 text-white shadow-sm">B3:
+                        class="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all bg-teal-600 text-white shadow-sm">B3:
                         Automaten</button>
                     <button onclick="switchModule('b4')" id="btn-module-b4"
-                        class="px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700">B4:
+                        class="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700">B4:
                         Grammatica's</button>
                 </div>
 
@@ -88,6 +91,80 @@
         <!-- Sidebar Menu -->
         <aside class="w-full md:w-64 shrink-0">
             <div class="bg-white rounded-2xl border border-slate-200 p-4 sticky top-24 shadow-sm space-y-1">
+                <!-- B2 SIDEBAR -->
+                <div id="sidebar-b2" class="space-y-1 hidden">
+                    <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">De Lessenserie</p>
+
+                    <button onclick="switchTab('ds-intro')" id="menu-ds-intro"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="book-open" class="w-5 h-5 shrink-0"></i>
+                        <span>Intro &amp; Syllabus</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-von-neumann')" id="menu-ds-von-neumann"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">1</span>
+                        <span>Les 1: Von Neumann</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-memory')" id="menu-ds-memory"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">2</span>
+                        <span>Les 2: RAM &amp; Typen</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-array')" id="menu-ds-array"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">3</span>
+                        <span>Les 3: De Array</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-stack')" id="menu-ds-stack"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">4</span>
+                        <span>Les 4: De Stack</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-queue')" id="menu-ds-queue"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">5</span>
+                        <span>Les 5: De Queue</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-linked-list')" id="menu-ds-linked-list"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">6</span>
+                        <span>Les 6: Linked List</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-hashmap')" id="menu-ds-hashmap"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">7</span>
+                        <span>Les 7: Hashmap (Hashtabel)</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-binary-tree')" id="menu-ds-binary-tree"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">8</span>
+                        <span>Les 8: Binaire Zoekboom</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-graph')" id="menu-ds-graph"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">9</span>
+                        <span>Les 9: Grafen (Graphs)</span>
+                    </button>
+                </div>
+
                 <!-- B3 SIDEBAR -->
                 <div id="sidebar-b3" class="space-y-1">
                     <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">De Lessenserie</p>
@@ -1039,6 +1116,306 @@
                 </div>
             </section>
 
+            </section>
+
+            <!-- ========================================== -->
+            <!-- B2: DATASTRUCTUREN TABS -->
+            <!-- ========================================== -->
+
+            <!-- TAB: DS INTRO -->
+            <section id="tab-ds-intro" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-650 uppercase tracking-widest">Grondslagen (B) &bull; Subdomein B2</span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mt-1 mb-4">Datastructuren</h1>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Welkom bij de interactieve module over datastructuren en het computergeheugen! Deze lessenserie sluit direct aan bij het schoolexamenprogramma voor het vak <strong>Informatica bovenbouw (havo/vwo)</strong>. We onderzoeken hoe computers gegevens in het geheugen opslaan en met welke structuren we deze gegevens efficiënt kunnen beheren.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm prose prose-slate max-w-none flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-4">📖 Introductie</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Een computer heeft een werkgeheugen (RAM) om gegevens tijdelijk te onthouden. Maar hoe leg je die gegevens daar neer? Als we één los getal willen opslaan, reserveren we een paar bytes. Maar wat als we duizenden getallen, een lijst met namen, of een hiërarchische stamboom willen beheren?
+                            </p>
+                            <p class="text-sm text-slate-600 leading-relaxed mt-3">
+                                Daarvoor gebruiken we <strong>datastructuren</strong>. Elk type structuur (zoals een Array, Stack, Queue, Linked List of Tree) heeft zijn eigen specifieke voor- en nadelen wat betreft snelheid en geheugengebruik.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-100">Jouw Doelen</span>
+                            <h2 class="text-2xl font-extrabold tracking-tight mt-1 mb-4">Wat leer je hier?</h2>
+                            <ul class="space-y-3 text-sm text-indigo-50">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-300 font-bold">&bull;</span>
+                                    <span>Je begrijpt de Von Neumann-architectuur en de rol van de bussen.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-300 font-bold">&bull;</span>
+                                    <span>Je legt uit hoe integers, floats, booleans en strings binair in bytes in het RAM liggen.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-300 font-bold">&bull;</span>
+                                    <span>Je snapt de Array en de bijbehorende adresberekening formule.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-300 font-bold">&bull;</span>
+                                    <span>Je past Stacks (LIFO) en Queues (FIFO) toe in simulaties.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-300 font-bold">&bull;</span>
+                                    <span>Je snapt pointers bij Linked Lists en de sorteerregels van Binaire Zoekbomen.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="switchTab('ds-von-neumann')"
+                            class="mt-6 w-full py-3 bg-white text-indigo-700 font-bold rounded-xl text-center shadow-lg shadow-indigo-900/10 hover:bg-indigo-50 transition-all">Start
+                            Les 1 &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: DS VON NEUMANN -->
+            <section id="tab-ds-von-neumann" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-650 uppercase tracking-widest">Datastructuren &bull; Les 1</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Von Neumann-architectuur</h2>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed">
+                        De universele blauwdruk van vrijwel elke moderne computer is gebaseerd op het <strong>Von Neumann-model</strong>. Hierin maken we onderscheid tussen de processor (CPU) en het interne geheugen (RAM). De processor voert continu instructies uit via de <strong>Fetch-Decode-Execute-cyclus</strong> (ophalen, vertalen en uitvoeren).
+                    </p>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed mt-2">
+                        Binnen de processor onderscheiden we het <strong>besturingsorgaan</strong> (dat de commando's ophaalt en coördineert tijdens de Fetch- en Decode-fase) en het <strong>rekenorgaan (ALU)</strong> (dat de daadwerkelijke sommen en vergelijkingen uitvoert tijdens de Execute-fase). Gegevens reizen heen en weer via verbindingen die we <strong>bussen</strong> noemen.
+                    </p>
+                    
+                    <div class="mt-5 p-4 md:p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+                        <h3 class="text-xs md:text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4 text-indigo-600"></i> Stappenverloop van de Fetch-Decode-Execute-cyclus:
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-700 font-medium leading-relaxed">
+                            <span class="bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs font-semibold text-indigo-900">1. Instructieadres in CPU</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 text-amber-950 font-semibold">2. Instructie uit RAM ophalen (Fetch)</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-950 font-semibold">3. Instructie decoderen (Decode)</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200 text-sky-950 font-semibold">4. Gegevens ophalen</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 text-emerald-950 font-semibold">5. Bewerking uitvoeren (Execute)</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200 text-teal-950 font-semibold">6. Resultaat opslaan</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-700 font-semibold">7. Volgende instructie</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Von Neumann-architectuur
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Bekijk de bus-stromen</span>
+                    </div>
+                    <iframe src="embeds/datastructures-von-neumann.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-von-neumann" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS MEMORY -->
+            <section id="tab-ds-memory" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-650 uppercase tracking-widest">Datastructuren &bull; Les 2</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Geheugen &amp; Variabelen</h2>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed">
+                        Voordat we naar datastructuren kijken, moeten we weten hoe het fysieke geheugen (RAM) van de computer werkt. Zie het RAM-geheugen als een gigantisch hotel waarin miljoenen kamers zijn genummerd. Elke kamer is exact <strong>1 byte (8 bits)</strong> groot. De unieke kamernummers noemen we <strong>geheugenadressen</strong>.
+                    </p>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed mt-2">
+                        Verschillende datatypen nemen verschillende hoeveelheden bytes in: een Integer en Float kosten 4 bytes, een Boolean krijgt 1 byte (omdat bytes de kleinste adresseerbare eenheid zijn), en een String bestaat uit een ketting van bytes afgesloten met een verborgen byte <code>0x00</code> (de Null-terminator). Tevens bepaalt <strong>Endianness</strong> de bytevolgorde: Big Endian legt de belangrijkste byte eerst in het geheugen, Little Endian legt de minst belangrijke byte eerst.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: RAM Variabelen &amp; Endianness
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Reserveer variabelen in het RAM</span>
+                    </div>
+                    <iframe src="embeds/datastructures-memory.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-memory" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS ARRAY -->
+            <section id="tab-ds-array" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-650 uppercase tracking-widest">Datastructuren &bull; Les 3</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">De Array (Tabel)</h2>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed">
+                        Een <strong>Array</strong> is de meest eenvoudige en oer-klassieke datastructuur. Het is een reeks gereserveerde cellen in het geheugen dat <strong>strak aaneengesloten</strong> (contiguous) naast elkaar liggen.
+                    </p>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed mt-2">
+                        Omdat ze strak naast elkaar liggen, berekent de processor de locatie van een willekeurige index direct via een formule: <code>Adres = Basisadres + Index * ElementGrootte</code>. Dit kost constante tijd <code>O(1)</code>. De nadelen zijn dat een traditionele array een vaste grootte heeft (waardoor bij volraken een resize nodig is) en dat invoegen/verwijderen tussendoor schuiven met data vereist (wat <code>O(n)</code> kost).
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Array &amp; Adresberekening
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Voeg elementen toe en bekijk het adresverloop</span>
+                    </div>
+                    <iframe src="embeds/datastructures-array.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-array" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS STACK -->
+            <section id="tab-ds-stack" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-650 uppercase tracking-widest">Datastructuren &bull; Les 4</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">De Stack (Stapel)</h2>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed">
+                        Een <strong>Stack</strong> werkt volgens het principe <strong>LIFO (Last In, First Out)</strong>. Denk hierbij aan een stapel pannenkoeken of borden: je kunt alleen bovenop een nieuw element toevoegen (<strong>Push</strong>) of het bovenste element eraf halen (<strong>Pop</strong>).
+                    </p>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed mt-2">
+                        Dit is uitermate handig voor functies zoals de 'Vorige'-knop in je browser, de 'Undo'-functie (Ctrl+Z) in tekstverwerkers of de Call Stack in programmeertalen om functie-aanroepen te onthouden.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Stack (Stapel) LIFO
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Push en Pop elementen</span>
+                    </div>
+                    <iframe src="embeds/datastructures-stack.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-stack" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS QUEUE -->
+            <section id="tab-ds-queue" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-650 uppercase tracking-widest">Datastructuren &bull; Les 5</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">De Queue (Wachtrij)</h2>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed">
+                        Een <strong>Queue</strong> werkt volgens het principe <strong>FIFO (First In, First Out)</strong>. Dit is exact vergelijkbaar met een gewone wachtrij bij een kassa: wie het eerst aansluit (<strong>Enqueue</strong>), wordt ook als eerste geholpen en verlaat de rij (<strong>Dequeue</strong>).
+                    </p>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed mt-2">
+                        Queues worden overal gebruikt waar taken op hun beurt moeten wachten. Denk aan printtaken die naar de printer worden gestuurd, netwerkpakketjes in een router, of wachtrijen bij online games.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Queue (Wachtrij) FIFO
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Enqueue en Dequeue elementen</span>
+                    </div>
+                    <iframe src="embeds/datastructures-queue.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-queue" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS LINKED LIST -->
+            <section id="tab-ds-linked-list" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-650 uppercase tracking-widest">Datastructuren &bull; Les 6</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Linked List (Gelinkte Rij)</h2>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed">
+                        In tegenstelling tot een Array liggen de elementen van een <strong>Linked List</strong> kriskras verspreid door het RAM-geheugen. Elk element noemen we een <strong>Node (Knoop)</strong>.
+                    </p>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed mt-2">
+                        Elke Node bevat de data (de eigenlijke waarde) en een referentie genaamd <strong>Pointer (Next)</strong> die naar het geheugenadres van het volgende element wijst. De eerste wagon noemen we de <strong>Head</strong>. Dit maakt het toevoegen of verwijderen van elementen extreem flexibel (<code>O(1)</code>), maar direct springen naar index i kan niet: we moeten altijd vanaf de Head de hele rij afgaan (<code>O(<span>n</span>)</code>).
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Gelinkte Rij Pointers
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Koppel elementen aan elkaar via pointers</span>
+                    </div>
+                    <iframe src="embeds/datastructures-linked-list.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-linked-list" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS HASHMAP -->
+            <section id="tab-ds-hashmap" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-650 uppercase tracking-widest">Datastructuren &bull; Les 7</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Hashmaps (Hashtabellen &amp; Dictionaries)</h2>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed">
+                        Een <strong>Hashmap (Hashtabel)</strong> is een van de meest gebruikte datastructuren. Het slaat gegevens op als <strong>Sleutel-Waarde paren (Key ➔ Value pairs)</strong>, vergelijkbaar met een echt woordenboek waarin je een woord (sleutel) opzoekt om de betekenis (waarde) te vinden. In veel programmeertalen heet deze datastructuur dan ook een <strong>Dictionary</strong> (zoals <code>dict</code> in Python: <code>{ "naam": "Alice", "leeftijd": 17 }</code>).
+                    </p>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed mt-2">
+                        De magische kracht achter een Hashmap is de <strong>Hashfunctie</strong>. Deze berekent uit elke unieke sleutel direct het exacte geheugenadres in het RAM. Het grote voordeel hiervan is dat <strong>Invoegen (Insert)</strong>, <strong>Opzoeken (Lookup)</strong> én <strong>Verwijderen (Delete)</strong> gemiddeld allemaal in <code>O(1)</code> constante tijd verlopen!
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Hashmaps &amp; Python Dictionaries
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Beheer Key-Value paren en voer O(1) operaties uit</span>
+                    </div>
+                    <iframe src="embeds/datastructures-hashmap.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-hashmap" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS BINARY TREE -->
+            <section id="tab-ds-binary-tree" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-650 uppercase tracking-widest">Datastructuren &bull; Les 8</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Binaire Zoekboom (BST)</h2>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed">
+                        Een <strong>Binaire Zoekboom</strong> is een hiërarchische structuur. Hij begint bovenaan bij de <strong>Root (Wortel)</strong>. Elke knoop (Node) kan maximaal twee kinderen hebben (links en rechts).
+                    </p>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed mt-2">
+                        De gouden regel is: alle waarden in de linker-subboom van een knoop zijn <strong>kleiner</strong> dan die knoop, en alle waarden in de rechter-subboom zijn <strong>groter</strong>. Dankzij deze regel kunnen we elementen razendsnel opzetten of opzoeken in logaritmische tijd <code>O(log n)</code>. Bij elke stap naar beneden halveren we namelijk de overgebleven opties!
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Binaire Zoekboom BST
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Voeg elementen in volgens de sorteerregels</span>
+                    </div>
+                    <iframe src="embeds/datastructures-binary-tree.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-binary-tree" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: LES 9 - GRAFEN -->
+            <section id="tab-ds-graph" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-650 uppercase tracking-widest">Datastructuren &bull; Les 9</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Grafen (Graphs)</h2>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed">
+                        Een <strong>Graaf (Graph)</strong> is de meest flexibele datastructuur om complexe netwerken zoals wegenkaarten, sociale media (vriendennetwerken) of internetverbindingen te modelleren. Een graaf bestaat uit <strong>Knopen (Nodes/Vertices)</strong> en <strong>Kanten (Edges)</strong> tussen die knopen.
+                    </p>
+                    <p class="text-sm md:text-base text-slate-650 leading-relaxed mt-2">
+                        In het werkgeheugen (RAM) slaan we een graaf meestal op als een <strong>Adjacency List</strong> (lijst van buren per knoop) of als een 2D <strong>Adjacency Matrix</strong> (tabel van verbindingen).
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="share-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Grafen &amp; Geheugenrepresentaties
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Verbind knopen en vergelijk Adjacency List &amp; Matrix</span>
+                    </div>
+                    <iframe src="embeds/datastructures-graph.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-graph" scrolling="no"></iframe>
+                </div>
+            </section>
+
             <!-- TAB: BEGRIPPENKADER -->
             <section id="tab-begrippenkader" class="space-y-6 hidden">
                 <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
@@ -1100,15 +1477,20 @@
 
         // Dynamic Header Helpers
         function handleHeaderSyllabus() {
-            if (activeModule === 'b3') {
+            if (activeModule === 'b2') {
+                switchTab('ds-intro');
+            } else if (activeModule === 'b3') {
                 switchTab('syllabus');
             } else {
                 switchTab('gram-intro');
             }
         }
 
+        // Simulator / Lab mapping
         function handleHeaderSimulator() {
-            if (activeModule === 'b3') {
+            if (activeModule === 'b2') {
+                switchTab('ds-memory');
+            } else if (activeModule === 'b3') {
                 switchTab('simulator-tab');
             } else {
                 switchTab('gram-bnf');
@@ -1118,41 +1500,49 @@
         function switchModule(modId) {
             activeModule = modId;
 
+            const sidebarB2 = document.getElementById('sidebar-b2');
             const sidebarB3 = document.getElementById('sidebar-b3');
             const sidebarB4 = document.getElementById('sidebar-b4');
             const badge = document.getElementById('header-module-badge');
             const title = document.getElementById('header-title');
+            const btnB2 = document.getElementById('btn-module-b2');
             const btnB3 = document.getElementById('btn-module-b3');
             const btnB4 = document.getElementById('btn-module-b4');
             const simBtn = document.getElementById('nav-simulator');
 
-            if (modId === 'b3') {
-                sidebarB3.classList.remove('hidden');
-                sidebarB4.classList.add('hidden');
+            // Hide all sidebars
+            sidebarB2.classList.add('hidden');
+            sidebarB3.classList.add('hidden');
+            sidebarB4.classList.add('hidden');
 
+            // Reset menu buttons style
+            btnB2.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700";
+            btnB3.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700";
+            btnB4.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700";
+
+            if (modId === 'b2') {
+                sidebarB2.classList.remove('hidden');
+                badge.className = "w-10 h-10 bg-indigo-650 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-indigo-100 transition-colors duration-300";
+                badge.innerText = "B2";
+                title.innerText = "Grondslagen: Datastructuren";
+                btnB2.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all bg-indigo-600 text-white shadow-sm";
+                simBtn.innerText = "🛠 RAM Simulator";
+                switchTab('ds-intro');
+            } else if (modId === 'b3') {
+                sidebarB3.classList.remove('hidden');
                 badge.className = "w-10 h-10 bg-teal-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-teal-100 transition-colors duration-300";
                 badge.innerText = "B3";
                 title.innerText = "Grondslagen: Automaten";
-
-                btnB3.className = "px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-teal-600 text-white shadow-sm";
-                btnB4.className = "px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700";
-
+                btnB3.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all bg-teal-600 text-white shadow-sm";
                 simBtn.innerText = "💻 Simulator";
-
                 switchTab('syllabus');
             } else {
-                sidebarB3.classList.add('hidden');
                 sidebarB4.classList.remove('hidden');
-
                 badge.className = "w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-blue-100 transition-colors duration-300";
                 badge.innerText = "B4";
                 title.innerText = "Grondslagen: Grammatica's";
-
-                btnB4.className = "px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-blue-600 text-white shadow-sm";
-                btnB3.className = "px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700";
-
+                btnB4.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all bg-blue-600 text-white shadow-sm";
                 simBtn.innerText = "🎲 BNF Challenge";
-
                 switchTab('gram-intro');
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -1161,7 +1551,7 @@
         // Tab Switching Logic
         function switchTab(tabId) {
             // Hide all tabs
-            const tabs = ['syllabus', 'les1', 'les2', 'les3', 'les4', 'les5', 'verdieping', 'simulator-tab', 'gram-intro', 'gram-talen', 'gram-syntaxis', 'gram-bnf', 'gram-fouten', 'begrippenkader'];
+            const tabs = ['syllabus', 'les1', 'les2', 'les3', 'les4', 'les5', 'verdieping', 'simulator-tab', 'gram-intro', 'gram-talen', 'gram-syntaxis', 'gram-bnf', 'gram-fouten', 'begrippenkader', 'ds-intro', 'ds-von-neumann', 'ds-memory', 'ds-array', 'ds-stack', 'ds-queue', 'ds-linked-list', 'ds-hashmap', 'ds-binary-tree', 'ds-graph'];
             tabs.forEach(t => {
                 const el = document.getElementById('tab-' + t);
                 if (el) el.classList.add('hidden');
@@ -1185,8 +1575,10 @@
             if (activeMenu) {
                 if (tabId.startsWith('gram-')) {
                     activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-blue-600 text-white shadow-sm shadow-blue-100 transition-all";
+                } else if (tabId.startsWith('ds-')) {
+                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-indigo-650 text-white shadow-sm shadow-indigo-100 transition-all";
                 } else if (tabId === 'begrippenkader') {
-                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-indigo-600 text-white shadow-sm shadow-indigo-100 transition-all";
+                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-indigo-650 text-white shadow-sm shadow-indigo-100 transition-all";
                 } else {
                     activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-teal-600 text-white shadow-sm shadow-teal-100 transition-all";
                 }
@@ -1196,10 +1588,12 @@
             const navSyllabus = document.getElementById('nav-syllabus');
             const navSimulator = document.getElementById('nav-simulator');
 
-            const activeSyllabus = (tabId === 'syllabus' || tabId === 'gram-intro');
-            const activeSimulator = (tabId === 'simulator-tab' || tabId === 'gram-bnf');
+            const activeSyllabus = (tabId === 'syllabus' || tabId === 'gram-intro' || tabId === 'ds-intro');
+            const activeSimulator = (tabId === 'simulator-tab' || tabId === 'gram-bnf' || tabId === 'ds-memory');
 
-            const activeThemeBg = activeModule === 'b3' ? 'bg-teal-50 text-teal-700' : 'bg-blue-50 text-blue-700';
+            let activeThemeBg = 'bg-teal-50 text-teal-700';
+            if (activeModule === 'b4') activeThemeBg = 'bg-blue-50 text-blue-700';
+            if (activeModule === 'b2') activeThemeBg = 'bg-indigo-50 text-indigo-700';
 
             if (activeSyllabus) {
                 navSyllabus.className = "px-3 py-2 text-sm font-medium rounded-lg " + activeThemeBg;
@@ -1218,6 +1612,63 @@
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
             if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            // Force a height report when switching tabs and recalculate active iframes
+            setTimeout(() => {
+                if (activeEl) {
+                    const iframes = activeEl.querySelectorAll('iframe');
+                    iframes.forEach(iframe => {
+                        try {
+                            if (iframe.contentWindow && iframe.contentWindow.document && iframe.contentWindow.document.documentElement) {
+                                const h = iframe.contentWindow.document.documentElement.scrollHeight;
+                                if (h && h > 100) {
+                                    iframe.style.height = (h + 30) + 'px';
+                                }
+                            }
+                        } catch (e) {}
+                    });
+                }
+                reportHeightToMoodle();
+            }, 100);
+        }
+
+        // Listen to cross-origin or same-origin postMessage requests to resize child iframes
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'resize-iframe') {
+                const iframes = document.querySelectorAll('iframe');
+                iframes.forEach(iframe => {
+                    try {
+                        const srcAttr = iframe.getAttribute('src') || '';
+                        const srcName = srcAttr.split('?')[0].split('/').pop();
+                        const targetName = (event.data.iframeSrc || '').split('?')[0].split('/').pop();
+                        
+                        const iframeUrl = new URL(iframe.src, window.location.href);
+                        const isMatch = (srcName && targetName && srcName === targetName) ||
+                                        iframeUrl.pathname.endsWith(event.data.iframeSrc) ||
+                                        (event.data.iframeSrc && event.data.iframeSrc.endsWith(iframeUrl.pathname));
+
+                        if (isMatch && event.data.height) {
+                            iframe.style.height = (event.data.height + 25) + 'px';
+                        }
+                    } catch (e) {}
+                });
+                setTimeout(reportHeightToMoodle, 50);
+            }
+        });
+
+        // Report own height to parent window (Moodle) if embedded
+        function reportHeightToMoodle() {
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: document.documentElement.scrollHeight
+                }, '*');
+            }
+        }
+        window.addEventListener('resize', reportHeightToMoodle);
+        if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(reportHeightToMoodle);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
         }
 
         // Quiz Feedback Data

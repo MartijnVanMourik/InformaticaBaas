@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoekvergelijker Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: scale(1);
+                background-color: transparent;
+            }
+
+            50% {
+                transform: scale(1.1);
+                background-color: rgba(245, 158, 11, 0.2);
+            }
+
+            100% {
+                transform: scale(1);
+                background-color: transparent;
+            }
+        }
+
+        .scanning {
+            animation: scan 0.4s ease-in-out;
+        }
+
+        .bar-transition {
+            transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 p-4 md:p-8">
+    <div id="app" class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-6 md:p-8 space-y-6">
+        <!-- Navigation -->
+        <div class="flex flex-wrap gap-2 p-1 bg-slate-100 rounded-2xl border border-slate-200">
+            <button onclick="setView('linear')" id="btn-linear"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all">Lineair</button>
+            <button onclick="setView('binary')" id="btn-binary"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all">Binair</button>
+            <button onclick="setView('hash')" id="btn-hash"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all">Hashing</button>
+            <button onclick="setView('bozo')" id="btn-bozo"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all">Bozo</button>
+            <button onclick="setView('compare')" id="btn-compare"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm">
+                <i data-lucide="bar-chart-2" class="inline-block w-3 h-3 mr-1"></i> Vergelijk
+            </button>
+        </div>
+
+        <!-- Main Workspace -->
+        <div id="workspace" class="bg-white border border-slate-100 rounded-3xl p-6 min-h-[400px]">
+            <!-- Content injected here -->
+        </div>
+    </div>
+
+    <script>
+        const HASH_SHIPS = [
+            { name: 'A', val: 9047, bucket: 0 },
+            { name: 'B', val: 1829, bucket: 0 },
+            { name: 'C', val: 3080, bucket: 1 },
+            { name: 'D', val: 9994, bucket: 1 },
+            { name: 'E', val: 5125, bucket: 3 },
+            { name: 'F', val: 1480, bucket: 3 },
+            { name: 'G', val: 8212, bucket: 3 },
+            { name: 'H', val: 8051, bucket: 4 },
+            { name: 'I', val: 1481, bucket: 4 },
+            { name: 'J', val: 4712, bucket: 4 },
+            { name: 'K', val: 6422, bucket: 4 },
+            { name: 'L', val: 7116, bucket: 5 },
+            { name: 'M', val: 8944, bucket: 5 },
+            { name: 'N', val: 4128, bucket: 5 },
+            { name: 'O', val: 6000, bucket: 6 },
+            { name: 'P', val: 7432, bucket: 6 },
+            { name: 'Q', val: 4110, bucket: 6 },
+            { name: 'R', val: 9891, bucket: 7 },
+            { name: 'S', val: 1989, bucket: 7 },
+            { name: 'T', val: 2050, bucket: 7 },
+            { name: 'U', val: 8199, bucket: 7 },
+            { name: 'V', val: 4392, bucket: 8 },
+            { name: 'W', val: 1062, bucket: 9 },
+            { name: 'X', val: 2106, bucket: 9 },
+            { name: 'Y', val: 5842, bucket: 9 },
+            { name: 'Z', val: 7057, bucket: 9 }
+        ];
+
+        let state = {
+            view: 'compare', // linear, binary, bozo, hash, compare
+            arraySize: 20,
+            data: [],
+            target: null,
+            currentIndex: -1,
+            found: false,
+            steps: 0,
+            isSearching: false,
+            results: {
+                linear: 0,
+                binary: 0,
+                bozo: 0,
+                hash: 0
+            },
+            logs: [],
+            // Hashing-specific state:
+            hashTarget: null,
+            hashStep: 0,
+            hashHighlightBucket: -1,
+            hashHighlightShipIndex: -1,
+            hashExplainText: '',
+            compareN: 100
+        };
+
+        function generateData(size = 20) {
+            const arr = Array.from({ length: size }, (_, i) => i + 1);
+            state.data = arr;
+            state.target = arr[Math.floor(Math.random() * arr.length)];
+            state.currentIndex = -1;
+            state.found = false;
+            state.steps = 0;
+            state.logs = [];
+
+            // Hashing specific initialization
+            state.hashTarget = HASH_SHIPS[Math.floor(Math.random() * HASH_SHIPS.length)];
+            state.hashStep = 0;
+            state.hashHighlightBucket = -1;
+            state.hashHighlightShipIndex = -1;
+            state.hashExplainText = 'Kies "Start Zoektocht" om te zien hoe hashing direct de juiste sublijst berekent.';
+        }
+
+        function setView(view) {
+            state.view = view;
+            generateData(view === 'compare' ? 100 : 20);
+            render();
+            lucide.createIcons();
+        }
+
+        function handleReset() {
+            generateData(state.view === 'compare' ? 100 : 20);
+            render();
+            lucide.createIcons();
+        }
+
+        function getRangeValue(N) {
+            if (N <= 10) return 1;
+            if (N <= 100) return 2;
+            if (N <= 1000) return 3;
+            if (N <= 10000) return 4;
+            if (N <= 100000) return 5;
+            return 6;
+        }
+
+        function handleCompareRangeChange(val) {
+            const mapped = [10, 100, 1000, 10000, 100000, 1000000];
+            state.compareN = mapped[parseInt(val) - 1];
+            render();
+        }
+
+        // --- Search Algorithms ---
+
+        async function runLinear() {
+            if (state.isSearching) return;
+            state.isSearching = true;
+            state.steps = 0;
+            state.found = false;
+
+            for (let i = 0; i < state.data.length; i++) {
+                state.currentIndex = i;
+                state.steps++;
+                render();
+                if (state.data[i] === state.target) {
+                    state.found = true;
+                    break;
+                }
+                await new Promise(r => setTimeout(r, 100));
+            }
+            state.isSearching = false;
+            render();
+        }
+
+        async function runBinary() {
+            if (state.isSearching) return;
+            state.isSearching = true;
+            state.steps = 0;
+            state.found = false;
+
+            let low = 0;
+            let high = state.data.length - 1;
+
+            while (low <= high) {
+                state.steps++;
+                let mid = Math.floor((low + high) / 2);
+                state.currentIndex = mid;
+                render();
+
+                if (state.data[mid] === state.target) {
+                    state.found = true;
+                    break;
+                }
+                if (state.data[mid] < state.target) low = mid + 1;
+                else high = mid - 1;
+
+                await new Promise(r => setTimeout(r, 600));
+            }
+            state.isSearching = false;
+            render();
+        }
+
+        async function runBozo() {
+            if (state.isSearching) return;
+            state.isSearching = true;
+            state.steps = 0;
+            state.found = false;
+
+            while (!state.found && state.steps < 200) {
+                state.steps++;
+                state.currentIndex = Math.floor(Math.random() * state.data.length);
+                render();
+
+                if (state.data[state.currentIndex] === state.target) {
+                    state.found = true;
+                }
+                await new Promise(r => setTimeout(r, 50));
+            }
+            state.isSearching = false;
+            render();
+        }
+
+        function runHash() {
+            if (state.hashStep === 0) {
+                state.isSearching = true;
+                state.found = false;
+                state.steps = 1;
+                state.hashStep = 1;
+                
+                const valStr = String(state.hashTarget.val);
+                const digits = valStr.split('');
+                const sum = digits.reduce((a, b) => a + parseInt(b, 10), 0);
+                const bucketIndex = sum % 10;
+                state.hashHighlightBucket = bucketIndex;
+                state.hashHighlightShipIndex = -1;
+                state.hashExplainText = `<strong>Stap 1: Bereken de hash-key (zoeksleutel)</strong><br/>` +
+                    `We tellen de cijfers van het nummer van het schip (${state.hashTarget.name}: ${state.hashTarget.val}) bij elkaar op:<br/>` +
+                    `<span class="font-mono bg-amber-50 border border-amber-200 px-2 py-0.5 rounded text-amber-800 font-bold">${digits.join(' + ')} = ${sum}</span>.<br/>` +
+                    `Vervolgens kijken we naar het laatste cijfer van deze som (modulo 10): <span class="font-mono bg-amber-50 border border-amber-200 px-2 py-0.5 rounded text-amber-800 font-bold">${sum} % 10 = ${bucketIndex}</span>.<br/>` +
+                    `De computer weet nu <strong>direct</strong> dat dit schip in <strong>sublijst ${bucketIndex}</strong> ligt! We springen er meteen heen.`;
+            } else if (state.hashStep === 1) {
+                state.steps = 2;
+                state.hashStep = 2;
+                const bucketIndex = state.hashHighlightBucket;
+                const bucketShips = HASH_SHIPS.filter(s => s.bucket === bucketIndex);
+                state.hashExplainText = `<strong>Stap 2: Zoeken binnen sublijst ${bucketIndex}</strong><br/>` +
+                    `In sublijst ${bucketIndex} liggen slechts ${bucketShips.length} schepen: ` +
+                    `<span class="font-bold">${bucketShips.map(s => `${s.name} (${s.val})`).join(', ')}</span>.<br/>` +
+                    `We hoeven nu alleen nog maar deze kleine lijst te doorzoeken (bijvoorbeeld met een binaire of lineaire zoekopdracht).`;
+            } else if (state.hashStep === 2) {
+                state.steps = 3;
+                state.hashStep = 3;
+                const bucketIndex = state.hashHighlightBucket;
+                const bucketShips = HASH_SHIPS.filter(s => s.bucket === bucketIndex);
+                const targetIdxInBucket = bucketShips.findIndex(s => s.val === state.hashTarget.val);
+                state.hashHighlightShipIndex = targetIdxInBucket;
+                state.found = true;
+                state.isSearching = false;
+                state.hashExplainText = `<strong>Gevonden!</strong><br/>` +
+                    `Schip <strong>${state.hashTarget.name} (${state.hashTarget.val})</strong> bevindt zich in sublijst ${bucketIndex}.<br/>` +
+                    `Totale stappen: <strong>${state.steps} stappen</strong> (1 hash berekening + korte zoekopdracht). Dit is vele malen sneller dan de hele lijst doorzoeken!`;
+            }
+            render();
+        }
+
+        async function runComparison() {
+            if (state.isSearching) return;
+            state.isSearching = true;
+            state.results = { linear: 0, binary: 0, bozo: 0, hash: 2 };
+
+            // Linear
+            state.results.linear = state.target;
+
+            // Binary
+            let l = 0, h = 99, bSteps = 0;
+            while (l <= h) {
+                bSteps++;
+                let m = Math.floor((l + h) / 2);
+                if (m + 1 === state.target) break;
+                if (m + 1 < state.target) l = m + 1;
+                else h = m - 1;
+            }
+            state.results.binary = bSteps;
+
+            // Bozo (simulated average for the chart)
+            state.results.bozo = Math.floor(Math.random() * 200) + 50;
+
+            state.found = true;
+            state.isSearching = false;
+            render();
+        }
+
+        function render() {
+            const workspace = document.getElementById('workspace');
+
+            // Update Tab UI
+            const tabs = ['linear', 'binary', 'hash', 'bozo', 'compare'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`btn-${t}`);
+                if (t === state.view) {
+                    btn.className = btn.className.replace('text-slate-500', 'bg-slate-900 text-white shadow-sm');
+                    if (!btn.className.includes('bg-slate-900')) btn.className += ' bg-slate-900 text-white shadow-sm';
+                } else {
+                    btn.className = btn.className.replace('bg-slate-900 text-white shadow-sm', 'text-slate-500 hover:text-slate-700');
+                }
+            });
+
+            if (state.view === 'compare') {
+                renderCompare(workspace);
+            } else {
+                renderIndividual(workspace);
+            }
+            lucide.createIcons();
+        }
+
+        function renderIndividual(container) {
+            const descriptions = {
+                linear: 'Controleert elk item één voor één vanaf het begin. Complexiteit: <strong>O(n)</strong>.',
+                binary: 'Halveert de zoekruimte bij elke stap. Werkt alleen op gesorteerde lijsten. Complexiteit: <strong>O(log n)</strong>.',
+                bozo: 'Kiest bij elke stap een willekeurige plek. Zeer inefficiënt en onvoorspelbaar. Complexiteit: <strong>O(∞)</strong>.',
+                hash: 'Gebruikt een sleutel om direct naar de juiste locatie te springen. Complexiteit: <strong>O(1)</strong>.'
+            };
+
+            const isHash = state.view === 'hash';
+
+            container.innerHTML = `
+                <div class="space-y-8 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+                        <div class="space-y-1 flex-1">
+                            <h2 class="text-2xl font-black text-slate-900 capitalize">${isHash ? 'Hashing (Zeeslag Voorbeeld)' : state.view + ' Zoeken'}</h2>
+                            <div class="text-sm text-slate-600 leading-relaxed">
+                                ${isHash ? state.hashExplainText : descriptions[state.view]}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <div class="px-4 py-2 bg-slate-50 rounded-xl border border-slate-100 text-center min-w-[100px]">
+                                <div class="text-[10px] font-bold text-slate-400 uppercase">Complexiteit</div>
+                                <div class="text-xl font-black text-amber-600">${isHash ? 'O(1)' : state.view === 'linear' ? 'O(n)' : state.view === 'binary' ? 'O(log n)' : 'O(∞)'}</div>
+                            </div>
+                            <div class="px-4 py-2 bg-slate-50 rounded-xl border border-slate-100 text-center min-w-[100px]">
+                                <div class="text-[10px] font-bold text-slate-400 uppercase">Stappen</div>
+                                <div class="text-xl font-black text-slate-900">${state.steps}</div>
+                            </div>
+                            ${isHash ? `
+                                <button onclick="${state.found ? 'handleReset()' : 'runHash()'}" 
+                                        class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-white font-bold rounded-xl shadow-lg shadow-amber-200 transition-all">
+                                    ${state.found ? 'Opnieuw' : (state.hashStep === 0 ? 'Start Zoektocht' : 'Volgende Stap')}
+                                </button>
+                            ` : `
+                                <button onclick="${state.found ? 'handleReset()' : `run${state.view.charAt(0).toUpperCase() + state.view.slice(1)}()`}" 
+                                        class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-white font-bold rounded-xl shadow-lg shadow-amber-200 transition-all disabled:opacity-50"
+                                        ${state.isSearching ? 'disabled' : ''}>
+                                    ${state.found ? 'Opnieuw' : 'Start Zoektocht'}
+                                </button>
+                            `}
+                        </div>
+                    </div>
+
+                    ${isHash ? `
+                        <!-- Hashing: Battleship Grid -->
+                        <div class="bg-slate-50 rounded-2xl p-4 md:p-6 border border-slate-100">
+                            <div class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-3 text-center">Sublijsten (Buckets 0-9)</div>
+                            <div class="grid grid-cols-5 md:grid-cols-10 gap-2 min-h-[220px]">
+                                ${Array.from({ length: 10 }).map((_, colIdx) => {
+                                    const bucketShips = HASH_SHIPS.filter(s => s.bucket === colIdx);
+                                    const isBucketHighlighted = state.hashHighlightBucket === colIdx;
+                                    return `
+                                        <div class="flex flex-col border rounded-xl p-1.5 transition-all duration-300 bg-white shadow-sm min-w-0
+                                            ${isBucketHighlighted ? 'border-amber-500 bg-amber-50/50 ring-2 ring-amber-400 ring-opacity-40' : 'border-slate-100'}">
+                                            <div class="text-center font-bold text-xs py-1 border-b border-slate-100 mb-1.5
+                                                ${isBucketHighlighted ? 'text-amber-800 font-extrabold bg-amber-100 rounded-lg' : 'text-slate-400 bg-slate-50 rounded-lg'}">
+                                                ${colIdx}
+                                            </div>
+                                            <div class="flex flex-col gap-1.5">
+                                                ${bucketShips.map((ship, shipIdx) => {
+                                                    const isTargetShip = state.hashTarget && state.hashTarget.val === ship.val;
+                                                    const isFoundShip = state.found && isTargetShip && state.hashStep === 3;
+                                                    const isSearchingShip = state.hashStep >= 2 && isBucketHighlighted;
+                                                    
+                                                    let cardClass = 'border-slate-100 bg-white text-slate-700';
+                                                    if (isFoundShip) {
+                                                        cardClass = 'border-green-500 bg-green-500 text-white font-black scale-105 shadow-md animate-bounce';
+                                                    } else if (isSearchingShip && isTargetShip) {
+                                                        cardClass = 'border-amber-500 bg-amber-400 text-amber-950 font-bold scale-105 shadow-sm';
+                                                    } else if (isSearchingShip) {
+                                                        cardClass = 'border-amber-200 bg-amber-50 text-amber-800';
+                                                    }
+                                                    
+                                                    return `
+                                                        <div class="flex flex-col items-center justify-center p-1 rounded-lg border text-[9px] font-mono leading-tight transition-all duration-300 ${cardClass}">
+                                                            <span class="font-sans font-bold text-[10px]">${ship.name}</span>
+                                                            <span>${ship.val}</span>
+                                                        </div>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    ` : `
+                        <!-- Other: Horizontal List -->
+                        <div class="bg-slate-50 rounded-2xl p-8 flex items-center justify-center min-h-[150px]">
+                            <div class="flex flex-wrap justify-center gap-2">
+                                ${state.data.map((item, i) => `
+                                    <div class="w-10 h-10 flex items-center justify-center rounded-lg font-mono font-bold border-2 transition-all duration-300
+                                        ${i === state.currentIndex ? 'border-amber-500 bg-amber-50 scale-110 shadow-md scanning' :
+                                        state.found && i === state.currentIndex ? 'border-green-500 bg-green-50 scale-125' :
+                                        'border-slate-200 bg-white text-slate-400'}">
+                                        ${item}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `}
+
+                    <div class="flex items-center justify-between p-4 bg-blue-50 rounded-2xl border border-blue-100">
+                        <div class="flex items-center gap-3 text-blue-700">
+                            <i data-lucide="target" class="w-5 h-5"></i>
+                            <span class="text-sm font-bold">
+                                ${isHash 
+                                    ? `Zoek naar schip: <span class="text-xl font-black text-blue-900">${state.hashTarget.name} (${state.hashTarget.val})</span>`
+                                    : `Zoek naar getal: <span class="text-xl font-black text-blue-900">${state.target}</span>`}
+                            </span>
+                        </div>
+                        ${state.found ? `
+                            <div class="flex items-center gap-2 text-green-600 font-bold animate-bounce">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                                Gevonden!
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCompare(container) {
+            const N = state.compareN || 100;
+            const steps = {
+                linear: N.toLocaleString('nl-NL'),
+                binary: Math.ceil(Math.log2(N)),
+                hash: 2,
+                bozo: '∞'
+            };
+
+            const ratings = {
+                linear: { label: 'Traag', class: 'bg-red-50 text-red-700 border-red-200', color: 'text-slate-800' },
+                binary: { label: 'Zeer snel', class: 'bg-green-50 text-green-700 border-green-200', color: 'text-blue-600' },
+                hash: { label: 'Direct', class: 'bg-emerald-100 text-emerald-800 border-emerald-200', color: 'text-emerald-600' },
+                bozo: { label: 'Onbruikbaar', class: 'bg-slate-100 text-slate-600 border-slate-200', color: 'text-slate-500' }
+            };
+
+            container.innerHTML = `
+                <div class="space-y-8 animate-fadeIn">
+                    <div class="text-center space-y-2">
+                        <h2 class="text-3xl font-black text-slate-900">Algoritme Vergelijker</h2>
+                        <p class="text-sm text-slate-500">Sleep de slider om de lijstgrootte (N) aan te passen en vergelijk de benodigde stappen.</p>
+                    </div>
+
+                    <!-- Slider Control -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 space-y-4 max-w-xl mx-auto">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold text-slate-500">Aantal items in de lijst (N):</span>
+                            <span class="text-2xl font-black text-amber-600 bg-white border border-slate-200 px-4 py-1 rounded-xl shadow-sm font-mono">
+                                ${N.toLocaleString('nl-NL')}
+                            </span>
+                        </div>
+                        <input type="range" min="1" max="6" step="1" value="${getRangeValue(N)}" 
+                               oninput="handleCompareRangeChange(this.value)"
+                               class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                        <div class="relative w-full h-4 text-[10px] font-bold text-slate-400 font-mono px-2.5">
+                            <div class="relative w-full h-full">
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 0%;">10</span>
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 20%;">100</span>
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 40%;">1.000</span>
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 60%;">10.000</span>
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 80%;">100.000</span>
+                                <span class="absolute top-0 -translate-x-1/2" style="left: 100%;">1.000.000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Speed Gradient Visualization -->
+                    <div class="max-w-5xl mx-auto pt-4 space-y-2">
+                        <div class="flex items-center justify-between text-[10px] font-black uppercase tracking-wider">
+                            <span class="text-red-500 flex items-center gap-1"><i data-lucide="arrow-down-narrow-wide" class="w-3.5 h-3.5"></i> Langzaamst (Bozo)</span>
+                            <span class="text-slate-400 font-medium normal-case">Snelheid stijgt van links naar rechts</span>
+                            <span class="text-emerald-600 flex items-center gap-1">Snelst (Hashing) <i data-lucide="zap" class="w-3.5 h-3.5"></i></span>
+                        </div>
+                        <div class="h-2 w-full bg-gradient-to-r from-red-400 via-amber-400 to-emerald-500 rounded-full shadow-inner"></div>
+                    </div>
+
+                    <!-- Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Bozo -->
+                        <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-start gap-4 h-full">
+                            <div class="space-y-1 min-h-[75px]">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Bozo</span>
+                                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${ratings.bozo.class}">${ratings.bozo.label}</span>
+                                </div>
+                                <div class="text-2xl font-black text-slate-900">O(∞)</div>
+                            </div>
+                            <div class="py-2 border-y border-slate-50 min-h-[85px] flex flex-col justify-center">
+                                <div class="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Benodigde stappen:</div>
+                                <div class="text-3xl font-black ${ratings.bozo.color} font-mono mt-1">${steps.bozo}</div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 leading-relaxed min-h-[70px]">
+                                Kiest willekeurige plekken. Geen enkele garantie op het vinden of de snelheid.
+                            </p>
+                        </div>
+
+                        <!-- Lineair -->
+                        <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-start gap-4 h-full">
+                            <div class="space-y-1 min-h-[75px]">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Lineair</span>
+                                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${ratings.linear.class}">${ratings.linear.label}</span>
+                                </div>
+                                <div class="text-2xl font-black text-slate-900">O(n)</div>
+                            </div>
+                            <div class="py-2 border-y border-slate-50 min-h-[85px] flex flex-col justify-center">
+                                <div class="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Benodigde stappen:</div>
+                                <div class="text-3xl font-black ${ratings.linear.color} font-mono mt-1">${steps.linear}</div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 leading-relaxed min-h-[70px]">
+                                Moet in het slechtste geval de hele lijst doorzoeken. De zoektijd stijgt direct mee met de grootte van de lijst.
+                            </p>
+                        </div>
+
+                        <!-- Binair -->
+                        <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-start gap-4 h-full">
+                            <div class="space-y-1 min-h-[75px]">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Binair</span>
+                                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${ratings.binary.class}">${ratings.binary.label}</span>
+                                </div>
+                                <div class="text-2xl font-black text-slate-900">O(log n)</div>
+                            </div>
+                            <div class="py-2 border-y border-slate-50 min-h-[85px] flex flex-col justify-center">
+                                <div class="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Benodigde stappen:</div>
+                                <div class="text-3xl font-black ${ratings.binary.color} font-mono mt-1">${steps.binary}</div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 leading-relaxed min-h-[70px]">
+                                Halveert de lijst bij elke stap. Bij 1 miljoen items zijn er maximaal 20 stappen nodig!
+                            </p>
+                        </div>
+
+                        <!-- Hashing -->
+                        <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-start gap-4 h-full">
+                            <div class="space-y-1 min-h-[75px]">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Hashing</span>
+                                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${ratings.hash.class}">${ratings.hash.label}</span>
+                                </div>
+                                <div class="text-2xl font-black text-slate-900">O(1)</div>
+                            </div>
+                            <div class="py-2 border-y border-slate-50 min-h-[85px] flex flex-col justify-center">
+                                <div class="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Benodigde stappen:</div>
+                                <div class="text-3xl font-black ${ratings.hash.color} font-mono mt-1">${steps.hash}</div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 leading-relaxed min-h-[70px]">
+                                Berekent direct de locatie. De zoektijd blijft altijd constant, ongeacht de lijstgrootte!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initial setup
+        generateData(100);
+        render();
+        lucide.createIcons();
+
+        // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+        function getAppHeight() {
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) {
+                const cardRect = card.getBoundingClientRect();
+                const bodyStyle = window.getComputedStyle(document.body);
+                const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+            }
+            return Math.ceil(document.body.getBoundingClientRect().height);
+        }
+
+        let resizeTimeout;
+        function sendHeight() {
+            if (window.parent && window.parent !== window) {
+                const height = getAppHeight();
+                if (!height || height < 50) return;
+
+                // Same-origin direct resize
+                try {
+                    const iframe = window.frameElement;
+                    if (iframe) {
+                        iframe.style.height = height + 'px';
+                    }
+                } catch (e) {}
+
+                // Cross-origin message for index.html / custom parent listener
+                window.parent.postMessage({
+                    type: 'resize-iframe',
+                    height: height,
+                    iframeSrc: window.location.pathname
+                }, '*');
+
+                // Cross-origin message for Moodle / standard players
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: height
+                }, '*');
+            }
+        }
+
+        function debouncedSendHeight() {
+            sendHeight();
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(sendHeight, 60);
+        }
+
+        window.addEventListener('load', debouncedSendHeight);
+        window.addEventListener('resize', debouncedSendHeight);
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(debouncedSendHeight);
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) resizeObserver.observe(card);
+            resizeObserver.observe(document.body);
+        } else if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(debouncedSendHeight);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+        }
+    </script>
+</body>
+
+</html>

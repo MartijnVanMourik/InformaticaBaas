@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$/top/Algoritmes Doolhof</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Hoe wordt een doolhof in de informatica wiskundig gemodellee...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Hoe wordt een doolhof in de informatica wiskundig gemodelleerd?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: Als een graaf G = (V, E), waarin open cellen knopen (v) zijn en vrije doorgangen kanten (e) zijn. Zo kunnen zoekalgoritmes het netwerk van paden doorrekenen.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Als een graaf G = (V, E), waarin open cellen knopen (v) zijn en vrije doorgangen kanten (e) zijn&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Als een tweedimensionale matrix waarin alleen priemgetallen doorgangen zijn&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Als een binaire zoekboom met een vaste diepte van 4 niveaus&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Als een ongeordende stack van willekeurige coördinaten&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Als een hash-tabel waarin locaties worden omgezet naar sleutels&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Doolhoven &amp; Zoekalgoritmes</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Welke datastructuur gebruikt Breadth-First Search (BFS) om t...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Welke datastructuur gebruikt Breadth-First Search (BFS) om te bepalen welke knoop als volgende wordt onderzocht?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: Een Queue (wachtrij) op basis van het FIFO-principe (First-In, First-Out). Daardoor onderzoekt BFS de knopen laag voor laag in golven vanaf het startpunt.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Een Queue (wachtrij) op basis van het FIFO-principe (First-In, First-Out)&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een Stack (stapel) op basis van het LIFO-principe (Last-In, First-Out)&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een binaire heap met prioriteitssleutels&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een hashmap zonder vaste volgorde&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een enkele variabele die alleen het laatst bezochte vakje opslaat&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Doolhoven &amp; Zoekalgoritmes</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Welke datastructuur gebruikt Depth-First Search (DFS) bij he...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Welke datastructuur gebruikt Depth-First Search (DFS) bij het verkennen van een doolhof?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: Een Stack (stapel) op basis van het LIFO-principe (Last-In, First-Out). DFS duikt zo diep mogelijk in één pad en keert terug (backtracking) wanneer het vastloopt.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Een Stack (stapel) op basis van het LIFO-principe (Last-In, First-Out)&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een Queue (wachtrij) op basis van het FIFO-principe (First-In, First-Out)&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een rood-zwarte boom met gebalanceerde takken&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een cyclische buffer met vaste lengte&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Een SQL-database met primaire sleutels&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Doolhoven &amp; Zoekalgoritmes</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Welk zoekalgoritme garandeert in een ongewogen doolhof altij...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Welk zoekalgoritme garandeert in een ongewogen doolhof altijd het kortste pad qua aantal stappen?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: BFS (Breadth-First Search). Omdat BFS concentrisch in lagen zoekt (eerst afstand 1, dan 2, etc.), is het eerste pad dat het doel bereikt gegarandeerd het kortste pad.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;BFS (Breadth-First Search)&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;DFS (Depth-First Search)&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het Muur-volger algoritme&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Bogo Search&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Linear Scan Search&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Doolhoven &amp; Zoekalgoritmes</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Wat is de tijdscomplexiteit van zowel BFS als DFS om een doo...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Wat is de tijdscomplexiteit van zowel BFS als DFS om een doolhof volledig te verkennen?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: O(v + e), waarin v het aantal bereikbare knopen is en e het aantal kanten. Elke cel en doorgang wordt namelijk hooguit één keer verwerkt.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;O(v + e), waarin v het aantal knopen is en e het aantal kanten&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;O(v × e), omdat elke knoop met elke kant vermenigvuldigd moet worden&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;O(1), omdat het algoritme altijd meteen de uitgang ziet&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;O(2^v), omdat het aantal paden exponentieel groeit&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;O(v^3), vanwege drie geneste lussen&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Doolhoven &amp; Zoekalgoritmes</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Welk groot nadeel heeft de eenvoudige 'Muur-volger' regel (r...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Welk groot nadeel heeft de eenvoudige 'Muur-volger' regel (rechterhand aan de muur houden)?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: Het kan in een oneindige lus (infinite loop) raken bij een losstaand 'zwevend eiland'. De muur-volger blijft daar continu rondjes omheen draaien.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Het kan in een oneindige lus raken bij een losstaand 'zwevend eiland'&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het heeft altijd meer geheugen nodig dan BFS en DFS samen&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het werkt alleen als de muren van het doolhof een rode kleur hebben&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het kan geen bochten naar links maken&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het veroorzaakt een stack overflow in de browser&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Doolhoven &amp; Zoekalgoritmes</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Waarom raakt een BFS- of DFS-algoritme nooit in een oneindig...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Waarom raakt een BFS- of DFS-algoritme nooit in een oneindige lus in een doolhof?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: Omdat ze bijhouden welke knopen al bezocht zijn (visited set) en reeds bezochte knopen niet opnieuw toevoegen aan de Queue of Stack.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Omdat ze bijhouden welke knopen al bezocht zijn (visited set) en bezochte knopen overslaan&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Omdat de computer na 100 stappen automatisch stopt met rekenen&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Omdat doolhoven wiskundig gezien nooit lussen mogen bevatten&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Omdat BFS en DFS de muren uit het doolhof wissen tijdens het zoeken&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Omdat ze alleen recht vooruit kunnen lopen en nooit omdraaien&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Doolhoven &amp; Zoekalgoritmes</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Wat gebeurt er als BFS of DFS wordt uitgevoerd op een doolho...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Wat gebeurt er als BFS of DFS wordt uitgevoerd op een doolhof waarin het doel volledig ommuurd en onbereikbaar is?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: Het algoritme verkent alle bereikbare knopen in O(v + e) stappen en meldt correct dat er geen pad mogelijk is.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Het algoritme verkent alle bereikbare knopen in O(v + e) stappen en meldt dat er geen pad is&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het programma loopt vast in een crash vanwege een geheugenlek&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het algoritme breekt de virtuele muur af om toch bij het doel te komen&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het algoritme blijft oneindig lang zoeken naar een alternatief pad&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het algoritme geeft willekeurig een verkeerde coördinaat als oplossing terug&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Doolhoven &amp; Zoekalgoritmes</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Welk verschil is er qua geheugengebruik tussen BFS en DFS op...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Welk verschil is er qua geheugengebruik tussen BFS en DFS op brede doolhoven?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: BFS vereist vaak meer geheugen omdat de Queue het hele brede zoekfront moet opslaan, terwijl DFS alleen het huidige pad op de Stack bewaart.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;BFS gebruikt vaak meer geheugen voor het brede zoekfront; DFS bewaart alleen de huidige tak&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;DFS vereist gigantisch veel meer geheugen omdat het alle paden tegelijkertijd opslaat&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Beide algoritmes gebruiken exact 0 bytes extra geheugen&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;BFS gebruikt alleen geheugen als het doolhof minder dan 5 cellen groot is&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;DFS slaat alle muren van het doolhof op in een externe database&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Doolhoven &amp; Zoekalgoritmes</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Wat is de betekenis van backtracking bij het Depth-First Sea...</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Wat is de betekenis van backtracking bij het Depth-First Search (DFS) algoritme?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Het juiste antwoord is: Als DFS een doodlopend spoor bereikt, keert het via de Stack terug naar de laatste splitsing met nog onverkende paden.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Bij een doodlopend spoor keert DFS via de Stack terug naar de laatste splitsing met onverkende opties&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het omdraaien van de hele graaf zodat de ingang de uitgang wordt&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het wissen van alle reeds bezochte knopen uit het geheugen om opnieuw te beginnen&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het automatisch vergroten van het doolhof als er geen oplossing is&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Het omzetten van een breedte-eerst zoektocht naar een muur-volger&lt;/p&gt;</text>
+    </answer>
+    <tags>
+      <tag>
+        <text>Algoritmes - Doolhoven &amp; Zoekalgoritmes</text>
+      </tag>
+    </tags>
+  </question>
+</quiz>

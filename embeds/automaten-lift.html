@@ -98,23 +98,23 @@
             </div>
         </div>
 
-        <!-- Hoofdgrid: 2 kolommen vanaf sm (640px) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Hoofdgrid: 2 kolommen vanaf md (768px) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
             <!-- Linkerkolom: Visualisatie Card (Liftschacht + SVG diagram) -->
             <div
-                class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner flex flex-col justify-between h-[360px]">
+                class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-inner flex flex-col justify-between min-h-[360px]">
                 <div class="text-center mb-1">
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Liftschacht &amp;
                         Toestandsdiagram (FSM)</span>
                 </div>
 
-                <!-- Liftschacht en SVG naast elkaar -->
-                <div class="flex items-center justify-around flex-grow gap-2 mt-1">
+                <!-- Liftschacht en SVG naast elkaar: flexibel schalen zonder overflow -->
+                <div class="flex items-center justify-center gap-2 sm:gap-3 flex-grow mt-1 w-full min-w-0">
 
                     <!-- Liftschacht -->
                     <div
-                        class="relative w-32 h-[270px] bg-slate-800 rounded-xl p-2 border-2 border-slate-700 shadow-inner flex flex-col justify-between items-center select-none shrink-0">
+                        class="relative w-24 sm:w-28 md:w-32 h-[270px] bg-slate-800 rounded-xl p-2 border-2 border-slate-700 shadow-inner flex flex-col justify-between items-center select-none shrink-0">
                         <!-- Verdieping-lijnen achtergrond -->
                         <div class="absolute inset-x-0 top-[45px] border-t border-dashed border-slate-600/30"></div>
                         <div class="absolute inset-x-0 top-[135px] border-t border-dashed border-slate-600/30"></div>
@@ -139,10 +139,10 @@
                         </div>
                     </div>
 
-                    <!-- SVG Toestandsdiagram (FSM) -->
+                    <!-- SVG Toestandsdiagram (FSM): schaalt dynamisch mee via viewBox -->
                     <div
-                        class="relative w-52 h-[270px] bg-white rounded-xl border border-slate-200 flex items-center justify-center p-1 shrink-0 shadow-sm">
-                        <svg class="w-full h-full" viewBox="0 0 200 270" id="lift-fsm-svg">
+                        class="relative flex-1 min-w-0 max-w-[210px] h-[270px] bg-white rounded-xl border border-slate-200 flex items-center justify-center p-1 shadow-sm">
+                        <svg class="w-full h-full max-h-[260px]" viewBox="0 0 200 270" id="lift-fsm-svg">
                             <defs>
                                 <marker id="arrow-lift" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
                                     markerHeight="6" orient="auto">
@@ -213,7 +213,7 @@
 
             <!-- Rechterkolom: Controls, Info-blok & Logboek -->
             <div
-                class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col space-y-3 h-[360px] justify-between">
+                class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col space-y-3 min-h-[360px] justify-between">
                 <div class="space-y-3">
                     <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">Besturing &amp; Werking
                     </h3>
@@ -498,21 +498,66 @@
             }
         }
 
-        window.onload = function () {
-            // Self-resizing logic when hosted on the same domain as the parent page (Moodle)
+        // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+        function getAppHeight() {
+            const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+            if (card) {
+                const cardRect = card.getBoundingClientRect();
+                const bodyStyle = window.getComputedStyle(document.body);
+                const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+            }
+            return Math.ceil(document.body.getBoundingClientRect().height);
+        }
+
+        let resizeTimeout;
+        function sendHeight() {
             if (window.parent && window.parent !== window) {
+                const height = getAppHeight();
+                if (!height || height < 50) return;
+
+                // Same-origin direct resize
                 try {
                     const iframe = window.frameElement;
                     if (iframe) {
-                        const resizeObserver = new ResizeObserver(() => {
-                            iframe.style.height = document.documentElement.scrollHeight + 'px';
-                        });
-                        resizeObserver.observe(document.body);
+                        iframe.style.height = height + 'px';
                     }
-                } catch (e) {
-                    console.log("Cross-origin restriction: falling back to static CSS iframe height.");
-                }
+                } catch (e) {}
+
+                // Cross-origin message for index.html / custom parent listener
+                window.parent.postMessage({
+                    type: 'resize-iframe',
+                    height: height,
+                    iframeSrc: window.location.pathname
+                }, '*');
+
+                // Cross-origin message for Moodle / standard players
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: height
+                }, '*');
             }
+        }
+
+        function debouncedSendHeight() {
+            sendHeight();
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(sendHeight, 60);
+        }
+
+        window.addEventListener('load', debouncedSendHeight);
+        window.addEventListener('resize', debouncedSendHeight);
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(debouncedSendHeight);
+            const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+            if (card) resizeObserver.observe(card);
+            resizeObserver.observe(document.body);
+        } else if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(debouncedSendHeight);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
         }
     </script>
 </body>

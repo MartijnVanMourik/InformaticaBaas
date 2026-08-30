@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stadsgids en Paardensprong</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Chess grid cells */
+        .board-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .board-cell:hover:not(.disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        /* Tourist attractions node connection lines styling */
+        .tourist-node {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 800;
+            text-align: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.2s ease;
+            border: 3px solid #1e293b;
+        }
+
+        .tourist-node:hover:not(.disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 p-4 md:p-8">
+    <div id="app"
+        class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-6 md:p-8 space-y-6">
+
+        <!-- Header -->
+        <div class="text-center space-y-2 pb-4 border-b border-slate-100">
+            <h2 class="text-3xl font-black text-slate-900">Stadsgids & Paardensprong</h2>
+            <p class="text-sm text-slate-500 max-w-xl mx-auto">
+                Ontdek hoe twee ogenschijnlijk compleet verschillende puzzels wiskundig gezien exact hetzelfde zijn door
+                ze anders te representeren!
+            </p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 p-1 bg-slate-100 rounded-2xl border border-slate-200">
+            <button onclick="setView('uitleg')" id="btn-uitleg"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm">
+                <i data-lucide="book-open" class="inline-block w-3.5 h-3.5 mr-1"></i> Grafen & Representatie
+            </button>
+            <button onclick="setView('stadsgids')" id="btn-stadsgids"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all">
+                <i data-lucide="map" class="inline-block w-3.5 h-3.5 mr-1"></i> Puzzel 1: Stadsgids
+            </button>
+            <button onclick="setView('paardensprong')" id="btn-paardensprong"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all">
+                <i data-lucide="swords" class="inline-block w-3.5 h-3.5 mr-1"></i> Puzzel 2: Paardensprong
+            </button>
+            <button onclick="setView('conclusie')" id="btn-conclusie"
+                class="flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all">
+                <i data-lucide="lightbulb" class="inline-block w-3.5 h-3.5 mr-1"></i> Conclusie
+            </button>
+        </div>
+
+        <!-- Main Workspace -->
+        <div id="workspace" class="bg-white border border-slate-100 rounded-3xl p-4 md:p-6 min-h-[450px]">
+            <!-- Dynamic content injected here -->
+        </div>
+
+    </div>
+
+    <script>
+        // State management
+        let state = {
+            view: 'uitleg', // uitleg, stadsgids, paardensprong, conclusie
+            // Puzzle 1: Stadsgids Route state
+            tourRoute: [1], // starts at hotel (Node 1)
+            tourSuccess: false,
+            // Puzzle 2: Paardensprong Chess state
+            chessRoute: [1], // starts at cell 1
+            chessSuccess: false,
+            // Morph states
+            morphT: 0, // 0 = chess, 1 = hexagon
+            morphInterval: null,
+            morphDelay: 0
+        };
+
+        // Graph definition (attractions nodes)
+        // Centered at (350, 205) inside viewBox="0 0 700 410"
+        // 1: Hotel, 2: War Ship, 3: Toy Shop, 4: Art Gallery, 5: Park, 6: Cathedral, 
+        // 7: Zoo, 8: Castle, 9: Science Museum, 10: Wax Works, 11: Big Wheel, 12: Aquarium
+        const NODES = {
+            1: { name: 'Hotel', label: '1', x: 220, y: 58 },
+            9: { name: 'Science Mus.', label: '9', x: 480, y: 58 },
+            3: { name: 'Toy Shop', label: '3', x: 610, y: 205 },
+            11: { name: 'Big Wheel', label: '11', x: 480, y: 352 },
+            5: { name: 'Park', label: '5', x: 220, y: 352 },
+            7: { name: 'Zoo', label: '7', x: 90, y: 205 },
+            12: { name: 'Aquarium', label: '12', x: 207, y: 205 },
+            4: { name: 'Art Gallery', label: '4', x: 278, y: 286 },
+            10: { name: 'Wax Works', label: '10', x: 422, y: 286 },
+            2: { name: 'War Ship', label: '2', x: 493, y: 205 },
+            8: { name: 'Castle', label: '8', x: 422, y: 124 },
+            6: { name: 'Cathedral', label: '6', x: 278, y: 124 }
+        };
+
+        // Connections of the graph (undirected edges) - exactly 16 edges representing legal knight moves
+        const EDGES = [
+            // Outer hexagon
+            [1, 9], [9, 3], [3, 11], [11, 5], [5, 7], [7, 1],
+            // Inner hexagon
+            [6, 8], [8, 2], [2, 10], [10, 4], [4, 12], [12, 6],
+            // Spokes
+            [1, 6],   // Hotel to Cathedral (vertical)
+            [3, 2],   // Toy Shop to War Ship (horizontal)
+            [11, 10], // Big Wheel to Wax Works (vertical)
+            [7, 12]   // Zoo to Aquarium (horizontal)
+        ];
+
+        // Adjacency lists
+        const ADJACENCY = {};
+        for (let node in NODES) {
+            ADJACENCY[node] = [];
+        }
+        EDGES.forEach(([u, v]) => {
+            ADJACENCY[u].push(v);
+            ADJACENCY[v].push(u);
+        });
+
+        // Chess board structure
+        // 12 cells, custom shape:
+        //      [ 1 ] [ 2 ]
+        // [ 3 ][ 4 ] [ 5 ] [ 6 ]
+        // [ 7 ][ 8 ] [ 9 ] [10 ]
+        //      [11 ] [12 ]
+        const CHESS_CELLS = [
+            { id: 1, row: 1, col: 2 }, { id: 2, row: 1, col: 3 },
+            { id: 3, row: 2, col: 1 }, { id: 4, row: 2, col: 2 }, { id: 5, row: 2, col: 3 }, { id: 6, row: 2, col: 4 },
+            { id: 7, row: 3, col: 1 }, { id: 8, row: 3, col: 2 }, { id: 9, row: 3, col: 3 }, { id: 10, row: 3, col: 4 },
+            { id: 11, row: 4, col: 2 }, { id: 12, row: 4, col: 3 }
+        ];
+
+        // Knight jumps validation (2 steps forward, 1 side OR 1 forward, 2 side)
+        function isValidKnightJump(id1, id2) {
+            const c1 = CHESS_CELLS.find(c => c.id === id1);
+            const c2 = CHESS_CELLS.find(c => c.id === id2);
+            if (!c1 || !c2) return false;
+            const dr = Math.abs(c1.row - c2.row);
+            const dc = Math.abs(c1.col - c2.col);
+            return (dr === 2 && dc === 1) || (dr === 1 && dc === 2);
+        }
+
+        // --- Navigation ---
+
+        function setView(view) {
+            state.view = view;
+            if (state.morphInterval) {
+                clearInterval(state.morphInterval);
+                state.morphInterval = null;
+            }
+            if (view === 'conclusie') {
+                state.morphT = 0;
+                triggerMorphAnimation();
+            }
+            render();
+            lucide.createIcons();
+        }
+
+        // --- Logic Handlers ---
+
+        // City Guide Node Click
+        function handleNodeClick(nodeId) {
+            if (state.tourSuccess) return;
+
+            const route = state.tourRoute;
+            const current = route[route.length - 1];
+
+            // If click on the current node itself, undo last step (unless it's the start node and route is empty)
+            if (nodeId === current && route.length > 1) {
+                route.pop();
+                render();
+                lucide.createIcons();
+                return;
+            }
+
+            // Check if connection exists
+            if (!ADJACENCY[current].includes(nodeId)) return;
+
+            // If we try to go back to 1 (Hotel) to finish
+            if (nodeId === 1) {
+                // Must have visited all 12 unique nodes exactly once
+                const uniqueVisited = new Set(route);
+                if (uniqueVisited.size === 12) {
+                    route.push(nodeId);
+                    state.tourSuccess = true;
+                }
+            } else {
+                // Must not have visited this node yet
+                if (!route.includes(nodeId)) {
+                    route.push(nodeId);
+                }
+            }
+
+            render();
+            lucide.createIcons();
+        }
+
+        function resetTour() {
+            state.tourRoute = [1];
+            state.tourSuccess = false;
+            render();
+            lucide.createIcons();
+        }
+
+        // Knight Jump Cell Click
+        function handleCellClick(cellId) {
+            if (state.chessSuccess) return;
+
+            const route = state.chessRoute;
+            const current = route[route.length - 1];
+
+            // Undo last step on clicking active head
+            if (cellId === current && route.length > 1) {
+                route.pop();
+                render();
+                lucide.createIcons();
+                return;
+            }
+
+            // Must be valid knight jump
+            if (!isValidKnightJump(current, cellId)) return;
+
+            if (cellId === 1) {
+                // Return to 1 to complete the cycle
+                const uniqueVisited = new Set(route);
+                if (uniqueVisited.size === 12) {
+                    route.push(cellId);
+                    state.chessSuccess = true;
+                }
+            } else {
+                // Must not have visited yet
+                if (!route.includes(cellId)) {
+                    route.push(cellId);
+                }
+            }
+
+            render();
+            lucide.createIcons();
+        }
+
+        function resetChess() {
+            state.chessRoute = [1];
+            state.chessSuccess = false;
+            render();
+            lucide.createIcons();
+        }
+
+        // --- Morph Helpers ---
+
+        const MORPH_COORDS = {
+            1: { name: 'Hotel', label: '1', cx: 312.5, cy: 92.5, hx: 220, hy: 58 },
+            2: { name: 'War Ship', label: '2', cx: 387.5, cy: 92.5, hx: 493, hy: 205 },
+            3: { name: 'Toy Shop', label: '3', cx: 237.5, cy: 167.5, hx: 610, hy: 205 },
+            4: { name: 'Art Gallery', label: '4', cx: 312.5, cy: 167.5, hx: 278, hy: 286 },
+            5: { name: 'Park', label: '5', cx: 387.5, cy: 167.5, hx: 220, hy: 352 },
+            6: { name: 'Cathedral', label: '6', cx: 462.5, cy: 167.5, hx: 278, hy: 124 },
+            7: { name: 'Zoo', label: '7', cx: 237.5, cy: 242.5, hx: 90, hy: 205 },
+            8: { name: 'Castle', label: '8', cx: 312.5, cy: 242.5, hx: 422, hy: 124 },
+            9: { name: 'Science Mus.', label: '9', cx: 387.5, cy: 242.5, hx: 480, hy: 58 },
+            10: { name: 'Wax Works', label: '10', cx: 462.5, cy: 242.5, hx: 422, hy: 286 },
+            11: { name: 'Big Wheel', label: '11', cx: 312.5, cy: 317.5, hx: 480, hy: 352 },
+            12: { name: 'Aquarium', label: '12', cx: 387.5, cy: 317.5, hx: 207, hy: 205 }
+        };
+
+        const SOLUTION_PATH = [1, 9, 3, 11, 5, 7, 12, 4, 10, 2, 8, 6, 1];
+        function isSolutionEdge(u, v) {
+            for (let i = 0; i < SOLUTION_PATH.length - 1; i++) {
+                const r1 = SOLUTION_PATH[i];
+                const r2 = SOLUTION_PATH[i + 1];
+                if ((r1 === u && r2 === v) || (r1 === v && r2 === u)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function triggerMorphAnimation() {
+            if (state.morphInterval) {
+                clearInterval(state.morphInterval);
+            }
+            state.morphDelay = (state.morphT === 0) ? 35 : 0; // ~1 second delay (35 ticks * 30ms = 1050ms)
+            state.morphInterval = setInterval(() => {
+                if (state.morphDelay > 0) {
+                    state.morphDelay--;
+                    renderMorphGraph();
+                    return;
+                }
+                state.morphT += 0.015;
+                if (state.morphT >= 1) {
+                    state.morphT = 1;
+                    clearInterval(state.morphInterval);
+                    state.morphInterval = null;
+                }
+                renderMorphGraph();
+
+                const slider = document.getElementById('morph-slider');
+                if (slider) slider.value = Math.round(state.morphT * 100);
+
+                const playBtn = document.getElementById('btn-morph-play');
+                if (playBtn) {
+                    playBtn.innerHTML = state.morphInterval ? '<i data-lucide="pause" class="w-4 h-4 mr-1.5"></i> Stop' : '<i data-lucide="play" class="w-4 h-4 mr-1.5"></i> Speel Af';
+                    lucide.createIcons();
+                }
+            }, 30);
+        }
+
+        function handleMorphSlider(val) {
+            if (state.morphInterval) {
+                clearInterval(state.morphInterval);
+                state.morphInterval = null;
+            }
+            state.morphT = val / 100;
+            renderMorphGraph();
+
+            const playBtn = document.getElementById('btn-morph-play');
+            if (playBtn) {
+                playBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4 mr-1.5"></i> Speel Af';
+                lucide.createIcons();
+            }
+        }
+
+        function toggleMorphAutoplay() {
+            if (state.morphInterval) {
+                clearInterval(state.morphInterval);
+                state.morphInterval = null;
+                renderMorphGraph();
+
+                const playBtn = document.getElementById('btn-morph-play');
+                if (playBtn) {
+                    playBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4 mr-1.5"></i> Speel Af';
+                    lucide.createIcons();
+                }
+            } else {
+                if (state.morphT >= 1) {
+                    state.morphT = 0;
+                }
+                triggerMorphAnimation();
+            }
+        }
+
+        function renderMorphGraph() {
+            const svg = document.getElementById('morph-svg');
+            if (!svg) return;
+
+            const t = state.morphT;
+            const chessOpacity = 1 - t;
+
+            svg.innerHTML = `
+                ${getChessBoardSquaresHtml(chessOpacity)}
+                ${getMorphEdgesHtml(t)}
+                ${getMorphNodesHtml(t)}
+            `;
+        }
+
+        function getChessBoardSquaresHtml(opacity) {
+            if (opacity <= 0) return '';
+            const S = 75;
+            let squaresHtml = '';
+            CHESS_CELLS.forEach(cell => {
+                const x = 350 + (cell.col - 2.5) * S;
+                const y = 205 + (cell.row - 2.5) * S;
+                const isDark = (cell.row + cell.col) % 2 === 1;
+                const fillColor = isDark ? '#f1f5f9' : '#e2e8f0';
+                squaresHtml += `
+                    <rect x="${x - S / 2}" y="${y - S / 2}" width="${S}" height="${S}" 
+                          fill="${fillColor}" stroke="#cbd5e1" stroke-width="1.5" 
+                          opacity="${opacity}" rx="8" />
+                `;
+            });
+            return squaresHtml;
+        }
+
+        function getMorphEdgesHtml(t) {
+            let edgesHtml = '';
+            EDGES.forEach(([u, v]) => {
+                const nodeU = MORPH_COORDS[u];
+                const nodeV = MORPH_COORDS[v];
+
+                const ux = nodeU.cx + (nodeU.hx - nodeU.cx) * t;
+                const uy = nodeU.cy + (nodeU.hy - nodeU.cy) * t;
+                const vx = nodeV.cx + (nodeV.hx - nodeV.cx) * t;
+                const vy = nodeV.cy + (nodeV.hy - nodeV.cy) * t;
+
+                const isSol = isSolutionEdge(u, v);
+                const strokeColor = isSol ? '#e11d48' : '#e2e8f0';
+                const strokeWidth = isSol ? '5.5' : '2.5';
+
+                edgesHtml += `
+                    <line x1="${ux}" y1="${uy}" x2="${vx}" y2="${vy}" 
+                          stroke="${strokeColor}" stroke-width="${strokeWidth}" 
+                          stroke-linecap="round" />
+                `;
+            });
+            return edgesHtml;
+        }
+
+        function getMorphNodesHtml(t) {
+            let nodesHtml = '';
+            for (let id in MORPH_COORDS) {
+                const node = MORPH_COORDS[id];
+                const x = node.cx + (node.hx - node.cx) * t;
+                const y = node.cy + (node.hy - node.cy) * t;
+
+                const isStart = id === '1';
+                const circleColor = isStart ? '#0ea5e9' : '#ffffff';
+                const textColor = isStart ? '#ffffff' : '#1e293b';
+                const strokeColor = isStart ? '#0369a1' : '#1e293b';
+
+                nodesHtml += `
+                    <g>
+                        <circle cx="${x}" cy="${y}" r="20" fill="${circleColor}" stroke="${strokeColor}" stroke-width="3" />
+                        <text x="${x}" y="${y + 4}" fill="${textColor}" font-size="12" font-weight="900" text-anchor="middle" font-family="'Inter', sans-serif">${id}</text>
+                        <!-- Attraction Name Label - opacity transitions from 0 to 1 based on t -->
+                        <text x="${x}" y="${y - 25}" fill="#334155" font-size="9" font-weight="800" text-anchor="middle" font-family="'Inter', sans-serif" opacity="${t}">${node.name}</text>
+                    </g>
+                `;
+            }
+            return nodesHtml;
+        }
+
+        // --- Render Helpers ---
+
+        function render() {
+            // Navigation buttons active states
+            const buttons = ['uitleg', 'stadsgids', 'paardensprong', 'conclusie'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(`btn-${btn}`);
+                if (!el) return;
+                if (state.view === btn) {
+                    el.className = "flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm";
+                } else {
+                    el.className = "flex-1 py-2 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all text-slate-600 hover:bg-slate-50";
+                }
+            });
+
+            const workspace = document.getElementById('workspace');
+            if (!workspace) return;
+
+            if (state.view === 'uitleg') {
+                renderUitleg(workspace);
+            } else if (state.view === 'stadsgids') {
+                renderStadsgids(workspace);
+            } else if (state.view === 'paardensprong') {
+                renderPaardensprong(workspace);
+            } else if (state.view === 'conclusie') {
+                renderConclusie(workspace);
+            }
+        }
+
+        function renderUitleg(container) {
+            container.innerHTML = `
+                <div class="space-y-6 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="space-y-4 flex-1">
+                            <h3 class="text-2xl font-black text-slate-800">Wat is een graaf?</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                In de informatica is een <strong>graaf</strong> een wiskundige structuur om relaties of verbindingen weer te geven. Een graaf bestaat uit twee basisonderdelen:
+                            </p>
+                            <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                                <li><strong>Knooppunten (Nodes / Vertices)</strong>: De objecten of locaties (zoals steden, attracties of internet-servers).</li>
+                                <li><strong>Verbindingen (Edges)</strong>: De lijnen die de knooppunten met elkaar verbinden (zoals wegen, relaties of kabels).</li>
+                            </ul>
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 leading-relaxed">
+                                <span class="font-bold">Grafen als model:</span> Door een probleem te vertalen naar een graaf, kunnen computers complexe logistieke routes, sociale netwerken of puzzels razendsnel doorrekenen.
+                            </div>
+                        </div>
+                        <div class="w-full md:w-80 bg-slate-50 border rounded-2xl p-4 flex flex-col items-center justify-center gap-3 shrink-0">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Voorbeeld graaf</span>
+                            <svg width="220" height="150" class="overflow-visible">
+                                <line x1="40" y1="75" x2="110" y2="35" stroke="#475569" stroke-width="3" />
+                                <line x1="40" y1="75" x2="110" y2="115" stroke="#475569" stroke-width="3" />
+                                <line x1="110" y1="35" x2="180" y2="75" stroke="#475569" stroke-width="3" />
+                                <line x1="110" y1="115" x2="180" y2="75" stroke="#475569" stroke-width="3" />
+                                <line x1="110" y1="35" x2="110" y2="115" stroke="#475569" stroke-dasharray="4" stroke-width="2" />
+                                
+                                <circle cx="40" cy="75" r="18" fill="#1e293b" />
+                                <text x="40" y="79" fill="white" font-size="12" font-weight="bold" text-anchor="middle">A</text>
+                                
+                                <circle cx="110" cy="35" r="18" fill="#3b82f6" />
+                                <text x="110" y="39" fill="white" font-size="12" font-weight="bold" text-anchor="middle">B</text>
+                                
+                                <circle cx="110" cy="115" r="18" fill="#3b82f6" />
+                                <text x="110" y="119" fill="white" font-size="12" font-weight="bold" text-anchor="middle">C</text>
+                                
+                                <circle cx="180" cy="75" r="18" fill="#10b981" />
+                                <text x="180" y="79" fill="white" font-size="12" font-weight="bold" text-anchor="middle">D</text>
+                            </svg>
+                            <span class="text-[9px] text-slate-400 font-mono text-center">4 knooppunten & 5 verbindingen</span>
+                        </div>
+                    </div>
+
+                    <!-- Core Concept Highlight Box -->
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 space-y-3">
+                        <h4 class="text-sm font-bold text-indigo-900 flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-indigo-600"></i>
+                            De Kracht van Representatie: Moeilijk wordt Makkelijk!
+                        </h4>
+                        <p class="text-xs text-indigo-900 leading-relaxed">
+                            Bij informatica draait veel om <strong>representatie</strong>: hoe je een probleem opschrijft, modelleert of tekent. Dit bepaalt vaak hoe makkelijk het is om een oplossing te vinden.
+                        </p>
+                        <p class="text-xs text-indigo-900 leading-relaxed">
+                            Soms lijkt een puzzel (zoals de <em>Paardensprong</em> op een schaakbord) in eerste instantie erg ingewikkeld. Maar door datzelfde probleem anders te representeren — door alle mogelijke stappen te tekenen als een <strong>graaf</strong> — ontdek je plotseling dat de structuur heel simpel is en de verborgen patronen direct zichtbaar worden! Probeer beide puzzels in de volgende tabbladen maar eens uit.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStadsgids(container) {
+            const current = state.tourRoute[state.tourRoute.length - 1];
+
+            // Build node elements inside SVG
+            let nodesHtml = '';
+            for (let id in NODES) {
+                const node = NODES[id];
+                const isVisited = state.tourRoute.includes(parseInt(id, 10));
+                const isCurrent = parseInt(id, 10) === current;
+
+                let circleColor = '#ffffff';
+                let textColor = '#1e293b';
+                let strokeColor = '#1e293b';
+                let strokeWidth = '3';
+                let ringEffect = '';
+
+                if (isCurrent) {
+                    circleColor = '#fbbf24'; // amber-400
+                    textColor = '#0f172a';
+                    strokeColor = '#d97706'; // amber-600
+                    strokeWidth = '4';
+                    ringEffect = `<circle cx="${node.x}" cy="${node.y}" r="28" fill="none" stroke="#fde047" stroke-width="4" opacity="0.6" />`;
+                } else if (isVisited) {
+                    circleColor = '#0ea5e9'; // sky-500
+                    textColor = '#ffffff';
+                    strokeColor = '#0369a1'; // sky-700
+                }
+
+                nodesHtml += `
+                    <g class="cursor-pointer group" onclick="handleNodeClick(${id})">
+                        ${ringEffect}
+                        <circle cx="${node.x}" cy="${node.y}" r="22" fill="${circleColor}" stroke="${strokeColor}" stroke-width="${strokeWidth}" class="transition-all duration-200 group-hover:stroke-amber-500 group-hover:stroke-[4.5px]" />
+                        <text x="${node.x}" y="${node.y + 4}" fill="${textColor}" font-size="12" font-weight="900" text-anchor="middle" font-family="'Inter', sans-serif">${node.label}</text>
+                        <!-- Attraction Name Label -->
+                        <text x="${node.x}" y="${node.y - 28}" fill="#334155" font-size="10" font-weight="800" text-anchor="middle" font-family="'Inter', sans-serif">${node.name}</text>
+                    </g>
+                `;
+            }
+
+            // Build edge lines for SVG
+            let edgesHtml = '';
+            EDGES.forEach(([u, v]) => {
+                const nu = NODES[u];
+                const nv = NODES[v];
+
+                // Check if this connection is traversed in the route
+                let isTraversed = false;
+                for (let i = 0; i < state.tourRoute.length - 1; i++) {
+                    const r1 = state.tourRoute[i];
+                    const r2 = state.tourRoute[i + 1];
+                    if ((r1 === u && r2 === v) || (r1 === v && r2 === u)) {
+                        isTraversed = true;
+                        break;
+                    }
+                }
+
+                const strokeColor = isTraversed ? '#e11d48' : '#cbd5e1';
+                const strokeWidth = isTraversed ? '6' : '3.5';
+
+                edgesHtml += `
+                    <line x1="${nu.x}" y1="${nu.y}" x2="${nv.x}" y2="${nv.y}" 
+                          stroke="${strokeColor}" stroke-width="${strokeWidth}" 
+                          stroke-linecap="round" class="transition-all duration-200" />
+                `;
+            });
+
+            // Instructions text
+            const visitedCount = new Set(state.tourRoute).size;
+
+            container.innerHTML = `
+                <div class="space-y-4 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-3 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Eerste Uitdaging: De Stadsgids</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Vind een route die bij het <strong>Hotel (1)</strong> begint, precies <strong>één keer</strong> langs alle attracties leidt, en eindigt bij het <strong>Hotel (1)</strong>.
+                            </p>
+                        </div>
+                        <button onclick="resetTour()" class="px-4 py-1.5 border border-slate-200 text-xs font-bold rounded-xl bg-white shadow-sm hover:bg-slate-50 transition-colors shrink-0">
+                            🔄 Reset Route
+                        </button>
+                    </div>
+
+                    <!-- Map Board Container -->
+                    <div class="relative w-full max-w-xl mx-auto h-[410px] bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden shadow-inner flex items-center justify-center">
+                        <svg class="w-full h-full p-4 overflow-visible" viewBox="0 0 700 410">
+                            ${edgesHtml}
+                            ${nodesHtml}
+                        </svg>
+                    </div>
+
+                    <!-- Info/Success bar -->
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                        <span class="text-xs font-semibold text-slate-600">
+                            Route: <span class="font-mono font-bold text-sky-600 bg-white border border-slate-200 px-2 py-1 rounded shadow-sm">${state.tourRoute.join(' → ')}</span>
+                        </span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-xs text-slate-400 font-bold uppercase">Attracties: ${visitedCount}/12</span>
+                            ${state.tourSuccess ? `
+                                <span class="text-xs font-bold text-emerald-600 flex items-center gap-1 animate-bounce">
+                                    <i data-lucide="check-circle" class="w-4 h-4"></i> Route compleet!
+                                </span>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPaardensprong(workspace) {
+            const current = state.chessRoute[state.chessRoute.length - 1];
+
+            // Render grid
+            let cellsHtml = '';
+            for (let r = 1; r <= 4; r++) {
+                for (let c = 1; c <= 4; c++) {
+                    const cell = CHESS_CELLS.find(item => item.row === r && item.col === c);
+                    if (cell) {
+                        const isVisited = state.chessRoute.includes(cell.id);
+                        const isCurrent = cell.id === current;
+
+                        let cellClass = 'bg-white border-slate-300 text-slate-800';
+                        if (isCurrent) {
+                            cellClass = 'bg-amber-400 text-slate-900 border-amber-600 ring-4 ring-amber-300 ring-opacity-50 scale-105 shadow-md';
+                        } else if (isVisited) {
+                            cellClass = 'bg-sky-500 text-white border-sky-700';
+                        } else {
+                            // Highlight valid jump targets from current
+                            if (isValidKnightJump(current, cell.id)) {
+                                cellClass = 'bg-amber-50 border-amber-300 text-amber-700 hover:bg-amber-100';
+                            }
+                        }
+
+                        cellsHtml += `
+                            <div onclick="handleCellClick(${cell.id})" 
+                                 class="board-cell border-2 rounded-xl text-lg ${cellClass}">
+                                ${cell.id}
+                            </div>
+                        `;
+                    } else {
+                        // Empty spacer cell
+                        cellsHtml += `<div class="aspect-ratio"></div>`;
+                    }
+                }
+            }
+
+            const visitedCount = new Set(state.chessRoute).size;
+
+            workspace.innerHTML = `
+                <div class="space-y-4 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-3 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Tweede Uitdaging: De Paardensprong</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Beweeg het schaakstuk (de paard) over het bord. Begin en eindig in <strong>vakje 1</strong>, en spring precies <strong>één keer</strong> op elk vakje. Een paard springt in een <strong>L-vorm</strong> (2 vooruit, 1 opzij).
+                            </p>
+                        </div>
+                        <button onclick="resetChess()" class="px-4 py-1.5 border border-slate-200 text-xs font-bold rounded-xl bg-white shadow-sm hover:bg-slate-50 transition-colors shrink-0">
+                            🔄 Reset Route
+                        </button>
+                    </div>
+
+                    <!-- Chess Board grid container -->
+                    <div class="bg-slate-100 border border-slate-200 rounded-3xl p-6 max-w-sm mx-auto shadow-inner">
+                        <div class="grid grid-cols-4 gap-2">
+                            ${cellsHtml}
+                        </div>
+                    </div>
+
+                    <!-- Info/Success bar -->
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                        <span class="text-xs font-semibold text-slate-600">
+                            Route: <span class="font-mono font-bold text-sky-600 bg-white border border-slate-200 px-2 py-1 rounded shadow-sm">${state.chessRoute.join(' → ')}</span>
+                        </span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-xs text-slate-400 font-bold uppercase">Vakjes: ${visitedCount}/12</span>
+                            ${state.chessSuccess ? `
+                                <span class="text-xs font-bold text-emerald-600 flex items-center gap-1 animate-bounce">
+                                    <i data-lucide="check-circle" class="w-4 h-4"></i> Route compleet!
+                                </span>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderConclusie(workspace) {
+            workspace.innerHTML = `
+                <div class="space-y-8 animate-fadeIn">
+                    <h3 class="text-2xl font-black text-slate-800 text-center">Wat is hier aan de hand?</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                        <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                                    <i data-lucide="help-circle" class="w-5 h-5 text-amber-500"></i> Zijn dit twee verschillende puzzels?
+                                </h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Nee! Wiskundig gezien zijn de Stadsgids-kaart en het Paardensprong-schaakbord <strong>exact dezelfde puzzel</strong>. Dit noemen we in de informatica een <strong>isomorfisme</strong> (gelijke vorm).
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                                    <i data-lucide="network" class="w-5 h-5 text-sky-500"></i> De kracht van representatie
+                                </h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Als je alle mogelijke sprongen van het paard op het schaakbord uittekent als verbindingen (edges) tussen de vakjes (nodes), krijg je <strong>exact dezelfde graaf</strong> als de attractiekaart van de stadsgids!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Morph Section -->
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 space-y-6 shadow-sm">
+                        <div class="text-center space-y-1">
+                            <h4 class="text-lg font-black text-slate-900">Van paardensprong naar stadsgids (Isomorfisme)</h4>
+                            <p class="text-xs text-slate-500">Beweeg de slider of klik op Speel Af om te zien hoe de ingewikkelde paardensprong zich ontwart tot de stadsgids!</p>
+                        </div>
+
+                        <!-- Morph Board Container -->
+                        <div class="relative w-full max-w-xl mx-auto h-[410px] bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden shadow-inner flex items-center justify-center">
+                            <svg id="morph-svg" class="w-full h-full p-4 overflow-visible" viewBox="0 0 700 410">
+                                <!-- Elements dynamically drawn here by renderMorphGraph() -->
+                            </svg>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-50 border border-slate-100 rounded-2xl p-4">
+                            <button id="btn-morph-play" onclick="toggleMorphAutoplay()" 
+                                    class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow transition-colors flex items-center gap-1.5 shrink-0">
+                                <i data-lucide="play" class="w-4 h-4 mr-1.5"></i> Speel Af
+                            </button>
+                            
+                            <div class="flex-1 w-full space-y-2">
+                                <input type="range" id="morph-slider" min="0" max="100" value="${Math.round(state.morphT * 100)}" 
+                                       oninput="handleMorphSlider(this.value)"
+                                       class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                                <div class="flex justify-between text-[10px] font-black text-slate-400 uppercase tracking-wider px-1">
+                                    <span>♟ Schaakbord (Paardensprong)</span>
+                                    <span>🗺 Stadsgids (Hexagons)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6 text-center space-y-4">
+                        <h4 class="text-lg font-black text-blue-900">De Oplossing</h4>
+                        <p class="text-xs text-blue-800 leading-relaxed">
+                            Omdat beide grafen identiek zijn, werkt exact dezelfde route voor allebei! De nummers op de vakjes komen overeen met de nummers van de attracties:
+                        </p>
+                        <div class="inline-block font-mono font-black text-lg text-emerald-700 bg-white border border-emerald-200 px-6 py-2 rounded-2xl shadow-sm mb-2">
+                            1 → 9 → 3 → 11 → 5 → 7 → 12 → 4 → 10 → 2 → 8 → 6 → 1
+                        </div>
+                        
+                        <!-- Isomorphism Explanation -->
+                        <div class="border-t border-blue-200 pt-4 text-left space-y-2">
+                            <span class="text-[10px] font-black text-blue-900 uppercase tracking-wider block">Dit noemen we dus een isomorfisme.</span>
+                            <p class="text-xs text-blue-800 leading-relaxed">
+                                Een <strong>isomorfisme</strong> (Grieks voor <em>"gelijke vorm"</em>) betekent in de wiskunde en informatica dat twee verschillende structuren of puzzels onderhuids exact dezelfde opbouw hebben. 
+                            </p>
+                            <p class="text-xs text-blue-800 leading-relaxed">
+                                <strong>Waarom is dit er een?</strong> Omdat de 12 vakjes op het schaakbord (knooppunten) en de toegestane L-sprongen (verbindingen) 1-op-1 gekoppeld kunnen worden aan de 12 attracties en de wegen daartussen. De visuele vorm verschilt, maar de onderliggende graaf is identiek!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Key Learning Objective Callout -->
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-md space-y-3">
+                        <h4 class="text-lg font-black flex items-center gap-2">
+                            <i data-lucide="brain" class="w-6 h-6 text-indigo-200"></i>
+                            Conclusie: Representatie maakt het verschil!
+                        </h4>
+                        <p class="text-xs leading-relaxed opacity-90">
+                            De <em>Paardensprong</em>-puzzel op het schaakbord voelt in eerste instantie erg onoverzichtelijk en lastig aan omdat onze hersenen moeten nadenken over complexe L-vormige sprongen in een tweedimensionaal vlak.
+                        </p>
+                        <p class="text-xs leading-relaxed opacity-95">
+                            Door het probleem te <strong>representeren als een graaf</strong> (de <em>Stadsgids</em>), ontdoen we het van alle onnodige visuele details (zoals de vorm van het schaakbord of de schaakregels). We houden alleen de pure verbindingen over. Ineens zien we dat het probleem simpelweg een <strong>gesloten cirkel</strong> van 12 stappen is.
+                        </p>
+                        <div class="border-t border-white/20 pt-2 text-xs font-bold flex items-center gap-1.5 text-indigo-100">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-300"></i>
+                            Een slimme representatie vereenvoudigt complexe problemen, onthult verborgen patronen en maakt ze makkelijker op te lossen!
+                        </div>
+                    </div>
+                </div>
+            `;
+            setTimeout(() => {
+                renderMorphGraph();
+                lucide.createIcons();
+            }, 0);
+        }
+
+        // Initial render
+        setView('uitleg');
+
+        // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+        function getAppHeight() {
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) {
+                const cardRect = card.getBoundingClientRect();
+                const bodyStyle = window.getComputedStyle(document.body);
+                const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+            }
+            return Math.ceil(document.body.getBoundingClientRect().height);
+        }
+
+        let resizeTimeout;
+        function sendHeight() {
+            if (window.parent && window.parent !== window) {
+                const height = getAppHeight();
+                if (!height || height < 50) return;
+
+                // Same-origin direct resize
+                try {
+                    const iframe = window.frameElement;
+                    if (iframe) {
+                        iframe.style.height = height + 'px';
+                    }
+                } catch (e) {}
+
+                // Cross-origin message for index.html / custom parent listener
+                window.parent.postMessage({
+                    type: 'resize-iframe',
+                    height: height,
+                    iframeSrc: window.location.pathname
+                }, '*');
+
+                // Cross-origin message for Moodle / standard players
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: height
+                }, '*');
+            }
+        }
+
+        function debouncedSendHeight() {
+            sendHeight();
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(sendHeight, 60);
+        }
+
+        window.addEventListener('load', debouncedSendHeight);
+        window.addEventListener('resize', debouncedSendHeight);
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(debouncedSendHeight);
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) resizeObserver.observe(card);
+            resizeObserver.observe(document.body);
+        } else if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(debouncedSendHeight);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+        }
+    </script>
+</body>
+
+</html>
