@@ -1,0 +1,123 @@
+========================================================================
+  QUIZ: LES 7: HET RUGZAKPROBLEEM & HEURISTIEKEN (GREEDY/NP)
+========================================================================
+
+Vraag 1: Wat betekent de term "onoplosbaar probleem" in de informatica?
+A. Dat er geen efficiënt algoritme bestaat dat het probleem binnen een haalbare tijd kan oplossen
+B. Dat er wiskundig gezien géén enkele oplossing voor het probleem bestaat
+C. Dat de computer vastloopt door een hardwarefout
+D. Dat de uitkomst altijd afhankelijk is van het weer
+E. Dat het probleem alleen door kwantumcomputers gelezen kan worden
+
+Correct antwoord: A
+Uitleg: In de informatica betekent 'onoplosbaar' niet dat er letterlijk geen antwoord bestaat, maar dat er geen efficiënt algoritme bekend is dat het probleem binnen redelijke tijd (polynomiale tijd) exact kan oplossen voor grote invoer.
+
+------------------------------------------------------------------------
+
+Vraag 2: Hoeveel verschillende combinaties zijn er mogelijk bij een Rugzakprobleem met <i>N</i> pakketten?
+A. 2<sup><i>N</i></sup> mogelijke combinaties
+B. <i>N</i><sup>2</sup> mogelijke combinaties
+C. 2 × N mogelijke combinaties
+D. N! (N-faculteit) combinaties
+E. N + 2 mogelijke combinaties
+
+Correct antwoord: A
+Uitleg: Voor elk afzonderlijk pakket zijn er precies twee keuzes: wel meenemen (1) of niet meenemen (0). Voor <i>N</i> items leidt dat tot 2 × 2 × ... × 2 = 2<sup><i>N</i></sup> mogelijke combinaties.
+
+------------------------------------------------------------------------
+
+Vraag 3: Wat gebeurt er met de rekentijd van een brute-force algoritme bij het Rugzakprobleem als het aantal pakketten (<i>N</i>) groeit?
+A. De rekentijd groeit exponentieel (O(2<sup><i>N</i></sup>)), waardoor het bij tientallen items al snel miljarden jaren duurt
+B. De rekentijd blijft constant (O(1)) ongeacht het aantal items
+C. De rekentijd groeit lineair (O(<i>N</i>)), waardoor 60 items 2 keer zo lang duren als 30 items
+D. De rekentijd wordt juist korter omdat de computer slimmer wordt
+E. De rekentijd halveert bij elk nieuw item
+
+Correct antwoord: A
+Uitleg: Bij een exponentiële complexiteit O(2<sup><i>N</i></sup>) verdubbelt de rekentijd bij elk extra item dat je toevoegt. Bij 60 items zijn er al meer dan 10<sup>18</sup> combinaties, wat zelfs de snelste supercomputers miljarden jaren kost.
+
+------------------------------------------------------------------------
+
+Vraag 4: Wat is de eigenschap van een Brute-Force algoritme?
+A. Het doorzoekt alle mogelijke oplossingen, garandeert 100% de beste oplossing, maar is bij grote <i>N</i> niet efficiënt
+B. Het gokt willekeurig één oplossing en stopt meteen
+C. Het werkt supersnel maar geeft altijd een fout antwoord
+D. Het gebruikt geen geheugen en stopt binnen 1 milliseconde
+E. Het werkt alleen op smartphones
+
+Correct antwoord: A
+Uitleg: Brute-force probeert zonder slimme aannames domweg álle mogelijke deelverzamelingen uit. Dit garandeert 100% de theoretisch beste oplossing, maar is in de praktijk onbruikbaar zodra N groter wordt dan ongeveer 30.
+
+------------------------------------------------------------------------
+
+Vraag 5: Wat is het voordeel van een Benaderingsalgoritme (heuristiek) bij het Rugzakprobleem?
+A. Het vind razendsnel een uitstekende oplossing die heel dicht bij het optimum ligt
+B. Het garandeert altijd 100% de allerbeste combinatie
+C. Het werkt zonder stroom of processor
+D. Het schakelt alle muren in de computer uit
+E. Het verdubbelt het gewicht van de rugzak
+
+Correct antwoord: A
+Uitleg: Een benaderingsalgoritme (heuristiek) offert de garantie op de allerbeste oplossing op om binnen een fractie van een seconde een oplossing te vinden die in de praktijk vrijwel net zo goed is (vaak binnen 1 à 2% van het optimum).
+
+------------------------------------------------------------------------
+
+Vraag 6: Hoe werkt het benaderingsalgoritme van Dantzig voor het Rugzakprobleem?
+A. Het sorteert items op de hoogste verhouding van waarde per gewicht (€/kg) en pakt ze in zolang het past
+B. Het pakt steeds het allerkleinste item in ongeacht de waarde
+C. Het kiest willekeurig 3 items en stopt
+D. Het sorteert items op alfabetische naam
+E. Het pakt alleen de zwaarste items in
+
+Correct antwoord: A
+Uitleg: Dantzig berekent voor elk item de efficiëntie: hoeveel euro levert één kilo op (€/kg)? Door de items op deze verhouding te sorteren en de meest 'waardevolle' kilo's eerst in te pakken, vul je de rugzak snel en slim.
+
+------------------------------------------------------------------------
+
+Vraag 7: Waarom gebruiken bedrijven zoals PostNL of DHL benaderingsalgoritmen voor het beladen van vrachtwagens?
+A. Omdat brute-force op tientallen pakketten duizenden tot miljarden jaren zou duren
+B. Omdat vrachtwagens geen computers aan boord hebben
+C. Omdat de wet verplicht dat chauffeurs zelf de pakketten kiezen
+D. Omdat benaderingsalgoritmen gratis zijn en brute-force geld kost
+E. Omdat pakketten geen gewicht hebben
+
+Correct antwoord: A
+Uitleg: Logistieke bedrijven laden dagelijks honderden bestelbussen in. Een computer die via brute-force alle combinaties moet narekenen zou pas ver na het einde van het universum klaar zijn. Benaderingsalgoritmen geven binnen seconden een praktisch laadplan.
+
+------------------------------------------------------------------------
+
+Vraag 8: Wat geeft de Big O-notatie in de informatica aan?
+A. Hoe de benodigde rekentijd of geheugenruimte van een algoritme schaalt als N toeneemt
+B. De maximale prijs van de hardware die nodig is om de code te draaien
+C. Het aantal regels code in een programmeertaal
+D. De snelheid van de internetaansluiting in megabits per seconde
+E. Het aantal fouten in een softwareprogramma
+
+Correct antwoord: A
+Uitleg: Big O beschrijft het groeigedrag van een algoritme in het slechtste geval (worst-case). Het voorspelt hoe de vereiste rekentijd of het geheugengebruik toeneemt naarmate de hoeveelheid data (<i>N</i>) groeit.
+
+------------------------------------------------------------------------
+
+Vraag 9: Wat is in de complexiteitstheorie de klasse P?
+A. De klasse van problemen die efficiënt (in polynomiale tijd O(<i>N</i><sup><i>k</i></sup>)) opgelost kunnen worden
+B. De klasse van problemen die alleen door een printer verwerkt kunnen worden
+C. De klasse van problemen die onmogelijk op te lossen zijn
+D. De klasse van problemen met exponentiële tijdscomplexiteit O(2<sup><i>N</i></sup>)
+E. De klasse van netwerkprotocollen
+
+Correct antwoord: A
+Uitleg: De complexiteitsklasse P (Polynomial) bevat alle problemen die in veeltermtijd kunnen worden opgelost: de rekentijd is begrensd door een vaste macht O(<i>N</i><sup><i>k</i></sup>), zoals lineair O(<i>N</i>) of kwadratisch O(<i>N</i><sup>2</sup>). Ook O(<i>N</i> log <i>N</i>) valt hier ruimschoots binnen. Omdat de variabele <i>N</i> in het grondtal staat en niet in de macht (zoals bij 2<sup><i>N</i></sup>), blijven deze problemen praktisch haalbaar.
+
+------------------------------------------------------------------------
+
+Vraag 10: Wat is de kern van het bekende P vs NP-vraagstuk?
+A. De vraag of elk probleem waarvan een oplossing snel gecontroleerd kan worden (NP), ook snel opgelost kan worden (P)
+B. De vraag of computers sneller zijn dan menselijke hersenen
+C. De vraag of Python sneller is dan Java
+D. De vraag of binaire getallen omgezet kunnen worden naar tekst
+E. De vraag of geheugen sneller is dan de harde schijf
+
+Correct antwoord: A
+Uitleg: Het P vs NP-probleem is een van de beroemdste open wiskundevragen ter wereld. Het vraagt of problemen waarvan je een aangedragen oplossing snel kunt controleren (zoals een ingevulde sudoku of een rugzakselectie), ook fundamenteel altijd snel opgelost kunnen worden.
+
+------------------------------------------------------------------------

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uitwerking: Escape Room - Vind de schat en ontsnap uit het Kasteel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-transparent text-slate-800 flex flex-col antialiased p-2">
+
+    <!-- Root Card -->
+    <div id="app-card" class="bg-white rounded-2xl border border-slate-200 p-4 md:p-6 shadow-sm space-y-6 max-w-7xl mx-auto w-full">
+
+        <!-- Header -->
+        <div class="border-b border-slate-100 pb-4">
+            <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest">Uitwerking Praktische Opdracht</span>
+            <h2 class="text-lg md:text-xl font-bold text-slate-900 leading-tight">Uitwerking: Escape Room - Vind de schat en ontsnap uit het Kasteel</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Interactieve simulator, transitietabel en analyse van alle opdrachten</p>
+        </div>
+
+        <!-- Bovenkant: Interactief Diagram & Route Simulator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Linkerkaart: Interactief SVG Diagram (7 cols) -->
+            <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 shadow-inner">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block">Kasteelplattegrond</span>
+                        <h3 class="text-xs md:text-sm font-bold text-slate-800">Het Toestandsdiagram (6 Kamers)</h3>
+                    </div>
+                    <span class="text-xs text-slate-500">Klik op een kamer voor details</span>
+                </div>
+
+                <!-- SVG Diagram -->
+                <div class="relative w-full bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden p-2">
+                    <svg class="w-full h-auto" viewBox="0 0 680 340" id="castle-sim-svg">
+                        <defs>
+                            <marker id="arrow-base" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+                            </marker>
+                            <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+                            </marker>
+                        </defs>
+
+                        <!-- START PIJL wijst naar Kamer 1 -->
+                        <line x1="20" y1="90" x2="80" y2="90" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-active)" />
+                        <text x="32" y="80" font-size="11" font-weight="bold" fill="#0d9488">Start</text>
+
+                        <!-- EDGES -->
+                        <!-- 1 -> 2 (A, boog bovendoor) -->
+                        <path id="edge-1-2" d="M 136,86 Q 225,55 312,86" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-1-2" x="216" y="54" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="225" y="67" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">A</text>
+
+                        <!-- 1 -> 4 (B, vloeiende boog rechtsom naar Kerker) -->
+                        <path id="edge-1-4" d="M 122,114 Q 162,170 122,226" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-1-4" x="151" y="161" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="160" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">B</text>
+
+                        <!-- 4 -> 1 (A) -->
+                        <path id="edge-4-1" d="M 98,226 Q 58,170 98,114" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-4-1" x="50" y="161" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="59" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">A</text>
+
+                        <!-- 4 -> 3 (B, vloeiende boog naar lab) -->
+                        <path id="edge-4-3" d="M 136,242 Q 225,192 312,216" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-4-3" x="216" y="188" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="225" y="201" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">B</text>
+
+                        <!-- 3 -> 4 (A) -->
+                        <path id="edge-3-4" d="M 312,232 Q 225,275 138,256" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-3-4" x="216" y="260" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="225" y="273" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">A</text>
+
+                        <!-- 2 -> 3 (A) -->
+                        <path id="edge-2-3" d="M 326,114 Q 296,155 326,196" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-2-3" x="286" y="146" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="295" y="159" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">A</text>
+
+                        <!-- 3 -> 2 (B) -->
+                        <path id="edge-3-2" d="M 354,196 Q 384,155 354,114" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-3-2" x="376" y="146" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="385" y="159" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">B</text>
+
+                        <!-- 2 -> 5 (B, vloeiende boog) -->
+                        <path id="edge-2-5" d="M 364,96 Q 470,115 528,228" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-2-5" x="452" y="112" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="461" y="125" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">B</text>
+
+                        <!-- 5 -> 2 (A) -->
+                        <path id="edge-5-2" d="M 522,242 Q 418,206 364,110" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-5-2" x="410" y="200" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="419" y="213" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">A</text>
+
+                        <!-- 5 -> 6 (B, vloeiende boog omhoog) -->
+                        <path id="edge-5-6" d="M 558,226 Q 594,170 558,116" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-5-6" x="584" y="161" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="593" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">B</text>
+
+                        <!-- 6 -> 2 (A, geheime gang bovenlangs terug naar Ridderzaal) -->
+                        <path id="edge-6-2" d="M 517,86 Q 442,56 368,86" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-6-2" x="433" y="52" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="442" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">A</text>
+
+                        <!-- 6 -> 6 (B, lus op Schatkamer zelf / schat inladen) -->
+                        <path id="edge-6-6" d="M 533,63 C 522,20 568,20 557,63" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-base)" />
+                        <rect id="rect-6-6" x="536" y="16" width="18" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" />
+                        <text x="545" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">B</text>
+
+                        <!-- NODES -->
+                        <!-- Kamer 1 -->
+                        <g id="node-1" class="cursor-pointer" onclick="selectRoom(1)">
+                            <circle id="circle-1" cx="110" cy="90" r="26" fill="#f0fdfa" stroke="#0d9488" stroke-width="3" />
+                            <text x="110" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">1</text>
+                            <text x="110" y="130" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Poort</text>
+                        </g>
+
+                        <!-- Kamer 4 -->
+                        <g id="node-4" class="cursor-pointer" onclick="selectRoom(4)">
+                            <circle id="circle-4" cx="110" cy="250" r="26" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+                            <text x="110" y="256" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">4</text>
+                            <text x="110" y="290" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Kerker</text>
+                        </g>
+
+                        <!-- Kamer 2 -->
+                        <g id="node-2" class="cursor-pointer" onclick="selectRoom(2)">
+                            <circle id="circle-2" cx="340" cy="90" r="26" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+                            <text x="340" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">2</text>
+                            <text x="340" y="130" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Ridderzaal</text>
+                        </g>
+
+                        <!-- Kamer 3 -->
+                        <g id="node-3" class="cursor-pointer" onclick="selectRoom(3)">
+                            <circle id="circle-3" cx="340" cy="220" r="26" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+                            <text x="340" y="226" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">3</text>
+                            <text x="340" y="258" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Alchemielab</text>
+                        </g>
+
+                        <!-- Kamer 5 -->
+                        <g id="node-5" class="cursor-pointer" onclick="selectRoom(5)">
+                            <circle id="circle-5" cx="545" cy="250" r="26" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+                            <text x="545" y="256" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">5</text>
+                            <text x="545" y="290" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Bibliotheek</text>
+                        </g>
+
+                        <!-- Kamer 6 -->
+                        <g id="node-6" class="cursor-pointer" onclick="selectRoom(6)">
+                            <circle id="circle-6-outer" cx="545" cy="90" r="28" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+                            <circle id="circle-6" cx="545" cy="90" r="22" fill="#ffffff" stroke="#059669" stroke-width="3" />
+                            <text x="545" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#047857">6</text>
+                            <text x="545" y="132" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">Schatkamer</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Info Paneel -->
+                <div id="room-info-card" class="p-3 bg-white border border-slate-200 rounded-lg text-xs space-y-1">
+                    <div class="flex items-center justify-between">
+                        <strong id="room-title" class="text-slate-900 font-bold text-xs">Geselecteerd: Kamer 1 (Poort)</strong>
+                        <span id="room-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800">Startkamer</span>
+                    </div>
+                    <p id="room-desc" class="text-slate-600 leading-relaxed">
+                        In Kamer 1 kies je tussen Deur <code>A</code> (leidt naar Kamer 2: Ridderzaal) of Deur <code>B</code> (leidt omlaag naar Kamer 4: Kerker).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Rechterkaart: Interactieve Simulator (5 cols) -->
+            <div class="lg:col-span-5 p-4 bg-white border border-slate-200 rounded-xl shadow-sm space-y-4 flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div>
+                        <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block">Simulator</span>
+                        <h3 class="text-xs md:text-sm font-bold text-slate-800">Test en Bekijk het Verloop</h3>
+                        <p class="text-xs text-slate-600 mt-1">Typ een route in of klik op een voorbeeld om het gedrag van de automaat te verifiëren.</p>
+                    </div>
+
+                    <!-- Invoer & Knoppen -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-700">Invoerroute:</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="sim-route-input" value="ABB"
+                                class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-mono uppercase tracking-widest focus:border-teal-500 focus:outline-none"
+                                placeholder="BIJV. ABB OF BBBBB">
+                            <button onclick="runSimTest()"
+                                class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg transition active:scale-95 shrink-0 shadow-sm">
+                                Test
+                            </button>
+                        </div>
+
+                        <!-- Snelle voorbeeldknoppen -->
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="text-[11px] text-slate-500 font-semibold self-center mr-1">Voorbeelden:</span>
+                            <button onclick="setSimRoute('ABB')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-[11px] font-mono">ABB (kortste)</button>
+                            <button onclick="setSimRoute('BBBBB')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-[11px] font-mono">BBBBB (alle 6)</button>
+                            <button onclick="setSimRoute('ABABB')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-[11px] font-mono">ABABB</button>
+                            <button onclick="setSimRoute('A')" class="px-2 py-0.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded text-[11px] font-mono">A (fout)</button>
+                            <button onclick="setSimRoute('BA')" class="px-2 py-0.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded text-[11px] font-mono">BA (fout)</button>
+                        </div>
+                    </div>
+
+                    <!-- Afspeelknoppen -->
+                    <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                        <button onclick="playSimStep()" id="btn-sim-play"
+                            class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition active:scale-95 flex items-center gap-1.5 shadow-sm">
+                            <span>▶ Afspelen</span>
+                        </button>
+                        <button onclick="resetSim()"
+                            class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition active:scale-95">
+                            Reset
+                        </button>
+                        <span id="sim-step-indicator" class="text-xs text-slate-500 font-semibold ml-auto">Klaar voor start</span>
+                    </div>
+
+                    <!-- Logboek -->
+                    <div id="sim-route-log" class="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs space-y-1.5 min-h-[140px] max-h-[170px] overflow-y-auto">
+                        <span class="text-slate-400 italic">Klik op 'Test' of 'Afspelen' om de route te zien...</span>
+                    </div>
+
+                    <!-- Eindoordeel Kaart -->
+                    <div id="sim-verdict-banner" class="p-2.5 rounded-lg text-xs font-bold flex items-center justify-between bg-slate-100 text-slate-600 border border-slate-200">
+                        <span>Resultaat:</span>
+                        <span id="sim-verdict-label">Nog niet getest</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Midden: Volledige Transitietabel -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-inner space-y-3">
+            <div>
+                <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block">Specificatie</span>
+                <h3 class="text-xs md:text-sm font-bold text-slate-800">De Volledige Transitietabel (&delta;)</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Elke toestand heeft een eenduidige bestemming voor Deur A en Deur B. De automaat is hierdoor 100% deterministisch en compleet.</p>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-lg border border-slate-200 shadow-sm">
+                <table class="w-full text-xs text-left border-collapse">
+                    <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 uppercase text-[10px] tracking-wider">
+                        <tr>
+                            <th class="py-2.5 px-3">Huidige Kamer (Toestand)</th>
+                            <th class="py-2.5 px-3">Deur A</th>
+                            <th class="py-2.5 px-3">Deur B</th>
+                            <th class="py-2.5 px-3">Rol in het Kasteel</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr class="hover:bg-teal-50/50">
+                            <td class="py-2 px-3 font-bold text-teal-800 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center font-extrabold text-[11px]">1</span>
+                                <span>Kamer 1 (Poort)</span>
+                            </td>
+                            <td class="py-2 px-3 font-mono font-bold text-slate-800">&rarr; Kamer 2</td>
+                            <td class="py-2 px-3 font-mono font-bold text-slate-800">&rarr; Kamer 4</td>
+                            <td class="py-2 px-3"><span class="px-2 py-0.5 bg-teal-100 text-teal-800 rounded font-semibold text-[10px]">Starttoestand</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2 px-3 font-bold text-slate-800 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-[11px]">2</span>
+                                <span>Kamer 2 (Ridderzaal)</span>
+                            </td>
+                            <td class="py-2 px-3 font-mono text-slate-700">&rarr; Kamer 3</td>
+                            <td class="py-2 px-3 font-mono text-slate-700">&rarr; Kamer 5</td>
+                            <td class="py-2 px-3 text-slate-500">Tussenkamer (toegang tot lab &amp; bibliotheek)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2 px-3 font-bold text-slate-800 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-[11px]">3</span>
+                                <span>Kamer 3 (Alchemielab)</span>
+                            </td>
+                            <td class="py-2 px-3 font-mono text-slate-700">&rarr; Kamer 4</td>
+                            <td class="py-2 px-3 font-mono text-slate-700">&rarr; Kamer 2</td>
+                            <td class="py-2 px-3 text-slate-500">Centraal knooppunt (lus met 2)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2 px-3 font-bold text-slate-800 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-[11px]">4</span>
+                                <span>Kamer 4 (Kerker)</span>
+                            </td>
+                            <td class="py-2 px-3 font-mono text-slate-700">&rarr; Kamer 1 (draaideur)</td>
+                            <td class="py-2 px-3 font-mono text-slate-700">&rarr; Kamer 3</td>
+                            <td class="py-2 px-3 text-slate-500">Ondergrondse kamer (lus met 1)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2 px-3 font-bold text-slate-800 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-[11px]">5</span>
+                                <span>Kamer 5 (Bibliotheek)</span>
+                            </td>
+                            <td class="py-2 px-3 font-mono text-slate-700">&rarr; Kamer 2</td>
+                            <td class="py-2 px-3 font-mono font-bold text-emerald-700">&rarr; Kamer 6 (Uitgang)</td>
+                            <td class="py-2 px-3 text-slate-500">Voorportaal naar de uitgang</td>
+                        </tr>
+                        <tr class="hover:bg-emerald-50/50 bg-emerald-50/20">
+                            <td class="py-2 px-3 font-bold text-emerald-800 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-extrabold text-[11px]">6</span>
+                                <span>Kamer 6 (Schatkamer / Uitgang)</span>
+                            </td>
+                            <td class="py-2 px-3 font-mono font-bold text-slate-800">&rarr; Kamer 2</td>
+                            <td class="py-2 px-3 font-mono font-bold text-emerald-700">&rarr; Kamer 6 (blijven)</td>
+                            <td class="py-2 px-3"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-[10px]">Accepttoestand (Einddoel)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Onderkant: Uitgewerkte Antwoorden op de 5 Opdrachten -->
+        <div class="space-y-4">
+            <div>
+                <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block">Antwoorden &amp; Toelichting</span>
+                <h3 class="text-xs md:text-sm font-bold text-slate-800">Volledige Uitwerking van de Opdrachten</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                <!-- Opdracht 1: Geldige routes -->
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center">1</span>
+                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">3 Geldige Routes</h4>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Elke reeks letters die vanuit Kamer 1 uiteindelijk exact in <strong>Kamer 6</strong> stopt, is geldig:
+                    </p>
+                    <ul class="text-xs text-slate-700 space-y-1 font-mono">
+                        <li class="p-1.5 bg-white rounded border border-slate-200"><strong>A B B</strong> &rarr; 1 &rarr; 2 &rarr; 5 &rarr; 6</li>
+                        <li class="p-1.5 bg-white rounded border border-slate-200"><strong>B B B B B</strong> &rarr; 1 &rarr; 4 &rarr; 3 &rarr; 2 &rarr; 5 &rarr; 6</li>
+                        <li class="p-1.5 bg-white rounded border border-slate-200"><strong>A B A B B</strong> &rarr; 1 &rarr; 2 &rarr; 5 &rarr; 2 &rarr; 5 &rarr; 6</li>
+                    </ul>
+                </div>
+
+                <!-- Opdracht 2: Ongeldige routes -->
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center">2</span>
+                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">3 Ongeldige Routes</h4>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Reeksen waarbij de speler nog steeds opgesloten zit in een andere kamer dan Kamer 6:
+                    </p>
+                    <ul class="text-xs text-slate-700 space-y-1 font-mono">
+                        <li class="p-1.5 bg-white rounded border border-slate-200"><strong>A</strong> &rarr; strandt in Kamer 2</li>
+                        <li class="p-1.5 bg-white rounded border border-slate-200"><strong>B A</strong> &rarr; strandt in Kamer 1</li>
+                        <li class="p-1.5 bg-white rounded border border-slate-200"><strong>A B B A</strong> &rarr; 1 &rarr; 2 &rarr; 5 &rarr; 6 &rarr; strandt in Kamer 2</li>
+                    </ul>
+                </div>
+
+                <!-- Opdracht 3: Kortste route -->
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center">3</span>
+                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Kortste Ontsnappingsroute</h4>
+                    </div>
+                    <div class="p-2 bg-white rounded-lg border border-slate-200 font-mono text-xs font-bold text-teal-800 text-center">
+                        A B B (lengte 3)
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Pad:</strong> 1 (Poort) &rarr; 2 (Ridderzaal) &rarr; 5 (Bibliotheek) &rarr; 6 (Schatkamer).
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Omdat Kamer 6 alleen bereikbaar is vanuit Kamer 5, en je minimaal 2 stappen nodig hebt om in Kamer 5 te komen, is 3 deuren het absolute minimum.
+                    </p>
+                </div>
+
+                <!-- Opdracht 4: Oneindige route -->
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">4</span>
+                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Oneindig Lange Routes</h4>
+                    </div>
+                    <div class="p-2 bg-white rounded-lg border border-slate-200 font-mono text-xs font-bold text-indigo-800 text-center">
+                        Oneindig lang! (&infin;)
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Er is <strong>geen maximumlengte</strong>. Het kasteel bevat namelijk meerdere <em>cycli (lussen)</em>:
+                    </p>
+                    <ul class="list-disc list-inside text-xs text-slate-600 space-y-0.5 ml-1">
+                        <li>Tussen 1 en 4: 1 &rarr;(B)&rarr; 4 &rarr;(A)&rarr; 1 (draaideur).</li>
+                        <li>Tussen 2 en 3: 2 &rarr;(A)&rarr; 3 &rarr;(B)&rarr; 2 (wenteltrap).</li>
+                        <li>Tussen 2 en 5: 2 &rarr;(B)&rarr; 5 &rarr;(A)&rarr; 2 (geheime gang).</li>
+                    </ul>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Je kunt deze lussen oneindig herhalen en daarna alsnog via 5 &rarr;(B)&rarr; 6 ontsnappen.
+                    </p>
+                </div>
+
+                <!-- Opdracht 5: Alle kamers -->
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 md:col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">5</span>
+                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">De Meesterontsnapping (Alle 6 Kamers)</h4>
+                    </div>
+                    <div class="p-2 bg-white rounded-lg border border-slate-200 font-mono text-xs font-bold text-emerald-800 text-center">
+                        B B B B B (lengte 5)
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Ja, dit kan!</strong> De route <code>BBBBB</code> bezoekt alle 6 kamers van het kasteel precies één keer:
+                    </p>
+                    <p class="text-xs font-mono text-slate-800 bg-white p-2 rounded border border-slate-200 leading-relaxed">
+                        1 (Poort) &rarr;(B)&rarr; 4 (Kerker) &rarr;(B)&rarr; 3 (Alchemielab) &rarr;(B)&rarr; 2 (Ridderzaal) &rarr;(B)&rarr; 5 (Bibliotheek) &rarr;(B)&rarr; 6 (Schatkamer!)
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Doordat elke kamer precies één keer wordt aangedaan op weg naar de uitgang, is dit een <strong>Hamiltoniaans pad</strong>.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        const transitions = {
+            1: { 'A': 2, 'B': 4 },
+            2: { 'A': 3, 'B': 5 },
+            3: { 'A': 4, 'B': 2 },
+            4: { 'A': 1, 'B': 3 },
+            5: { 'A': 2, 'B': 6 },
+            6: { 'A': 2, 'B': 6 }
+        };
+
+        const roomDetails = {
+            1: { title: "Kamer 1 (Poort)", type: "Startkamer", desc: "De ingang van het kasteel. Deur A leidt naar Kamer 2 (Ridderzaal), Deur B leidt omlaag naar Kamer 4 (Kerker)." },
+            2: { title: "Kamer 2 (Ridderzaal)", type: "Tussenkamer", desc: "De grote ridderzaal. Deur A daalt af naar het Alchemielab (Kamer 3). Deur B leidt diagonaal naar de Bibliotheek (Kamer 5)." },
+            3: { title: "Kamer 3 (Alchemielab)", type: "Centraal Knooppunt", desc: "Het geheime laboratorium in het hart van het kasteel. Deur A leidt naar de Kerker (Kamer 4). Deur B leidt terug omhoog naar de Ridderzaal (Kamer 2)." },
+            4: { title: "Kamer 4 (Kerker)", type: "Ondergrondse Kamer", desc: "De donkere kerker onderin. Deur A is een geheime draaideur terug naar de Poort (Kamer 1). Deur B leidt naar het Alchemielab (Kamer 3)." },
+            5: { title: "Kamer 5 (Bibliotheek)", type: "Voorportaal", desc: "De oude kasteelbibliotheek. Deur A leidt terug naar de Ridderzaal (Kamer 2). Deur B opent de geheime boekenkast naar de Schatkamer (Kamer 6)!" },
+            6: { title: "Kamer 6 (Schatkamer / Uitgang)", type: "Einddoel (Accepttoestand)", desc: "De Schatkamer! Als je route hier eindigt ben je ontsnapt (GELDIG). Deur A leidt via een geheime gang terug naar de Ridderzaal (Kamer 2). Deur B laat je veilig in de Schatkamer blijven." }
+        };
+
+        function selectRoom(num) {
+            for (let i = 1; i <= 6; i++) {
+                const circle = document.getElementById('circle-' + i);
+                if (circle) {
+                    circle.setAttribute('stroke', i === 1 ? '#0d9488' : (i === 6 ? '#059669' : '#334155'));
+                    circle.setAttribute('stroke-width', i === 1 || i === 6 ? '3' : '2.5');
+                }
+            }
+            const selCircle = document.getElementById('circle-' + num);
+            if (selCircle) {
+                selCircle.setAttribute('stroke', '#f59e0b');
+                selCircle.setAttribute('stroke-width', '4');
+            }
+
+            const info = roomDetails[num];
+            document.getElementById('room-title').textContent = 'Geselecteerd: ' + info.title;
+            const badge = document.getElementById('room-badge');
+            badge.textContent = info.type;
+            badge.className = num === 6 ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800' :
+                              (num === 1 ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800' : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700');
+            document.getElementById('room-desc').innerHTML = info.desc;
+        }
+
+        function highlightActiveRoom(num) {
+            for (let i = 1; i <= 6; i++) {
+                const circle = document.getElementById('circle-' + i);
+                if (circle) {
+                    circle.setAttribute('fill', i === 1 ? '#f0fdfa' : '#ffffff');
+                    circle.setAttribute('stroke', i === 1 ? '#0d9488' : (i === 6 ? '#059669' : '#334155'));
+                }
+            }
+            if (num) {
+                const activeCircle = document.getElementById('circle-' + num);
+                if (activeCircle) {
+                    activeCircle.setAttribute('fill', '#ccfbf1');
+                    activeCircle.setAttribute('stroke', '#0d9488');
+                    activeCircle.setAttribute('stroke-width', '4');
+                }
+            }
+        }
+
+        function setSimRoute(r) {
+            document.getElementById('sim-route-input').value = r;
+            runSimTest();
+        }
+
+        function runSimTest() {
+            const raw = document.getElementById('sim-route-input').value;
+            const str = (raw || '').trim().toUpperCase();
+            const log = document.getElementById('sim-route-log');
+            const banner = document.getElementById('sim-verdict-banner');
+            const label = document.getElementById('sim-verdict-label');
+
+            if (!str) {
+                log.innerHTML = '<span class="text-amber-600 font-semibold">Voer eerst een route in (bijv. ABB).</span>';
+                banner.className = 'p-2.5 rounded-lg text-xs font-bold flex items-center justify-between bg-amber-50 text-amber-700 border border-amber-200';
+                label.textContent = 'Lege route';
+                return;
+            }
+
+            let curr = 1;
+            let logHtml = `<div class="font-bold text-slate-700 pb-1 border-b border-slate-200">Start in Kamer 1 (Poort)</div>`;
+
+            for (let i = 0; i < str.length; i++) {
+                const door = str[i];
+                if (door !== 'A' && door !== 'B') {
+                    logHtml += `<div class="text-rose-600 font-bold">Stap ${i + 1}: Ongeldig symbool '${door}'</div>`;
+                    banner.className = 'p-2.5 rounded-lg text-xs font-bold flex items-center justify-between bg-rose-50 text-rose-700 border border-rose-200';
+                    label.textContent = 'ONGELDIG (ongeldig symbool)';
+                    log.innerHTML = logHtml;
+                    return;
+                }
+                const next = transitions[curr] ? transitions[curr][door] : null;
+                if (!next) {
+                    logHtml += `<div class="text-rose-600 font-bold">Stap ${i + 1}: Deur <code>${door}</code> &rarr; GESTRAND in Kamer ${curr}!</div>`;
+                    curr = null;
+                    break;
+                } else {
+                    logHtml += `<div>Stap ${i + 1}: Deur <code class="font-bold text-teal-700">${door}</code> &rarr; Van Kamer <strong>${curr}</strong> naar Kamer <strong>${next}</strong></div>`;
+                    curr = next;
+                }
+            }
+
+            highlightActiveRoom(curr);
+
+            if (curr === 6) {
+                logHtml += `<div class="text-emerald-700 font-extrabold pt-1 border-t border-slate-200">🏆 Aangekomen in Kamer 6 (Uitgang bereikt)!</div>`;
+                banner.className = 'p-2.5 rounded-lg text-xs font-bold flex items-center justify-between bg-emerald-50 text-emerald-800 border border-emerald-200';
+                label.textContent = 'GELDIGE ONTSNAPPING (Geaccepteerd)';
+            } else {
+                logHtml += `<div class="text-rose-700 font-bold pt-1 border-t border-slate-200">🔒 Opgesloten in Kamer ${curr || '?'}.</div>`;
+                banner.className = 'p-2.5 rounded-lg text-xs font-bold flex items-center justify-between bg-rose-50 text-rose-700 border border-rose-200';
+                label.textContent = 'ONGELDIGE ROUTE (Nog opgesloten)';
+            }
+
+            log.innerHTML = logHtml;
+            document.getElementById('sim-step-indicator').textContent = 'Test voltooid';
+            sendHeight();
+        }
+
+        let animTimer = null;
+        function playSimStep() {
+            clearTimeout(animTimer);
+            const raw = document.getElementById('sim-route-input').value;
+            const str = (raw || '').trim().toUpperCase();
+            if (!str) return runSimTest();
+
+            let curr = 1;
+            let idx = 0;
+            const log = document.getElementById('sim-route-log');
+            const indicator = document.getElementById('sim-step-indicator');
+            const banner = document.getElementById('sim-verdict-banner');
+            const label = document.getElementById('sim-verdict-label');
+
+            log.innerHTML = `<div class="font-bold text-slate-700 pb-1 border-b border-slate-200">Start in Kamer 1 (Poort)</div>`;
+            highlightActiveRoom(1);
+            banner.className = 'p-2.5 rounded-lg text-xs font-bold flex items-center justify-between bg-slate-100 text-slate-600 border border-slate-200';
+            label.textContent = 'Route wordt afgespeeld...';
+
+            function step() {
+                if (idx >= str.length) {
+                    highlightActiveRoom(curr);
+                    if (curr === 6) {
+                        log.innerHTML += `<div class="text-emerald-700 font-extrabold pt-1 border-t border-slate-200">🏆 Ontsnapt via Kamer 6!</div>`;
+                        banner.className = 'p-2.5 rounded-lg text-xs font-bold flex items-center justify-between bg-emerald-50 text-emerald-800 border border-emerald-200';
+                        label.textContent = 'GELDIGE ONTSNAPPING (Geaccepteerd)';
+                    } else {
+                        log.innerHTML += `<div class="text-rose-700 font-bold pt-1 border-t border-slate-200">🔒 Opgesloten in Kamer ${curr}.</div>`;
+                        banner.className = 'p-2.5 rounded-lg text-xs font-bold flex items-center justify-between bg-rose-50 text-rose-700 border border-rose-200';
+                        label.textContent = 'ONGELDIGE ROUTE (Nog opgesloten)';
+                    }
+                    indicator.textContent = 'Klaar';
+                    log.scrollTop = log.scrollHeight;
+                    sendHeight();
+                    return;
+                }
+
+                const door = str[idx];
+                indicator.textContent = `Stap ${idx + 1} van ${str.length} (Deur: ${door})`;
+
+                const next = transitions[curr] ? transitions[curr][door] : null;
+                if (!next) {
+                    log.innerHTML += `<div class="text-rose-600 font-bold">Stap ${idx + 1}: Deur <code>${door}</code> &rarr; GESTRAND in Kamer ${curr}!</div>`;
+                    banner.className = 'p-2.5 rounded-lg text-xs font-bold flex items-center justify-between bg-rose-50 text-rose-700 border border-rose-200';
+                    label.textContent = 'ONGELDIGE ROUTE (Gestrand)';
+                    indicator.textContent = 'Gestrand';
+                    highlightActiveRoom(curr);
+                    log.scrollTop = log.scrollHeight;
+                    sendHeight();
+                    return;
+                }
+
+                log.innerHTML += `<div>Stap ${idx + 1}: Deur <code class="font-bold text-teal-700">${door}</code> &rarr; Van Kamer <strong>${curr}</strong> naar Kamer <strong>${next}</strong></div>`;
+                curr = next;
+                highlightActiveRoom(curr);
+                log.scrollTop = log.scrollHeight;
+
+                idx++;
+                animTimer = setTimeout(step, 800);
+            }
+
+            animTimer = setTimeout(step, 500);
+        }
+
+        function resetSim() {
+            clearTimeout(animTimer);
+            highlightActiveRoom(null);
+            selectRoom(1);
+            document.getElementById('sim-route-log').innerHTML = '<span class="text-slate-400 italic">Klik op \'Test\' of \'Afspelen\' om de route te zien...</span>';
+            document.getElementById('sim-step-indicator').textContent = 'Klaar voor start';
+            const banner = document.getElementById('sim-verdict-banner');
+            banner.className = 'p-2.5 rounded-lg text-xs font-bold flex items-center justify-between bg-slate-100 text-slate-600 border border-slate-200';
+            document.getElementById('sim-verdict-label').textContent = 'Nog niet getest';
+            sendHeight();
+        }
+
+        // Auto-Resizing Protocol conform STYLE_GUIDE.md (Anti-Ratchet)
+        function getAppHeight() {
+            const card = document.getElementById('app-card');
+            if (card) {
+                const cardRect = card.getBoundingClientRect();
+                const bodyStyle = window.getComputedStyle(document.body);
+                const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+            }
+            return Math.ceil(document.body.getBoundingClientRect().height);
+        }
+
+        let resizeTimeout;
+        function sendHeight() {
+            if (window.parent && window.parent !== window) {
+                const height = getAppHeight();
+                if (!height || height < 50) return;
+                window.parent.postMessage({ type: 'setHeight', height: height }, '*');
+                try {
+                    if (window.frameElement) {
+                        window.frameElement.style.height = height + 'px';
+                    }
+                } catch (e) {}
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(sendHeight, 150);
+        });
+
+        window.addEventListener('load', () => {
+            sendHeight();
+            setTimeout(sendHeight, 500);
+        });
+    </script>
+</body>
+
+</html>

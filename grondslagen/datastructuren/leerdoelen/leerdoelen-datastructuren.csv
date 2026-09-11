@@ -1,0 +1,7 @@
+idnumber,shortname,description
+DS-01,Datastructuren: uitleggen hoe de Von Neumann-archit,Ik kan uitleggen hoe de Von Neumann-architectuur gegevens in het werkgeheugen (RAM) opslaat en adresseert.
+DS-02,Datastructuren: de werking en het geheugengebruik v,"Ik kan de werking en het geheugengebruik van een statische Array, dynamische Linked List en Hashmap (Python Dictionary) met elkaar vergelijken."
+DS-03,Datastructuren: het verschil tussen het LIFO-princi,Ik kan het verschil tussen het LIFO-principe (Stack) en het FIFO-principe (Queue) uitleggen en toepassen.
+DS-04,Datastructuren: gegevens toevoegen aan en doorzoeke,Ik kan gegevens toevoegen aan en doorzoeken in een Binaire Zoekboom (BST).
+DS-05,Datastructuren: de opbouw van een Graaf (knopen en,Ik kan de opbouw van een Graaf (knopen en kanten) modelleren en het verschil tussen een Adjacency List en Adjacency Matrix uitleggen.
+DS-06,Datastructuren: beredeneren welke datastructuur het,Ik kan beredeneren welke datastructuur het meest geschikt is voor een specifiek informaticaprobleem.

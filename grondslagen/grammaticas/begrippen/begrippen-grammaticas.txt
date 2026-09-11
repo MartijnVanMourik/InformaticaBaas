@@ -1,0 +1,15 @@
+# Begrippen - Grammatica's en Talen (B4)
+
+Dit bestand bevat de begrippen voor het subdomein B4 (Grammatica's) van het examenprogramma Informatica.
+
+| Begrip | Categorie | Module | Definitie / Beschrijving |
+| :--- | :--- | :--- | :--- |
+| **Syntaxis** | Algemeen | B4 | Het geheel van regels dat de structuur en vorm van een taal bepaalt. |
+| **Semantiek** | Algemeen | B4 | De daadwerkelijke betekenis van een zin, commando of codefragment. |
+| **BNF** | Grammatica | B4 | Backus-Naur Form; een formele notatiewijze om de grammatica van een taal eenduidig vast te leggen. |
+| **Recursie** | Grammatica | B4 | Een regel of functie die naar zichzelf verwijst om herhaling of oneindige structuren mogelijk te maken. |
+| **Token** | Syntaxis | B4 | Het kleinste betekenisvolle onderdeel van de code (zoals een keyword, variabele of operator). |
+| **Parser** | Technisch | B4 | Het onderdeel van een compiler/interpreter dat controleert of de code voldoet aan de syntaxisregels. |
+| **Interpreter** | Technisch | B4 | Een programma dat programmeercode regel voor regel vertaalt en direct uitvoert. |
+| **Literal** | Syntaxis | B4 | Een vaste, directe waarde in de code, zoals het getal `5` of de tekst `"Hallo"`. |
+| **Identifier** | Syntaxis | B4 | De naam die door de programmeur aan een variabele, functie of klasse is gegeven. |

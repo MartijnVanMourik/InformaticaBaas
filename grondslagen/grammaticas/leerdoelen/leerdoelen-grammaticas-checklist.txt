@@ -1,0 +1,7 @@
+Ik kan het verschil uitleggen tussen natuurlijke, kunstmatige en formele talen.
+Ik kan het verschil uitleggen tussen imperatieve en declaratieve programmeertalen.
+Ik kan taalregels (syntaxis) indelen op woord-, zins- en contextniveau.
+Ik kan met Backus-Naur Form (BNF) een grammatica noteren en controleren of een string hieraan voldoet.
+[VWO] Ik kan een bestaande BNF-grammatica uitbreiden met nieuwe syntaxregels.
+Ik kan het verschil in werking uitleggen tussen een parser, compiler en interpreter.
+Ik kan syntactische fouten, runtime-fouten en semantische fouten in code herkennen en verklaren.

@@ -1,0 +1,171 @@
+========================================================================
+  QUIZ: LES 1: KAARTEN & RAM (ZOEKEN & COMPLEXITEIT)
+========================================================================
+
+Vraag 1: Wat is de juiste definitie van een <strong>algoritme</strong> in de informatica?
+A. Een programmeertaal waarin je opdrachten typt voor de computer.
+B. Een stapsgewijze verzameling instructies om een specifiek probleem op te lossen.
+C. Een fysiek onderdeel van de computer dat geheugen opslaat.
+D. Een fout in een computerprogramma die opgelost moet worden.
+E. Een geavanceerd type computerprocessor voor kunstmatige intelligentie.
+
+Correct antwoord: B
+Uitleg: Een algoritme is een stapsgewijze verzameling instructies om een specifiek probleem op te lossen of een taak uit te voeren (vergelijkbaar met een kookrecept).
+
+------------------------------------------------------------------------
+
+Vraag 2: Waarom tekent een programmeur vaak eerst een <strong>stroomdiagram (flowchart)</strong> voordat hij code gaat schrijven?
+A. Om de code sneller te laten uitvoeren door de processor.
+B. Omdat een computer geen geschreven tekst kan begrijpen.
+C. Om het algoritme visueel te maken en logische fouten te ontdekken vóór het schrijven van code.
+D. Om het geheugengebruik van de computer automatisch te verkleinen.
+E. Om te controleren of de computer voldoende stroomvoorziening heeft.
+
+Correct antwoord: C
+Uitleg: Een stroomdiagram maakt de logica visueel en helpt om denkfouten vooraf op te sporen voordat er tijd wordt besteed aan het programmeren.
+
+------------------------------------------------------------------------
+
+Vraag 3: Welke vorm wordt in een stroomdiagram gebruikt voor een <strong>beslissing of voorwaarde</strong> (bijvoorbeeld: <em>"Zijn er nog kaarten over?"</em>) en hoeveel uitgangen heeft deze vorm?
+A. Een rechthoek met altijd 1 uitgang.
+B. Een ruit met altijd 2 uitgangen (Ja/Nee of True/False).
+C. Een afgeronde rechthoek met 2 uitgangen.
+D. Een cirkel met 3 uitgangen.
+E. Een trapezium met een willekeurig wisselend aantal uitgangen.
+
+Correct antwoord: B
+Uitleg: Een ruit representeert een keuzemoment of beslissing en heeft altijd twee uitgangen: Ja (True) of Nee (False).
+
+------------------------------------------------------------------------
+
+Vraag 4: Welke koppeling tussen de vorm in een stroomdiagram en de functie is <strong>correct</strong>?
+A. Ovaal = Actie/Berekening, Rechthoek = Start/Eind
+B. Ovaal = Start/Eind, Rechthoek = Actie/Berekening
+C. Ruit = Start/Eind, Ovaal = Actie/Berekening
+D. Rechthoek = Beslissing, Ruit = Start/Eind
+E. Rechthoek = Start/Eind, Ruit = Actie/Berekening
+
+Correct antwoord: B
+Uitleg: Ovaal (of afgeronde rechthoek) = Start of Eind van het algoritme.<br>Rechthoek = Actie of Berekening (bijv. <code>som = som + waarde</code>).
+
+------------------------------------------------------------------------
+
+Vraag 5: In het praktijkmodel <em>"Tellen met kaarten"</em> nemen we de rol aan van de <strong>Uitvoerder (de Processor)</strong>. Welke belangrijke beperking heeft de Uitvoerder?
+A. De Uitvoerder kan geen getallen bij elkaar optellen.
+B. De Uitvoerder kan slechts 1 kaart tegelijk bekijken en mag zelf absoluut niets onthouden.
+C. De Uitvoerder heeft altijd overzicht over alle kaarten op de stapel tegelijk.
+D. De Uitvoerder mag zelf de volgorde van de stappen in het stroomdiagram aanpassen.
+E. De Uitvoerder moet alle getallen in het binaire stelsel uit het hoofd berekenen.
+
+Correct antwoord: B
+Uitleg: De Uitvoerder voert de stappen blindelings uit, kan slechts 1 kaart tegelijk bekijken en heeft zelf géén geheugen om getallen te onthouden.
+
+------------------------------------------------------------------------
+
+Vraag 6: Hoe verwerkt het <strong>Geheugen (RAM)</strong> het veranderen van een variabele, bijvoorbeeld als de variabele <code>som</code> wordt bijgewerkt met een nieuwe kaartwaarde?
+A. Alle oude waarden blijven automatisch bewaard in een lange lijst naast elkaar.
+B. De oude waarde wordt resoluut doorgestreept en overschreven met de nieuwe waarde.
+C. Het geheugen telt de nieuwe waarde automatisch op bij de vorige zonder instructies.
+D. De variabele wordt na elke bekeken kaart gereset naar 0.
+E. Het geheugen weigert nieuwe waarden als de variabele al gevuld is.
+
+Correct antwoord: B
+Uitleg: In het RAM-geheugen wordt bij een verandering de oude waarde resoluut doorgestreept/overschreven. Er staat op elk moment maar één actuele waarde in de variabele.
+
+------------------------------------------------------------------------
+
+Vraag 7: Waarom begint het stroomdiagram voor het berekenen van de totale som van een stapel kaarten met de stap: <em>"Zet som = 0"</em>?
+A. Om te garanderen dat de variabele met een schone, bekende beginwaarde (0) start.
+B. Omdat een beslissing (ruit) in een stroomdiagram verplicht met 0 moet beginnen.
+C. Omdat de eerste kaart op de stapel altijd de waarde 0 moet hebben.
+D. Dit is niet verplicht; een algoritme telt automatisch goed zonder beginwaarde.
+E. Omdat variabelen in computers anders automatisch met een willekeurig getal boven de 100 beginnen.
+
+Correct antwoord: A
+Uitleg: Dit noemen we <strong>initialiseren</strong>. Het zorgt ervoor dat de variabele met een schone, bekende beginwaarde (0) start, zodat vorige berekeningen de som niet vervuilen.
+
+------------------------------------------------------------------------
+
+Vraag 8: Stel dat er op de stapel drie kaarten liggen met de waarden <strong>4</strong>, <strong>7</strong> en <strong>2</strong> (in die volgorde van boven naar beneden).<br>Welke opeenvolgende waarden heeft de variabele <code>som</code> in het geheugen tijdens de uitvoering van het algoritme?
+A. 0 → 4 → 7 → 2
+B. 0 → 4 → 11 → 13
+C. 4 → 11 → 13
+D. 0 → 13
+E. 0 → 2 → 7 → 4
+
+Correct antwoord: B
+Uitleg: 1. Begin: <code>som = 0</code><br>2. Kaart 4: <code>som = 0 + 4 = 4</code><br>3. Kaart 7: <code>som = 4 + 7 = 11</code><br>4. Kaart 2: <code>som = 11 + 2 = 13</code><br>De reeks in het geheugen is dus: 0 → 4 → 11 → 13.
+
+------------------------------------------------------------------------
+
+Vraag 9: In de simulator kan het algoritme voor het <em>Gemiddelde</em> van een stapel kaarten worden uitgevoerd. Welke twee variabelen moet het geheugen stapsgewijs bijhouden om op het einde het gemiddelde te kunnen berekenen?
+A. <code>som</code> en <code>aantal</code>
+B. <code>minimum</code> en <code>maximum</code>
+C. <code>eerste_kaart</code> en <code>laatste_kaart</code>
+D. <code>teller</code> en <code>geheugen</code>
+E. <code>teller</code> en <code>maximum</code>
+
+Correct antwoord: A
+Uitleg: Om een gemiddelde te berekenen (<code>gemiddelde = som / aantal</code>) moet het geheugen tijdens het doorlopen twee variabelen bijhouden: <code>som</code> (de totale waarde) en <code>aantal</code> (het aantal bekeken kaarten).
+
+------------------------------------------------------------------------
+
+Vraag 10: Hoe bepaalt het algoritme voor het <strong>Maximum</strong> op de kaartenstapel of de huidige kaart de nieuwe hoogste waarde is?
+A. Door de kaartwaarde te vergelijken met de som van alle vorige kaarten.
+B. Door de waarde van de huidige kaart te vergelijken met de variabele <code>max</code> in het geheugen.
+C. Door alle kaarten op de stapel in één keer naast elkaar te leggen.
+D. Door de kaart te vergelijken met het gemiddelde van de stapel.
+E. Door de kaartwaarde te delen door het aantal reeds bekeken kaarten.
+
+Correct antwoord: B
+Uitleg: Bij elke kaart vergelijkt de Uitvoerder de waarde van de huidige kaart met de variabele <code>max</code> in het geheugen. Als de huidige kaart groter is, wordt <code>max</code> overschreven met die nieuwe waarde.
+
+------------------------------------------------------------------------
+
+Vraag 11: Wat wordt bedoeld met het criterium <strong>Eenduidigheid (Determinisme)</strong> van een algoritme?
+A. Het algoritme moet binnen 1 seconde klaar zijn met uitvoeren.
+B. Elke instructie is zo exact omschreven dat er maar één interpretatie mogelijk is en de computer niet hoeft te gokken.
+C. Het algoritme werkt alleen als er positieve getallen in de invoer zitten.
+D. De uitkomst van het algoritme moet elke keer dat je het draait anders zijn.
+E. Het algoritme kan uitsluitend door één specifieke programmeur worden gewijzigd.
+
+Correct antwoord: B
+Uitleg: Computers kunnen niet gokken of tussen de regels door lezen. Elke instructie moet zo exact omschreven zijn dat er slechts één interpretatie mogelijk is.
+
+------------------------------------------------------------------------
+
+Vraag 12: In de les wordt de video genoemd waarin een vader de <em>"exacte instructies"</em> van zijn kinderen volgt om een broodje pindakaas te smeren.<br>Wat illustreert dit voorbeeld over de werking van computers?
+A. Dat computers heel intelligent zijn en zelf begrijpen wat je bedoelt te zeggen.
+B. Dat computers instructies uiterst letterlijk uitvoeren, waardoor onvolledige stappen tot rare of verkeerde resultaten leiden.
+C. Dat het maken van een stroomdiagram niet werkt bij alledaagse taken.
+D. Dat een algoritme altijd minstens 10 stappen moet bevatten.
+E. Dat computers alleen taken kunnen uitvoeren als ze gekoppeld zijn aan een touchscreen.
+
+Correct antwoord: B
+Uitleg: Als het kind zegt "doe de pindakaas op het brood", zet de vader de hele pot pindakaas bovenop het brood. Dit laat zien dat computers instructies uiterst letterlijk uitvoeren en dat een algoritme elke kleinste tussenstap expliciet moet uitschrijven.
+
+------------------------------------------------------------------------
+
+Vraag 13: Een algoritme moet voldoen aan het criterium <strong>Correctheid</strong>. Wat betekent dit criterium voor het kaartalgoritme als er een randgeval optreedt, zoals een <strong>lege stapel kaarten</strong>?
+A. Het algoritme hoort te crashen om de gebruiker te waarschuwen dat er geen kaarten zijn.
+B. Het algoritme moet ook bij een lege stapel netjes stoppen en het correcte antwoord geven (bijvoorbeeld som = 0).
+C. Het algoritme moet de gebruiker dwingen om minimaal 1 kaart op te pakken.
+D. Bij een lege stapel kaarten slaat de computer de beslissingsruit in het stroomdiagram over.
+E. Het algoritme moet oneindig blijven wachten totdat er een kaart wordt neergelegd.
+
+Correct antwoord: B
+Uitleg: Correctheid betekent dat het algoritme voor álle geldige invoer (inclusief randgevallen zoals 0 kaarten) een juist antwoord geeft zonder vast te lopen.
+
+------------------------------------------------------------------------
+
+Vraag 14: Het bekijken van een stapel van <em>n</em> kaarten heeft een <strong>lineaire complexiteit O(<i>n</i>)</strong>.<br>Wat gebeurt er met het aantal benodigde stappen van de computer als de stapel kaarten <strong>3 keer zo groot</strong> wordt?
+A. De computer heeft 9 keer (3<sup>2</sup>) zoveel stappen nodig.
+B. De computer heeft ook 3 keer zoveel stappen nodig.
+C. Het aantal stappen blijft exact gelijk, ongeacht de stapelgrootte.
+D. De computer heeft slechts 1 stap extra nodig.
+E. Het aantal stappen stijgt met de derdemacht (<i>n</i>³).
+
+Correct antwoord: B
+Uitleg: Bij een lineaire complexiteit O(<i>n</i>) schaalt het aantal stappen recht evenredig mee met de grootte van de invoer. Als de lijst 3 keer zo groot wordt (3<i>n</i>), heeft de computer ook 3 keer zoveel stappen nodig.
+
+------------------------------------------------------------------------

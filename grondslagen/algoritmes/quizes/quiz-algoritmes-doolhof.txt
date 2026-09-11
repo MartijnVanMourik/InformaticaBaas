@@ -1,0 +1,123 @@
+========================================================================
+  QUIZ: LES 4: DOOLHOVEN, GRAFEN & ZOEKALGORITMEN (BFS/DFS)
+========================================================================
+
+Vraag 1: Hoe wordt een doolhof in de informatica wiskundig gemodelleerd?
+A. Als een graaf <i>G = (V, E)</i>, waarin open cellen knopen (<i>v</i>) zijn en vrije doorgangen kanten (<i>e</i>) zijn
+B. Als een tweedimensionale matrix waarin alleen priemgetallen doorgangen zijn
+C. Als een binaire zoekboom met een vaste diepte van 4 niveaus
+D. Als een ongeordende stack van willekeurige coördinaten
+E. Als een hash-tabel waarin locaties worden omgezet naar sleutels
+
+Correct antwoord: A
+Uitleg: Door gangen en kruispunten voor te stellen als knopen (vertices) en doorgangen als kanten (edges), kan een computer zoekalgoritmen zoals BFS en DFS loslaten op het netwerk van mogelijke routes.
+
+------------------------------------------------------------------------
+
+Vraag 2: Welke datastructuur gebruikt Breadth-First Search (BFS) om te bepalen welke knoop als volgende wordt onderzocht?
+A. Een Queue (wachtrij) op basis van het FIFO-principe (First-In, First-Out)
+B. Een Stack (stapel) op basis van het LIFO-principe (Last-In, First-Out)
+C. Een binaire heap met prioriteitssleutels
+D. Een hashmap zonder vaste volgorde
+E. Een enkele variabele die alleen het laatst bezochte vakje opslaat
+
+Correct antwoord: A
+Uitleg: Breadth-First Search verkent knopen laag voor laag in uitdijende cirkels vanaf het startpunt. Om te zorgen dat de dichtstbijzijnde knopen als eerste aan de beurt komen, worden ze opgeslagen in een Queue (First-In, First-Out).
+
+------------------------------------------------------------------------
+
+Vraag 3: Welke datastructuur gebruikt Depth-First Search (DFS) bij het verkennen van een doolhof?
+A. Een Stack (stapel) op basis van het LIFO-principe (Last-In, First-Out)
+B. Een Queue (wachtrij) op basis van het FIFO-principe (First-In, First-Out)
+C. Een rood-zwarte boom met gebalanceerde takken
+D. Een cyclische buffer met vaste lengte
+E. Een SQL-database met primaire sleutels
+
+Correct antwoord: A
+Uitleg: Depth-First Search duikt zo diep mogelijk één gang in totdat het vastloopt. Een Stack (Last-In, First-Out) houdt het huidige pad bij, zodat het algoritme bij een doodlopend spoor eenvoudig één stap kan terugkeren (backtracking).
+
+------------------------------------------------------------------------
+
+Vraag 4: Welk zoekalgoritme garandeert in een ongewogen doolhof altijd het kortste pad qua aantal stappen?
+A. BFS (Breadth-First Search)
+B. DFS (Depth-First Search)
+C. Het Muur-volger algoritme
+D. Bogo Search
+E. Linear Scan Search
+
+Correct antwoord: A
+Uitleg: Doordat BFS concentrisch in lagen zoekt (eerst alle buren op afstand 1, dan afstand 2, etc.), bereikt het de uitgang gegarandeerd via het minimale aantal tussenstappen. DFS kan daarentegen toevallig eerst een enorme omweg verkennen.
+
+------------------------------------------------------------------------
+
+Vraag 5: Wat is de tijdscomplexiteit van zowel BFS als DFS om een doolhof volledig te verkennen?
+A. O(<i>v</i> + <i>e</i>), waarin v het aantal knopen is en e het aantal kanten
+B. O(<i>v</i> × <i>e</i>), omdat elke knoop met elke kant vermenigvuldigd moet worden
+C. O(1), omdat het algoritme altijd meteen de uitgang ziet
+D. O(2<sup><i>v</i></sup>), omdat het aantal paden exponentieel groeit
+E. O(<i>v</i><sup>3</sup>), vanwege drie geneste lussen
+
+Correct antwoord: A
+Uitleg: Omdat elke gangbare cel (knoop) en doorgang (kant) dankzij een visited-administratie maximaal één keer bezocht en geëvalueerd wordt, schaalt de totale bezoektijd evenredig met de som van het aantal knopen en kanten: O(<i>v</i> + <i>e</i>).
+
+------------------------------------------------------------------------
+
+Vraag 6: Welk groot nadeel heeft de eenvoudige 'Muur-volger' regel (rechterhand aan de muur houden)?
+A. Het kan in een oneindige lus raken bij een losstaand 'zwevend eiland'
+B. Het heeft altijd meer geheugen nodig dan BFS en DFS samen
+C. Het werkt alleen als de muren van het doolhof een rode kleur hebben
+D. Het kan geen bochten naar links maken
+E. Het veroorzaakt een stack overflow in de browser
+
+Correct antwoord: A
+Uitleg: De muur-volger werkt alleen feilloos als alle muren van het doolhof met de buitenrand verbonden zijn. Bevat het doolhof een losstaand 'eiland' van muren in het midden, dan blijft een wandelaar die de muur volgt eindeloos rondjes om dat eiland lopen.
+
+------------------------------------------------------------------------
+
+Vraag 7: Waarom raakt een BFS- of DFS-algoritme nooit in een oneindige lus in een doolhof?
+A. Omdat ze bijhouden welke knopen al bezocht zijn (visited set) en bezochte knopen overslaan
+B. Omdat de computer na 100 stappen automatisch stopt met rekenen
+C. Omdat doolhoven wiskundig gezien nooit lussen mogen bevatten
+D. Omdat BFS en DFS de muren uit het doolhof wissen tijdens het zoeken
+E. Omdat ze alleen recht vooruit kunnen lopen en nooit omdraaien
+
+Correct antwoord: A
+Uitleg: Zowel BFS als DFS houden een verzameling van reeds bezochte knopen (visited set) bij. Knooppunten die al een keer onderzocht zijn, worden genegeerd en niet opnieuw aan de wachtrij of stapel toegevoegd.
+
+------------------------------------------------------------------------
+
+Vraag 8: Wat gebeurt er als BFS of DFS wordt uitgevoerd op een doolhof waarin het doel volledig ommuurd en onbereikbaar is?
+A. Het algoritme verkent alle bereikbare knopen in O(<i>v</i> + <i>e</i>) stappen en meldt dat er geen pad is
+B. Het programma loopt vast in een crash vanwege een geheugenlek
+C. Het algoritme breekt de virtuele muur af om toch bij het doel te komen
+D. Het algoritme blijft oneindig lang zoeken naar een alternatief pad
+E. Het algoritme geeft willekeurig een verkeerde coördinaat als oplossing terug
+
+Correct antwoord: A
+Uitleg: Zonder pad verkennen BFS en DFS systematisch alle bereikbare gangen. Zodra de Queue of Stack leeg is en het doel nog niet gevonden is, stopt het algoritme netjes en concludeert het dat er geen doorgang bestaat.
+
+------------------------------------------------------------------------
+
+Vraag 9: Welk verschil is er qua geheugengebruik tussen BFS en DFS op brede doolhoven?
+A. BFS gebruikt vaak meer geheugen voor het brede zoekfront; DFS bewaart alleen de huidige tak
+B. DFS vereist gigantisch veel meer geheugen omdat het alle paden tegelijkertijd opslaat
+C. Beide algoritmes gebruiken exact 0 bytes extra geheugen
+D. BFS gebruikt alleen geheugen als het doolhof minder dan 5 cellen groot is
+E. DFS slaat alle muren van het doolhof op in een externe database
+
+Correct antwoord: A
+Uitleg: BFS moet op brede doolhoven het complete 'zoekfront' (alle knopen op dezelfde afstand) gelijktijdig in de Queue bewaren, wat veel geheugen kost. DFS bewaart daarentegen alleen het actieve pad op de Stack van de start tot de huidige cel.
+
+------------------------------------------------------------------------
+
+Vraag 10: Wat is de betekenis van backtracking bij het Depth-First Search (DFS) algoritme?
+A. Bij een doodlopend spoor keert DFS via de Stack terug naar de laatste splitsing met onverkende opties
+B. Het omdraaien van de hele graaf zodat de ingang de uitgang wordt
+C. Het wissen van alle reeds bezochte knopen uit het geheugen om opnieuw te beginnen
+D. Het automatisch vergroten van het doolhof als er geen oplossing is
+E. Het omzetten van een breedte-eerst zoektocht naar een muur-volger
+
+Correct antwoord: A
+Uitleg: Wanneer DFS in een doodlopende gang strandt, wordt de bovenste knoop van de Stack verwijderd (pop) om terug te stappen naar de vorige splitsing waar nog onverkende gangen openstaan.
+
+------------------------------------------------------------------------

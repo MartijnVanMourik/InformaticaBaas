@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pointer AI Beroepen Matrix | Bovenbouw VO</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Custom scrollbar voor de autocomplete */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-transparent text-slate-800 flex flex-col font-sans antialiased p-2 sm:p-4 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-white border border-slate-200 rounded-2xl shadow-sm mb-6 p-4 sm:p-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-indigo-600 p-2.5 rounded-xl text-white shadow-md shadow-indigo-600/20">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-slate-900">
+            Pointer AI Beroepen Matrix
+          </h1>
+          <p class="text-xs text-slate-500 font-medium">Interactieve Verwerkings-tool • Bovenbouw havo/vwo</p>
+        </div>
+      </div>
+      <button onclick="openBronModal()" type="button"
+        class="flex items-center gap-2 text-xs bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-full px-3.5 py-1.5 self-start md:self-auto text-slate-700 hover:text-indigo-700 transition-all cursor-pointer shadow-2xs group"
+        title="Klik voor verantwoording en bronmateriaal">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-medium">Gebaseerd op de Pointer uitzending over AI-agents</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-slate-400 group-hover:text-indigo-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Grid -->
+  <main class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Linker Paneel: Controls, Zoeken en Custom Creator -->
+    <section class="lg:col-span-5 flex flex-col gap-6">
+
+      <!-- Opdracht Intro Card -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden group">
+        <div
+          class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl group-hover:bg-indigo-500/10 transition-all duration-500">
+        </div>
+        <h2 class="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1">Jouw AI-Survivalgids</h2>
+        <h3 class="text-base md:text-lg font-bold text-slate-900 mb-2">Staat jouw droombaan in de vuurlinie?</h3>
+        <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+          Volgens het UWV en experts uit de video beïnvloedt AI vooral banen met veel routinematige data-, beeld- en
+          taaltaken. Zoek hieronder jouw droombaan op of ontwerp hem zelf om te ontdekken hoe AI-proof jouw toekomst
+          is.
+        </p>
+      </div>
+
+      <!-- Interactieve Tab Selection -->
+      <div class="bg-slate-100 border border-slate-200 rounded-2xl p-1.5 flex gap-1 shadow-sm">
+        <button id="tab-search"
+          class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 bg-indigo-600 text-white shadow-sm"
+          onclick="switchTab('search')">
+          Zoek Beroep
+        </button>
+        <button id="tab-custom"
+          class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900"
+          onclick="switchTab('custom')">
+          Zelf Ontwerpen
+        </button>
+      </div>
+
+      <!-- Tab 1: Zoeken & Selecteren -->
+      <div id="panel-search" class="space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 relative">
+          <label class="block text-xs md:text-sm font-semibold text-slate-700" for="job-search-input">
+            Typ een beroep of studierichting:
+          </label>
+          <div class="relative">
+            <input type="text" id="job-search-input" placeholder="Bijv. Psycholoog, Accountant, Timmerman..."
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 pl-11 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+              oninput="handleSearchInput(this.value)" onfocus="handleSearchFocus()">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <!-- Clear Button -->
+            <button id="clear-btn"
+              class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 hidden"
+              onclick="clearSearch()">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Autocomplete Dropdown List -->
+          <div id="autocomplete-list"
+            class="absolute left-5 right-5 mt-1 max-h-60 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-20 custom-scrollbar hidden">
+            <!-- Items dynamically generated here -->
+          </div>
+
+          <p class="text-xs text-slate-500 italic">Tip: Weet je het nog niet zeker? Typ eens een richting zoals 'Zorg',
+            'IT', 'Creatief' of 'Techniek' om te zien wat er gebeurt!</p>
+        </div>
+      </div>
+
+      <!-- Tab 2: Custom Baan Ontwerper (Sliders) -->
+      <div id="panel-custom" class="space-y-4 hidden">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-5">
+          <h3 class="text-sm md:text-base font-bold text-slate-800 flex items-center gap-2">
+            <span>Sliders: Bepaal de AI-gevoeligheid</span>
+          </h3>
+
+          <!-- Optionele Beroepsnaam -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" for="custom-job-title">
+              Naam van het beroep:
+            </label>
+            <input type="text" id="custom-job-title" placeholder="Bijv. Jouw droombaan of custom functie..."
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-semibold transition-all">
+          </div>
+
+          <!-- Slider 1: Routineniveau -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700">1. Routinematig Werk (X-as)</span>
+              <span id="val-routine" class="text-indigo-600 font-bold">50%</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" id="slide-routine"
+              class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+              oninput="updateCustomSliders()">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>Uniek &amp; elke dag anders</span>
+              <span>Veel vaste protocollen &amp; data</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Verifieerbaarheid -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700">2. Harde Logica / Verifieerbaar</span>
+              <span id="val-verify" class="text-indigo-600 font-bold">50%</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" id="slide-verify"
+              class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+              oninput="updateCustomSliders()">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>Veel interpretatie &amp; nuance</span>
+              <span>Duidelijk goed of fout (getallen/code)</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Menselijke Intuïtie / Chaos -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700">3. Empathie &amp; Rommelige Praktijk (Y-as)</span>
+              <span id="val-human" class="text-indigo-600 font-bold">50%</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" id="slide-human"
+              class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+              oninput="updateCustomSliders()">
+            <div class="flex justify-between text-[10px] text-slate-500">
+              <span>Schoon computerwerk / puur digitaal</span>
+              <span>Lichamelijk / Menselijke interactie &amp; chaos</span>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button onclick="plotCustomJob()"
+              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold py-2.5 px-4 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Plot Mijn Ontworpen Baan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamische AI-Survival Analyse Card (Vult op basis van selectie) -->
+      <div id="analysis-card"
+        class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex-1 flex flex-col justify-between min-h-[300px]">
+        <div id="analysis-placeholder" class="flex flex-col items-center justify-center h-full text-center py-12">
+          <div
+            class="w-16 h-16 bg-slate-100 border border-slate-200 rounded-full flex items-center justify-center mb-4 text-slate-500 animate-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <p class="text-sm text-slate-500 font-medium px-4">
+            Kies hierboven een beroep of gebruik de ontwerper om de diepgaande AI-impactanalyse en survival-tips te
+            ontgrendelen.
+          </p>
+        </div>
+        <div id="analysis-content" class="hidden space-y-5">
+          <!-- Dynamic header loaded via JS -->
+          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
+            <div>
+              <h3 id="analysis-title" class="text-lg font-extrabold text-slate-900">Beroepsnaam</h3>
+              <p id="analysis-sector" class="text-xs text-slate-500 font-semibold uppercase tracking-wider mt-0.5">
+                Sector</p>
+            </div>
+            <span id="analysis-risk" class="px-3 py-1 text-xs font-bold rounded-full">Risiconiveau</span>
+          </div>
+
+          <!-- AI-Taakblootstelling & Verdwijnrisico -->
+          <div class="space-y-1.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <div class="flex justify-between text-xs font-bold text-slate-700">
+              <span class="flex items-center gap-1">
+                <span>AI-Taakblootstelling (welk deel van de taken verandert)</span>
+              </span>
+              <span id="vulnerability-percentage" class="font-mono text-indigo-600">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+              <div id="vulnerability-bar"
+                class="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 transition-all duration-1000"
+                style="width: 0%"></div>
+            </div>
+            <p id="vulnerability-explanation" class="text-[11px] text-slate-500 leading-snug pt-0.5">
+              <!-- Dynamisch ingevulde toelichting per kwadrant -->
+            </p>
+          </div>
+
+          <!-- Takenverdeling -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-rose-50 border border-rose-200 p-3.5 rounded-xl space-y-1">
+              <span class="font-extrabold text-rose-700 flex items-center gap-1">
+                Wat neemt AI over?
+              </span>
+              <p id="analysis-automation" class="text-slate-700 leading-relaxed">Specifics...</p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl space-y-1">
+              <span class="font-extrabold text-emerald-700 flex items-center gap-1">
+                Wat blijft menselijk?
+              </span>
+              <p id="analysis-human" class="text-slate-700 leading-relaxed">Specifics...</p>
+            </div>
+          </div>
+
+          <!-- Survival Tip -->
+          <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-xl space-y-1.5">
+            <span class="text-xs font-bold text-indigo-900 tracking-wider uppercase flex items-center gap-1.5">
+              Jouw AI-Survival Strategie
+            </span>
+            <p id="analysis-tip" class="text-xs text-slate-700 leading-relaxed font-medium">Tip details...</p>
+          </div>
+
+          <!-- Copy to Clipboard Button -->
+          <button onclick="copySurvivalKit()"
+            class="w-full bg-slate-100 border border-slate-200 hover:bg-slate-200 text-xs font-semibold text-slate-700 py-2 rounded-xl transition-all flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-slate-600" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            Kopieer analyses voor je survival-opdracht
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Rechter Paneel: De 2D Matrix -->
+    <section class="lg:col-span-7 flex flex-col gap-6">
+
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col h-full relative">
+
+        <!-- Titel en uitingen -->
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base md:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span>De AI Risk &amp; Opportunity Matrix</span>
+            </h2>
+            <p class="text-xs text-slate-500">Klik direct in de matrix om handmatig coördinaten te plotten</p>
+          </div>
+          <!-- Legenda Knop -->
+          <div class="flex gap-2 text-[10px] font-bold">
+            <span class="px-2 py-1 bg-rose-50 text-rose-700 border border-rose-200 rounded">Rood:
+              Vuurlinie</span>
+            <span class="px-2 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded">Groen:
+              Veilig</span>
+          </div>
+        </div>
+
+        <!-- Het Visuele Matrix Oppervlak -->
+        <div
+          class="flex-1 min-h-[400px] md:min-h-[500px] relative border border-slate-200 rounded-2xl bg-slate-50 overflow-hidden select-none shadow-inner"
+          id="matrix-container" onclick="handleMatrixClick(event)">
+
+          <!-- Achtergrond Quadrant Gekleurde Vlakken -->
+          <div class="absolute inset-0 grid grid-cols-2 grid-rows-2">
+            <!-- Quadrant 2 (Links Boven): Safe Haven / De Veilige Haven -->
+            <div class="border-r border-b border-slate-200 bg-emerald-500/[0.04] p-4 flex flex-col justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700/60">1. De Veilige
+                Haven</span>
+              <span class="hidden md:inline text-[9px] text-slate-500">Lage routine, hoge menselijke focus</span>
+            </div>
+            <!-- Quadrant 1 (Rechts Boven): Synergy Zone / De Synergie-Zone -->
+            <div class="border-b border-slate-200 bg-indigo-500/[0.04] p-4 flex flex-col justify-between items-end">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700/60">2. De
+                Synergie-Zone</span>
+              <span class="hidden md:inline text-[9px] text-slate-500">Hoge routine, hoge menselijke focus</span>
+            </div>
+            <!-- Quadrant 3 (Links Onder): Physical Buffer / De Fysieke Buffer -->
+            <div class="border-r border-slate-200 bg-sky-500/[0.04] p-4 flex flex-col justify-between">
+              <span class="hidden md:inline text-[9px] text-slate-500">Fysiek handwerk, onvoorspelbaar</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700/60">3. De Fysieke
+                Buffer</span>
+            </div>
+            <!-- Quadrant 4 (Rechts Onder): Danger Zone / De Vuurlinie -->
+            <div class="bg-rose-500/[0.04] p-4 flex flex-col justify-between items-end">
+              <span class="hidden md:inline text-[9px] text-slate-500">Snel automatiseerbaar kenniswerk</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700/60">4. De Vuurlinie</span>
+            </div>
+          </div>
+
+          <!-- Raster Lijnen (Grid) -->
+          <div class="absolute inset-0 grid grid-cols-10 grid-rows-10 pointer-events-none opacity-30">
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+            <div class="border-b border-slate-300 col-span-10"></div>
+          </div>
+
+          <!-- Assen Kruis -->
+          <!-- Y-As (Verticaal) -->
+          <div class="absolute inset-y-0 left-1/2 w-0.5 bg-slate-300 pointer-events-none"></div>
+          <!-- X-As (Horizontaal) -->
+          <div class="absolute inset-x-0 top-1/2 h-0.5 bg-slate-300 pointer-events-none"></div>
+
+          <!-- As Labels -->
+          <!-- Top (Y-as Positief) -->
+          <div
+            class="absolute top-3 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-3 py-1 rounded-full border border-slate-200 text-[10px] font-bold text-slate-700 tracking-wide pointer-events-none flex items-center gap-1 shadow-sm z-10">
+            <span>↑ INTUÏTIEF &amp; CHAOTISCH (Mens)</span>
+          </div>
+          <!-- Bottom (Y-as Negatief) -->
+          <div
+            class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-3 py-1 rounded-full border border-slate-200 text-[10px] font-bold text-slate-700 tracking-wide pointer-events-none flex items-center gap-1 shadow-sm z-10">
+            <span>↓ HANDWERK &amp; DIGITAAL SIMPEL</span>
+          </div>
+          <!-- Right (X-as Positief) -->
+          <div
+            class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur px-2.5 py-1 rounded-full border border-slate-200 text-[10px] font-bold text-slate-700 tracking-wide pointer-events-none shadow-sm z-10">
+            ROUTINEMATIG &amp; VERIFIEERBAAR →
+          </div>
+          <!-- Left (X-as Negatief) -->
+          <div
+            class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur px-2.5 py-1 rounded-full border border-slate-200 text-[10px] font-bold text-slate-700 tracking-wide pointer-events-none shadow-sm z-10">
+            ← UNIEK &amp; MENSELIJK
+          </div>
+
+          <!-- De Geplotte Stip (Beroep Marker) -->
+          <div id="plot-marker"
+            class="absolute w-6 h-6 -ml-3 -mt-3 bg-indigo-600 rounded-full border-4 border-white shadow-xl cursor-pointer pointer-events-none transition-all duration-500 ease-out z-10 scale-0">
+            <span class="absolute -inset-2 rounded-full border-2 border-indigo-500 animate-ping opacity-75"></span>
+            <div id="marker-tooltip"
+              class="absolute bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg border border-indigo-500 shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+              Selecteer een baan
+            </div>
+          </div>
+
+          <!-- Richtlijnen van actieve marker (Hulplijnen naar de assen) -->
+          <div id="guide-x"
+            class="absolute border-l border-dashed border-indigo-500/60 pointer-events-none hidden h-full top-0"></div>
+          <div id="guide-y"
+            class="absolute border-t border-dashed border-indigo-500/60 pointer-events-none hidden w-full left-0"></div>
+
+        </div>
+
+        <!-- Educatieve Matrix Reflectie -->
+        <div
+          class="mt-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row items-center gap-4">
+          <div class="bg-indigo-100 p-2.5 rounded-xl border border-indigo-200 text-indigo-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="text-xs space-y-1 text-center sm:text-left">
+            <p class="font-bold text-slate-900">Hoe werkt de vergelijking?</p>
+            <p class="text-slate-600 leading-relaxed">
+              Hoe dichter een stip bij de rechterkant (X-as) ligt, hoe makkelijker AI kan controleren of een uitkomst
+              goed of fout is (verifieerbaarheid). Hoe hoger de stip (Y-as), hoe groter de rol van menselijke empathie,
+              onvoorspelbare fysieke handelingen of intuïtief redeneren.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Custom Notification/Toasts -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+  <!-- Footer -->
+  <footer
+    class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500 rounded-2xl mt-6 shadow-sm">
+    <div class="max-w-7xl mx-auto space-y-1">
+      <p class="text-slate-600">Gebouwd voor Informaticalessen havo / vwo in het voortgezet onderwijs.</p>
+      <p class="text-[10px] text-slate-400">&copy; 2026 • AI-Impact Matrix Simulator</p>
+    </div>
+  </footer>
+
+  <!-- Modal: Verantwoording & Bronmateriaal -->
+  <div id="bron-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs hidden transition-all duration-200" onclick="handleModalBackdropClick(event)">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl max-w-xl w-full p-6 space-y-4 relative animate-slide-in">
+      
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 bg-indigo-50 border border-indigo-100 rounded-xl text-indigo-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Verantwoording &amp; Bronmateriaal</h3>
+            <p class="text-xs text-slate-500">Methodiek achter het risico-assessment en de X/Y-matrix</p>
+          </div>
+        </div>
+        <button onclick="closeBronModal()" type="button"
+          class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+          title="Sluiten (Esc)">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="text-xs text-slate-600 space-y-3 leading-relaxed">
+        <p>
+          Het risico-assessment en de X/Y-coördinaten in deze matrix zijn gebaseerd op een synthese van toonaangevende arbeidsmarkt- en AI-onderzoeken:
+        </p>
+
+        <div class="space-y-2.5">
+          <div class="p-3 bg-slate-50 border border-slate-200/80 rounded-xl space-y-1">
+            <span class="font-bold text-indigo-900 flex items-center gap-1.5">
+              <span>📺 KRO-NCRV Pointer &amp; UWV Taakanalyses</span>
+            </span>
+            <p class="text-slate-600 text-[11px] leading-relaxed">
+              Didactische verwerking van de Pointer-onderzoeksreportage over <em>AI-agents op de werkvloer</em> en de taakanalyses van het UWV (onderscheid tussen routinematige data/taaltaken en mensgerichte/fysieke taken).
+            </p>
+          </div>
+
+          <div class="p-3 bg-slate-50 border border-slate-200/80 rounded-xl space-y-1">
+            <span class="font-bold text-indigo-900 flex items-center gap-1.5">
+              <span>🧠 Wetenschappelijk Kwadrantenmodel</span>
+            </span>
+            <p class="text-slate-600 text-[11px] leading-relaxed">
+              Gebaseerd op het 4-kwadrantenmodel van <strong>Dr. Kai-Fu Lee</strong> (<em>AI Superpowers</em>) en het taaktheoretische kader van <strong>Autor, Levy &amp; Murnane (MIT)</strong> over cognitieve versus handmatige en routinematige versus niet-routinematige arbeid.
+            </p>
+          </div>
+
+          <div class="p-3 bg-slate-50 border border-slate-200/80 rounded-xl space-y-1">
+            <span class="font-bold text-indigo-900 flex items-center gap-1.5">
+              <span>📊 Empirische Beroependata &amp; Generatieve AI</span>
+            </span>
+            <p class="text-slate-600 text-[11px] leading-relaxed">
+              Getoetst aan de geaggregeerde Nederlandse beroepenlijst van <strong>Jobpersonality</strong> en het automatiseringsonderzoek van de <strong>Universiteit van Oxford (Frey &amp; Osborne)</strong>, bijgesteld voor actuele Generatieve AI (LLMs) en de Paradox van Moravec.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-3 border-t border-slate-100 flex justify-end">
+        <button onclick="closeBronModal()" type="button"
+          class="py-2 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-md shadow-indigo-600/20 transition-all cursor-pointer">
+          Sluiten
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Database & Logica -->
+  <script>
+    // Uitgebreide dataset met 150+ unieke, herkenbare beroepen in Nederland met slimme zoek-aliassen voor VO leerlingen
+    // Gecombineerd met de Sliders-tool kunnen leerlingen hiermee elke denkbare baan (500+) simuleren.
+const beroepenDatabase = [
+      {
+        title: "Psycholoog",
+        category: "Zorg & Welzijn",
+        x: 15, y: 92,
+        risk: "Laag",
+        automation: "Genereren van voortgangsrapportages en het structureren van gestandaardiseerde tests.",
+        human: "Subtiele micro-expressies lezen, diepgaande empathie tonen, een veilige therapeutische sfeer creëren en intuïtieve diagnoses stellen.",
+        tip: "Menselijke connectie is hier de absolute kern. AI kan theorieën spuien, maar een cliënt wilt zich gehoord en begrepen voelen door een echt mens.",
+        aliases: ["therapeut", "psychiater", "ggz", "geestelijke gezondheidszorg", "coach", "psychologie"]
+      },
+      {
+        title: "Huisarts",
+        category: "Zorg & Welzijn",
+        x: 35, y: 88,
+        risk: "Laag",
+        automation: "Symptomen matchen aan bekende medische databases en het automatisch uitschrijven van herhalingsrecepten.",
+        human: "Fysiek onderzoek doen, slecht nieuws gesprekken voeren met gepaste emotie en intuïtief aanvoelen wanneer een patiënt iets verzwijgt.",
+        tip: "De dokter van de toekomst gebruikt AI als supersnelle assistent om diagnoses te checken, waardoor er meer tijd overblijft voor de patiënt zelf.",
+        aliases: ["dokter", "arts", "geneeskunde", "medicijnen", "praktijk"]
+      },
+      {
+        title: "Basisschoolleraar",
+        category: "Onderwijs & Sport",
+        x: 25, y: 85,
+        risk: "Laag",
+        automation: "Nakijken van spellingstoetsen, opstellen van lesplannen en administratieve oudercommunicatie invullen.",
+        human: "Kinderen motiveren, pedagogisch ingrijpen bij ruzies op het schoolplein en inspelen op de unieke thuissituatie van een kind.",
+        tip: "De leraar is onvervangbaar. AI kan gepersonaliseerde oefenstof maken, maar jij bouwt de klassegemeenschap en geeft emotionele steun.",
+        aliases: ["meester", "juf", "leraar", "docent", "onderwijs", "pabo", "basisonderwijs"]
+      },
+      {
+        title: "Maatschappelijk Werker",
+        category: "Zorg & Welzijn",
+        x: 18, y: 90,
+        risk: "Laag",
+        automation: "Hulpvragen categoriseren, formulieren invullen en doorverwijzingen opstellen.",
+        human: "Inspringen op complexe gezinscrisissen, het opbouwen van vertrouwen in kwetsbare wijken en samenwerken met verschillende instanties.",
+        tip: "Dit werk is volledig veilig voor AI. Focus op complexe casussen waarbij menselijke intuïtie en netwerken de doorslag geven.",
+        aliases: ["social worker", "hulpverlener", "hulpverlening", "welzijn"]
+      },
+      {
+        title: "Dierenarts",
+        category: "Zorg & Welzijn",
+        x: 32, y: 84,
+        risk: "Laag",
+        automation: "Röntgenfoto's scannen op breuken en bloedwaarden vergelijken met internationale databases.",
+        human: "Omgaan met angstige dieren, angstige baasjes kalmeren en chirurgische ingrepen op maat uitvoeren.",
+        tip: "De combinatie van medische chirurgie, fysieke omgang met dieren en emotionele communicatie met eigenaren maakt dit beroep extreem AI-veilig.",
+        aliases: ["veearts", "dierendokter", "veterinair", "dieren"]
+      },
+      {
+        title: "Verpleegkundige",
+        category: "Zorg & Welzijn",
+        x: 20, y: 82,
+        risk: "Laag",
+        automation: "Vitale functies (hartslag, bloeddruk) registreren en medicijn-doseringen dubbelchecken.",
+        human: "Patiënten geruststellen aan het bed, fysieke wondverzorging en klinisch redeneren bij acute achteruitgang.",
+        tip: "Zorg is mensenwerk. AI helpt bij de monitoring, maar de fysieke zorg en menselijke warmte aan het bed kan nooit door een AI worden vervangen.",
+        aliases: ["zuster", "broeder", "verpleging", "ziekenhuis", "hbo-v", "mbo-v"]
+      },
+      {
+        title: "Bioloog (Veldwerker / Onderzoeker)",
+        category: "Natuur & Wetenschap",
+        x: 38, y: 72,
+        risk: "Laag",
+        automation: "Data-analyse van DNA-sequenties en het automatisch tellen van organismen op camerabeelden.",
+        human: "Veldwerk verrichten in onvoorspelbare natuur, ecologische ecosystemen interpreteren en beleidsmakers adviseren met moreel besef.",
+        tip: "Focus op ecologie, biodiversiteit en veldonderzoek. De rommelige natuur laat zich niet makkelijk vangen in een kantoor-AI.",
+        aliases: ["biologie", "ecoloog", "natuuronderzoeker", "flora", "fauna"]
+      },
+      {
+        title: "Boswachter",
+        category: "Natuur & Wetenschap",
+        x: 15, y: 80,
+        risk: "Laag",
+        automation: "Flora en fauna monitoring via satellieten en automatische wildcamera-analyses.",
+        human: "Fysiek toezicht houden, handhaven in het bos, educatie geven aan groepen en direct reageren op acute bosbranden of stroperij.",
+        tip: "Dit is een heerlijk fysiek en sociaal buitenberoep. AI kan de natuur monitoren, maar het bos beheren en gasten ontvangen blijft mensenwerk.",
+        aliases: ["natuurbeheerder", "staatsbosbeheer", "wildlife", "bos"]
+      },
+      {
+        title: "Kindercoach",
+        category: "Zorg & Welzijn",
+        x: 12, y: 94,
+        risk: "Laag",
+        automation: "Suggesties voor spelletjes of oefeningen opzoeken.",
+        human: "Spelenderwijs contact maken met een kind, emoties helpen reguleren en een veilige, oordeelvrije omgeving bieden.",
+        tip: "Dit pure mens-tot-mens werk is 100% veilig. Richt je op creatieve en non-verbale manieren van communiceren met kinderen.",
+        aliases: ["pedagoog", "kinderbegeleider", "opvoedcoach"]
+      },
+      {
+        title: "Ergotherapeut",
+        category: "Zorg & Welzijn",
+        x: 20, y: 88,
+        risk: "Laag",
+        automation: "Administratieve intakeverslagen genereren en hulpmiddelencatalogi doorzoeken.",
+        human: "Patiënten fysiek observeren in hun eigen rommelige thuisomgeving en creatieve, individuele oplossingen bedenken voor dagelijkse handelingen.",
+        tip: "Menselijke creativiteit en fysiek inpassingsvermogen maken dit beroep uiterst bestendig. Focus op de unieke thuis- en werksituatie van cliënten.",
+        aliases: ["revalidatie", "therapie", "zorg"]
+      },
+      {
+        title: "Logopedist",
+        category: "Zorg & Welzijn",
+        x: 24, y: 86,
+        risk: "Laag",
+        automation: "Standaard spraak- en luisteroefeningen klaarzetten in een app en voortgangsdata bijhouden.",
+        human: "Aanvoelen waarom een kind of volwassene blokkeert, psychologische drempels wegnemen en subtiel de mondmotoriek fysiek corrigeren.",
+        tip: "Zet AI in voor gepersonaliseerde oefenschema's voor thuis, zodat jij tijdens de sessies alle tijd hebt voor de menselijke klik en motivering.",
+        aliases: ["spraakleraar", "stemcoach", "logopedie"]
+      },
+      {
+        title: "Verloskundige",
+        category: "Zorg & Welzijn",
+        x: 15, y: 95,
+        risk: "Laag",
+        automation: "Registreren van medische parameters, echo-beeldanalyse en het opstellen van standaard geboorteplannen.",
+        human: "Aanstaande moeders emotioneel ondersteunen bij angst, intuïtief handelen bij acute medische complicaties tijdens een bevalling en de baby fysiek opvangen.",
+        tip: "Dit is een prachtig, hyper-veilig beroep. Geen enkele robot of AI kan de emotionele en fysieke intensiteit van een geboorte begeleiden.",
+        aliases: ["vroedvrouw", "geboorte", "baby", "zwangerschap"]
+      },
+      {
+        title: "Jeugdzorgwerker",
+        category: "Zorg & Welzijn",
+        x: 10, y: 92,
+        risk: "Laag",
+        automation: "Opstellen van dossieroverzichten en wettelijke indicatiestellingen invullen.",
+        human: "Het winnen van vertrouwen van getraumatiseerde jongeren, praten met boze ouders en complexe, emotioneel geladen beslissingen nemen.",
+        tip: "Je bent volledig veilig voor AI. Richt je op het ontwikkelen van sterke de-escalerende gesprekstechnieken en psychologisch inzicht.",
+        aliases: ["jeugdzorg", "gezinscoach", "jeugdwerker"]
+      },
+      {
+        title: "Tandarts",
+        category: "Zorg & Welzijn",
+        x: 42, y: 80,
+        risk: "Laag",
+        automation: "3D-scans van het gebit analyseren op gaatjes en automatische kroonontwerpen genereren.",
+        human: "Fijne motorische handelingen verrichten in een bewegelijke mond, angstige patiënten geruststellen en snelle pijn-diagnoses stellen.",
+        tip: "Dit vak combineert ingewikkelde medische chirurgie met intensief patiëntencontact. AI wordt je beste vriend bij het opsporen van microscopische gaatjes.",
+        aliases: ["mondzorg", "tandheelkunde", "kies", "tanden"]
+      },
+      {
+        title: "Gymdocent",
+        category: "Onderwijs & Sport",
+        x: 15, y: 82,
+        risk: "Laag",
+        automation: "Aanwezigheidslijsten bijhouden en sporttoernooi-schema's automatisch genereren.",
+        human: "Leerlingen motiveren om te bewegen, fysieke veiligheid bewaken bij salto's, sportief gedrag aanleren en groepsdynamiek sturen.",
+        tip: "Geen computer die een klas pubers kan laten rennen of opvangen bij de trampoline. Volledig veilig en heerlijk actief vak.",
+        aliases: ["sportleraar", "lo-docent", "lichamelijke opvoeding", "gym", "sport"]
+      },
+      {
+        title: "Sportcoach / Personal Trainer",
+        category: "Onderwijs & Sport",
+        x: 20, y: 80,
+        risk: "Laag",
+        automation: "Berekenen van macro-voedingsstoffen en het genereren van standaard fitness-oefenschema's.",
+        human: "Klanten mentaal door een barrière heen trekken, fysieke houdingen corrigeren en een vertrouwenspersoon zijn bij levensstijlveranderingen.",
+        tip: "Focus op de mentale coaching en de menselijke stok achter de deur. Een schema kan iedereen uit ChatGPT halen, de motivatie niet.",
+        aliases: ["trainer", "fitnesscoach", "fitness", "pt", "krachtsport"]
+      },
+      {
+        title: "Decaan",
+        category: "Onderwijs & Sport",
+        x: 25, y: 84,
+        risk: "Laag",
+        automation: "Het matchen van studierichtingen aan vacaturecijfers en toelatingseisen controleren.",
+        human: "Twijfelende leerlingen helpen ontdekken wie ze zijn, angsten voor de toekomst bespreken en een luisterend oor bieden bij moeilijke keuzes.",
+        tip: "Een database kan studies vergelijken, maar jij helpt de leerling om zelfkennis op te bouwen. Focus op diepgaand loopbaangeprek.",
+        aliases: ["studiekeuzeadviseur", "schooldecaan", "studieloopbaanbegeleider"]
+      },
+      {
+        title: "Psychiater",
+        category: "Zorg & Welzijn",
+        x: 28, y: 90,
+        risk: "Laag",
+        automation: "Medicatie-interacties controleren en medische geschiedenissen scannen.",
+        human: "Complexe psychopathologie diagnosticeren, medicatie finetunen op basis van subtiele patiëntfeedback en crisisinterventie.",
+        tip: "Medische kennis gecombineerd met diepe psychologische empathie maakt dit een van de meest AI-bestendige academische beroepen.",
+        aliases: ["arts psychiatrie", "medisch psycholoog", "medicatie psychiater"]
+      },
+      {
+        title: "Meteoroloog",
+        category: "Natuur & Wetenschap",
+        x: 45, y: 70,
+        risk: "Laag",
+        automation: "Het doorrekenen van complexe numerieke weermodellen en satellietdata.",
+        human: "Weerpatronen interpreteren bij extreme, nog nooit vertoonde klimaatveranderingen en noodwaarschuwingen helder communiceren naar het publiek.",
+        tip: "De rekenkracht ligt bij AI, maar de duiding en de communicatie bij crisisweer is waar jouw menselijke waarde ligt.",
+        aliases: ["weerman", "weervrouw", "klimatoloog", "weerkundige"]
+      },
+      {
+        title: "Bibliothecaris",
+        category: "Cultuur & Educatie",
+        x: 35, y: 68,
+        risk: "Laag",
+        automation: "Catalogiseren, boeken scannen, in- en uitlenen en databasebeheer.",
+        human: "Bezoekers persoonlijk wegwijs maken, gemeenschapsaktiviteiten organiseren en lezers adviseren op basis van subtiele persoonlijke voorkeuren.",
+        tip: "Verschuif je focus van puur 'boeken beheren' naar het opzetten van maatschappelijke buurtprojecten en informatie-educatie.",
+        aliases: ["mediathecaris", "boeken", "bibliotheek", "informatiespecialist"]
+      },
+      {
+        title: "Chirurg",
+        category: "Zorg & Welzijn",
+        x: 75, y: 82,
+        risk: "Laag",
+        automation: "Precieze robotgestuurde snijtaken uitvoeren op basis van 3D-scans.",
+        human: "Razendsnel beslissingen nemen bij onverwachte complicaties tijdens een operatie en de ethische eindverantwoordelijkheid dragen.",
+        tip: "Word expert in het aansturen van medische AI-robots. Jouw waarde zit in de absolute kalmte, fijne motoriek en beslissingskracht onder extreme druk.",
+        aliases: ["chirurgie", "dokter", "operatiearts", "specialist"]
+      },
+      {
+        title: "Advocaat (Pleitbezorger)",
+        category: "Juridisch",
+        x: 70, y: 85,
+        risk: "Laag",
+        automation: "Het doorzoeken van duizenden pagina's dossier op zoek naar jurisprudentie en inconsistenties.",
+        human: "De rechter overtuigen met emotioneel geladen pleidooien en de psychologie van de rechtbank bespelen.",
+        tip: "Laat AI de dossiers analyseren (scheelt 80% tijd), maar blink uit in de rechtszaal en bij het strategisch en empathisch adviseren van cliënten.",
+        aliases: ["jurist", "rechtbank", "pleiter", "advocatuur", "rechten"]
+      },
+      {
+        title: "Architect",
+        category: "Creatief & Ontwerp",
+        x: 68, y: 78,
+        risk: "Laag",
+        automation: "Genereren van bouwtechnische 3D-tekeningen, berekenen van draagconstructies en materiaallijsten.",
+        human: "De artistieke visie bepalen, de cultuurhistorische waarde bewaken en onderhandelen met de gemeente, bewoners en aannemers.",
+        tip: "Omarm generatieve AI-tools om binnen minuten 100 concepten te verkennen, en kies/verfijn vervolgens degene met de meeste bezieling.",
+        aliases: ["bouwmeester", "ontwerper", "bouwkunde", "gebouwen"]
+      },
+      {
+        title: "Marketing Strateeg",
+        category: "Marketing & Sales",
+        x: 65, y: 72,
+        risk: "Laag",
+        automation: "A/B-testen van advertenties beheren, budgetten optimaliseren en doelgroepdata segmenteren.",
+        human: "Diepere menselijke verlangens begrijpen en een gewaagd, emotioneel merkverhaal neerzetten dat tegen de stroom in durft te gaan.",
+        tip: "Gebruik AI om consumentendata te filteren, maar neem zelf de creatieve beslissingen die een merk iconisch en menselijk maken.",
+        aliases: ["marketeer", "brand manager", "marketing", "reclame"]
+      },
+      {
+        title: "Software Engineer (Architect)",
+        category: "IT & Tech",
+        x: 68, y: 70,
+        risk: "Laag",
+        automation: "Het schrijven van boilerplate code, opzetten van databases en het uitvoeren van unit-testing.",
+        human: "Ingewikkelde business requirements vertalen naar systemen, teamleiderschap en ethische vragen rondom databeveiliging.",
+        tip: "Ontwikkel je van 'coder' naar 'architect'. Leer hoe je grote, veilige systemen ontwerpt en laat AI het typewerk van de code doen.",
+        aliases: ["programmeur", "coder", "softwareontwikkelaar", "developer", "it"]
+      },
+      {
+        title: "Cybersecurity Specialist",
+        category: "IT & Tech",
+        x: 58, y: 72,
+        risk: "Laag",
+        automation: "Monitoren van netwerkverkeer op bekende virussen en het automatisch patchen van bekende kwetsbaarheden.",
+        human: "Denken als een creatieve hacker om geraffineerde, nieuwe cyberaanvallen te voorspellen en directieleden overtuigen van beveiligingsinvesteringen.",
+        tip: "Ontzettend kansrijk beroep. AI helpt bij de bulk-detectie, maar menselijke psychologie en creativiteit zijn cruciaal om hackers te slim af te zijn.",
+        aliases: ["ethisch hacker", "security officer", "beveiliging", "hacker", "cyber"]
+      },
+      {
+        title: "Data Scientist",
+        category: "IT & Tech",
+        x: 72, y: 65,
+        risk: "Gemiddeld",
+        automation: "Opschonen van grote datasets, standaard voorspellende regressiemodellen bouwen en grafieken plotten.",
+        human: "De 'waarom-vraag' achter de cijfers begrijpen, ethische grenzen van datagebruik bewaken en complexe datatrends vertalen naar een helder directiebesluit.",
+        tip: "Zorg dat je niet alleen data kunt analyseren, maar blink uit in de 'storytelling'. Het vertellen van het verhaal achter de cijfers is goud waard.",
+        aliases: ["data-analist", "data analist", "machine learning", "ai specialist", "big data"]
+      },
+      {
+        title: "Game Developer",
+        category: "IT & Tech",
+        x: 55, y: 70,
+        risk: "Laag",
+        automation: "Het automatisch genereren van achtergrondlandschappen (procedural generation) en het opsporen van standaard codebugs.",
+        human: "De 'fun factor' en game-mechanics finetunen zodat het spel emotioneel pakt, en het schrijven van meeslepende verhaallijnen.",
+        tip: "Laat AI de zware boilerplate code en herhalende art-assets genereren, zodat jij alle tijd kunt besteken aan de creatieve ziel van de gameplay.",
+        aliases: ["game maker", "gamedesign", "unity", "unreal", "game programmeur"]
+      },
+      {
+        title: "AI Ethicus / AI Consultant",
+        category: "IT & Tech",
+        x: 30, y: 88,
+        risk: "Laag",
+        automation: "Controleren of systemen voldoen aan vaste checklist-wetgeving (zoals de EU AI Act).",
+        human: "Filosofische en morele dilemma's wegen, maatschappelijke impact van algoritmes inschatten en bedrijven helpen verantwoorde AI in te zetten.",
+        tip: "Dit is een gloednieuwe groeibaan! Perfect voor alfa/bèta-scholieren die techniek willen combineren met filosofie, recht en maatschappij.",
+        aliases: ["ethicus", "ai adviseur", "kunstmatige intelligentie expert"]
+      },
+      {
+        title: "Scrum Master / Agile Coach",
+        category: "Management & Beleid",
+        x: 35, y: 85,
+        risk: "Laag",
+        automation: "Maken van planning-dashboards, toewijzen van standaard taken en voortgangsrapportages tikken.",
+        human: "Conflicten oplossen in teams, de motivatie en werksfeer bewaken en teamleden helpen beter samen te werken.",
+        tip: "Dit is een puur mensgerichte rol in een tech-wereld. AI kan processen plannen, maar mensen motiveren en barrières wegnemen is jouw unieke kracht.",
+        aliases: ["agile", "scrum", "teamcoach", "projectleider"]
+      },
+      {
+        title: "Notaris",
+        category: "Juridisch",
+        x: 74, y: 68,
+        risk: "Gemiddeld",
+        automation: "Opstellen van standaard akten (hypotheek, testament) en het controleren van wettelijke registers.",
+        human: "Aan de tafel controleren of alle partijen wilsbekwaam zijn, ruziënde erfgenamen sussen en ingewikkelde emotionele familie-situaties vertalen.",
+        tip: "Verschuif je rol van puur 'documentenschrijver' naar vertrouwenspersoon en juridisch mediator. De akte rolt zo uit AI, de handdruk niet.",
+        aliases: ["kandidaat notaris", "notarieel", "aktes", "testament"]
+      },
+      {
+        title: "Beleidsmedewerker (Overheid)",
+        category: "Management & Beleid",
+        x: 48, y: 78,
+        risk: "Laag",
+        automation: "Statistische rapporten samenvatten en trends uit burgerenquêtes groeperen.",
+        human: "Omgaan met tegengestelde politieke belangen, maatschappelijke onrust inschatten en moreel verantwoorde wetgeving ontwerpen.",
+        tip: "Een fantastische rol bij de overheid. Gebruik AI om data-onderbouwing te versnellen, maar focus op je netwerk en overtuigingskracht.",
+        aliases: ["ambtenaar", "gemeente", "ministerie", "beleid"]
+      },
+      {
+        title: "UX/UI Designer",
+        category: "Creatief & Ontwerp",
+        x: 60, y: 75,
+        risk: "Laag",
+        automation: "Het exporteren van knoppen, lay-outs automatisch schalen voor mobiel en kleurpaletten matchen.",
+        human: "Gebruikers interviewen, frustraties van mensen begrijpen en intuïtieve interacties bedenken die logisch aanvoelen.",
+        tip: "Focus op gebruikersonderzoek (empathie) en de psychologie achter design. AI kan mooie schermen maken, maar jij begrijpt de menselijke frustratie.",
+        aliases: ["user experience", "product designer", "interaction designer", "app ontwerper"]
+      },
+      {
+        title: "Docent Middelbaar Onderwijs",
+        category: "Onderwijs & Sport",
+        x: 55, y: 80,
+        risk: "Laag",
+        automation: "Toetsen nakijken, cijferadministratie bijhouden en gepersonaliseerde oefenvragen maken.",
+        human: "Pubers motiveren die een off-day hebben, orde houden in een drukke klas en levenslessen meegeven.",
+        tip: "De leraar van de toekomst is een coach. Laat AI het nakijkwerk en de planners doen, zodat jij diepgravend contact met de leerling kunt maken.",
+        aliases: ["leraar voortgezet onderwijs", "vakdocent", "bovenbouw docent", "vo-docent"]
+      },
+      {
+        title: "Bakker (Ambachtelijk)",
+        category: "Ambacht & Voeding",
+        x: 42, y: 55,
+        risk: "Laag",
+        automation: "Deeg-kneedmachines instellen en automatische bakovens programmeren.",
+        human: "Deegtextuur handmatig beoordelen op basis van luchtvochtigheid, creatieve smaakcombinaties bedenken en de gezellige sfeer in een warme winkel bewaken.",
+        tip: "Richt je op het kwalitatieve, biologische en ambachtelijke segment. Industriële bakkerijen automatiseren snel, maar de lokale warme bakker is goud waard.",
+        aliases: ["broodbakker", "banketbakker", "patissier", "bakkerij"]
+      },
+      {
+        title: "Vuilnisman / Afvalbeheerder",
+        category: "Dienstverlening",
+        x: 35, y: 28,
+        risk: "Laag",
+        automation: "Automatische grijparmen op grote vuilniswagens.",
+        human: "Navigeren door krappe, onvoorspelbare woonwijken, handmatig manoeuvreren rond obstakels en fysiek sorteren van ongebruikelijk afval.",
+        tip: "Fysieke flexibiliteit in een continu veranderende buitenomgeving is extreem moeilijk te automatiseren. Een heel stabiel en veilig vak.",
+        aliases: ["vuilnisophaler", "afvalverwerker", "reiniging"]
+      },
+      {
+        title: "Schoonmaker (Gespecialiseerd)",
+        category: "Dienstverlening",
+        x: 38, y: 25,
+        risk: "Laag",
+        automation: "Rechthoekige vloeren dweilen met autonome poetsrobots.",
+        human: "Schoonmaken van ingewikkelde, rommelige hoeken (zoals ziekenhuiskamers of laboratoria) en het hanteren van delicate apparatuur.",
+        tip: "Streef naar specialistische reiniging (bijv. cleanrooms, industriële installaties of medische ruimtes). Dat blijft handmatige precisie vereisen.",
+        aliases: ["glazenwasser", "industrieel reiniger", "schoonmaak"]
+      },
+      {
+        title: "Timmerman",
+        category: "Ambacht & Techniek",
+        x: 30, y: 45,
+        risk: "Laag",
+        automation: "Het berekenen van zaaglijsten en houtbehoefte op basis van een digitaal ontwerp.",
+        human: "Werken op een rommelige bouwplaats waar niets waterpas is, improviseren bij materiaalafwijkingen en direct klantoverleg.",
+        tip: "Lichamelijke flexibiliteit in een veranderende fysieke omgeving is extreem moeilijk te robotiseren. Ambachtelijke vakken zijn superveilig!",
+        aliases: ["houtbewerker", "meestertimmerman", "aannemer", "bouw"]
+      },
+      {
+        title: "Loodgieter",
+        category: "Ambacht & Techniek",
+        x: 25, y: 40,
+        risk: "Laag",
+        automation: "Drukverlies in een leidingsysteem berekenen via een app.",
+        human: "Kruipen in krappe, modderige kruipruimtes en ter plekke creatief een lekkend, oud leidingsysteem repareren.",
+        tip: "Een robot die zelfstandig een lekkende afvoer onder een gootsteen kan losschroeven en repareren is nog decennia weg. Zeer veilig vak!",
+        aliases: ["installateur", "cv monteur", "leidinglegger", "sanitair"]
+      },
+      {
+        title: "Elektricien",
+        category: "Ambacht & Techniek",
+        x: 35, y: 48,
+        risk: "Laag",
+        automation: "Het berekenen van de benodigde kabeldiktes en zekeringen via software.",
+        human: "Complexe storingen zoeken in oude rommelige meterkasten, draden trekken door nauwe schachten en de fysieke veiligheid ter plekke beoordelen.",
+        tip: "Dit is een van de best betaalde en meest AI-bestendige banen van de toekomst. De energietransitie schreeuwt om slimme fysieke handen.",
+        aliases: ["elektromonteur", "elektrotechnicus", "stroom", "elektra"]
+      },
+      {
+        title: "Automecanicien",
+        category: "Ambacht & Techniek",
+        x: 45, y: 42,
+        risk: "Laag",
+        automation: "Uitlezen van de boordcomputer via diagnose-software en storingscodes matchen.",
+        human: "Het fysiek demonteren van vastgeroeste onderdelen, rammelgeluidjes lokaliseren en zeldzame mechanische fouten handmatig repareren.",
+        tip: "Word specialist in elektrische voertuigen (EV) of waterstoftechniek. AI leest de foutcode uit, maar de auto repareren blijft 100% handwerk.",
+        aliases: ["automonteur", "garagehouder", "monteur", "auto"]
+      },
+      {
+        title: "Fietsenmaker",
+        category: "Ambacht & Techniek",
+        x: 28, y: 38,
+        risk: "Laag",
+        automation: "Automatische e-bike firmware-updates installeren en batterijcondities uitlezen.",
+        human: "Slagen uit wielen halen, versnellingskabels op gevoel afstellen en de ingewikkelde mechanische mix van moderne e-bikes repareren.",
+        tip: "Met de explosie van e-bikes en bakfietsen is dit een gouden, fysiek beroep dat geen enkele robot of AI kan overnemen.",
+        aliases: ["fietsenmonteur", "ebike monteur", "fiets"]
+      },
+      {
+        title: "Verkeersvlieger / Piloot",
+        category: "Transport & Logistiek",
+        x: 70, y: 68,
+        risk: "Gemiddeld",
+        automation: "De automatische piloot die 95% van de stabiele kruisvlucht op veilige hoogte overneemt.",
+        human: "De uiteindelijke beslissing nemen bij extreme weersomstandigheden, noodlandingen uitvoeren en de rust bewaren in de cockpit.",
+        tip: "AI kan een vliegtuig in theorie prima sturen, maar passagiers willen een menselijke piloot die de verantwoordelijkheid draagt bij gevaar.",
+        aliases: ["piloot", "vlieger", "gezagvoerder", "cockpit", "luchtvaart"]
+      },
+      {
+        title: "Meubelmaker",
+        category: "Ambacht & Techniek",
+        x: 26, y: 58,
+        risk: "Laag",
+        automation: "Het machinaal zagen van planken via CNC-gestuurde houtbewerkingsmachines.",
+        human: "Het handmatig selecteren van houtnerfpatronen, restaureren van antiek hout en op maat gemaakte, artistieke meubels ontwerpen.",
+        tip: "Focus op high-end, op maat gemaakt design en hergebruik van materialen. Massaproductie is voor robots, kunstzinnig meubilair is voor jou.",
+        aliases: ["houtbewerker", "interieurbouwer", "ambacht"]
+      },
+      {
+        title: "Kapper / Haarstylist",
+        category: "Dienstverlening",
+        x: 28, y: 55,
+        risk: "Laag",
+        automation: "Afspraken inplannen, betalingen verwerken en kapsels simuleren op een iPad.",
+        human: "De textuur en valling van het haar voelen, handmatige precisie bij het knippen en een gezellig, soms diepzinnig gesprek voeren.",
+        tip: "Dit is de ultieme combinatie van fijne motoriek en sociale interactie. Onmogelijk te vervangen door een AI of robot.",
+        aliases: ["kapster", "barbier", "kapsalon", "hairstylist"]
+      },
+      {
+        title: "Hovenier",
+        category: "Ambacht & Techniek",
+        x: 32, y: 48,
+        risk: "Laag",
+        automation: "Bodemkwaliteit analyseren via sensoren en automatische bewateringsschema's berekenen.",
+        human: "Planten snoeien met oog voor de natuurlijke groei, omgaan met wisselende weersomstandigheden en het zware fysieke sjouwwerk.",
+        tip: "Fysieke banen in de gezonde buitenlucht hebben een natuurlijke bescherming tegen AI. Uitstekende sector voor actieve aanpakkers.",
+        aliases: ["tuinman", "groenvoorziener", "landschap", "tuinen"]
+      },
+      {
+        title: "Kok / Chef-kok",
+        category: "Dienstverlening",
+        x: 38, y: 62,
+        risk: "Laag",
+        automation: "Ingrediënten exact doseren en gestandaardiseerde recepten schalen voor grote groepen.",
+        human: "Smaakcombinaties intuïtief perfectioneren op gevoel, improviseren als een ingrediënt op is en de stress in een drukke keuken managen.",
+        tip: "Focus op de 'fine dining' ervaring, presentatie en unieke smaakcombinaties. Fastfood loopt wel risico op robotisering.",
+        aliases: ["chef", "kok", "keuken", "horeca", "gastronoom"]
+      },
+      {
+        title: "Slager (Ambachtelijk)",
+        category: "Ambacht & Voeding",
+        x: 45, y: 38,
+        risk: "Laag",
+        automation: "Het machinaal verpakken en wegen van vleesproducten.",
+        human: "Het vakkundig uitbenen van diverse karkassen, adviseren van klanten over bereidingswijzen en het maken van unieke gekruide specialiteiten.",
+        tip: "Kwaliteit en advies aan de toonbank maken het verschil. Word een meester-uitbener of specialist in biologisch vlees.",
+        aliases: ["slagerij", "poelier", "vleesspecialist"]
+      },
+      {
+        title: "Kaasmaker",
+        category: "Ambacht & Voeding",
+        x: 40, y: 46,
+        risk: "Laag",
+        automation: "Temperatuur- en vochtigheidsmetingen in de rijpingscellen automatiseren.",
+        human: "Het handmatig keren en poetsen van kazen, het bepalen van de exacte rijpingskwaliteit op basis van geur en smaak.",
+        tip: "Focus op streekproductie en ambachtelijke rauwmelkse kazen. Massaproductie is al geautomatiseerd, maar het ambacht bloeit.",
+        aliases: ["zuivelmaker", "kaasboer", "ambacht"]
+      },
+      {
+        title: "Accountant",
+        category: "Financieel & Administratief",
+        x: 88, y: 25,
+        risk: "Hoog",
+        automation: "Data-auditing, invoeren van transacties en het foutloos opstellen van jaarrekeningen.",
+        human: "Strategisch meedenken over bedrijfskeuzes, het opbouwen van een vertrouwensrelatie en ethische keuzes maken.",
+        tip: "Ontwikkel je consultancy-skills. AI kan perfect rekenen, maar kan complexe besluiten niet emotioneel of maatschappelijk verantwoorden voor een klant.",
+        aliases: ["registeraccountant", "ra", "aa", "jaarrekening", "financiën"]
+      },
+      {
+        title: "Boekhouder",
+        category: "Financieel & Administratief",
+        x: 92, y: 15,
+        risk: "Hoog",
+        automation: "Inboeken van facturen, btw-aangiftes voorbereiden en automatische bankkoppelingen beheren.",
+        human: "Uitleggen van de cijfers aan bezorgde ondernemers en het signaleren van ongebruikelijke, emotioneel gedreven patronen.",
+        tip: "Word financieel coach in plaats van cijferverwerker. Leerlingen die dit willen doen moeten nu al focussen op adviserende vaardigheden.",
+        aliases: ["administrateur", "boekhouding", "facturen"]
+      },
+      {
+        title: "Junior Programmeur",
+        category: "IT & Tech",
+        x: 82, y: 35,
+        risk: "Hoog",
+        automation: "Schrijven van standaard codeblokken, API-koppelingen maken en eenvoudige bugs opsporen.",
+        human: "Grootschalige softwarearchitectuur ontwerpen, overleggen met onduidelijke opdrachtgevers en creatief problemen oplossen.",
+        tip: "Zoals Jonathan in de video: stop met het typen van letterlijke code, maar word een regisseur van AI-agents die de code voor je bouwen.",
+        aliases: ["junior developer", "frontend junior", "coder"]
+      },
+      {
+        title: "Data Entry Medewerker",
+        category: "Administratief",
+        x: 96, y: 10,
+        risk: "Hoog",
+        automation: "Kopiëren en plakken van spreadsheets, database-updates en handmatige documenten digitaliseren.",
+        human: "Dit werk verdwijnt bijna volledig; menselijke controle is alleen nodig bij zwaar beschadigde documenten.",
+        tip: "Dit werk heeft een extreem hoog risico. Focus je op banen waarbij je data moet analyseren en presenteren, in plaats van alleen invoeren.",
+        aliases: ["typen", "data invoer", "administratief medewerker"]
+      },
+      {
+        title: "Vertaler",
+        category: "Taal & Communicatie",
+        x: 85, y: 20,
+        risk: "Hoog",
+        automation: "Vloeiende vertalingen maken van handleidingen, contracten en zakelijke e-mails.",
+        human: "Lokalisatie van grappen, cultuurgevoelige nuances overbrengen en literaire poëzie vertalen.",
+        tip: "Focus op copywriting of culturele consultancy. AI vertaalt letterlijk perfect, maar mist de culturele ziel van een taal.",
+        aliases: ["tolk-vertaler", "vertalen", "talen", "ondertitelaar"]
+      },
+      {
+        title: "Verzekeringsagent (Standaard)",
+        category: "Financieel & Administratief",
+        x: 82, y: 48,
+        risk: "Hoog",
+        automation: "Het matchen van standaard klantgegevens aan verzekeringspakketten en premies berekenen.",
+        human: "Het persoonlijk afhandelen van ingrijpende schadegevallen waarbij empathie en emotionele steun nodig zijn.",
+        tip: "Verschuif je focus naar specialistische, zakelijke risico-advisering waar maatwerk en persoonlijk vertrouwen cruciaal zijn.",
+        aliases: ["tussenpersoon", "polisverkoper", "verzekeringen"]
+      },
+      {
+        title: "Salarisadministrateur",
+        category: "Financieel & Administratief",
+        x: 94, y: 18,
+        risk: "Hoog",
+        automation: "Berekenen van vakantiegeld, pensioenafdrachten en loonstroken automatisch genereren.",
+        human: "Het oplossen van unieke, juridische grensgevallen in cao-wetgeving en direct overleg met de belastingdienst.",
+        tip: "Dit vakgebied automatiseert razendsnel. Richt je studie op breder HR-management of arbeidsrecht om waardevol te blijven.",
+        aliases: ["payroll", "loonadministratie", "salaris"]
+      },
+      {
+        title: "Paralegal",
+        category: "Juridisch",
+        x: 85, y: 35,
+        risk: "Hoog",
+        automation: "Het opzoeken van specifieke wetgeving, samenvatten van eerdere vonnissen en standaard contracten invullen.",
+        human: "Cliënten ontvangen, unieke verhalen aanhoren en meedenken over creatieve juridische proces-strategieën.",
+        tip: "Zorg dat je doorstudeert voor advocaat of mediator. De voorbereidende datataken van een paralegal worden grotendeels door AI-agents gedaan.",
+        aliases: ["juridisch medewerker", "juridisch assistent"]
+      },
+      {
+        title: "Reisadviseur",
+        category: "Dienstverlening",
+        x: 84, y: 32,
+        risk: "Hoog",
+        automation: "Vliegtickets boeken, hotels matchen en kant-en-klare rondreizen selecteren.",
+        human: "Unieke, avontuurlijke maatwerkreizen samenstellen op basis van eigen reiservaring en persoonlijke insider-tips.",
+        tip: "Word een 'ervarings-expert' of reis-influencer. Klanten boeken standaardreizen zelf online via AI, maar betalen voor unieke, geteste avonturen.",
+        aliases: ["reisbureau", "vakantieadviseur", "ticketverkoper"]
+      },
+      {
+        title: "Telemarketeer",
+        category: "Marketing & Sales",
+        x: 92, y: 12,
+        risk: "Hoog",
+        automation: "Het opbellen van nummers en het voorlezen van een vast verkooptarget-script.",
+        human: "Dit werk is extreem kwetsbaar door de opkomst van hyperrealistische, sprekende AI-voice-agents.",
+        tip: "Ontwikkel je tot accountmanager of relatiebeheerder. B2B sales vereist een sterke persoonlijke klik die een computerstem niet kan namaken.",
+        aliases: ["callcenter", "telefonische verkoper", "outbound"]
+      },
+      {
+        title: "Politieagent (Noodhulp & Handhaving)",
+        category: "Veiligheid & Recht",
+        x: 28, y: 88,
+        risk: "Laag",
+        automation: "Automatisch kentekens scannen (ANPR), processen-verbaal dicteren en AI-gestuurde meldkamer-routering.",
+        human: "De-escaleren van verhitte situaties op straat, verdachten fysiek aanhouden, alert reageren in gevaarlijke noodsituaties en empathisch slachtoffers opvangen.",
+        tip: "Politiewerk is de ultieme fysieke en menselijke arena. AI helpt bij papierwerk en cameratoezicht, maar op straat telt alleen menselijk gezag en empathie.",
+        aliases: ["politie", "agent", "hoofdagent", "wijkagent", "handhaving", "boa", "politieacademie"]
+      },
+      {
+        title: "Rechercheur (Opsporing & Misdaad)",
+        category: "Veiligheid & Recht",
+        x: 58, y: 82,
+        risk: "Laag",
+        automation: "Gigantische databestanden van afgetapte telefoongesprekken, banktransacties en camerabeelden supersnel filteren.",
+        human: "Getuigen en verdachten diepgaand verhoren, lichaamstaal lezen, bedrog doorzien en intuïtief een motief construeren.",
+        tip: "AI is de gedroomde assistent van de rechercheur door bergen data te doorploegen, maar 'de onderbuik' en het psychologische verhoor blijven 100% mensenwerk.",
+        aliases: ["recherche", "detective", "criminele inlichtingendienst", "opsporing", "politie recherche"]
+      },
+      {
+        title: "Forensisch Onderzoeker (CSI)",
+        category: "Veiligheid & Recht",
+        x: 55, y: 72,
+        risk: "Laag",
+        automation: "Geautomatiseerde DNA-databank matches, ballistische vergelijkingen en vingerafdrukherkenning.",
+        human: "Plaats delict secuur interpreteren in een rommelige fysieke omgeving, onverwachte sporen veiligstellen en kritisch redeneren.",
+        tip: "Laboratoriumsystemen matchen vingerafdrukken in een seconde, maar de contextuele vondst op een chaotische 'plaats delict' vereist menselijke scherpte.",
+        aliases: ["csi", "plaats delict onderzoeker", "forensicus", "sporenonderzoeker"]
+      },
+      {
+        title: "Brandweerman / Brandweervrouw",
+        category: "Hulpdiensten & Veiligheid",
+        x: 24, y: 45,
+        risk: "Laag",
+        automation: "Slimme brandmelders, sensoren voor gevaarlijke stoffen en geautomatiseerde kazerne-uitruk.",
+        human: "Levens redden in instortende en brandende gebouwen met nul zicht, zware slangen hanteren en onder extreme fysieke stress beslissingen nemen.",
+        tip: "De Paradox van Moravec ten voeten uit: een brandend gebouw is de meest onvoorspelbare fysieke 3D-chaos die er bestaat. Geen robot kan dit werk vervangen.",
+        aliases: ["brandweer", "bevelvoerder", "blusploeg", "brandweeracademie", "brandmeester"]
+      },
+      {
+        title: "Rechter / Magistraat",
+        category: "Veiligheid & Recht",
+        x: 62, y: 88,
+        risk: "Laag",
+        automation: "Doorzoeken van tienduizenden pagina's jurisprudentie en het voorbereiden van conceptoverwegingen.",
+        human: "Moreel geweten uitoefenen, menselijke clementie tonen, intenties beoordelen en een rechtvaardig vonnis formuleren in de rechtszaal.",
+        tip: "AI kent alle wetten, maar 'rechtspreken' is geen wiskundige formule. De samenleving eist menselijke verantwoording en contextueel moreel oordeel.",
+        aliases: ["rechter", "magistraat", "rechtbank", "vonnis", "strafrechter", "kantonrechter", "rechten"]
+      },
+      {
+        title: "Officier van Justitie (Aanklager)",
+        category: "Veiligheid & Recht",
+        x: 64, y: 82,
+        risk: "Laag",
+        automation: "Dossiers samenvatten, formele bewijslast rubriceren en strafmaatrichtlijnen opvragen.",
+        human: "Pleitbezorging in de rechtbank, morele verontwaardiging overbrengen naar de samenleving en leidinggeven aan het politieonderzoek.",
+        tip: "AI ordent het bewijs, maar de officier staat in de rechtszaal als het maatschappelijk geweten dat namens de samenleving gerechtigheid eist.",
+        aliases: ["aanklager", "om", "openbaar ministerie", "strafrecht", "justitie"]
+      },
+      {
+        title: "Beveiliger / Objectbeveiliger",
+        category: "Dienstverlening & Veiligheid",
+        x: 42, y: 55,
+        risk: "Laag",
+        automation: "Slimme AI-beveiligingscamera's met gezichtsherkenning en automatische perimeterbewaking.",
+        human: "Fysiek ingrijpen bij opstootjes, verdacht gedrag in de gangen detecteren en gastvrij bezoekers te woord staan.",
+        tip: "Camera's signaleren beweging, maar een beveiliger die de-escaleert en met gezag een ruimte betreedt, blijft onmisbaar.",
+        aliases: ["beveiliging", "portier", "security", "evenementenbeveiliger", "nachtwaker"]
+      },
+      {
+        title: "Militair / Soldaat",
+        category: "Veiligheid & Defensie",
+        x: 38, y: 60,
+        risk: "Laag",
+        automation: "Drones voor verkenning, ballistische doelbepaling en satellietdata-analyse.",
+        human: "Kameraadschap, extreme fysieke uithouding, morele gevechtsbeslissingen en terreinbeheersing onder vuur.",
+        tip: "Drones en AI spelen een steeds grotere rol in defensie, maar grondtroepen die terrein fysiek beveiligen en morele keuzes maken blijven de kern.",
+        aliases: ["defensie", "leger", "landmacht", "luchtmacht", "marine", "commando", "soldaat"]
+      },
+      {
+        title: "Topsporter (Professioneel Sporter)",
+        category: "Sport & Bewegen",
+        x: 10, y: 95,
+        risk: "Laag",
+        automation: "Tracking-chips die looplijnen, sprintsnelheid, hartslag en slaapkwaliteit analyseren om blessures te voorkomen.",
+        human: "Fysiek spektakel, rauwe emotie, winnaarsmentaliteit, omgaan met druk en het vermaken van miljoenen fans.",
+        tip: "Zelfs al bouwt iemand een robot die elke bal feilloos raakt: niemand koopt een ticket om machines te zien sporten. Sport draait 100% om menselijke dramatiek en grenzen verleggen.",
+        aliases: ["voetballer", "profvoetballer", "atleet", "schaatser", "wielrenner", "tennisser", "basketballer", "olympisch sporter"]
+      },
+      {
+        title: "Fysiotherapeut",
+        category: "Zorg & Welzijn",
+        x: 22, y: 85,
+        risk: "Laag",
+        automation: "Sensoren en camera's die de hoek van gewrichten meten en geautomatiseerde revalidatieschema's samenstellen.",
+        human: "Spieren en pezen met de handen palperen (voelen), patiënten mentaal door pijn heen coachen en handmatige manipulaties uitvoeren.",
+        tip: "Fysiotherapie is een meestercombinatie van tastgevoel en empathie. AI kan oefeningen voorstellen, maar jij voelt letterlijk de blokkade in iemands rug.",
+        aliases: ["fysio", "manueel therapeut", "fysiotherapie", "sportfysio", "revalidatie"]
+      },
+      {
+        title: "Apotheker",
+        category: "Zorg & Farmacie",
+        x: 72, y: 70,
+        risk: "Gemiddeld",
+        automation: "Automatische medicijnrobots die pillen uit voorraad pakken en digitale checks op gevaarlijke wisselwerkingen tussen medicijnen.",
+        human: "Complexe medicatiereviews doen voor kwetsbare ouderen, overleggen met huisartsen bij afwijkingen en patiënten geruststellen aan de balie.",
+        tip: "De apotheker verschuift van pillendoosjes inpakken naar medisch zorgconsulent. De robot vult het potje, jij redt levens met farmacologische controle.",
+        aliases: ["apotheek", "farmacie", "farmaceut", "medicijnspecialist"]
+      },
+      {
+        title: "Apothekersassistent",
+        category: "Zorg & Farmacie",
+        x: 75, y: 48,
+        risk: "Gemiddeld",
+        automation: "Automatische etiketteermachines, medicijnuitgiftekasten (kluisjes) en digitale receptverwerking.",
+        human: "Patiënten aan de balie instructies geven over inhalatoren of zalfjes, recepten controleren en empathisch luisteren naar klachten.",
+        tip: "De fysieke balie blijft cruciaal. Veel mensen vinden medicijnen eng of begrijpen de bijsluiter niet. Jouw menselijke uitleg maakt het verschil.",
+        aliases: ["assistent apotheek", "baliemedewerker apotheek"]
+      },
+      {
+        title: "Kraamverzorgende",
+        category: "Zorg & Welzijn",
+        x: 16, y: 92,
+        risk: "Laag",
+        automation: "Digitale groeidagboeken, geautomatiseerde voedingsapps en baby-monitors.",
+        human: "Pasgeboren baby's liefdevol verzorgen, de kersverse moeder fysiek ondersteunen bij borstvoeding en rust brengen in een chaotisch gezin.",
+        tip: "Geen ouder wil een robot aan het wiegje van hun pasgeboren baby. Deze baan is maximaal beschermd door de behoefte aan menselijke warmte.",
+        aliases: ["kraamzorg", "kraamhulp", "babyverzorging"]
+      },
+      {
+        title: "Kinderdagverblijfleider / Pedagogisch Medewerker",
+        category: "Onderwijs & Zorg",
+        x: 18, y: 92,
+        risk: "Laag",
+        automation: "Foto-apps voor ouders bijhouden, digitale aanwezigheidslijsten en kindvolgsystemen invullen.",
+        human: "Peuters troosten bij verdriet, ruzies over speelgoed oplossen, veiligheid waarborgen en sociale vaardigheden aanleren.",
+        tip: "Jonge kinderen hebben echte mensenogen nodig om zich veilig te hechten. Een tablet kan een verhaaltje voorlezen, maar geeft geen warme knuffel.",
+        aliases: ["pedagogisch medewerker", "kinderopvang", "creche", "peuterleidster", "bso"]
+      },
+      {
+        title: "Tandartsassistent",
+        category: "Zorg & Welzijn",
+        x: 38, y: 72,
+        risk: "Laag",
+        automation: "Digitale 3D-mondscans verwerken, afspraken inplannen en voorraadbeheer van materialen.",
+        human: "Trillende patiënten in de stoel geruststellen, steriele instrumenten op het juiste fractie-van-een-seconde aangeven en meebewegen in de mondholte.",
+        tip: "Aan de stoel werk je in een microruimte vol speeksel en angst. De empathische klik met de bange patiënt kan geen computer overnemen.",
+        aliases: ["assistent tandarts", "mondzorgkundige", "preventieassistent"]
+      },
+      {
+        title: "Dierenartsassistent",
+        category: "Dieren & Zorg",
+        x: 26, y: 78,
+        risk: "Laag",
+        automation: "Praktijkadministratie, herinneringen voor vaccinaties versturen en bloedtestapparatuur bedienen.",
+        human: "Angstige honden en katten fysiek in bedwang houden voor een prik, baasjes troosten bij verdriet en assisteren tijdens operaties.",
+        tip: "Dieren voelen stress feilloos aan. Een dier kalmeren vereist instinctieve aanraking en rustige menselijke stemklank.",
+        aliases: ["paraveterinair", "assistent dierenarts", "dierenverzorging"]
+      },
+      {
+        title: "Diëtist / Voedingsdeskundige",
+        category: "Zorg & Voeding",
+        x: 42, y: 80,
+        risk: "Laag",
+        automation: "Voedingswaarden, macro's en calorieën berekenen en kant-en-klare weekmenu's genereren met AI.",
+        human: "Achterhalen waarom iemand stiekem 's nachts snoept, emotie-eten doorgronden en gedragsverandering motiveren.",
+        tip: "AI kan het perfecte dieet uitschrijven, maar 95% van diëten mislukt door psychologie en emoties. De diëtist is een gedragscoach, geen rekenmachine.",
+        aliases: ["voedingsdeskundige", "dietetiek", "voedingsadviseur", "afslankcoach"]
+      },
+      {
+        title: "Schoonheidsspecialist / Huidtherapeut",
+        category: "Uiterlijke Verzorging",
+        x: 28, y: 62,
+        risk: "Laag",
+        automation: "Huidscans die poriën analyseren en geautomatiseerde productadviezen genereren.",
+        human: "Fysieke gezichtsbehandelingen doen, zachte aanraking, massagetechnieken en een ontspannen salonervaring bieden.",
+        tip: "Een gezichtsbehandeling neem je voor ontspanning en de menselijke 'touch'. Niemand wil een mechanische robotarm op zijn wangen.",
+        aliases: ["schoonheidsspecialiste", "huidtherapeut", "visagist", "beautysalon", "huidverzorging"]
+      },
+      {
+        title: "Ambulancebroeder / Paramedicus",
+        category: "Zorg & Hulpdiensten",
+        x: 25, y: 88,
+        risk: "Laag",
+        automation: "ECG-apparatuur die hartritmestoornissen signaleert en slimme navigatie door het drukke stadsverkeer.",
+        human: "Reanimeren op een steile trap, hysterische omstanders kalmeren en pijlsnel improviseren in levensbedreigende situaties.",
+        tip: "Ambulancezorg combineert acute geneeskunde met de pure chaos van de straat. Maximaal veilig tegen automatisering.",
+        aliases: ["ambulance", "ambulanceverpleegkundige", "paramedicus", "112 zuster", "acute zorg"]
+      },
+      {
+        title: "Schrijver / Auteur (Literair)",
+        category: "Creatief & Taal",
+        x: 45, y: 85,
+        risk: "Laag",
+        automation: "Brainstormen over plotlijnen, synoniemen opzoeken en grammaticale eindredactie.",
+        human: "Diepe maatschappijkritiek formuleren, universele menselijke worstelingen voelbaar maken en een eigen literaire stem ontwikkelen.",
+        tip: "AI produceert miljoenen pagina's generieke verhaaltjes, maar lezers zoeken echte ziel en doorleefde ervaringen van een menselijke schrijver.",
+        aliases: ["auteur", "romancier", "schrijver", "dichter", "boeken", "literatuur"]
+      },
+      {
+        title: "Kunstenares / Beeldend Kunstenaar",
+        category: "Creatief & Kunst",
+        x: 30, y: 90,
+        risk: "Laag",
+        automation: "Digitale moodboards maken en 3D-renders genereren ter inspiratie.",
+        human: "Fysieke materialen (verf, klei, brons) bewerken, filosofische concepten vormgeven en exposeren met een eigen signatuur.",
+        tip: "AI kan een schilderij in seconden kopiëren, maar de waarde van kunst zit in het verhaal, de worsteling en het perspectief van de maker.",
+        aliases: ["kunstenaar", "schilder kunst", "beeldhouwer", "kunstacademie", "artiest"]
+      },
+      {
+        title: "Podcasthost / Talkshowhost / Presentator",
+        category: "Media & Entertainment",
+        x: 25, y: 88,
+        risk: "Laag",
+        automation: "Gasten researchen, titels bedenken, audio ruis verwijderen en geautomatiseerd uitsnijden van video-shorts.",
+        human: "Ongemakkelijke stiltes breken, natuurlijke chemie met studiogasten creëren, oprechte nieuwsgierigheid tonen en luisteraars meenemen in een verhaal.",
+        tip: "Mensen luisteren naar podcasts voor de persoonlijkheid en de warmte van de hosts. Een AI-gegenereerde podcast mist oprechte levenservaring.",
+        aliases: ["podcasthost", "podcast", "presentator", "radio-dj", "interviewer", "talkshow"]
+      },
+      {
+        title: "Journalist / Verslaggever",
+        category: "Media & Communicatie",
+        x: 52, y: 78,
+        risk: "Laag",
+        automation: "Snelle persberichten scannen, transcripties van interviews uittikken en conceptartikelen opstellen.",
+        human: "Kritisch doorvragen bij politici die om de hete brij heen draaien, geheime bronnen beschermen en misstanden onthullen.",
+        tip: "Nieuwsfeiten overtypen doet AI sneller. De echte journalistiek (wederhoor, op pad gaan, dossiers openbreken) vereist menselijke moed en achterdocht.",
+        aliases: ["journalist", "verslaggever", "reporter", "onderzoeksjournalist", "krant", "redactie"]
+      },
+      {
+        title: "Acteur / Actrice / Theatermaker",
+        category: "Cultuur & Theater",
+        x: 20, y: 80,
+        risk: "Laag",
+        automation: "Casting-databases doorzoeken, scripts leren met AI-dialogen en digitale visual effects op de achtergrond.",
+        human: "Een volle zaal kippenvel bezorgen, oprechte tranen of woede oproepen en live inspelen op de reacties van het publiek.",
+        tip: "Theater en film draaien om herkenning van menselijke imperfectie. Deepfake-avatars bestaan, maar raken het publiek zelden in het hart.",
+        aliases: ["acteur", "actrice", "toneelspeler", "theaterschool", "filmacteur", "toneel"]
+      },
+      {
+        title: "Muzikant / Zanger / Songwriter",
+        category: "Muziek & Cultuur",
+        x: 28, y: 84,
+        risk: "Laag",
+        automation: "Akkoordenprogressies suggereren, stemmen finetunen (autotune) en drumritmes genereren.",
+        human: "Een instrument live virtuoos bespelen, een zaal van 50.000 man laten meezingen en een rauwe persoonlijke emotie in een nummer leggen.",
+        tip: "AI-generatoren zoals Suno spugen duizenden liedjes per minuut uit, maar een concert bezoeken doe je voor de zweetdruppels en energie van de artiest.",
+        aliases: ["zanger", "zangeres", "muzikant", "gitarist", "pianist", "songwriter", "artiest", "conservatorium"]
+      },
+      {
+        title: "Muziekproducer / Beatmaker",
+        category: "Muziek & Productie",
+        x: 55, y: 75,
+        risk: "Gemiddeld",
+        automation: "Geluidssporen afmixen, samples vinden, ruis filteren en mastering voltooien.",
+        human: "Beslissen wanneer een track 'magisch' voelt, de artiest coachen om het beste uit zijn zang te halen en cultuurbepalende sound ontwerpen.",
+        tip: "Generieke beatjes maakt AI gratis. Maar de producer die een nieuwe muziekstijl definieert en de menselijke 'vibe' bewaakt, blijft aan de top.",
+        aliases: ["producer", "beatmaker", "audio engineer", "studioproducer", "sound engineer"]
+      },
+      {
+        title: "Club-DJ / Festival-DJ",
+        category: "Muziek & Evenementen",
+        x: 20, y: 82,
+        risk: "Laag",
+        automation: "Automatisch beatmatchen, BPM synchroniseren en overgangen berekenen.",
+        human: "Aanvoelen wat de dansvloer op dat exacte moment nodig heeft, de spanning opbouwen naar een drop en energie overdragen.",
+        tip: "Tracks achter elkaar plakken kan Spotify al. Maar 3.000 man in een stomende club laten ontploffen van euforie vereist menselijk zintuiglijk meesterschap.",
+        aliases: ["dj", "club dj", "festival dj", "draaitafels", "electronic music"]
+      },
+      {
+        title: "Fotograaf (Portret & Reportage)",
+        category: "Creatief & Beeld",
+        x: 38, y: 75,
+        risk: "Laag",
+        automation: "Kleurcorrecties doen, achtergronden wissen en foto's automatisch taggen en uitsorteren.",
+        human: "Iemand op zijn gemak stellen voor de lens om die éne authentieke glimlach te vangen en op het juiste milliseconde afdrukken bij een bruiloft.",
+        tip: "Studioportretten en emotionele momenten draaien om vertrouwen tussen fotograaf en geportretteerde, iets wat AI niet kan nadoen.",
+        aliases: ["fotograaf", "bruidsfotograaf", "portretfotograaf", "fotografie", "reportagefotograaf"]
+      },
+      {
+        title: "Fotograaf (Product & Pasfoto)",
+        category: "Creatief & Beeld",
+        x: 84, y: 25,
+        risk: "Hoog",
+        automation: "Complete 3D-productfoto's genereren met AI-belichting, virtuele modellen en pasfotocamera-zuilen.",
+        human: "Belichting fysiek neerzetten en hele zeldzame of glimmende fysieke objecten correct positioneren.",
+        tip: "Grote gevarenzone! Webshops gebruiken nu al AI om schoenen of kleding op virtuele modellen te tonen zonder ooit een fotograaf in te huren.",
+        aliases: ["productfotograaf", "pasfotograaf", "commercieel fotograaf", "studiofotograaf"]
+      },
+      {
+        title: "Videograaf / Filmmaker",
+        category: "Creatief & Beeld",
+        x: 48, y: 75,
+        risk: "Laag",
+        automation: "Kleurgradaties toepassen, automatische ondertitels genereren en ruwe takes uitsorteren.",
+        human: "Camerahoeken kiezen die emotie vangen, ter plekke omgaan met veranderend licht en een krachtig visueel verhaal vertellen.",
+        tip: "AI video (zoals Sora) kan losse clips renderen, maar een complete documentaire of speelfilm vereist regie, continuïteit en menselijke visie.",
+        aliases: ["filmmaker", "videograaf", "cameraman", "cameravrouw", "video editor"]
+      },
+      {
+        title: "Filmregisseur",
+        category: "Cultuur & Film",
+        x: 42, y: 84,
+        risk: "Laag",
+        automation: "Concept art maken, shot lists voorbereiden en budgetten berekenen.",
+        human: "Acteurs inspireren, een overkoepelende artistieke visie handhaven en honderden crewleden motiveren op de filmset.",
+        tip: "De regisseur is de kapitein van het artistieke schip. AI kan scènes assisteren, maar jij bewaakt de menselijke ziel van het verhaal.",
+        aliases: ["regisseur", "filmregie", "filmacademie"]
+      },
+      {
+        title: "Grafisch Vormgever (Concept & Identiteit)",
+        category: "Creatief & Ontwerp",
+        x: 62, y: 70,
+        risk: "Gemiddeld",
+        automation: "Variaties van banners genereren, beelden vrijstaand maken en lay-outs schalen naar alle schermformaten.",
+        human: "Een diepe merkidentiteit bedenken, subtiele visuele humor toepassen en een bedrijf een herkenbare smoel geven.",
+        tip: "Snel een logootje in elkaar klikken doet een klant nu zelf in Canva of AI. Vormgevers die overleven zijn strategische merkbouwers.",
+        aliases: ["vormgever", "grafisch ontwerper", "graphic designer", "illustrator", "art director"]
+      },
+      {
+        title: "Modeontwerper / Kledingstylist",
+        category: "Mode & Creatief",
+        x: 42, y: 72,
+        risk: "Laag",
+        automation: "Eindeloos patronen combineren en virtuele pasmodellen renderen.",
+        human: "Voelen hoe stoffen vallen en bewegen om een echt lichaam, en maatschappelijke trends vertalen naar draagbare kleding.",
+        tip: "Mode is een tastbaar cultureel statement. AI genereert prachtige plaatjes van jurken, maar kan niet voelen of een stof kriebelt of flatteert.",
+        aliases: ["modeontwerper", "fashion designer", "stylist", "kledingmaker", "couture"]
+      },
+      {
+        title: "Binnenhuisarchitect / Interieurontwerper",
+        category: "Creatief & Ontwerp",
+        x: 48, y: 76,
+        risk: "Laag",
+        automation: "Snelle 3D-renders van woonkamers genereren en afmetingen berekenen.",
+        human: "Aanvoelen hoe lichtinval en kleuren de gemoedstoestand van bewoners beïnvloeden en meubels afstemmen op een chaotisch gezinsleven.",
+        tip: "Klanten willen geen Pinterest-plaatje uit een computer, maar een thuis dat warm en leefbaar aanvoelt. Jouw inlevingsvermogen wint het van de render.",
+        aliases: ["interieurstylist", "interieurontwerper", "interieurarchitect", "binnenhuisadviseur"]
+      },
+      {
+        title: "Game Designer / Level Designer",
+        category: "IT & Gaming",
+        x: 52, y: 78,
+        risk: "Laag",
+        automation: "Procedural generation van terreinen, achtergrondbomen en basis quest-teksten.",
+        human: "Spelerspsychologie doorgronden: de perfecte balans tussen frustratie en euforie finetunen zodat een game onweerstaanbaar leuk blijft.",
+        tip: "Een oneindig grote gamewereld renderen kan AI prima. Maar zorgen dat een level 'verslavend lekker speelt' is pure psychologie van de gamedesigner.",
+        aliases: ["game designer", "level designer", "gameontwerper", "gamedesign", "gameplay engineer"]
+      },
+      {
+        title: "Content Creator / YouTuber / Influencer",
+        category: "Media & Online",
+        x: 35, y: 80,
+        risk: "Laag",
+        automation: "Thumbnails genereren, YouTube-titels A/B-testen, reacties modereren en automatische video-clipping.",
+        human: "Authentieke band opbouwen met volgers, jezelf kwetsbaar opstellen voor de camera en een unieke community creëren.",
+        tip: "Er zijn al AI-avatars, maar kijkers hechten zich aan de echte blunders, eerlijkheid en herkenbaarheid van een écht mens.",
+        aliases: ["youtuber", "influencer", "tiktoker", "streamer", "vlogger", "content maker"]
+      },
+      {
+        title: "Copywriter / Reclametekstschrijver",
+        category: "Marketing & Communicatie",
+        x: 82, y: 32,
+        risk: "Hoog",
+        automation: "Productteksten, SEO-blogs, nieuwsbrieven en Google Ads-koppen in bulk schrijven.",
+        human: "Briljante, gelaagde slogans bedenken die inspelen op actuele maatschappelijke gevoelens en humor.",
+        tip: "Grote gevarenzone voor standaard schrijfwerk! Alleen de beste strategische copywriters met gortdroge humor of emotionele diepgang blijven over.",
+        aliases: ["copywriter", "tekstschrijver", "creative copywriter", "content creator tekst"]
+      },
+      {
+        title: "Makelaar (Vastgoed & Woningmarkt)",
+        category: "Commercieel & Vastgoed",
+        x: 58, y: 72,
+        risk: "Gemiddeld",
+        automation: "Woningwaardes taxeren op basis van big data, Funda-verkoopteksten genereren en standaard koopovereenkomsten opstellen.",
+        human: "Kopers geruststellen bij hun levensgrote investering, onderhandelen op scherpst van de snede en sfeer proeven tijdens bezichtigingen.",
+        tip: "De administratieve rompslomp pakt AI van je af. Maar bij de grootste aankoop van hun leven willen mensen een betrouwbare gids in de ogen kunnen kijken.",
+        aliases: ["makelaar", "vastgoedadviseur", "woningmakelaar", "funda", "taxateur"]
+      },
+      {
+        title: "Recruiter / Talent Scout",
+        category: "Zakelijke Dienstverlening",
+        x: 56, y: 75,
+        risk: "Gemiddeld",
+        automation: "LinkedIn en cv-databases doorzoeken op geschikte vaardigheden en eerste selecties maken.",
+        human: "Tijdens een kop koffie aanvoelen of iemand echt gemotiveerd is, iemands karakter inschatten en lastige salarisonderhandelingen voeren.",
+        tip: "AI kan cv's matchen, maar een computer ziet niet of iemand een toxische teamgenoot wordt of juist een stille doorzetter is. Mensenkennis blijft koning.",
+        aliases: ["recruiter", "talent acquisition", "intercedent", "headhunter", "hr"]
+      },
+      {
+        title: "Event Manager / Festivalorganisator",
+        category: "Commercie & Evenementen",
+        x: 46, y: 78,
+        risk: "Laag",
+        automation: "Ticketverkoop automatiseren, draaiboeken opstellen en leverancierslijsten beheren.",
+        human: "Improviseren als de stroom uitvalt tijdens een festival, paniek voorkomen bij een storm en duizenden feestgangers een topdag bezorgen.",
+        tip: "Een evenement organiseren is live crisismanagement in een onvoorspelbare praktijkomgeving. Hier red je het niet met alleen een algoritme.",
+        aliases: ["evenementenorganisator", "event producer", "festivalmanager", "partyplanner", "event planner"]
+      },
+      {
+        title: "Financieel Adviseur / Hypotheekadviseur",
+        category: "Financiële Dienstverlening",
+        x: 70, y: 65,
+        risk: "Gemiddeld",
+        automation: "Rekenmodellen draaien, maximale leencapaciteit berekenen en rentestanden vergelijken.",
+        human: "Klanten begeleiden bij grote levenskeuzes (scheiding, overlijden, baanverlies) en financiële angst wegnemen.",
+        tip: "Het rekensommetje kan een website sneller dan jij. Jouw meerwaarde is het psychologische vangnet en strategisch financieel levensadvies.",
+        aliases: ["hypotheekadviseur", "financieel planner", "financieel adviseur", "bankadviseur"]
+      },
+      {
+        title: "Management Consultant / Bedrijfsadviseur",
+        category: "Zakelijke Dienstverlening",
+        x: 65, y: 72,
+        risk: "Gemiddeld",
+        automation: "Marktdata analyseren, concurrentiebenchmarks draaien en PowerPoint-presentaties structureren.",
+        human: "Weerstand tegen verandering breken bij koppige managers, bedrijfspolitiek navigeren en visie formuleren.",
+        tip: "Rapporten schrijven met AI is kinderspel. Maar zorgen dat een raad van bestuur daadwerkelijk verandert vereist psychologisch meesterschap.",
+        aliases: ["consultant", "bedrijfsadviseur", "strategisch adviseur", "organisatieadviseur"]
+      },
+      {
+        title: "Filiaalmanager / Winkelbedrijfsleider",
+        category: "Detailhandel & Management",
+        x: 48, y: 68,
+        risk: "Laag",
+        automation: "Automatische schapvoorraad-bestellingen, kassa-afsluitingen en digitale personeelsplanning.",
+        human: "Winkelpersoneel motiveren, ontevreden klanten op de winkelvloer kalmeren en een gezellige winkelsfeer waarborgen.",
+        tip: "Data bepaalt wat er in de schappen ligt, maar mensen maken de winkel. Een goede manager zorgt dat vakkenvullers met plezier naar hun werk gaan.",
+        aliases: ["filiaalmanager", "supermarktmanager", "bedrijfsleider", "winkelmanager"]
+      },
+      {
+        title: "Kassamedewerker / Winkelmedewerker",
+        category: "Detailhandel",
+        x: 94, y: 15,
+        risk: "Hoog",
+        automation: "Zelfscankassa's, automatische betaalzuilen, RFID-tags en cameragestuurde winkels zonder kassa.",
+        human: "Een vriendelijk praatje maken met een eenzame klant en steekproeven doen bij zelfscanners.",
+        tip: "Klassiek kassawerk verdwijnt in rap tempo. Wil je in de winkel blijven? Richt je op productadvies, gastheerschap of versafdelingen (zoals kaas of brood).",
+        aliases: ["kassamedewerker", "kassiere", "vakkenvuller", "verkoopmedewerker"]
+      },
+      {
+        title: "Schilder (Huisschilder & Onderhoud)",
+        category: "Bouw & Ambacht",
+        x: 26, y: 38,
+        risk: "Laag",
+        automation: "Digitale kleuradviezen en laserscanners die oppervlaktes exact opmeten.",
+        human: "Met de kwast nauwkeurig langs monumentale kozijnen snijden, oneffenheden in oud hout voelen en buiten op een steiger balanceren.",
+        tip: "Een robot kan een strakke fabriekswand spuiten, maar geen oud Amsterdams grachtenpand schilderen met kieren en scheve muren. Ambacht blijft veilig!",
+        aliases: ["schilder", "huisschilder", "onderhoudsschilder", "schildersbedrijf"]
+      },
+      {
+        title: "Zonnepanelenmonteur",
+        category: "Duurzame Techniek",
+        x: 32, y: 42,
+        risk: "Laag",
+        automation: "Drones die daken opmeten en software die de optimale zonnehoek berekent.",
+        human: "Veilig op steile daken klimmen, dakpannen lichten bij windstoten en maatwerk bekabeling trekken naar de meterkast.",
+        tip: "De energietransitie schreeuwt om handen. Dit fysieke werk in weer en wind is immuun voor AI-robots.",
+        aliases: ["zonnepanelen", "dakmonteur", "duurzaam monteur", "zonne-energie"]
+      },
+      {
+        title: "Lasser / Constructiebankwerker",
+        category: "Techniek & Metaal",
+        x: 35, y: 36,
+        risk: "Laag",
+        automation: "Robotarmen die in autofabrieken op exact dezelfde plek duizend identieke lasnaden leggen.",
+        human: "Ondersteboven lassen in een krappe scheepsromp, scheuren repareren in een monumentale brug en materiaaltoleranties inspecteren.",
+        tip: "Standaardlaswerk in een fabriek is gerobotiseerd. Maar uniek reparatie- en constructiewerk op locatie kan geen machine evenaren.",
+        aliases: ["lasser", "metaalbewerker", "constructiebankwerker", "tig lasser", "mig mag"]
+      },
+      {
+        title: "Dakdekker",
+        category: "Bouw & Ambacht",
+        x: 24, y: 34,
+        risk: "Laag",
+        automation: "Warmtebeeldcamera's en drones die daklekkages lokaliseren.",
+        human: "Bitumen branden op een plat dak, zware rollen tillen en veilig balanceren op grote hoogte.",
+        tip: "Dakdekken is zwaar, gevaarlijk en vereist continue alertheid op de fysieke ondergrond. Robots vallen hier letterlijk door het dak.",
+        aliases: ["dakdekker", "dakreparatie", "bitumen", "pannenlegger"]
+      },
+      {
+        title: "Stukadoor / Stucadoor",
+        category: "Bouw & Ambacht",
+        x: 28, y: 35,
+        risk: "Laag",
+        automation: "Spuitgipsmachines die de specie op de muur spuiten.",
+        human: "Met de spaan in één vloeiende beweging de muur spiegelglad trekken op gevoel en spierkracht.",
+        tip: "Het gladtrekken van stucwerk vereist spiergeheugen en voelen hoe snel het gips droogt. Een vak apart dat voorlopig veilig is.",
+        aliases: ["stukadoor", "stucadoor", "pleisterwerker", "stucwerk"]
+      },
+      {
+        title: "Agrariër / Boer / Veehouder",
+        category: "Landbouw & Natuur",
+        x: 42, y: 55,
+        risk: "Laag",
+        automation: "Automatische melkrobots, gps-gestuurde tractoren en sensoren die gewasgroei per vierkante meter meten.",
+        human: "Zieke dieren direct herkennen aan hun oogopslag, bodemkwaliteit met de hand voelen en anticiperen op extreem weer.",
+        tip: "De moderne boerderij staat vol hightech sensoren. Maar de boer is de onmisbare manager die natuur, techniek en dierenwelzijn bij elkaar brengt.",
+        aliases: ["boer", "veehouder", "akkerbouwer", "landbouwer", "boerderij", "melkveehouder"]
+      },
+      {
+        title: "Bloemenbinder / Bloemist",
+        category: "Ambacht & Detailhandel",
+        x: 32, y: 62,
+        risk: "Laag",
+        automation: "Online bestellingen en geautomatiseerde veilinginkoop.",
+        human: "Kwetsbare bloemen schikken op kleur, geur en textuur voor een emotionele gelegenheid (uitvaart of bruiloft).",
+        tip: "Bloemen zijn kwetsbaar en knakken snel. Het schikken van een troostend rouwboeket is fijngevoelig handwerk dat mensenwerk blijft.",
+        aliases: ["bloemist", "bloemenwinkel", "bloembinder", "bloemstylist"]
+      },
+      {
+        title: "Luchtverkeersleider",
+        category: "Luchtvaart & Transport",
+        x: 78, y: 82,
+        risk: "Gemiddeld",
+        automation: "Vliegbewegingen voorspellen, naderingsroutes berekenen en botsingswaarschuwingen (TCAS).",
+        human: "Kalm blijven onder gigantische stress bij noodweer of een motorbrand en piloten veilig naar de grond loodsen.",
+        tip: "AI berekent de optimale routes, maar de eindverantwoordelijkheid over duizenden levens in de lucht blijft in handen van getrainde mensen.",
+        aliases: ["luchtverkeersleiding", "radarverkeersleider", "lvnl", "torenverkeersleider", "airport control"]
+      },
+      {
+        title: "Treinmachinist",
+        category: "Transport & Logistiek",
+        x: 82, y: 24,
+        risk: "Hoog",
+        automation: "Automatisch treinen rijden (ATO - Automatic Train Operation) over vaste rails met geautomatiseerde seinen.",
+        human: "Ingrijpen bij stormschade op het spoor, calamiteiten met passagiers en onverwachte obstakels.",
+        tip: "Treinen rijden op een afgesloten railsysteem, waardoor volledige automatisering technisch al bijna kan. Over 15-20 jaar rijden veel treinen zelfstandig.",
+        aliases: ["machinist", "treinbestuurder", "ns machinist", "metrobestuurder"]
+      },
+      {
+        title: "Vrachtwagenchauffeur (Internationaal)",
+        category: "Transport & Logistiek",
+        x: 68, y: 38,
+        risk: "Gemiddeld",
+        automation: "Zelfrijdende trucks op snelwegen (platooning), slimme brandstofbesparing en geautomatiseerde rittenplanning.",
+        human: "Achteruit manoeuvreren in een krap stadscentrum, lading vastzetten en papieren aftekenen bij buitenlandse douanes.",
+        tip: "Lange ritten op de snelweg worden geautomatiseerd. Maar manoeuvreren op een industrieterrein en fysiek laden/lossen houdt de chauffeur nog lang nodig.",
+        aliases: ["chauffeur", "vrachtwagen", "trucker", "internationaal chauffeur", "beroepsgoederenvervoer"]
+      },
+      {
+        title: "Pakketbezorger / Koerier",
+        category: "Transport & Logistiek",
+        x: 78, y: 22,
+        risk: "Hoog",
+        automation: "Optimale routeberekening, autonome bezorgbusjes, drones en afhaalkluizen in woonwijken.",
+        human: "Drie trappen oprennen om een zwaar pakketje af te leveren en handtekeningen verzamelen.",
+        tip: "De druk is hoog en techbedrijven testen volop met bezorgdrones en robotwagentjes. Een risicovolle sector voor de toekomst.",
+        aliases: ["pakketbezorger", "koerier", "postbode", "bestelbus", "bezorger"]
+      },
+      {
+        title: "Steward / Stewardess",
+        category: "Dienstverlening & Luchtvaart",
+        x: 32, y: 75,
+        risk: "Laag",
+        automation: "Zelf-boarding poortjes, geautomatiseerde veiligheidsvideo's en digitale in-flight maaltijdreserveringen.",
+        human: "Passagiers kalmeren bij hevige turbulentie, eerste hulp verlenen bij hartstilstand in de lucht en evacuatie leiden bij noodlanding.",
+        tip: "Mensen denken dat stewards alleen drankjes rondbrengen, maar ze zijn in werkelijkheid getrainde veiligheidsexperts. Onmisbaar aan boord.",
+        aliases: ["stewardess", "steward", "cabin crew", "vliegtuigpersoneel", "vliegbegeleider"]
+      },
+      {
+        title: "Barista / Koffiemeester",
+        category: "Horeca & Gastvrijheid",
+        x: 34, y: 68,
+        risk: "Laag",
+        automation: "Volautomatische espressomachines die bonen malen en melk opschuimen.",
+        human: "Persoonlijke latte art schenken, een gezellig praatje maken met vaste gasten en de sfeer in de koffiebar bepalen.",
+        tip: "Koffie halen uit een automaat kan iedereen. Maar naar een koffiebar ga je voor de glimlach, de geur en de gastvrije beleving.",
+        aliases: ["barista", "koffiezetter", "koffiemeester", "koffiebar"]
+      },
+      {
+        title: "Kelner / Ober / Horecamedewerker",
+        category: "Horeca & Gastvrijheid",
+        x: 42, y: 65,
+        risk: "Laag",
+        automation: "QR-code bestellingen aan tafel, robotwagentjes die borden naar de zaal rijden en pin-automaten.",
+        human: "Borden sierlijk uitserveren, wijnadvies geven, een feestelijke sfeer neerzetten en ontevreden gasten tevreden stellen.",
+        tip: "Een robotkarretje kan borden rijden, maar creëert geen gezelligheid. Goede gastvrijheid is mensenwerk.",
+        aliases: ["kelner", "ober", "serveerster", "horecamedewerker", "bediening"]
+      },
+      {
+        title: "Politicus / Volksvertegenwoordiger / Minister",
+        category: "Bestuur & Politiek",
+        x: 15, y: 95,
+        risk: "Laag",
+        automation: "Wetsvoorstellen doorlichten, cijfers van het CBS vergelijken en achterban peilen via sociale media.",
+        human: "Botsende waarden tegen elkaar afwegen (bijv. economie vs. natuur), debatteren, compromissen sluiten en verantwoording afleggen aan kiezers.",
+        tip: "Politiek gaat niet over de 'wiskundig beste data', maar over morele keuzes. AI heeft geen democratisch mandaat; burgers accepteren alleen menselijk leiderschap.",
+        aliases: ["politicus", "minister", "kamerlid", "burgemeester", "wethouder", "volksvertegenwoordiger", "parlementariër"]
+      },
+      {
+        title: "Diplomaat / Ambassadeur",
+        category: "Bestuur & Buitenlandse Zaken",
+        x: 22, y: 92,
+        risk: "Laag",
+        automation: "Internationale verdragen vertalen, persberichten monitoren en economische handelsdata analyseren.",
+        human: "Achter gesloten deuren onderhandelen over vrede, culturele gevoeligheden aanvoelen en vertrouwen opbouwen tussen vijandige landen.",
+        tip: "Oorlog en vrede worden beslist in achterkamers waar oogcontact en intonatie cruciaal zijn. Geen wereldleider vertrouwt diplomatie toe aan een computer.",
+        aliases: ["diplomaat", "ambassadeur", "buitenlandse zaken", "consul"]
+      },
+      {
+        title: "Wetenschappelijk Onderzoeker (Natuurkunde / Chemie)",
+        category: "Wetenschap & Innovatie",
+        x: 65, y: 80,
+        risk: "Laag",
+        automation: "Miljoenen moleculaire verbindingen simuleren of deeltjesbotsingen analyseren in big data.",
+        human: "Out-of-the-box theorieën bedenken, fundamenteel nieuwe vragen stellen over het heelal en wetenschappelijke paradigma's doorbreken.",
+        tip: "AI is de ultieme rekenkracht om hypothesen te testen, maar de menselijke verwondering en het stellen van de 'waarom'-vraag drijft de wetenschap.",
+        aliases: ["wetenschapper", "onderzoeker", "natuurkundige", "fysicus", "scheikundige", "chemicus"]
+      },
+      {
+        title: "Archeoloog / Oudheidkundige",
+        category: "Wetenschap & Geschiedenis",
+        x: 45, y: 75,
+        risk: "Laag",
+        automation: "Satelliet- en LiDAR-scans analyseren om verborgen ruïnes onder de grond te ontdekken.",
+        human: "Kwetsbare potscherven voorzichtig uit de modder peuteren en historische context reconstrueren uit fragmenten.",
+        tip: "LiDAR-scans vinden de ruïne, maar het voorzichtige veldwerk met het troffeltje en de historische interpretatie blijft ambachtelijk speurwerk.",
+        aliases: ["archeoloog", "archeologie", "opgraving", "historicus oudheid"]
+      },
+      {
+        title: "Filosoof / Ethicus",
+        category: "Wetenschap & Filosofie",
+        x: 25, y: 92,
+        risk: "Laag",
+        automation: "Historische filosofische teksten doorzoeken en argumentatieschema's in kaart brengen.",
+        human: "Nadenken over wat 'goed en kwaad' is in een wereld vol AI, existentiële zingeving bevragen en morele kompassen ontwerpen.",
+        tip: "AI kan Kant en Aristoteles citeren, maar kan zelf geen morele verantwoordelijkheid voelen. Hoe slimmer de AI, hoe harder we filosofen nodig hebben.",
+        aliases: ["filosoof", "ethicus", "wijsbegeerte", "filosofie", "ethiek"]
+      },
+      {
+        title: "Universitair Docent / Hoogleraar",
+        category: "Onderwijs & Wetenschap",
+        x: 48, y: 85,
+        risk: "Laag",
+        automation: "Literatuuroverzichten opstellen, meerkeuzetoetsen nakijken en college-sheets genereren.",
+        human: "Studenten uitdagen tot kritisch denken, academisch debat leiden en jonge onderzoekers inspireren om grenzen te verleggen.",
+        tip: "Kennis consumeren kan via YouTube, maar wetenschapper worden leer je door te sparren met een hoogleraar die jouw aannames onderuithaalt.",
+        aliases: ["hoogleraar", "professor", "universitair docent", "universiteit", "wetenschappelijk docent"]
+      },
+      {
+        title: "Cloud Architect / Netwerkspecialist",
+        category: "IT & Infrastructuur",
+        x: 68, y: 74,
+        risk: "Laag",
+        automation: "Automatisch opschalen van cloudservers (autoscaling) en storingsdetectie in datacenters.",
+        human: "Complexe bedrijfsarchitecturen ontwerpen die bestand zijn tegen stroomuitval, aardbevingen en geopolitieke datablokkades.",
+        tip: "AI genereert de configuratiebestanden, maar jij bent de stedenbouwkundige die de hele digitale snelweg van een multinational uittekent.",
+        aliases: ["cloud architect", "netwerkbeheerder", "devops", "systeembeheerder", "aws", "azure"]
+      },
+      {
+        title: "Ethical Hacker / Pen-tester",
+        category: "IT & Cybersecurity",
+        x: 62, y: 78,
+        risk: "Laag",
+        automation: "Geautomatiseerde kwetsbaarheidsscanners die bekende beveiligingslekken opsporen.",
+        human: "Kreatief 'denken als een dief', social engineering toepassen (medewerkers misleiden) en onbekende zero-day lekken ontdekken.",
+        tip: "Geautomatiseerde tools vinden bekende gaatjes, maar creatieve hackers omzeilen beveiliging via onverwachte menselijke slimmigheidjes.",
+        aliases: ["ethical hacker", "pentester", "cybersecurity", "hacker", "beveiligingsspecialist"]
+      },
+      {
+        title: "Helpdeskmedewerker (1e-lijns IT Support)",
+        category: "IT & Klantenservice",
+        x: 90, y: 25,
+        risk: "Hoog",
+        automation: "Wachtwoorden resetten, standaardfoutcodes uitlezen en stappenplannen presenteren via AI-chatbots.",
+        human: "Panikerende medewerkers geruststellen en uitzonderlijke hardwarestoringen fysiek repareren.",
+        tip: "Standaard ticketjes oplossen verdwijnt razendsnel naar AI-agents. Wie zich doorontwikkelt naar werkplekbeheer of security blijft wél veilig.",
+        aliases: ["helpdesk", "servicedesk", "it support", "eerstelijns support", "computerhulp"]
+      },
+      {
+        title: "Criminoloog",
+        category: "Veiligheid & Wetenschap",
+        x: 55, y: 80,
+        risk: "Laag",
+        automation: "Misdaadstatistieken en geografische misdaadpatronen (crime mapping) analyseren.",
+        human: "Maatschappelijke oorzaken van criminaliteit doorgronden, jeugdbendes bestuderen en preventiebeleid ontwerpen.",
+        tip: "Data laat zien wáár ingebroken wordt; de criminoloog begrijpt waarom jongeren afglijden en hoe je hen terughaalt.",
+        aliases: ["criminologie", "misdaadonderzoeker", "strafrechtwetenschapper"]
+      },
+      {
+        title: "Gevangenisbewaarder / PIW'er",
+        category: "Veiligheid & Justitie",
+        x: 35, y: 78,
+        risk: "Laag",
+        automation: "Cameratoezicht, biometrische celdeurvergrendeling en geautomatiseerde roosterplanning.",
+        human: "Spanningen op de afdeling aanvoelen vóórdat er een vechtpartij uitbreekt, gevangenen motiveren tot re-integratie en fysiek ingrijpen bij nood.",
+        tip: "Een gevangenis draait om menselijk contact tussen bewaarder en gedetineerde. Resocialisatie lukt alleen met menselijk vertrouwen.",
+        aliases: ["bewaarder", "gevangenis", "piw", "justitiële inrichting", "penitentiair"]
+      },
+      {
+        title: "Douanier / Grenscontroleur",
+        category: "Veiligheid & Overheid",
+        x: 48, y: 68,
+        risk: "Laag",
+        automation: "AI-scanners die containers in de haven van Rotterdam automatisch doorlezen op dichtheidsafwijkingen.",
+        human: "Smokkelaars ontmaskeren op basis van zenuwachtig gedrag, fysieke inspecties doen in scheepsruimen en verboden goederen opsporen.",
+        tip: "Scanners slaan alarm, maar de douanier die een container fysiek openbreekt en verdachten ondervraagt, blijft de sluitpost van de grens.",
+        aliases: ["douane", "grenscontrole", "douanebeambte", "havencontroleur", "schiphol controleur"]
+      },
+      {
+        title: "Historicus",
+        category: "Wetenschap & Geschiedenis",
+        x: 38, y: 82,
+        risk: "Laag",
+        automation: "Miljoenen oude gedigitaliseerde archiefstukken, brieven en krantenknipsels doorzoeken op trefwoorden.",
+        human: "Historische bronnen kritisch wegen op propaganda, historische parallellen trekken met het heden en een boeiend tijdsbeeld schetsen.",
+        tip: "AI vindt documenten sneller dan wie dan ook. Maar de historicus stelt de kritische vraag: 'Wie schreef dit en welke belangen speelden er toen?'",
+        aliases: ["geschiedenis", "historie", "geschiedkundige", "archivaris"]
+      },
+      {
+        title: "Sterrenkundige / Astrofysicus",
+        category: "Wetenschap & Ruimtevaart",
+        x: 68, y: 78,
+        risk: "Laag",
+        automation: "Petabytes aan data van ruimtetelescopen (zoals James Webb) doorploegen op zoek naar exoplaneten en zwaartekrachtsgolven.",
+        human: "Nieuwe theorieën bedenken over donkere materie, het ontstaan van zwarte gaten doorgronden en wetenschappelijke expedities leiden.",
+        tip: "Zonder AI zouden we verzuipen in de astronomische data. Maar de menselijke verwondering over het heelal formuleert de theorieën.",
+        aliases: ["astronoom", "astrofysicus", "ruimteonderzoeker", "sterrenkunde", "kosmoloog"]
+      },
+      {
+        title: "Ecoloog / Milieuonderzoeker",
+        category: "Natuur & Duurzaamheid",
+        x: 35, y: 82,
+        risk: "Laag",
+        automation: "Satellietbeelden van ontbossing analyseren en sensordata over stikstof en waterkwaliteit verwerken.",
+        human: "Veldonderzoek doen in natuurgebieden, kwetsbare ecosystemen herstellen en overheden dwingen tot natuurbescherming.",
+        tip: "De natuur laat zich niet modelleren vanuit een kantoor. De ecoloog staat met zijn laarzen in het veen en ziet hoe soorten elkaar beïnvloeden.",
+        aliases: ["ecologie", "milieuadviseur", "biodiversiteit", "natuurbeheer"]
+      },
+      {
+        title: "Boomverzorger / Arborist",
+        category: "Groen & Natuur",
+        x: 25, y: 42,
+        risk: "Laag",
+        automation: "Digitale boomveiligheidscontroles (BVC) registreren in gps-kaarten.",
+        human: "In torenhoge bomen klimmen met touwen en kettingzaag, zieke takken vakkundig wegzagen zonder de boom te doden.",
+        tip: "Hoog in de kroon van een monumentale eik zwaaien met een motorzaag vereist topfitheid, evenwicht en respect voor de boom. 0% risico op robots.",
+        aliases: ["boomverzorger", "arborist", "bomen snoeien", "groenvoorziening bomen"]
+      },
+      {
+        title: "Medisch Laborant / Klinisch Chemicus",
+        category: "Zorg & Wetenschap",
+        x: 78, y: 55,
+        risk: "Gemiddeld",
+        automation: "Volautomatische bloedanalysestraten die honderden buisjes per uur testen op cholesterol, ontstekingswaarden en infecties.",
+        human: "Uitzonderlijke bloedafwijkingen microscopisch verifiëren, zeldzame parasieten herkennen en direct overleggen met artsen bij acute waarden.",
+        tip: "Standaardtests zijn geautomatiseerd. De laborant is de kwaliteitsbewaker die ingrijpt als de apparatuur een raadselachtig bloedbeeld ziet.",
+        aliases: ["laborant", "klinische chemie", "bloedonderzoek", "medisch laboratorium", "analist"]
+      },
+      {
+        title: "Tandtechnicus / Prothesemaker",
+        category: "Zorg & Ambacht",
+        x: 62, y: 52,
+        risk: "Gemiddeld",
+        automation: "3D-printers en freesmachines die kronen en bruggen snijden uit zirkoniumblokken op basis van mondscans.",
+        human: "Handmatig keramische laagjes bakken en kleuren zodat een neptand exact dezelfde glans, transparantie en tint heeft als de buurtanden.",
+        tip: "Een kroon printen kan digitaal, maar zorgen dat een voortand er natuurlijk en esthetisch perfect uitziet in iemands glimlach is pure kunst.",
+        aliases: ["tandtechnicus", "kroonmaker", "gebitsprothese", "tandtechniek"]
+      },
+      {
+        title: "Orthopedagoog / Ontwikkelingspsycholoog",
+        category: "Onderwijs & Zorg",
+        x: 22, y: 90,
+        risk: "Laag",
+        automation: "Intelligentietests en gedragsvragenlijsten automatisch scoren en normeren.",
+        human: "Complexe ontwikkelingsstoornissen (ADHD, autisme, hechtingsproblemen) diagnosticeren binnen de gezinssituatie en ouders coachen.",
+        tip: "Een kind is geen computerprogramma. De orthopedagoog kijkt naar de hele leefomgeving en biedt maatwerk waar een test nooit aan kan tippen.",
+        aliases: ["orthopedagoog", "ontwikkelingspsycholoog", "leerlingbegeleider", "zorgcoordinator"]
+      },
+      {
+        title: "Dierenverzorger (Asiel & Opvang)",
+        category: "Dieren & Welzijn",
+        x: 20, y: 55,
+        risk: "Laag",
+        automation: "Geautomatiseerde voederbakken en online adoptieprofielen beheren.",
+        human: "Getraumatiseerde en verwaarloosde honden weer leren mensen te vertrouwen, liefdevol verzorgen en matchen aan het juiste baasje.",
+        tip: "Dieren die mishandeld zijn hebben een mensenhart nodig om weer te herstellen. Onvervangbaar liefdewerk.",
+        aliases: ["dierenasiel", "dierenverzorger", "dierenopvang", "dierenbescherming"]
+      },
+      {
+        title: "Dierenartsassistent (Paraveterinair)",
+        category: "Dieren & Zorg",
+        x: 28, y: 74,
+        risk: "Laag",
+        automation: "Digitale patiëntendossiers, medicijnbestellingen en laboratoriumapparatuur monitoren.",
+        human: "Katten en honden geruststellend vasthouden bij operaties, narcose bewaken en geschrokken baasjes opvangen.",
+        tip: "Het warme aanspreekpunt in de dierenkliniek. Dieren voelen spanning direct aan; een rustige hand maakt het verschil.",
+        aliases: ["paraveterinair", "dierenartsassistent", "dierverpleegkundige"]
+      },
+      {
+        title: "Opticien / Optometrist",
+        category: "Zorg & Detailhandel",
+        x: 58, y: 68,
+        risk: "Gemiddeld",
+        automation: "Automatische oogmetingen (autorefractor) en digitale brillenslijpmachines.",
+        human: "Oogziektes vroegtijdig opsporen (zoals staar of glaucoom), monturen adviseren die passen bij iemands gezicht en lenzen aanmeten.",
+        tip: "Metingen worden steeds digitaler, maar ooggezondheid en het perfecte kijkcomfort vereisen specialistisch menselijk vakmanschap.",
+        aliases: ["opticien", "optometrist", "oogmeting", "brillenmaker", "contactlensspecialist"]
+      },
+      {
+        title: "Kraanmachinist (Bouw & Haven)",
+        category: "Bouw & Transport",
+        x: 48, y: 45,
+        risk: "Laag",
+        automation: "Geautomatiseerde containershuttles in afgesloten haventerminals.",
+        human: "Op 80 meter hoogte in de wind zware betonplaten op de millimeter nauwkeurig tussen bouwvakkers op de grond manoeuvreren.",
+        tip: "Op een bouwplaats lopen overal mensen rond. De kraanmachinist heeft dieptezicht, stalen zenuwen en continu oogcontact met de grondploeg.",
+        aliases: ["kraanmachinist", "torenkraan", "mobiele kraan", "hijskraanmachinist"]
+      },
+      {
+        title: "Heftruckchauffeur / Magazijnmedewerker",
+        category: "Logistiek & Distributie",
+        x: 82, y: 25,
+        risk: "Hoog",
+        automation: "Autonome mobiele robots (AMR's), automatische hoogbouwmagazijnen en robotarmen die pallets stapelen.",
+        human: "Afwijkende pallets die omvallen herpakken en laden/lossen in krappe vrachtwagens.",
+        tip: "Grote distributiecentra (zoals bol.com en Amazon) automatiseren razendsnel. Heftruckwerk in standaardmagazijnen verdwijnt op termijn.",
+        aliases: ["heftruckchauffeur", "magazijnmedewerker", "reachtruck", "orderpicker", "logistiek"]
+      },
+      {
+        title: "Havenwerker / Dokwerker",
+        category: "Haven & Transport",
+        x: 45, y: 38,
+        risk: "Laag",
+        automation: "Geautomatiseerde containerterminals en kadekranen.",
+        human: "Zware zeeschepen vastmeren met trossen, uitzonderlijke breakbulk lading (zoals windmolenwieken) zekeren en stormschade herstellen.",
+        tip: "Standaardcontainers zijn gerobotiseerd, maar bijzondere zware industriële vracht vereist pure spierkracht, zeemanschap en vindingrijkheid.",
+        aliases: ["havenwerker", "dokwerker", "sjorder", "haven rotterdam"]
+      },
+      {
+        title: "Buschauffeur / Trambestuurder",
+        category: "Vervoer & Openbaar Vervoer",
+        x: 68, y: 52,
+        risk: "Gemiddeld",
+        automation: "Zelfrijdende shuttles op afgesloten busbanen en automatische reisinformatiesystemen.",
+        human: "Manoeuvreren door druk stadsverkeer vol fietsers, reizigers aanspreken op wangedrag en rolstoelpassagiers assisteren.",
+        tip: "De buschauffeur is niet alleen stuurman, maar ook het sociale baken in de wijk. Vooral in de stad blijft de menselijke chauffeur cruciaal.",
+        aliases: ["buschauffeur", "trambestuurder", "ov chauffeur", "streekvervoer", "chauffeur ov"]
+      },
+      {
+        title: "Taxichauffeur / Uber-chauffeur",
+        category: "Vervoer & Dienstverlening",
+        x: 75, y: 42,
+        risk: "Hoog",
+        automation: "Robotaxi's (zoals Waymo) die in steden al miljoenen zelfstandige ritten zonder bestuurder rijden.",
+        human: "Koffers inladen, een praatje maken met een dronken feestganger en de snelste sluiproute kiezen bij een plotselinge wegafzetting.",
+        tip: "Zelfrijdende auto's zijn een van de grootste AI-investeringen ter wereld. Klassiek taxirijden staat over 10-15 jaar zwaar onder druk.",
+        aliases: ["taxichauffeur", "taxi", "uber chauffeur", "personenvervoer"]
+      },
+      {
+        title: "HR-Adviseur / Personeelsmanager",
+        category: "Zakelijk & Personeel",
+        x: 52, y: 78,
+        risk: "Laag",
+        automation: "Geautomatiseerde verlofregistratie, standaardarbeidscontracten en verzuimstatistieken.",
+        human: "Conflicten op de werkvloer oplossen, burn-outs vroegtijdig signaleren en leidinggevenden coachen in empathisch leiderschap.",
+        tip: "HR is de menselijke thermometer van het bedrijf. Protocollen uitprinten doet AI, maar mensen motiveren en conflicten sussen is puur psychologie.",
+        aliases: ["hr adviseur", "hrm", "personeelszaken", "human resources", "hr manager"]
+      },
+      {
+        title: "Inkoper / Supply Chain Specialist",
+        category: "Commercie & Inkoop",
+        x: 68, y: 62,
+        risk: "Gemiddeld",
+        automation: "Voorraadbehoeften voorspellen en grondstofprijzen wereldwijd real-time monitoren.",
+        human: "Stevige onderhandelingen voeren met internationale leveranciers en deals sluiten tijdens een diner in het buitenland.",
+        tip: "Inkoop draait om onderlinge vertrouwensbanden. De beste prijs en leveringszekerheid krijg je door een sterke persoonlijke relatie.",
+        aliases: ["inkoper", "procurement", "supply chain", "buyer", "inkoopadviseur"]
+      },
+      {
+        title: "Hypotheekacceptant",
+        category: "Financiële Dienstverlening",
+        x: 86, y: 24,
+        risk: "Hoog",
+        automation: "Automatisch toetsen van salarisstroken, BKR-toetsing, pensioenoverzichten en WOZ-waardes.",
+        human: "Complexe dossiers beoordelen van ondernemers met wisselende inkomsten of uitzonderlijke echtscheidingen.",
+        tip: "Standaard hypotheken worden nu al in 10 minuten automatisch goedgekeurd door een algoritme. Hoge risicozone voor traditioneel administratief werk!",
+        aliases: ["acceptant", "hypotheekacceptant", "kredietbeoordelaar", "risico-acceptant"]
+      },
+      {
+        title: "Beleggingsanalist / Vermogensbeheerder",
+        category: "Financiële Dienstverlening",
+        x: 78, y: 55,
+        risk: "Gemiddeld",
+        automation: "Algorithmic trading (flitshandel), kwantitatieve risicomodellen en kwartaalcijfers in seconden scannen.",
+        human: "Geopolitieke spanningen inschatten, contact houden met de directie van beursgenoteerde bedrijven en beleggingsstrategie uitleggen aan klanten.",
+        tip: "Geen mens kan op snelheid winnen van handelsalgoritmen. Maar het langetermijnvertrouwen van vermogende klanten win je met menselijke dialoog.",
+        aliases: ["belegger", "analist beleggen", "vermogensbeheerder", "asset manager", "trader"]
+      },
+      {
+        title: "Glazenwasser (Hoogbouw & Particulier)",
+        category: "Facilitair & Schoonmaak",
+        x: 30, y: 35,
+        risk: "Laag",
+        automation: "Glaswas-drones en magnetische raamrobots voor rechte kantoorgevels.",
+        human: "In een gondel langs grillige gevels balanceren, richels inspecteren en lastig bereikbare dakkapellen streeploos schoon zemen.",
+        tip: "Voor rechte glaswanden zijn er al robots, maar woningen en complexe architectuur blijven fysiek mensenwerk.",
+        aliases: ["glazenwasser", "gevelreiniger", "raambewassing"]
+      },
+      {
+        title: "Stuntman / Stuntvrouw",
+        category: "Film & Entertainment",
+        x: 20, y: 65,
+        risk: "Laag",
+        automation: "CGI (computer graphics) en digitale dubbelgangers die gevaarlijke achtervolgingen kunnen animeren.",
+        human: "Live fysieke actie uitvoeren: van brandende daken springen, auto-crashes sturen en vechtscènes choreograferen op de filmset.",
+        tip: "Regisseurs kiezen voor de echte impact van menselijke natuurkunde. Een echte sprong voelt op camera altijd echter dan CGI.",
+        aliases: ["stuntman", "stuntvrouw", "stuntcoördinator", "actieacteur"]
+      },
+      {
+        title: "Drone Operator / Piloot Onbemand Vliegen",
+        category: "Techniek & Luchtvaart",
+        x: 55, y: 68,
+        risk: "Laag",
+        automation: "Automatische waypoints vliegen, batterijbeheer en geofencing.",
+        human: "Manoeuvreren in gevaarlijke industriële installaties, inspecties filmen bij windstoten en vliegvergunningen afstemmen met de autoriteiten.",
+        tip: "Een nieuw, modern beroep! AI helpt de drone stabiel in de lucht te houden, maar de piloot bepaalt de inspectiestrategie en veiligheid.",
+        aliases: ["drone piloot", "drone operator", "dronemedewerker", "inspecteur drone"]
+      }
+    ];
+
+    // State van de applicatie
+    let activeJob = null;
+    let activeTab = 'search';
+
+    // Initialisatie: start schoon en leeg (geen voorgeselecteerd beroep)
+    window.onload = function () {
+      activeJob = null;
+    };
+
+    // Tab wisselen logica
+    function switchTab(tab) {
+      activeTab = tab;
+      const tabSearch = document.getElementById('tab-search');
+      const tabCustom = document.getElementById('tab-custom');
+      const panelSearch = document.getElementById('panel-search');
+      const panelCustom = document.getElementById('panel-custom');
+
+      if (tab === 'search') {
+        tabSearch.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 bg-indigo-600 text-white shadow-sm";
+        tabCustom.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900";
+        panelSearch.classList.remove('hidden');
+        panelCustom.classList.add('hidden');
+        // Herstel actieve geselecteerde zoek-baan
+        if (activeJob && !activeJob.isCustom) {
+          plotJobOnMatrix(activeJob);
+        }
+      } else {
+        tabCustom.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 bg-indigo-600 text-white shadow-sm";
+        tabSearch.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900";
+        panelCustom.classList.remove('hidden');
+        panelSearch.classList.add('hidden');
+        updateCustomSliders();
+      }
+    }
+
+    // Zoekfunctie met autocomplete en slimme synoniemen/aliassen
+    function handleSearchInput(query) {
+      const dropdown = document.getElementById('autocomplete-list');
+      const clearBtn = document.getElementById('clear-btn');
+
+      if (!query.trim()) {
+        dropdown.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+
+      const q = query.toLowerCase().trim();
+      const qWords = q.split(/[\s\-_\/]+/);
+
+      // Filter database op titel, sector of synoniemen/aliassen
+      const matches = beroepenDatabase.filter(job => {
+        const titleLower = job.title.toLowerCase();
+        const catLower = job.category.toLowerCase();
+
+        if (titleLower.includes(q) || catLower.includes(q)) return true;
+
+        if (job.aliases && job.aliases.length > 0) {
+          return job.aliases.some(rawAlias => {
+            const alias = rawAlias.toLowerCase();
+            if (alias.length <= 2) {
+              return q === alias || qWords.includes(alias);
+            }
+            return alias.includes(q) || q.includes(alias);
+          });
+        }
+        return false;
+      });
+
+      // Sorteer matches op relevantie (starts-with eerst, dan titel-match, dan aliassen)
+      matches.sort((a, b) => {
+        const aTitle = a.title.toLowerCase();
+        const bTitle = b.title.toLowerCase();
+        const aStart = aTitle.startsWith(q);
+        const bStart = bTitle.startsWith(q);
+        if (aStart && !bStart) return -1;
+        if (!aStart && bStart) return 1;
+        const aInTitle = aTitle.includes(q);
+        const bInTitle = bTitle.includes(q);
+        if (aInTitle && !bInTitle) return -1;
+        if (!aInTitle && bInTitle) return 1;
+        return 0;
+      });
+
+      renderDropdown(matches, query);
+    }
+
+    function handleSearchFocus() {
+      const input = document.getElementById('job-search-input');
+      if (input.value.trim() === '') {
+        // Toon een gevarieerde selectie van populaire beroepen bij focus op leeg veld
+        renderDropdown(beroepenDatabase.slice(0, 8), '');
+      }
+    }
+
+    function startCustomJobWithName(name) {
+      switchTab('custom');
+      const titleInput = document.getElementById('custom-job-title');
+      if (titleInput && name) {
+        titleInput.value = name;
+      }
+      document.getElementById('autocomplete-list').classList.add('hidden');
+      updateCustomSliders();
+    }
+
+    function renderDropdown(list, query) {
+      const dropdown = document.getElementById('autocomplete-list');
+      dropdown.innerHTML = '';
+
+      if (list.length === 0) {
+        const safeQuery = (query || '').replace(/"/g, '&quot;').replace(/'/g, "\'");
+        dropdown.innerHTML = `
+          <div class="p-4 text-xs text-slate-600 text-center space-y-2.5">
+            <p>Geen kant-en-klaar profiel voor <strong class="text-slate-900 font-bold">"${query}"</strong> gevonden.</p>
+            <button type="button" onclick="startCustomJobWithName('${safeQuery}')" 
+              class="w-full py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>🚀 Analyseer "${query}" direct met de AI-sliders</span>
+            </button>
+          </div>
+        `;
+        dropdown.classList.remove('hidden');
+        return;
+      }
+
+      list.forEach(job => {
+        const item = document.createElement('div');
+        item.className = "p-3 border-b border-slate-100 hover:bg-slate-50 cursor-pointer transition-colors flex justify-between items-center";
+
+        // Risk badge styling
+        // Dropdown badge styling per kwadrant
+        let badgeColor = "bg-emerald-50 text-emerald-700 border border-emerald-200";
+        let badgeLabel = "Laag Risico";
+
+        if (job.x >= 50 && job.y >= 50) {
+          // Kwadrant 2: Synergie
+          badgeColor = "bg-indigo-50 text-indigo-700 border border-indigo-200";
+          badgeLabel = "Synergie (Mens+AI)";
+        } else if (job.x < 50 && job.y < 50) {
+          // Kwadrant 3: Fysieke Buffer
+          badgeColor = "bg-sky-50 text-sky-700 border border-sky-200";
+          badgeLabel = "Fysieke Buffer";
+        } else if (job.risk === "Hoog" || (job.x >= 50 && job.y < 50)) {
+          // Kwadrant 4: Vuurlinie
+          badgeColor = "bg-rose-50 text-rose-700 border border-rose-200";
+          badgeLabel = "Hoog Risico";
+        } else if (job.risk === "Gemiddeld") {
+          badgeColor = "bg-amber-50 text-amber-700 border border-amber-200";
+          badgeLabel = "Gemiddeld Risico";
+        }
+
+        item.innerHTML = `
+                    <div>
+                        <div class="text-sm font-semibold text-slate-800">${job.title}</div>
+                        <div class="text-[10px] text-slate-500">${job.category}</div>
+                    </div>
+                    <span class="text-[9px] px-2 py-0.5 rounded-full font-bold ${badgeColor}">${badgeLabel}</span>
+                `;
+        item.onclick = () => {
+          selectJob(job);
+          dropdown.classList.add('hidden');
+        };
+        dropdown.appendChild(item);
+      });
+
+      dropdown.classList.remove('hidden');
+    }
+
+    // Sluit dropdown als er buiten geklikt wordt
+    document.addEventListener('click', function (e) {
+      const container = document.getElementById('autocomplete-list');
+      const input = document.getElementById('job-search-input');
+      if (e.target !== container && e.target !== input) {
+        container.classList.add('hidden');
+      }
+    });
+
+    function clearSearch() {
+      const input = document.getElementById('job-search-input');
+      input.value = '';
+      document.getElementById('clear-btn').classList.add('hidden');
+      document.getElementById('autocomplete-list').classList.add('hidden');
+      resetToPlaceholder();
+    }
+
+    function resetToPlaceholder() {
+      activeJob = null;
+      document.getElementById('analysis-placeholder').classList.remove('hidden');
+      document.getElementById('analysis-content').classList.add('hidden');
+      const marker = document.getElementById('plot-marker');
+      if (marker) marker.classList.add('scale-0');
+      const guideX = document.getElementById('guide-x');
+      const guideY = document.getElementById('guide-y');
+      if (guideX) guideX.classList.add('hidden');
+      if (guideY) guideY.classList.add('hidden');
+    }
+
+    // Selecteer en laad een specifiek beroep
+    function selectJob(job) {
+      activeJob = job;
+
+      // Vul invoerveld met de gekozen naam (als het geen custom plot is)
+      if (!job.isCustom) {
+        document.getElementById('job-search-input').value = job.title;
+        document.getElementById('clear-btn').classList.remove('hidden');
+      }
+
+      // Update de content van de analyse-kaart
+      document.getElementById('analysis-placeholder').classList.add('hidden');
+      const content = document.getElementById('analysis-content');
+      content.classList.remove('hidden');
+
+      document.getElementById('analysis-title').innerText = job.title;
+      document.getElementById('analysis-sector').innerText = job.category || "Custom Ontwerp";
+
+      // Risico & Synergie Badge styling op basis van Kwadranten
+      const riskBadge = document.getElementById('analysis-risk');
+      const vulnExp = document.getElementById('vulnerability-explanation');
+      const vulnerability = Math.round(job.x);
+
+      if (job.x >= 50 && job.y >= 50) {
+        // Kwadrant 2: De Synergie-Zone (Mens + AI)
+        riskBadge.innerText = "Synergie (Mens + AI)";
+        riskBadge.className = "px-3 py-1 text-xs font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-2xs";
+        if (vulnExp) {
+          vulnExp.innerHTML = `💡 <b>Grote taaktransformatie (${vulnerability}%)</b>, maar <b>laag verdwijnrisico</b>: AI versnelt het zoek- en analysewerk, maar menselijk oordeel, strategie en overtuiging blijven onvervangbaar.`;
+        }
+      } else if (job.x < 50 && job.y >= 50) {
+        // Kwadrant 1: De Veilige Haven
+        riskBadge.innerText = "Laag Baanverliesrisico";
+        riskBadge.className = "px-3 py-1 text-xs font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-2xs";
+        if (vulnExp) {
+          vulnExp.innerHTML = `💡 Slechts <b>${vulnerability}%</b> van de taken is routinematig; menselijke empathie, pedagogiek en intuïtie voeren hier de boventoon.`;
+        }
+      } else if (job.x < 50 && job.y < 50) {
+        // Kwadrant 3: De Fysieke Buffer
+        riskBadge.innerText = "Fysieke Buffer (Laag Risico)";
+        riskBadge.className = "px-3 py-1 text-xs font-bold rounded-full bg-sky-50 text-sky-700 border border-sky-200 shadow-2xs";
+        if (vulnExp) {
+          vulnExp.innerHTML = `💡 Beperkte AI-blootstelling (<b>${vulnerability}%</b>): fysiek handwerk in wisselende 3D-omgevingen is door de <i>Paradox van Moravec</i> veilig tegen automatisering.`;
+        }
+      } else {
+        // Kwadrant 4: De Vuurlinie
+        riskBadge.innerText = "Hoog Verdwijnrisico";
+        riskBadge.className = "px-3 py-1 text-xs font-bold rounded-full bg-rose-50 text-rose-700 border border-rose-200 shadow-2xs";
+        if (vulnExp) {
+          vulnExp.innerHTML = `⚠️ Zeer hoge taakblootstelling (<b>${vulnerability}%</b>): repetitief cognitief werk of gestandaardiseerde invoer wordt direct door AI en software overgenomen.`;
+        }
+      }
+
+      document.getElementById('vulnerability-percentage').innerText = `${vulnerability}%`;
+      document.getElementById('vulnerability-bar').style.width = `${vulnerability}%`;
+
+      // Taken invullen
+      document.getElementById('analysis-automation').innerText = job.automation;
+      document.getElementById('analysis-human').innerText = job.human;
+      document.getElementById('analysis-tip').innerText = job.tip;
+
+      // Plot de marker op de matrix
+      plotJobOnMatrix(job);
+    }
+
+    // Plotten op de matrix met CSS absolute positioning (%)
+    function plotJobOnMatrix(job) {
+      const marker = document.getElementById('plot-marker');
+      const tooltip = document.getElementById('marker-tooltip');
+      const guideX = document.getElementById('guide-x');
+      const guideY = document.getElementById('guide-y');
+
+      // X en Y omrekenen naar percentages binnen de container
+      // X-as: 0% is links, 100% is rechts
+      // Y-as: in CSS is top 0%, dus we moeten 100 - Y doen zodat hoge Y bovenaan staat!
+      const posX = job.x;
+      const posY = 100 - job.y;
+
+      marker.style.left = `${posX}%`;
+      marker.style.top = `${posY}%`;
+      marker.style.transform = 'scale(1)';
+
+      // Update hulplijnen
+      guideX.style.left = `${posX}%`;
+      guideX.classList.remove('hidden');
+
+      guideY.style.top = `${posY}%`;
+      guideY.classList.remove('hidden');
+
+      // Tooltip tekst
+      tooltip.innerText = `${job.title} (X: ${job.x}, Y: ${job.y})`;
+      tooltip.style.opacity = '1';
+    }
+
+    // Custom Sliders logica
+    function updateCustomSliders() {
+      const routine = document.getElementById('slide-routine').value;
+      const verify = document.getElementById('slide-verify').value;
+      const human = document.getElementById('slide-human').value;
+
+      document.getElementById('val-routine').innerText = `${routine}%`;
+      document.getElementById('val-verify').innerText = `${verify}%`;
+      document.getElementById('val-human').innerText = `${human}%`;
+
+      // Bereken live de X en Y coördinaten
+      // X-as is een combinatie van routine en verifieerbaarheid
+      const calcX = Math.round((parseInt(routine) + parseInt(verify)) / 2);
+      // Y-as is de mate van menselijke intuïtie/empathie
+      const calcY = parseInt(human);
+
+      // Bepaal risico-label live
+      let calculatedRisk = "Gemiddeld";
+      if (calcX > 65 && calcY < 45) {
+        calculatedRisk = "Hoog";
+      } else if (calcX < 45 && calcY > 55) {
+        calculatedRisk = "Laag";
+      }
+
+      // Live plotten tijdens het schuiven van de sliders
+      const previewJob = {
+        title: "Jouw Ontworpen Baan",
+        category: "Eigen Ontwerp",
+        x: calcX,
+        y: calcY,
+        risk: calculatedRisk,
+        isCustom: true
+      };
+
+      plotJobOnMatrix(previewJob);
+    }
+
+    // Plot de ontworpen baan definitief en schrijf analyses
+    function plotCustomJob() {
+      const routine = document.getElementById('slide-routine').value;
+      const verify = document.getElementById('slide-verify').value;
+      const human = document.getElementById('slide-human').value;
+
+      const calcX = Math.round((parseInt(routine) + parseInt(verify)) / 2);
+      const calcY = parseInt(human);
+
+      let calculatedRisk = "Gemiddeld";
+      let automationText = "";
+      let humanText = "";
+      let tipText = "";
+
+      // Intelligent genereren van teksten op basis van de gekozen slider-waarden
+      if (calcX > 65 && calcY < 45) {
+        calculatedRisk = "Hoog";
+        automationText = "Routinematige dataverwerking, administratieve procedures en voorspelbare taken worden volledig geautomatiseerd.";
+        humanText = "Het bewaken van de uitzonderingen, ethische controle op de AI-output en het oplossen van onverwachte systeemfouten.";
+        tipText = "Gevaarlijke zone! Probeer je rol te verschuiven naar de 'Synergie-Zone'. Leer hoe je de AI-tools managet in plaats van dat je zelf de routinetaken uitvoert.";
+      } else if (calcX < 45 && calcY > 55) {
+        calculatedRisk = "Laag";
+        automationText = "Slechts een klein deel (zoals basisverslagen maken, planning en e-mails opstellen) kan door AI ondersteund worden.";
+        humanText = "Complexe menselijke interactie, empathische gesprekken, improvisatie en handelen in een chaotische fysieke praktijkomgeving.";
+        tipText = "Geweldig! Jouw ontworpen baan is zeer AI-bestendig. Gebruik AI simpelweg als een slimme assistent om je administratie te versnellen, zodat je meer tijd overhoudt voor de menselijke kern.";
+      } else if (calcX >= 45 && calcY >= 45) {
+        calculatedRisk = "Gemiddeld";
+        automationText = "Analyses, voorbereidende teksten/berekeningen en het structureren van complexe databases.";
+        humanText = "Strategische eindbeslissingen nemen, het onderhouden van de klantrelaties en het creatief toepassen van de data.";
+        tipText = "Jouw baan bevindt zich in de Synergie-Zone. De sleutel tot succes is 'co-creatie': laat AI het zware reken- en schrijfwerk doen, maar blink zelf uit in het vertalen van die resultaten naar menselijke waarde.";
+      } else {
+        calculatedRisk = "Laag"; // Fysieke buffer
+        automationText = "Digitale administratie, inplannen van afspraken en de logistieke boekhouding.";
+        humanText = "Fysieke vaardigheid, fijne motoriek in een onvoorspelbare fysieke ruimte en directe menselijke interactie.";
+        tipText = "Jouw ontworpen baan zit in de Fysieke Buffer. AI kan niet zomaar fysiek handelen in een veranderende omgeving. Je bent uitstekend beschermd tegen de AI-golf!";
+      }
+
+      const customNameInput = document.getElementById('custom-job-title');
+      const enteredName = customNameInput ? customNameInput.value.trim() : '';
+      const finalCustomTitle = enteredName || "Eigen Beroepsontwerp";
+
+      const customJob = {
+        title: finalCustomTitle,
+        category: "Zelf Samengesteld",
+        x: calcX,
+        y: calcY,
+        risk: calculatedRisk,
+        automation: automationText,
+        human: humanText,
+        tip: tipText,
+        isCustom: true
+      };
+
+      selectJob(customJob);
+      showToast("Baan succesvol geplot en geanalyseerd!");
+    }
+
+    // Klikken op de matrix om direct te plotten
+    function handleMatrixClick(event) {
+      // Voorkom triggeren op sub-elementen
+      if (event.target.id !== 'matrix-container' && !event.target.parentElement.id === 'matrix-container') {
+        return;
+      }
+
+      const container = document.getElementById('matrix-container');
+      const rect = container.getBoundingClientRect();
+
+      // Bereken klikpositie in percentages
+      const clickX = Math.round(((event.clientX - rect.left) / rect.width) * 100);
+      const clickY = Math.round((1 - (event.clientY - rect.top) / rect.height) * 100);
+
+      // Bepaal risico op basis van kwadrant
+      let calculatedRisk = "Gemiddeld";
+      let categoryLabel = "Handmatig Geplot";
+      let autoText = "De routinetaken die horen bij dit punt op de X-as.";
+      let humText = "De intuïtieve taken die horen bij dit punt op de Y-as.";
+      let tipText = "Klik op de tab 'Zelf Ontwerpen' om de sliders precies aan te passen voor een op maat gemaakt survival-advies!";
+
+      if (clickX > 50 && clickY > 50) {
+        calculatedRisk = "Laag";
+        categoryLabel = "Synergie-Zone (Rechtsboven)";
+        autoText = "Complexe dataverwerking en logische analyses.";
+        humText = "Menselijke supervisie, strategische besluiten en ethisch handelen.";
+      } else if (clickX > 50 && clickY <= 50) {
+        calculatedRisk = "Hoog";
+        categoryLabel = "De Vuurlinie (Rechtsonder)";
+        autoText = "Bijna alle routinematige administratie, basis-codeerwerk en tekstschrijven.";
+        humText = "Minimaal; dit werk loopt een zeer groot risico om volledig overgenomen te worden door AI agents.";
+      } else if (clickX <= 50 && clickY > 50) {
+        calculatedRisk = "Laag";
+        categoryLabel = "De Veilige Haven (Linksboven)";
+        autoText = "Standaard verslaglegging en agendabeheer.";
+        humText = "Diepgaande menselijke empathie, psychologische begeleiding en sociale connectie.";
+      } else {
+        calculatedRisk = "Laag";
+        categoryLabel = "De Fysieke Buffer (Linksonder)";
+        autoText = "Digitale data, boekingen en statistieken.";
+        humText = "Fysieke motoriek in een onvoorspelbare, rommelige 3D-werkelijkheid.";
+      }
+
+      // Sync sliders met de klikpositie
+      document.getElementById('slide-routine').value = clickX;
+      document.getElementById('slide-verify').value = clickX;
+      document.getElementById('slide-human').value = clickY;
+
+      // Update labels van sliders op de achtergrond
+      document.getElementById('val-routine').innerText = `${clickX}%`;
+      document.getElementById('val-verify').innerText = `${clickX}%`;
+      document.getElementById('val-human').innerText = `${clickY}%`;
+
+      const clickedJob = {
+        title: `Geselecteerd Punt (${clickX}x, ${clickY}y)`,
+        category: categoryLabel,
+        x: clickX,
+        y: clickY,
+        risk: calculatedRisk,
+        automation: autoText,
+        human: humText,
+        tip: tipText,
+        isCustom: true
+      };
+
+      selectJob(clickedJob);
+      showToast(`Gecoördineerd geplot op (${clickX}, ${clickY})`);
+    }
+
+    // Kopieer functionaliteit voor huiswerk / survivalgids
+    function copySurvivalKit() {
+      if (!activeJob) return;
+
+      const textToCopy = `--- AI SURVIVAL SHEET: ${activeJob.title} ---
+Sector/Categorie: ${activeJob.category || "Eigen Ontwerp"}
+Automatiseringsrisico (UWV): ${activeJob.x}% (Risico: ${activeJob.risk})
+
+[1] Wat neemt AI van dit beroep over?
+${activeJob.automation}
+
+[2] Wat blijft gegarandeerd menselijk werk?
+${activeJob.human}
+
+[3] Mijn AI-Survival Strategie:
+${activeJob.tip}
+
+Gegenereerd via de Pointer AI Beroepen Matrix voor VO scholieren.`;
+
+      // Veilige klembord methode voor iframes
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed'; // Voorkom scrollen
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast("✅ Gekopieerd! Plak dit in je huiswerkdocument.");
+      } catch (err) {
+        showToast("❌ Kopiëren mislukt. Selecteer de tekst handmatig.");
+      }
+
+      document.body.removeChild(textarea);
+    }
+
+    // Custom Toast meldingen
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = "bg-slate-900 border border-slate-700 text-white text-xs px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 animate-slide-in transition-all duration-300";
+      toast.innerHTML = `
+                <span class="text-indigo-400">✨</span>
+                <span class="font-semibold">${message}</span>
+            `;
+      container.appendChild(toast);
+
+      // Verwijder na 3.5 seconden met uitfade effect
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => {
+          container.removeChild(toast);
+        }, 300);
+      }, 3500);
+    }
+
+    // Modal beheer voor Verantwoording & Bronmateriaal
+    function openBronModal() {
+      const modal = document.getElementById('bron-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeBronModal() {
+      const modal = document.getElementById('bron-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === 'bron-modal') {
+        closeBronModal();
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeBronModal();
+      }
+    });
+  </script>
+
+  <!-- CSS voor animaties -->
+  <style>
+    @keyframes slideIn {
+      from {
+        transform: translateY(1rem);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-slide-in {
+      animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+
+  <script>
+    (function () {
+      function meetIframeHoogte() {
+        const bodyStyle = window.getComputedStyle(document.body);
+        const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+        const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+        return Math.ceil(document.body.getBoundingClientRect().height + padTop + padBottom + 4);
+      }
+
+      function stuurIframeHoogte() {
+        if (window.parent === window) {
+          return;
+        }
+
+        const h = meetIframeHoogte();
+        window.parent.postMessage({
+          type: 'ibIframeHoogte',
+          height: h
+        }, '*');
+        window.parent.postMessage({
+          type: 'resize-iframe',
+          height: h,
+          iframeSrc: window.location.pathname
+        }, '*');
+        window.parent.postMessage({
+          type: 'resize',
+          height: h
+        }, '*');
+      }
+
+      window.addEventListener('load', stuurIframeHoogte);
+      window.addEventListener('resize', stuurIframeHoogte);
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(stuurIframeHoogte).observe(document.body);
+      }
+
+      setTimeout(stuurIframeHoogte, 100);
+      setTimeout(stuurIframeHoogte, 500);
+      setTimeout(stuurIframeHoogte, 1000);
+      setTimeout(stuurIframeHoogte, 2000);
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,407 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+  <category>
+  <text>$/top/Grammaticas</text>
+  </category>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Grammaticas - Wat is het fundamentele verschil tussen een natuurlijke taal (zoa...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het fundamentele verschil tussen een natuurlijke taal (zoals Nederlands of Engels) en een formele taal (zoals Python of Java)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Natuurlijke talen bevatten contextafhankelijke betekenissen en dubbelzinnigheden. Een computer heeft strikte, eenduidige syntaxregels nodig (een formele taal) zodat elke instructie exact één betekenis heeft.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Natuurlijke talen zijn inherent dubbelzinnig en evolueren dynamisch, terwijl formele talen strikt wiskundig en eenduidig zijn gedefinieerd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Formele talen hebben geen grammatica en natuurlijke talen wel.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Natuurlijke talen kunnen alleen door computers worden verwerkt en niet door mensen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Formele talen bevatten uitsluitend binaire getallen en geen tekstuele instructies.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Formele talen worden uitsluitend gesproken door robots en artificiële intelligentie.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammaticas</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Grammaticas - Wat is het kenmerkende verschil tussen een imperatieve programmee...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het kenmerkende verschil tussen een imperatieve programmeertaal en een declaratieve programmeertaal?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Imperatieve talen (zoals Python, C, Java) geven expliciete stapsgewijze instructies en manipuleren toestanden. Declaratieve talen (zoals SQL, HTML, Prolog) specificeren het gewenste eindresultaat zonder de exacte stappen voor te schrijven.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Imperatief beschrijft stap voor stap wát de computer moet doen (how), terwijl declaratief beschrijft welk resultaat gewenst is (what).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Declaratieve talen vereisen handmatig geheugenbeheer en imperatieve talen niet.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Imperatieve talen zijn altijd visueel en declaratieve talen zijn altijd tekstueel.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Er is geen verschil; beide termen zijn synoniemen voor objectgeoriënteerd programmeren.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Declaratieve code kan niet door een compiler worden gelezen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammaticas</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Grammaticas - Welke rol vervult een compiler in het softwareontwikkelingsproces...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke rol vervult een compiler in het softwareontwikkelingsproces?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een compiler (zoals bij C++ of Rust) vertaalt het hele programma vooraf naar machinetaal. Een interpreter (zoals bij standaard Python of JavaScript) leest en evalueert de code regel voor regel tijdens runtime.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een compiler vertaalt de volledige broncode in één keer vooraf naar direct uitvoerbare machinecode of bytecode.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een compiler voert de code regel voor regel direct uit zonder vooraf een programmabestand aan te maken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een compiler controleert uitsluitend of de computer voldoende RAM-geheugen heeft.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een compiler is een database die variabelen permanent opslaat op de harde schijf.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een compiler wist tijdelijke internetbestanden van de harde schijf.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Tags: Grammatica's, Compilers
+
+------------------------------------------------------------------------
+DEEL 2: SYNTAXIS &amp; TAALNIVEAUS (3 VRAGEN)
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammaticas</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Grammaticas - Op welk taalniveau bevindt zich een fout wanneer een programmeur ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Op welk taalniveau bevindt zich een fout wanneer een programmeur een ongeldig tekencombinatie gebruikt die niet als identifier of keyword herkend kan worden?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Het woordniveau (de scanner/lexer) groepeert individuele karakters tot tokens (woorden). Onbekende symbolen of ongeldige tokens worden op dit niveau direct afgekeurd.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Woordniveau (lexicale analyse)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Zinsniveau (syntactische analyse)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Betekenisniveau (semantische analyse)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Logisch niveau (algoritmische analyse)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Systeemniveau (hardwarematige analyse)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Tags: Grammatica's, Syntaxis
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammaticas</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Grammaticas - Wat controleert een parser tijdens de syntaxanalyse van een progr...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat controleert een parser tijdens de syntaxanalyse van een programmeertaal?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De parser bouwt een syntactische structuur (parse-boom / Abstract Syntax Tree) op basis van de tokens en toetst of de zinsbouw klopt volgens de formele grammatica.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Of de volgorde van de herkende tokens voldoet aan de formele grammaticalegels van de taal (vaak weergegeven in een parse-boom).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Of het programma logisch doet wat de programmeur voor ogen had.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Hoeveel stroom de processor verbruikt tijdens de berekening.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Of er een internetverbinding aanwezig is om externe packages te downloaden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Of de code kan communiceren met draadloze Bluetooth-apparaten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Tags: Grammatica's, Parser
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammaticas</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Grammaticas - Welke van de onderstaande fouten is een voorbeeld van een semanti...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke van de onderstaande fouten is een voorbeeld van een semantische fout (betekenisfout)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Syntactisch is de code grammaticaal geldig, maar qua betekenis/logica klopt het niet (delen door nul, onjuiste type-bewerking). B, C en D zijn typische syntactische fouten.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het delen van een getal door een variabele die per ongeluk de waarde 0 heeft gekregen, of het optellen van meters bij seconden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het vergeten van een afsluitend haakje ')' in een functie-aanroep.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het typen van 'whille' in plaats van het gereserveerde woord 'while'.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het ontbreken van een dubbele punt ':' na een if-statement in Python.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het typen van prnt("Hello") in plaats van print("Hello").&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammaticas</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Grammaticas - Wat is in de Backus-Naur Form (BNF) het verschil tussen een 'term...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is in de Backus-Naur Form (BNF) het verschil tussen een 'terminaal symbool' en een 'niet-terminaal symbool'?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In BNF staan niet-terminalen (vaak tussen &amp;lt; &amp;gt;) voor abstracte categorieën die vervangen kunnen worden door regels. Terminalen zijn de letterlijke tekens die uiteindelijk in de geldige string verschijnen.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een niet-terminaal symbool kan verder worden herschreven met regels; een terminaal symbool is een letterlijke eindwaarde.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Terminale symbolen staan altijd tussen punthaken &amp;lt;...&amp;gt; en niet-terminale symbolen tussen aanhalingstekens.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Niet-terminale symbolen beëindigen het programma onmiddellijk (termineren).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Er is geen verschil; beide begrippen worden willekeurig door elkaar gebruikt in BNF.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Terminale symbolen kunnen alleen door VWO-leerlingen worden gebruikt.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammaticas</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Grammaticas - Gegeven de BNF-regel: &amp;lt;cijfer&amp;gt; ::= "0" | "1" | "2". Welk sy...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Gegeven de BNF-regel: &amp;lt;cijfer&amp;gt; ::= "0" | "1" | "2". Welk symbool fungeert in BNF als de 'of'-operator (keuzemogelijkheid)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Het pipe-symbool | staat in BNF voor een disjunctie (keuze/of) tussen alternatieve productieregels.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het verticale streepje (|)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De dubbele punt (:)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De pijl (-&amp;gt;)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De ampersand (&amp;amp;)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het gelijkteken (=)&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammaticas</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Grammaticas - Gegeven de recursieve BNF-regels:
+&amp;lt;getal&amp;gt; ::= &amp;lt;cijfer&amp;gt...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Gegeven de recursieve BNF-regels:
+&amp;lt;getal&amp;gt; ::= &amp;lt;cijfer&amp;gt; | &amp;lt;getal&amp;gt; &amp;lt;cijfer&amp;gt;
+&amp;lt;cijfer&amp;gt; ::= "4" | "7"
+Welke van de onderstaande strings is volgens deze grammatica GELDIG?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Door recursie kan &amp;lt;getal&amp;gt; een willekeurige reeks van cijfers uit de verzameling {"4", "7"} zijn. "474" bestaat uitsluitend uit geldige cijfers. "48" en "70" bevatten tekens die niet zijn gedefinieerd.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;"474"&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;"48"&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;"70"&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;"cijfer"&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;"074"&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammaticas</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Grammaticas - Waarom is recursie in BNF-grammatica's essentieel voor het defini...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom is recursie in BNF-grammatica's essentieel voor het definiëren van moderne programmeertalen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Zonder recursie zou je voor elke lengte van een expressie of geneste blokken een aparte regel moeten schrijven. Recursie maakt het mogelijk om met compacte regels oneindig veel geldige programma's te definiëren.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat je met een eindig aantal regels oneindig lange expressies en geneste structuren (zoals haakjes binnen haakjes) kunt beschrijven.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat recursie voorkomt dat een programma ooit kan crashen met een stack overflow.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat compilers zonder recursie geen getallen groter dan 255 kunnen begrijpen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat recursieve regels uitsluitend terminale symbolen vereisen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat recursie verplicht is om variabelen van het type integer aan te maken.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammatica's</text>
+  </tag>
+  <tag>
+  <text>BNF</text>
+  </tag>
+  </tags>
+  </question>
+  </quiz>

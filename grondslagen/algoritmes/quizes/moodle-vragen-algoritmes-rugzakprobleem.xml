@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+  <category>
+  <text>$/top/Algoritmes Rugzakprobleem</text>
+  </category>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Rugzakprobleem - Wat betekent de term "onoplosbaar probleem" in de informatica?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat betekent de term "onoplosbaar probleem" in de informatica?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In de informatica betekent 'onoplosbaar' niet dat er letterlijk geen antwoord bestaat, maar dat er geen efficiënt algoritme bekend is dat het probleem binnen redelijke tijd (polynomiale tijd) exact kan oplossen voor grote invoer.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Dat er geen efficiënt algoritme bestaat dat het probleem binnen een haalbare tijd kan oplossen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat er wiskundig gezien géén enkele oplossing voor het probleem bestaat&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat de computer vastloopt door een hardwarefout&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat de uitkomst altijd afhankelijk is van het weer&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat het probleem alleen door kwantumcomputers gelezen kan worden&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Rugzakprobleem</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Rugzakprobleem - Hoeveel verschillende combinaties zijn er mogelijk bij een Rugzak...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoeveel verschillende combinaties zijn er mogelijk bij een Rugzakprobleem met &lt;i&gt;N&lt;/i&gt; pakketten?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Voor elk afzonderlijk pakket zijn er precies twee keuzes: wel meenemen (1) of niet meenemen (0). Voor &lt;i&gt;N&lt;/i&gt; items leidt dat tot 2 × 2 × ... × 2 = 2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt; mogelijke combinaties.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt; mogelijke combinaties&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;i&gt;N&lt;/i&gt;&lt;sup&gt;2&lt;/sup&gt; mogelijke combinaties&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;2 × N mogelijke combinaties&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;N! (N-faculteit) combinaties&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;N + 2 mogelijke combinaties&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Rugzakprobleem</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Rugzakprobleem - Wat gebeurt er met de rekentijd van een brute-force algoritme bij...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat gebeurt er met de rekentijd van een brute-force algoritme bij het Rugzakprobleem als het aantal pakketten (&lt;i&gt;N&lt;/i&gt;) groeit?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij een exponentiële complexiteit O(2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt;) verdubbelt de rekentijd bij elk extra item dat je toevoegt. Bij 60 items zijn er al meer dan 10&lt;sup&gt;18&lt;/sup&gt; combinaties, wat zelfs de snelste supercomputers miljarden jaren kost.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De rekentijd groeit exponentieel (O(2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt;)), waardoor het bij tientallen items al snel miljarden jaren duurt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De rekentijd blijft constant (O(1)) ongeacht het aantal items&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De rekentijd groeit lineair (O(&lt;i&gt;N&lt;/i&gt;)), waardoor 60 items 2 keer zo lang duren als 30 items&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De rekentijd wordt juist korter omdat de computer slimmer wordt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De rekentijd halveert bij elk nieuw item&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Rugzakprobleem</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Rugzakprobleem - Wat is de eigenschap van een Brute-Force algoritme?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de eigenschap van een Brute-Force algoritme?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Brute-force probeert zonder slimme aannames domweg álle mogelijke deelverzamelingen uit. Dit garandeert 100% de theoretisch beste oplossing, maar is in de praktijk onbruikbaar zodra N groter wordt dan ongeveer 30.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het doorzoekt alle mogelijke oplossingen, garandeert 100% de beste oplossing, maar is bij grote &lt;i&gt;N&lt;/i&gt; niet efficiënt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het gokt willekeurig één oplossing en stopt meteen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het werkt supersnel maar geeft altijd een fout antwoord&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het gebruikt geen geheugen en stopt binnen 1 milliseconde&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het werkt alleen op smartphones&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Rugzakprobleem</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Rugzakprobleem - Wat is het voordeel van een Benaderingsalgoritme (heuristiek) bij...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het voordeel van een Benaderingsalgoritme (heuristiek) bij het Rugzakprobleem?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een benaderingsalgoritme (heuristiek) offert de garantie op de allerbeste oplossing op om binnen een fractie van een seconde een oplossing te vinden die in de praktijk vrijwel net zo goed is (vaak binnen 1 à 2% van het optimum).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het vind razendsnel een uitstekende oplossing die heel dicht bij het optimum ligt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het garandeert altijd 100% de allerbeste combinatie&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het werkt zonder stroom of processor&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het schakelt alle muren in de computer uit&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het verdubbelt het gewicht van de rugzak&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Rugzakprobleem</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Rugzakprobleem - Hoe werkt het benaderingsalgoritme van Dantzig voor het Rugzakpro...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe werkt het benaderingsalgoritme van Dantzig voor het Rugzakprobleem?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Dantzig berekent voor elk item de efficiëntie: hoeveel euro levert één kilo op (€/kg)? Door de items op deze verhouding te sorteren en de meest 'waardevolle' kilo's eerst in te pakken, vul je de rugzak snel en slim.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het sorteert items op de hoogste verhouding van waarde per gewicht (€/kg) en pakt ze in zolang het past&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het pakt steeds het allerkleinste item in ongeacht de waarde&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het kiest willekeurig 3 items en stopt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het sorteert items op alfabetische naam&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het pakt alleen de zwaarste items in&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Rugzakprobleem</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Rugzakprobleem - Waarom gebruiken bedrijven zoals PostNL of DHL benaderingsalgorit...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom gebruiken bedrijven zoals PostNL of DHL benaderingsalgoritmen voor het beladen van vrachtwagens?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Logistieke bedrijven laden dagelijks honderden bestelbussen in. Een computer die via brute-force alle combinaties moet narekenen zou pas ver na het einde van het universum klaar zijn. Benaderingsalgoritmen geven binnen seconden een praktisch laadplan.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat brute-force op tientallen pakketten duizenden tot miljarden jaren zou duren&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat vrachtwagens geen computers aan boord hebben&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de wet verplicht dat chauffeurs zelf de pakketten kiezen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat benaderingsalgoritmen gratis zijn en brute-force geld kost&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat pakketten geen gewicht hebben&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Rugzakprobleem</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Rugzakprobleem - Wat geeft de Big O-notatie in de informatica aan?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat geeft de Big O-notatie in de informatica aan?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Big O beschrijft het groeigedrag van een algoritme in het slechtste geval (worst-case). Het voorspelt hoe de vereiste rekentijd of het geheugengebruik toeneemt naarmate de hoeveelheid data (&lt;i&gt;N&lt;/i&gt;) groeit.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Hoe de benodigde rekentijd of geheugenruimte van een algoritme schaalt als N toeneemt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De maximale prijs van de hardware die nodig is om de code te draaien&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal regels code in een programmeertaal&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De snelheid van de internetaansluiting in megabits per seconde&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal fouten in een softwareprogramma&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Rugzakprobleem</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Rugzakprobleem - Wat is in de complexiteitstheorie de klasse P?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is in de complexiteitstheorie de klasse P?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De complexiteitsklasse P (Polynomial) bevat alle problemen die in veeltermtijd kunnen worden opgelost: de rekentijd is begrensd door een vaste macht O(&lt;i&gt;N&lt;/i&gt;&lt;sup&gt;&lt;i&gt;k&lt;/i&gt;&lt;/sup&gt;), zoals lineair O(&lt;i&gt;N&lt;/i&gt;) of kwadratisch O(&lt;i&gt;N&lt;/i&gt;&lt;sup&gt;2&lt;/sup&gt;). Ook O(&lt;i&gt;N&lt;/i&gt; log &lt;i&gt;N&lt;/i&gt;) valt hier ruimschoots binnen. Omdat de variabele &lt;i&gt;N&lt;/i&gt; in het grondtal staat en niet in de macht (zoals bij 2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt;), blijven deze problemen praktisch haalbaar.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De klasse van problemen die efficiënt (in polynomiale tijd O(&lt;i&gt;N&lt;/i&gt;&lt;sup&gt;&lt;i&gt;k&lt;/i&gt;&lt;/sup&gt;)) opgelost kunnen worden&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De klasse van problemen die alleen door een printer verwerkt kunnen worden&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De klasse van problemen die onmogelijk op te lossen zijn&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De klasse van problemen met exponentiële tijdscomplexiteit O(2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt;)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De klasse van netwerkprotocollen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Rugzakprobleem</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Rugzakprobleem - Wat is de kern van het bekende P vs NP-vraagstuk?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de kern van het bekende P vs NP-vraagstuk?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Het P vs NP-probleem is een van de beroemdste open wiskundevragen ter wereld. Het vraagt of problemen waarvan je een aangedragen oplossing snel kunt controleren (zoals een ingevulde sudoku of een rugzakselectie), ook fundamenteel altijd snel opgelost kunnen worden.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De vraag of elk probleem waarvan een oplossing snel gecontroleerd kan worden (NP), ook snel opgelost kan worden (P)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De vraag of computers sneller zijn dan menselijke hersenen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De vraag of Python sneller is dan Java&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De vraag of binaire getallen omgezet kunnen worden naar tekst&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De vraag of geheugen sneller is dan de harde schijf&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het vraagt of problemen waarvan je een aangedragen oplossing snel kunt controleren (zoals een ingevulde sudoku of een rugzakselectie), ook fundamenteel altijd snel opgelost kunnen worden.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Rugzakprobleem</text>
+  </tag>
+  </tags>
+  </question>
+  </quiz>

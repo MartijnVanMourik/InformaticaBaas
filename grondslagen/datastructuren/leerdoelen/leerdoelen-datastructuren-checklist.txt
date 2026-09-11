@@ -1,0 +1,6 @@
+Ik kan uitleggen hoe de Von Neumann-architectuur gegevens in het werkgeheugen (RAM) opslaat en adresseert.
+Ik kan de werking en het geheugengebruik van een statische Array, dynamische Linked List en Hashmap (Python Dictionary) met elkaar vergelijken.
+Ik kan het verschil tussen het LIFO-principe (Stack) en het FIFO-principe (Queue) uitleggen en toepassen.
+Ik kan gegevens toevoegen aan en doorzoeken in een Binaire Zoekboom (BST).
+Ik kan de opbouw van een Graaf (knopen en kanten) modelleren en het verschil tussen een Adjacency List en Adjacency Matrix uitleggen.
+Ik kan beredeneren welke datastructuur het meest geschikt is voor een specifiek informaticaprobleem.

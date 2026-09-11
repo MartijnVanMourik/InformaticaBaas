@@ -1,0 +1,8 @@
+idnumber,shortname,description
+GRM-01,Grammaticas: het verschil uitleggen tussen natuu,"Ik kan het verschil uitleggen tussen natuurlijke, kunstmatige en formele talen."
+GRM-02,Grammaticas: het verschil uitleggen tussen imper,Ik kan het verschil uitleggen tussen imperatieve en declaratieve programmeertalen.
+GRM-03,Grammaticas: taalregels (syntaxis) indelen op wo,"Ik kan taalregels (syntaxis) indelen op woord-, zins- en contextniveau."
+GRM-04,Grammaticas: met Backus-Naur Form (BNF) een gram,Ik kan met Backus-Naur Form (BNF) een grammatica noteren en controleren of een string hieraan voldoet.
+GRM-05,Grammaticas: [VWO] een bestaande BNF-grammatica,[VWO] Ik kan een bestaande BNF-grammatica uitbreiden met nieuwe syntaxregels.
+GRM-06,Grammaticas: het verschil in werking uitleggen t,"Ik kan het verschil in werking uitleggen tussen een parser, compiler en interpreter."
+GRM-07,"Grammaticas: syntactische fouten, runtime-fouten","Ik kan syntactische fouten, runtime-fouten en semantische fouten in code herkennen en verklaren."

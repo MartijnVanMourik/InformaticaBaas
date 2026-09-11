@@ -1,0 +1,567 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+  <category>
+  <text>$/top/Algoritmes Getallenraadspel Slim Tellen</text>
+  </category>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Je speelt het getallenraadspel tussen 1 en 100 met de lineaire me...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Je speelt het getallenraadspel tussen 1 en 100 met de &lt;strong&gt;lineaire methode&lt;/strong&gt; (je gokt 1, 2, 3, 4, ...). Hoeveel stappen heb je in het &lt;strong&gt;slechtste geval (worst-case)&lt;/strong&gt; nodig om het gezochte getal te vinden?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In het slechtste geval is het gezochte getal 100. Bij lineair zoeken moet je dan alle 100 getallen één voor één proberen.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;1 stap&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;50 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;100 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;500 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;101 stappen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Bij het binair zoeken (verdeel-en-heers) in het bereik 1 t/m 100,...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Bij het &lt;strong&gt;binair zoeken (verdeel-en-heers)&lt;/strong&gt; in het bereik 1 t/m 100, welk getal kies je als je &lt;strong&gt;allereerste gok&lt;/strong&gt; om het zoekgebied direct optimaal te verdelen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij binair zoeken kies je altijd exact het midden van het zoekgebied. Tussen 1 en 100 is de eerste gok dus 50.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;1&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;25&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;50&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;100&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;75&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Tussen 1 en 100 is de eerste gok dus 50.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Wat is de kern van de Verdeel-en-heers (Divide and Conquer) strat...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de kern van de &lt;strong&gt;Verdeel-en-heers (Divide and Conquer)&lt;/strong&gt; strategie bij zoekalgoritmen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Verdeel-en-heers houdt in dat je het probleem opbreekt door telkens het midden te kiezen en de helft die het niet kan zijn volledig uit te sluiten.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Je splitst de lijst in twee helften en doorzoekt daarna beide helften tegelijkertijd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Je kiest telkens het middelste element en elimineert direct de helft die het niet kan zijn.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Je zoekt eerst in de eerste 10 elementen; als het er niet in zit, sla je steeds 10 elementen over.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Je sorteert de lijst opnieuw na elke foutieve gok om de afstand kleiner te maken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Je probeert alleen oneven getallen omdat even getallen statistisch minder vaak voorkomen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Stel dat je een getal moet zoeken in een gesorteerde lijst van 1....</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Stel dat je een getal moet zoeken in een gesorteerde lijst van &lt;strong&gt;1.000.000 items&lt;/strong&gt;. Hoeveel stappen kost dit in de &lt;strong&gt;worst-case&lt;/strong&gt; voor respectievelijk Lineair zoeken O(&lt;i&gt;n&lt;/i&gt;) en Binair zoeken O(&lt;i&gt;n&lt;/i&gt;)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij lineair zoeken O(&lt;i&gt;n&lt;/i&gt;) heeft de worst-case 1.000.000 stappen nodig. Bij binair zoeken O(&lt;i&gt;n&lt;/i&gt;) halveert de lijst steeds, wat in maximaal 20 stappen klaar is (2&lt;sup&gt;20&lt;/sup&gt; ≈ 1.048.576).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Lineair: 1.000.000 stappen | Binair: 20 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Lineair: 500.000 stappen | Binair: 1.000 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Lineair: 1.000.000 stappen | Binair: 500.000 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Lineair: 500.000 stappen | Binair: 50 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Lineair: 20 stappen | Binair: 1.000.000 stappen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Je weet dat binair zoeken O(n) bij 1.000.000 getallen in de worst...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Je weet dat binair zoeken O(&lt;i&gt;n&lt;/i&gt;) bij 1.000.000 getallen in de worst-case maximaal 20 stappen kost. Wat gebeurt er met het aantal worst-case stappen als het zoekgebied wordt &lt;strong&gt;verdubbeld naar 2.000.000 getallen&lt;/strong&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij een logaritmische complexiteit O(&lt;i&gt;n&lt;/i&gt;) met grondtal 2 kost het verdubbelen van de invoergrootte slechts 1 extra stap. Na 1 stap halveren is het probleem immers weer gereduceerd tot 1.000.000 items (20 + 1 = 21 stappen).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal stappen verdubbelt naar 40 stappen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Er schieten 10 stappen bij (totaal 30 stappen).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Er komt slechts 1 extra stap bij (totaal 21 stappen).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal stappen stijgt met het kwadraat (20&lt;sup&gt;2&lt;/sup&gt; = 400 stappen).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal stappen halveert naar 10 stappen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Welke belangrijke voorwaarde geldt er verplicht voor een lijst vo...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke belangrijke voorwaarde geldt er &lt;strong&gt;verplicht&lt;/strong&gt; voor een lijst voordat je er het binaire zoekalgoritme op mag toepassen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Binair zoeken kan uitsluitend werken als de gegevens vooraf gesorteerd zijn. Anders kun je na het vergelijken met het midden niet weten welke helft geëlimineerd kan worden.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De lijst moet een even aantal elementen bevatten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De lijst moet vooraf gesorteerd zijn op volgorde.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De elementen in de lijst moeten uniek zijn (geen dubbelingen).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal elementen moet een exacte macht van 2 zijn (zoals 16, 32, 64).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alle getallen in de lijst moeten strikt positief zijn.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - In de les wordt het tellen van leerlingen op het schoolplein verg...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de les wordt het tellen van leerlingen op het schoolplein vergeleken. Wat is het kenmerkende verschil tussen een &lt;strong&gt;lineair algoritme&lt;/strong&gt; (1 docent telt) en een &lt;strong&gt;gedistribueerd algoritme&lt;/strong&gt; (de groep telt slim zelf)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een gedistribueerd/parallel algoritme verdeelt het rekenwerk over meerdere verwerkers die gelijktijdig (in parallel) werken, in plaats van dat één verwerker alles volgtijdelijk doet.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een gedistribueerd algoritme voert in totaal minder optellingen uit dan een lineair algoritme.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een gedistribueerd algoritme verdeelt het werk over meerdere rekenpartijen die gelijktijdig (parallel) werken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een gedistribueerd algoritme werkt alleen als het aantal mensen vooraf onbekend is.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een gedistribueerd algoritme vervangt de computer door een analoge stroomkaart.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een gedistribueerd algoritme slaat de getallen op in cloud-servers in plaats van werkgeheugen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Bij het Slim tellen-algoritme op het schoolplein starten 32 leerl...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Bij het &lt;em&gt;Slim tellen&lt;/em&gt;-algoritme op het schoolplein starten &lt;strong&gt;32 leerlingen&lt;/strong&gt;. Iedereen staat en heeft het getal 1 in het hoofd. Nadat &lt;strong&gt;ronde 1&lt;/strong&gt; voorbij is (koppels gevormd, 1 persoon per koppel gaat zitten en geeft zijn getal door): hoeveel mensen staan er nog en welk getal hebben zij in hun hoofd?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Ronde 1: 32 mensen vormen 16 koppels. Per koppel gaat 1 persoon zitten en geeft zijn getal (1) aan de staande partner. Er blijven 16 mensen staan met elks het getal 1 + 1 = 2.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Nadat &lt;strong&gt;ronde 1&lt;/strong&gt; voorbij is (koppels gevormd, 1 persoon per koppel gaat zitten en geeft zijn getal door): hoeveel mensen staan er nog en welk getal hebben zij in hun hoofd?&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;16 mensen staan nog, met elk het getal 1.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;16 mensen staan nog, met elk het getal 2.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;32 mensen staan nog, met elk het getal 2.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;8 mensen staan nog, met elk het getal 4.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;10.000 (100 × 100)&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Wat gebeurt er bij het Slim tellen-algoritme precies met de waard...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat gebeurt er bij het &lt;em&gt;Slim tellen&lt;/em&gt;-algoritme precies met de waarde van de leerling die besluit om te gaan zitten?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De zittende leerling geeft zijn getal door aan de staande partner, die het optelt bij zijn eigen getal. Daarna hoeft de zittende leerling niets meer te doen.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De waarde gaat verloren en telt pas aan het eind weer mee.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De waarde wordt opgeteld bij het getal van de staande partner, waarna de zittende leerling stopt met actief tellen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De waarde wordt direct doorgegeven aan de docent op het klembord.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De zittende leerling vermenigvuldigt zijn getal met het getal van de staande partner.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;i&gt;n&lt;/i&gt; + (&lt;i&gt;n&lt;/i&gt; - 1)&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Waarom heeft een groep van 1.024 leerlingen bij het Slim tellen-a...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom heeft een groep van &lt;strong&gt;1.024 leerlingen&lt;/strong&gt; bij het &lt;em&gt;Slim tellen&lt;/em&gt;-algoritme exact &lt;strong&gt;10 rondes&lt;/strong&gt; nodig om tot één eindtotaal te komen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Omdat het aantal staande mensen elke ronde halveert (deel door 2). Na 10 rondes is de groep teruggebracht met een factor 2&lt;sup&gt;10&lt;/sup&gt; = 1024 naar 1 eindpersoon.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat 1024 / 10 = 102,4 (ongeveer 10 stappen per persoon).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat de groep elke ronde halveert en 2&lt;sup&gt;10&lt;/sup&gt; = 1024.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat er in elke ronde 100 mensen tegelijk gaan zitten (1024 / 100 ≈ 10).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de wortel van 1.024 gelijk is aan 32.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Gauss heeft O(&lt;i&gt;n&lt;/i&gt;) stappen nodig, lineair heeft O(log &lt;i&gt;n&lt;/i&gt;) stappen nodig.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Stel dat we alle 18 miljoen inwoners van Nederland op een groot v...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Stel dat we alle &lt;strong&gt;18 miljoen inwoners van Nederland&lt;/strong&gt; op een groot veld zetten en het &lt;em&gt;Slim tellen&lt;/em&gt;-algoritme (halveren per ronde) laten uitvoeren. Hoeveel rondes zijn er ongeveer nodig om het exacte eindtotaal te krijgen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;2&lt;sup&gt;24&lt;/sup&gt; ≈ 16,7 miljoen en 2&lt;sup&gt;25&lt;/sup&gt; ≈ 33,5 miljoen. Voor 18 miljoen mensen zijn er dus slechts 25 halveringsrondes nodig om tot 1 eindpersoon te komen!
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Slechts 25 rondes (want 2&lt;sup&gt;25&lt;/sup&gt; ≈ 33,5 miljoen).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ongeveer 9.000 rondes (de helft van 18.000).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ongeveer 4.242 rondes (√18.000.000).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;180 rondes.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De exacte kloktijd in milliseconden op een standaard kantoorcomputer.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Wat is de best-case (het allerbeste geval) voor het binaire zoeka...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de &lt;strong&gt;best-case&lt;/strong&gt; (het allerbeste geval) voor het binaire zoekalgoritme bij het raden van een getal tussen 1 en 100?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De eerste gok bij binair zoeken is altijd het midden (50). Als het gezochte getal toevallig exact 50 is, is het algoritme in 1 stap klaar.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;1 stap (wanneer het gezochte getal toevallig exact de eerste gok '50' is).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;7 stappen (omdat binair zoeken altijd 7 stappen kost).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;0 stappen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;2 stappen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme kan slechts 1 element tegelijk in het geheugen opslaan.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Je gebruikt de simulator voor het getallenraadspel (1-100) in bin...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Je gebruikt de simulator voor het getallenraadspel (1-100) in binaire modus. Je eerste gok is &lt;strong&gt;50&lt;/strong&gt; en de computer zegt: &lt;em&gt;"Het gezochte getal is HOGER"&lt;/em&gt;. Welke getallen worden er in deze ene stap geëlimineerd uit het zoekgebied?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Omdat het getal hoger is dan 50, kunnen de getallen 1 t/m 50 het niet meer zijn. Er blijven nog 50 getallen over (51 t/m 100).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alleen het getal 50.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De getallen 1 t/m 50 (50 getallen in totaal).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De getallen 51 t/m 100 (50 getallen in totaal).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De getallen 1 t/m 25 (25 getallen in totaal).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;O(&lt;i&gt;n&lt;/i&gt;!) schaalt het beste van allemaal bij grote invoer.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Getallenraadspel Slim Tellen - Welke uitspraak over het verschil tussen lineaire complexiteit O(...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke uitspraak over het verschil tussen lineaire complexiteit O(&lt;i&gt;n&lt;/i&gt;) en logaritmische complexiteit O(&lt;i&gt;n&lt;/i&gt;) is &lt;strong&gt;volledig juist&lt;/strong&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij O(&lt;i&gt;n&lt;/i&gt;) groeit de tijd recht evenredig mee met de invoergrootte. Bij O(&lt;i&gt;n&lt;/i&gt;) stijgt de zoektijd extreem langzaam: het verdubbelen van de invoer kost slechts 1 extra stap.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Bij O(&lt;i&gt;n&lt;/i&gt;) schaalt de tijd evenredig met de invoer; bij O(&lt;i&gt;n&lt;/i&gt;) kost het verdubbelen van de invoer slechts 1 extra stap.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij O(&lt;i&gt;n&lt;/i&gt;) wordt het probleem in tweeën gesplitst; bij O(&lt;i&gt;n&lt;/i&gt;) wordt de lijst element voor element doorzocht.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;O(&lt;i&gt;n&lt;/i&gt;) is alleen sneller dan O(&lt;i&gt;n&lt;/i&gt;) bij heel kleine lijsten (minder dan 10 items).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;O(&lt;i&gt;n&lt;/i&gt;) gebruikt meer geheugen dan O(&lt;i&gt;n&lt;/i&gt;), maar voert minder vergelijkingen uit.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De grafiek van binair zoeken stijgt sneller dan die van lineair zoeken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij O(&lt;i&gt;n&lt;/i&gt;) stijgt de zoektijd extreem langzaam: het verdubbelen van de invoer kost slechts 1 extra stap.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Getallenraadspel Slim Tellen</text>
+  </tag>
+  </tags>
+  </question>
+  </quiz>

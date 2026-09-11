@@ -1,0 +1,573 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+  <category>
+  <text>$/top/Algoritmes Tellen Met Kaarten</text>
+  </category>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Wat is de juiste definitie van een algoritme in de informatica?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de juiste definitie van een &lt;strong&gt;algoritme&lt;/strong&gt; in de informatica?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een algoritme is een stapsgewijze verzameling instructies om een specifiek probleem op te lossen of een taak uit te voeren (vergelijkbaar met een kookrecept).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een programmeertaal waarin je opdrachten typt voor de computer.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een stapsgewijze verzameling instructies om een specifiek probleem op te lossen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een fysiek onderdeel van de computer dat geheugen opslaat.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een fout in een computerprogramma die opgelost moet worden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een geavanceerd type computerprocessor voor kunstmatige intelligentie.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Waarom tekent een programmeur vaak eerst een stroomdiagram (flowc...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom tekent een programmeur vaak eerst een &lt;strong&gt;stroomdiagram (flowchart)&lt;/strong&gt; voordat hij code gaat schrijven?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een stroomdiagram maakt de logica visueel en helpt om denkfouten vooraf op te sporen voordat er tijd wordt besteed aan het programmeren.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Om de code sneller te laten uitvoeren door de processor.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een computer geen geschreven tekst kan begrijpen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Om het algoritme visueel te maken en logische fouten te ontdekken vóór het schrijven van code.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Om het geheugengebruik van de computer automatisch te verkleinen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Om te controleren of de computer voldoende stroomvoorziening heeft.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Welke vorm wordt in een stroomdiagram gebruikt voor een beslissin...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke vorm wordt in een stroomdiagram gebruikt voor een &lt;strong&gt;beslissing of voorwaarde&lt;/strong&gt; (bijvoorbeeld: &lt;em&gt;"Zijn er nog kaarten over?"&lt;/em&gt;) en hoeveel uitgangen heeft deze vorm?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een ruit representeert een keuzemoment of beslissing en heeft altijd twee uitgangen: Ja (True) of Nee (False).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een rechthoek met altijd 1 uitgang.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een ruit met altijd 2 uitgangen (Ja/Nee of True/False).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een afgeronde rechthoek met 2 uitgangen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een cirkel met 3 uitgangen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een trapezium met een willekeurig wisselend aantal uitgangen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Welke koppeling tussen de vorm in een stroomdiagram en de functie...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke koppeling tussen de vorm in een stroomdiagram en de functie is &lt;strong&gt;correct&lt;/strong&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Ovaal (of afgeronde rechthoek) = Start of Eind van het algoritme.&lt;br&gt;Rechthoek = Actie of Berekening (bijv. &lt;code&gt;som = som + waarde&lt;/code&gt;).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ovaal = Actie/Berekening, Rechthoek = Start/Eind&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Ovaal = Start/Eind, Rechthoek = Actie/Berekening&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ruit = Start/Eind, Ovaal = Actie/Berekening&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Rechthoek = Beslissing, Ruit = Start/Eind&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Rechthoek = Start/Eind, Ruit = Actie/Berekening&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;br&gt;Rechthoek = Actie of Berekening (bijv. &lt;code&gt;som = som + waarde&lt;/code&gt;).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - In het praktijkmodel "Tellen met kaarten" nemen we de rol aan van...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In het praktijkmodel &lt;em&gt;"Tellen met kaarten"&lt;/em&gt; nemen we de rol aan van de &lt;strong&gt;Uitvoerder (de Processor)&lt;/strong&gt;. Welke belangrijke beperking heeft de Uitvoerder?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De Uitvoerder voert de stappen blindelings uit, kan slechts 1 kaart tegelijk bekijken en heeft zelf géén geheugen om getallen te onthouden.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De Uitvoerder kan geen getallen bij elkaar optellen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De Uitvoerder kan slechts 1 kaart tegelijk bekijken en mag zelf absoluut niets onthouden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De Uitvoerder heeft altijd overzicht over alle kaarten op de stapel tegelijk.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De Uitvoerder mag zelf de volgorde van de stappen in het stroomdiagram aanpassen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De Uitvoerder moet alle getallen in het binaire stelsel uit het hoofd berekenen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Hoe verwerkt het Geheugen (RAM) het veranderen van een variabele,...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe verwerkt het &lt;strong&gt;Geheugen (RAM)&lt;/strong&gt; het veranderen van een variabele, bijvoorbeeld als de variabele &lt;code&gt;som&lt;/code&gt; wordt bijgewerkt met een nieuwe kaartwaarde?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In het RAM-geheugen wordt bij een verandering de oude waarde resoluut doorgestreept/overschreven. Er staat op elk moment maar één actuele waarde in de variabele.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alle oude waarden blijven automatisch bewaard in een lange lijst naast elkaar.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De oude waarde wordt resoluut doorgestreept en overschreven met de nieuwe waarde.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het geheugen telt de nieuwe waarde automatisch op bij de vorige zonder instructies.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De variabele wordt na elke bekeken kaart gereset naar 0.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het geheugen weigert nieuwe waarden als de variabele al gevuld is.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Waarom begint het stroomdiagram voor het berekenen van de totale ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom begint het stroomdiagram voor het berekenen van de totale som van een stapel kaarten met de stap: &lt;em&gt;"Zet som = 0"&lt;/em&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Dit noemen we &lt;strong&gt;initialiseren&lt;/strong&gt;. Het zorgt ervoor dat de variabele met een schone, bekende beginwaarde (0) start, zodat vorige berekeningen de som niet vervuilen.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Om te garanderen dat de variabele met een schone, bekende beginwaarde (0) start.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een beslissing (ruit) in een stroomdiagram verplicht met 0 moet beginnen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de eerste kaart op de stapel altijd de waarde 0 moet hebben.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dit is niet verplicht; een algoritme telt automatisch goed zonder beginwaarde.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat variabelen in computers anders automatisch met een willekeurig getal boven de 100 beginnen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Stel dat er op de stapel drie kaarten liggen met de waarden 4, 7 ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Stel dat er op de stapel drie kaarten liggen met de waarden &lt;strong&gt;4&lt;/strong&gt;, &lt;strong&gt;7&lt;/strong&gt; en &lt;strong&gt;2&lt;/strong&gt; (in die volgorde van boven naar beneden).&lt;br&gt;Welke opeenvolgende waarden heeft de variabele &lt;code&gt;som&lt;/code&gt; in het geheugen tijdens de uitvoering van het algoritme?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;1. Begin: &lt;code&gt;som = 0&lt;/code&gt;&lt;br&gt;2. Kaart 4: &lt;code&gt;som = 0 + 4 = 4&lt;/code&gt;&lt;br&gt;3. Kaart 7: &lt;code&gt;som = 4 + 7 = 11&lt;/code&gt;&lt;br&gt;4. Kaart 2: &lt;code&gt;som = 11 + 2 = 13&lt;/code&gt;&lt;br&gt;De reeks in het geheugen is dus: 0 → 4 → 11 → 13.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;0 → 4 → 7 → 2&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;0 → 4 → 11 → 13&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;4 → 11 → 13&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;0 → 13&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;0 → 2 → 7 → 4&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - In de simulator kan het algoritme voor het Gemiddelde van een sta...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de simulator kan het algoritme voor het &lt;em&gt;Gemiddelde&lt;/em&gt; van een stapel kaarten worden uitgevoerd. Welke twee variabelen moet het geheugen stapsgewijs bijhouden om op het einde het gemiddelde te kunnen berekenen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Om een gemiddelde te berekenen (&lt;code&gt;gemiddelde = som / aantal&lt;/code&gt;) moet het geheugen tijdens het doorlopen twee variabelen bijhouden: &lt;code&gt;som&lt;/code&gt; (de totale waarde) en &lt;code&gt;aantal&lt;/code&gt; (het aantal bekeken kaarten).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Welke twee variabelen moet het geheugen stapsgewijs bijhouden om op het einde het gemiddelde te kunnen berekenen?&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;&lt;code&gt;som&lt;/code&gt; en &lt;code&gt;aantal&lt;/code&gt;&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;code&gt;minimum&lt;/code&gt; en &lt;code&gt;maximum&lt;/code&gt;&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;code&gt;eerste_kaart&lt;/code&gt; en &lt;code&gt;laatste_kaart&lt;/code&gt;&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;code&gt;teller&lt;/code&gt; en &lt;code&gt;geheugen&lt;/code&gt;&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;code&gt;teller&lt;/code&gt; en &lt;code&gt;maximum&lt;/code&gt;&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Hoe bepaalt het algoritme voor het Maximum op de kaartenstapel of...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe bepaalt het algoritme voor het &lt;strong&gt;Maximum&lt;/strong&gt; op de kaartenstapel of de huidige kaart de nieuwe hoogste waarde is?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij elke kaart vergelijkt de Uitvoerder de waarde van de huidige kaart met de variabele &lt;code&gt;max&lt;/code&gt; in het geheugen. Als de huidige kaart groter is, wordt &lt;code&gt;max&lt;/code&gt; overschreven met die nieuwe waarde.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de kaartwaarde te vergelijken met de som van alle vorige kaarten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Door de waarde van de huidige kaart te vergelijken met de variabele &lt;code&gt;max&lt;/code&gt; in het geheugen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door alle kaarten op de stapel in één keer naast elkaar te leggen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de kaart te vergelijken met het gemiddelde van de stapel.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de kaartwaarde te delen door het aantal reeds bekeken kaarten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Wat wordt bedoeld met het criterium Eenduidigheid (Determinisme) ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat wordt bedoeld met het criterium &lt;strong&gt;Eenduidigheid (Determinisme)&lt;/strong&gt; van een algoritme?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Computers kunnen niet gokken of tussen de regels door lezen. Elke instructie moet zo exact omschreven zijn dat er slechts één interpretatie mogelijk is.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme moet binnen 1 seconde klaar zijn met uitvoeren.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Elke instructie is zo exact omschreven dat er maar één interpretatie mogelijk is en de computer niet hoeft te gokken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme werkt alleen als er positieve getallen in de invoer zitten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De uitkomst van het algoritme moet elke keer dat je het draait anders zijn.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme kan uitsluitend door één specifieke programmeur worden gewijzigd.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - In de les wordt de video genoemd waarin een vader de "exacte inst...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de les wordt de video genoemd waarin een vader de &lt;em&gt;"exacte instructies"&lt;/em&gt; van zijn kinderen volgt om een broodje pindakaas te smeren.&lt;br&gt;Wat illustreert dit voorbeeld over de werking van computers?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Als het kind zegt "doe de pindakaas op het brood", zet de vader de hele pot pindakaas bovenop het brood. Dit laat zien dat computers instructies uiterst letterlijk uitvoeren en dat een algoritme elke kleinste tussenstap expliciet moet uitschrijven.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat computers heel intelligent zijn en zelf begrijpen wat je bedoelt te zeggen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Dat computers instructies uiterst letterlijk uitvoeren, waardoor onvolledige stappen tot rare of verkeerde resultaten leiden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat het maken van een stroomdiagram niet werkt bij alledaagse taken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat een algoritme altijd minstens 10 stappen moet bevatten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat computers alleen taken kunnen uitvoeren als ze gekoppeld zijn aan een touchscreen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dit laat zien dat computers instructies uiterst letterlijk uitvoeren en dat een algoritme elke kleinste tussenstap expliciet moet uitschrijven.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Een algoritme moet voldoen aan het criterium Correctheid. Wat bet...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Een algoritme moet voldoen aan het criterium &lt;strong&gt;Correctheid&lt;/strong&gt;. Wat betekent dit criterium voor het kaartalgoritme als er een randgeval optreedt, zoals een &lt;strong&gt;lege stapel kaarten&lt;/strong&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Correctheid betekent dat het algoritme voor álle geldige invoer (inclusief randgevallen zoals 0 kaarten) een juist antwoord geeft zonder vast te lopen.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme hoort te crashen om de gebruiker te waarschuwen dat er geen kaarten zijn.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het algoritme moet ook bij een lege stapel netjes stoppen en het correcte antwoord geven (bijvoorbeeld som = 0).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme moet de gebruiker dwingen om minimaal 1 kaart op te pakken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij een lege stapel kaarten slaat de computer de beslissingsruit in het stroomdiagram over.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme moet oneindig blijven wachten totdat er een kaart wordt neergelegd.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Tellen Met Kaarten - Het bekijken van een stapel van n kaarten heeft een lineaire comp...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Het bekijken van een stapel van &lt;em&gt;n&lt;/em&gt; kaarten heeft een &lt;strong&gt;lineaire complexiteit O(&lt;i&gt;n&lt;/i&gt;)&lt;/strong&gt;.&lt;br&gt;Wat gebeurt er met het aantal benodigde stappen van de computer als de stapel kaarten &lt;strong&gt;3 keer zo groot&lt;/strong&gt; wordt?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij een lineaire complexiteit O(&lt;i&gt;n&lt;/i&gt;) schaalt het aantal stappen recht evenredig mee met de grootte van de invoer. Als de lijst 3 keer zo groot wordt (3&lt;i&gt;n&lt;/i&gt;), heeft de computer ook 3 keer zoveel stappen nodig.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De computer heeft 9 keer (3&lt;sup&gt;2&lt;/sup&gt;) zoveel stappen nodig.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De computer heeft ook 3 keer zoveel stappen nodig.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal stappen blijft exact gelijk, ongeacht de stapelgrootte.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De computer heeft slechts 1 stap extra nodig.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal stappen stijgt met de derdemacht (&lt;i&gt;n&lt;/i&gt;³).&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Tellen Met Kaarten</text>
+  </tag>
+  </tags>
+  </question>
+  </quiz>

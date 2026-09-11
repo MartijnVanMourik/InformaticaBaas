@@ -1,0 +1,15 @@
+# Begrippen - Eindige Automaten (B3)
+
+Dit bestand bevat de begrippen voor het subdomein B3 (Eindige Automaten) van het examenprogramma Informatica.
+
+| Begrip | Categorie | Module | Definitie / Beschrijving |
+| :--- | :--- | :--- | :--- |
+| **Eindige automaat** | Automaten | B3 | Een wiskundig en logisch model met een begintoestand, overgangen en eindtoestanden om processen te modelleren. |
+| **Toestand** | Automaten | B3 | De status waarin een automaat zich op een specifiek moment bevindt. |
+| **Transitie** | Automaten | B3 | De overgang van de ene naar de andere toestand door een specifieke invoer (trigger). |
+| **Begintoestand** | Automaten | B3 | Het startpunt van de automaat, gemarkeerd met een losse binnenkomende pijl aan de linkerkant. |
+| **Eindtoestand** | Automaten | B3 | De acceptatietoestand (gemarkeerd met een dubbele cirkel) waarin invoer succesvol eindigt. |
+| **NFA** | Automaten | B3 | Niet-deterministische eindige automaat; kan meerdere mogelijke paden hebben (of geen overgang) voor dezelfde invoer. |
+| **DFA** | Automaten | B3 | Deterministische eindige automaat; heeft voor elke toestand en invoer exact één unieke overgang. |
+| **Validator** | Automaten | B3 | Een automaat die controleert of invoerstrings voldoen aan bepaalde regels (zoals telefoonnummers of postcodes). |
+| **Generator** | Automaten | B3 | Een automaat die wordt gebruikt om geldige invoerstrings te genereren (zoals postcodes of nummerplaten). |

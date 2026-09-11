@@ -1,0 +1,2910 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+  <category>
+  <text>$/top/Algoritmes</text>
+  </category>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is de juiste definitie van een algoritme in de informatica?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de juiste definitie van een &lt;strong&gt;algoritme&lt;/strong&gt; in de informatica?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een algoritme is een stapsgewijze verzameling instructies om een specifiek probleem op te lossen of een taak uit te voeren (vergelijkbaar met een kookrecept).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een programmeertaal waarin je opdrachten typt voor de computer.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een stapsgewijze verzameling instructies om een specifiek probleem op te lossen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een fysiek onderdeel van de computer dat geheugen opslaat.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een fout in een computerprogramma die opgelost moet worden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een geavanceerd type computerprocessor voor kunstmatige intelligentie.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Waarom tekent een programmeur vaak eerst een stroomdiagram (flowc...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom tekent een programmeur vaak eerst een &lt;strong&gt;stroomdiagram (flowchart)&lt;/strong&gt; voordat hij code gaat schrijven?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een stroomdiagram maakt de logica visueel en helpt om denkfouten vooraf op te sporen voordat er tijd wordt besteed aan het programmeren.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Om de code sneller te laten uitvoeren door de processor.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een computer geen geschreven tekst kan begrijpen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Om het algoritme visueel te maken en logische fouten te ontdekken vóór het schrijven van code.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Om het geheugengebruik van de computer automatisch te verkleinen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Om te controleren of de computer voldoende stroomvoorziening heeft.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Welke vorm wordt in een stroomdiagram gebruikt voor een beslissin...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke vorm wordt in een stroomdiagram gebruikt voor een &lt;strong&gt;beslissing of voorwaarde&lt;/strong&gt; (bijvoorbeeld: &lt;em&gt;"Zijn er nog kaarten over?"&lt;/em&gt;) en hoeveel uitgangen heeft deze vorm?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een ruit representeert een keuzemoment of beslissing en heeft altijd twee uitgangen: Ja (True) of Nee (False).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een rechthoek met altijd 1 uitgang.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een ruit met altijd 2 uitgangen (Ja/Nee of True/False).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een afgeronde rechthoek met 2 uitgangen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een cirkel met 3 uitgangen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een trapezium met een willekeurig wisselend aantal uitgangen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Welke koppeling tussen de vorm in een stroomdiagram en de functie...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke koppeling tussen de vorm in een stroomdiagram en de functie is &lt;strong&gt;correct&lt;/strong&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Ovaal (of afgeronde rechthoek) = Start of Eind van het algoritme.&lt;br&gt;Rechthoek = Actie of Berekening (bijv. &lt;code&gt;som = som + waarde&lt;/code&gt;).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ovaal = Actie/Berekening, Rechthoek = Start/Eind&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Ovaal = Start/Eind, Rechthoek = Actie/Berekening&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ruit = Start/Eind, Ovaal = Actie/Berekening&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Rechthoek = Beslissing, Ruit = Start/Eind&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Rechthoek = Start/Eind, Ruit = Actie/Berekening&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;br&gt;Rechthoek = Actie of Berekening (bijv. &lt;code&gt;som = som + waarde&lt;/code&gt;).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - In het praktijkmodel "Tellen met kaarten" nemen we de rol aan van...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In het praktijkmodel &lt;em&gt;"Tellen met kaarten"&lt;/em&gt; nemen we de rol aan van de &lt;strong&gt;Uitvoerder (de Processor)&lt;/strong&gt;. Welke belangrijke beperking heeft de Uitvoerder?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De Uitvoerder voert de stappen blindelings uit, kan slechts 1 kaart tegelijk bekijken en heeft zelf géén geheugen om getallen te onthouden.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De Uitvoerder kan geen getallen bij elkaar optellen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De Uitvoerder kan slechts 1 kaart tegelijk bekijken en mag zelf absoluut niets onthouden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De Uitvoerder heeft altijd overzicht over alle kaarten op de stapel tegelijk.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De Uitvoerder mag zelf de volgorde van de stappen in het stroomdiagram aanpassen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De Uitvoerder moet alle getallen in het binaire stelsel uit het hoofd berekenen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Hoe verwerkt het Geheugen (RAM) het veranderen van een variabele,...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe verwerkt het &lt;strong&gt;Geheugen (RAM)&lt;/strong&gt; het veranderen van een variabele, bijvoorbeeld als de variabele &lt;code&gt;som&lt;/code&gt; wordt bijgewerkt met een nieuwe kaartwaarde?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In het RAM-geheugen wordt bij een verandering de oude waarde resoluut doorgestreept/overschreven. Er staat op elk moment maar één actuele waarde in de variabele.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alle oude waarden blijven automatisch bewaard in een lange lijst naast elkaar.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De oude waarde wordt resoluut doorgestreept en overschreven met de nieuwe waarde.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het geheugen telt de nieuwe waarde automatisch op bij de vorige zonder instructies.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De variabele wordt na elke bekeken kaart gereset naar 0.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het geheugen weigert nieuwe waarden als de variabele al gevuld is.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Waarom begint het stroomdiagram voor het berekenen van de totale ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom begint het stroomdiagram voor het berekenen van de totale som van een stapel kaarten met de stap: &lt;em&gt;"Zet som = 0"&lt;/em&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Dit noemen we &lt;strong&gt;initialiseren&lt;/strong&gt;. Het zorgt ervoor dat de variabele met een schone, bekende beginwaarde (0) start, zodat vorige berekeningen de som niet vervuilen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Om te garanderen dat de variabele met een schone, bekende beginwaarde (0) start.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een beslissing (ruit) in een stroomdiagram verplicht met 0 moet beginnen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de eerste kaart op de stapel altijd de waarde 0 moet hebben.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dit is niet verplicht; een algoritme telt automatisch goed zonder beginwaarde.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat variabelen in computers anders automatisch met een willekeurig getal boven de 100 beginnen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Stel dat er op de stapel drie kaarten liggen met de waarden 4, 7 ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Stel dat er op de stapel drie kaarten liggen met de waarden &lt;strong&gt;4&lt;/strong&gt;, &lt;strong&gt;7&lt;/strong&gt; en &lt;strong&gt;2&lt;/strong&gt; (in die volgorde van boven naar beneden).&lt;br&gt;Welke opeenvolgende waarden heeft de variabele &lt;code&gt;som&lt;/code&gt; in het geheugen tijdens de uitvoering van het algoritme?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;1. Begin: &lt;code&gt;som = 0&lt;/code&gt;&lt;br&gt;2. Kaart 4: &lt;code&gt;som = 0 + 4 = 4&lt;/code&gt;&lt;br&gt;3. Kaart 7: &lt;code&gt;som = 4 + 7 = 11&lt;/code&gt;&lt;br&gt;4. Kaart 2: &lt;code&gt;som = 11 + 2 = 13&lt;/code&gt;&lt;br&gt;De reeks in het geheugen is dus: 0 → 4 → 11 → 13.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;0 → 4 → 7 → 2&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;0 → 4 → 11 → 13&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;4 → 11 → 13&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;0 → 13&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;0 → 2 → 7 → 4&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - In de simulator kan het algoritme voor het Gemiddelde van een sta...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de simulator kan het algoritme voor het &lt;em&gt;Gemiddelde&lt;/em&gt; van een stapel kaarten worden uitgevoerd. Welke twee variabelen moet het geheugen stapsgewijs bijhouden om op het einde het gemiddelde te kunnen berekenen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Om een gemiddelde te berekenen (&lt;code&gt;gemiddelde = som / aantal&lt;/code&gt;) moet het geheugen tijdens het doorlopen twee variabelen bijhouden: &lt;code&gt;som&lt;/code&gt; (de totale waarde) en &lt;code&gt;aantal&lt;/code&gt; (het aantal bekeken kaarten).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Welke twee variabelen moet het geheugen stapsgewijs bijhouden om op het einde het gemiddelde te kunnen berekenen?&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;&lt;code&gt;som&lt;/code&gt; en &lt;code&gt;aantal&lt;/code&gt;&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;code&gt;minimum&lt;/code&gt; en &lt;code&gt;maximum&lt;/code&gt;&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;code&gt;eerste_kaart&lt;/code&gt; en &lt;code&gt;laatste_kaart&lt;/code&gt;&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;code&gt;teller&lt;/code&gt; en &lt;code&gt;geheugen&lt;/code&gt;&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;code&gt;teller&lt;/code&gt; en &lt;code&gt;maximum&lt;/code&gt;&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Hoe bepaalt het algoritme voor het Maximum op de kaartenstapel of...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe bepaalt het algoritme voor het &lt;strong&gt;Maximum&lt;/strong&gt; op de kaartenstapel of de huidige kaart de nieuwe hoogste waarde is?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij elke kaart vergelijkt de Uitvoerder de waarde van de huidige kaart met de variabele &lt;code&gt;max&lt;/code&gt; in het geheugen. Als de huidige kaart groter is, wordt &lt;code&gt;max&lt;/code&gt; overschreven met die nieuwe waarde.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de kaartwaarde te vergelijken met de som van alle vorige kaarten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Door de waarde van de huidige kaart te vergelijken met de variabele &lt;code&gt;max&lt;/code&gt; in het geheugen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door alle kaarten op de stapel in één keer naast elkaar te leggen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de kaart te vergelijken met het gemiddelde van de stapel.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de kaartwaarde te delen door het aantal reeds bekeken kaarten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat wordt bedoeld met het criterium Eenduidigheid (Determinisme) ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat wordt bedoeld met het criterium &lt;strong&gt;Eenduidigheid (Determinisme)&lt;/strong&gt; van een algoritme?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Computers kunnen niet gokken of tussen de regels door lezen. Elke instructie moet zo exact omschreven zijn dat er slechts één interpretatie mogelijk is.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme moet binnen 1 seconde klaar zijn met uitvoeren.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Elke instructie is zo exact omschreven dat er maar één interpretatie mogelijk is en de computer niet hoeft te gokken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme werkt alleen als er positieve getallen in de invoer zitten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De uitkomst van het algoritme moet elke keer dat je het draait anders zijn.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme kan uitsluitend door één specifieke programmeur worden gewijzigd.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - In de les wordt de video genoemd waarin een vader de "exacte inst...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de les wordt de video genoemd waarin een vader de &lt;em&gt;"exacte instructies"&lt;/em&gt; van zijn kinderen volgt om een broodje pindakaas te smeren.&lt;br&gt;Wat illustreert dit voorbeeld over de werking van computers?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Als het kind zegt "doe de pindakaas op het brood", zet de vader de hele pot pindakaas bovenop het brood. Dit laat zien dat computers instructies uiterst letterlijk uitvoeren en dat een algoritme elke kleinste tussenstap expliciet moet uitschrijven.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat computers heel intelligent zijn en zelf begrijpen wat je bedoelt te zeggen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Dat computers instructies uiterst letterlijk uitvoeren, waardoor onvolledige stappen tot rare of verkeerde resultaten leiden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat het maken van een stroomdiagram niet werkt bij alledaagse taken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat een algoritme altijd minstens 10 stappen moet bevatten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat computers alleen taken kunnen uitvoeren als ze gekoppeld zijn aan een touchscreen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dit laat zien dat computers instructies uiterst letterlijk uitvoeren en dat een algoritme elke kleinste tussenstap expliciet moet uitschrijven.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Een algoritme moet voldoen aan het criterium Correctheid. Wat bet...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Een algoritme moet voldoen aan het criterium &lt;strong&gt;Correctheid&lt;/strong&gt;. Wat betekent dit criterium voor het kaartalgoritme als er een randgeval optreedt, zoals een &lt;strong&gt;lege stapel kaarten&lt;/strong&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Correctheid betekent dat het algoritme voor álle geldige invoer (inclusief randgevallen zoals 0 kaarten) een juist antwoord geeft zonder vast te lopen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme hoort te crashen om de gebruiker te waarschuwen dat er geen kaarten zijn.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het algoritme moet ook bij een lege stapel netjes stoppen en het correcte antwoord geven (bijvoorbeeld som = 0).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme moet de gebruiker dwingen om minimaal 1 kaart op te pakken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij een lege stapel kaarten slaat de computer de beslissingsruit in het stroomdiagram over.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme moet oneindig blijven wachten totdat er een kaart wordt neergelegd.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Het bekijken van een stapel van n kaarten heeft een lineaire comp...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Het bekijken van een stapel van &lt;em&gt;n&lt;/em&gt; kaarten heeft een &lt;strong&gt;lineaire complexiteit O(&lt;i&gt;n&lt;/i&gt;)&lt;/strong&gt;.&lt;br&gt;Wat gebeurt er met het aantal benodigde stappen van de computer als de stapel kaarten &lt;strong&gt;3 keer zo groot&lt;/strong&gt; wordt?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij een lineaire complexiteit O(&lt;i&gt;n&lt;/i&gt;) schaalt het aantal stappen recht evenredig mee met de grootte van de invoer. Als de lijst 3 keer zo groot wordt (3&lt;i&gt;n&lt;/i&gt;), heeft de computer ook 3 keer zoveel stappen nodig.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+DEEL: LES 2 &amp; 3: SLIM TELLEN &amp; HET GETALLENRAADSPEL
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De computer heeft 9 keer (3&lt;sup&gt;2&lt;/sup&gt;) zoveel stappen nodig.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De computer heeft ook 3 keer zoveel stappen nodig.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal stappen blijft exact gelijk, ongeacht de stapelgrootte.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De computer heeft slechts 1 stap extra nodig.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal stappen stijgt met de derdemacht (&lt;i&gt;n&lt;/i&gt;³).&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Je speelt het getallenraadspel tussen 1 en 100 met de lineaire me...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Je speelt het getallenraadspel tussen 1 en 100 met de &lt;strong&gt;lineaire methode&lt;/strong&gt; (je gokt 1, 2, 3, 4, ...). Hoeveel stappen heb je in het &lt;strong&gt;slechtste geval (worst-case)&lt;/strong&gt; nodig om het gezochte getal te vinden?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In het slechtste geval is het gezochte getal 100. Bij lineair zoeken moet je dan alle 100 getallen één voor één proberen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;1 stap&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;50 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;100 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;500 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;101 stappen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Bij het binair zoeken (verdeel-en-heers) in het bereik 1 t/m 100,...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Bij het &lt;strong&gt;binair zoeken (verdeel-en-heers)&lt;/strong&gt; in het bereik 1 t/m 100, welk getal kies je als je &lt;strong&gt;allereerste gok&lt;/strong&gt; om het zoekgebied direct optimaal te verdelen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij binair zoeken kies je altijd exact het midden van het zoekgebied. Tussen 1 en 100 is de eerste gok dus 50.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;1&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;25&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;50&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;100&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;75&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Tussen 1 en 100 is de eerste gok dus 50.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is de kern van de Verdeel-en-heers (Divide and Conquer) strat...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de kern van de &lt;strong&gt;Verdeel-en-heers (Divide and Conquer)&lt;/strong&gt; strategie bij zoekalgoritmen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Verdeel-en-heers houdt in dat je het probleem opbreekt door telkens het midden te kiezen en de helft die het niet kan zijn volledig uit te sluiten.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Je splitst de lijst in twee helften en doorzoekt daarna beide helften tegelijkertijd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Je kiest telkens het middelste element en elimineert direct de helft die het niet kan zijn.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Je zoekt eerst in de eerste 10 elementen; als het er niet in zit, sla je steeds 10 elementen over.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Je sorteert de lijst opnieuw na elke foutieve gok om de afstand kleiner te maken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Je probeert alleen oneven getallen omdat even getallen statistisch minder vaak voorkomen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Stel dat je een getal moet zoeken in een gesorteerde lijst van 1....</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Stel dat je een getal moet zoeken in een gesorteerde lijst van &lt;strong&gt;1.000.000 items&lt;/strong&gt;. Hoeveel stappen kost dit in de &lt;strong&gt;worst-case&lt;/strong&gt; voor respectievelijk Lineair zoeken O(&lt;i&gt;n&lt;/i&gt;) en Binair zoeken O(&lt;i&gt;n&lt;/i&gt;)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij lineair zoeken O(&lt;i&gt;n&lt;/i&gt;) heeft de worst-case 1.000.000 stappen nodig. Bij binair zoeken O(&lt;i&gt;n&lt;/i&gt;) halveert de lijst steeds, wat in maximaal 20 stappen klaar is (2&lt;sup&gt;20&lt;/sup&gt; ≈ 1.048.576).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Lineair: 1.000.000 stappen | Binair: 20 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Lineair: 500.000 stappen | Binair: 1.000 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Lineair: 1.000.000 stappen | Binair: 500.000 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Lineair: 500.000 stappen | Binair: 50 stappen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Lineair: 20 stappen | Binair: 1.000.000 stappen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Je weet dat binair zoeken O(n) bij 1.000.000 getallen in de worst...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Je weet dat binair zoeken O(&lt;i&gt;n&lt;/i&gt;) bij 1.000.000 getallen in de worst-case maximaal 20 stappen kost. Wat gebeurt er met het aantal worst-case stappen als het zoekgebied wordt &lt;strong&gt;verdubbeld naar 2.000.000 getallen&lt;/strong&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij een logaritmische complexiteit O(&lt;i&gt;n&lt;/i&gt;) met grondtal 2 kost het verdubbelen van de invoergrootte slechts 1 extra stap. Na 1 stap halveren is het probleem immers weer gereduceerd tot 1.000.000 items (20 + 1 = 21 stappen).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal stappen verdubbelt naar 40 stappen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Er schieten 10 stappen bij (totaal 30 stappen).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Er komt slechts 1 extra stap bij (totaal 21 stappen).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal stappen stijgt met het kwadraat (20&lt;sup&gt;2&lt;/sup&gt; = 400 stappen).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal stappen halveert naar 10 stappen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Welke belangrijke voorwaarde geldt er verplicht voor een lijst vo...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke belangrijke voorwaarde geldt er &lt;strong&gt;verplicht&lt;/strong&gt; voor een lijst voordat je er het binaire zoekalgoritme op mag toepassen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Binair zoeken kan uitsluitend werken als de gegevens vooraf gesorteerd zijn. Anders kun je na het vergelijken met het midden niet weten welke helft geëlimineerd kan worden.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De lijst moet een even aantal elementen bevatten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De lijst moet vooraf gesorteerd zijn op volgorde.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De elementen in de lijst moeten uniek zijn (geen dubbelingen).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal elementen moet een exacte macht van 2 zijn (zoals 16, 32, 64).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alle getallen in de lijst moeten strikt positief zijn.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - In de les wordt het tellen van leerlingen op het schoolplein verg...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de les wordt het tellen van leerlingen op het schoolplein vergeleken. Wat is het kenmerkende verschil tussen een &lt;strong&gt;lineair algoritme&lt;/strong&gt; (1 docent telt) en een &lt;strong&gt;gedistribueerd algoritme&lt;/strong&gt; (de groep telt slim zelf)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een gedistribueerd/parallel algoritme verdeelt het rekenwerk over meerdere verwerkers die gelijktijdig (in parallel) werken, in plaats van dat één verwerker alles volgtijdelijk doet.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een gedistribueerd algoritme voert in totaal minder optellingen uit dan een lineair algoritme.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een gedistribueerd algoritme verdeelt het werk over meerdere rekenpartijen die gelijktijdig (parallel) werken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een gedistribueerd algoritme werkt alleen als het aantal mensen vooraf onbekend is.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een gedistribueerd algoritme vervangt de computer door een analoge stroomkaart.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een gedistribueerd algoritme slaat de getallen op in cloud-servers in plaats van werkgeheugen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Bij het Slim tellen-algoritme op het schoolplein starten 32 leerl...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Bij het &lt;em&gt;Slim tellen&lt;/em&gt;-algoritme op het schoolplein starten &lt;strong&gt;32 leerlingen&lt;/strong&gt;. Iedereen staat en heeft het getal 1 in het hoofd. Nadat &lt;strong&gt;ronde 1&lt;/strong&gt; voorbij is (koppels gevormd, 1 persoon per koppel gaat zitten en geeft zijn getal door): hoeveel mensen staan er nog en welk getal hebben zij in hun hoofd?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Ronde 1: 32 mensen vormen 16 koppels. Per koppel gaat 1 persoon zitten en geeft zijn getal (1) aan de staande partner. Er blijven 16 mensen staan met elks het getal 1 + 1 = 2.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Nadat &lt;strong&gt;ronde 1&lt;/strong&gt; voorbij is (koppels gevormd, 1 persoon per koppel gaat zitten en geeft zijn getal door): hoeveel mensen staan er nog en welk getal hebben zij in hun hoofd?&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;16 mensen staan nog, met elk het getal 1.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;16 mensen staan nog, met elk het getal 2.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;32 mensen staan nog, met elk het getal 2.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;8 mensen staan nog, met elk het getal 4.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;10.000 (100 × 100)&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat gebeurt er bij het Slim tellen-algoritme precies met de waard...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat gebeurt er bij het &lt;em&gt;Slim tellen&lt;/em&gt;-algoritme precies met de waarde van de leerling die besluit om te gaan zitten?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De zittende leerling geeft zijn getal door aan de staande partner, die het optelt bij zijn eigen getal. Daarna hoeft de zittende leerling niets meer te doen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De waarde gaat verloren en telt pas aan het eind weer mee.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De waarde wordt opgeteld bij het getal van de staande partner, waarna de zittende leerling stopt met actief tellen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De waarde wordt direct doorgegeven aan de docent op het klembord.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De zittende leerling vermenigvuldigt zijn getal met het getal van de staande partner.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;i&gt;n&lt;/i&gt; + (&lt;i&gt;n&lt;/i&gt; - 1)&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Waarom heeft een groep van 1.024 leerlingen bij het Slim tellen-a...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom heeft een groep van &lt;strong&gt;1.024 leerlingen&lt;/strong&gt; bij het &lt;em&gt;Slim tellen&lt;/em&gt;-algoritme exact &lt;strong&gt;10 rondes&lt;/strong&gt; nodig om tot één eindtotaal te komen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Omdat het aantal staande mensen elke ronde halveert (deel door 2). Na 10 rondes is de groep teruggebracht met een factor 2&lt;sup&gt;10&lt;/sup&gt; = 1024 naar 1 eindpersoon.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat 1024 / 10 = 102,4 (ongeveer 10 stappen per persoon).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat de groep elke ronde halveert en 2&lt;sup&gt;10&lt;/sup&gt; = 1024.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat er in elke ronde 100 mensen tegelijk gaan zitten (1024 / 100 ≈ 10).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de wortel van 1.024 gelijk is aan 32.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Gauss heeft O(&lt;i&gt;n&lt;/i&gt;) stappen nodig, lineair heeft O(log &lt;i&gt;n&lt;/i&gt;) stappen nodig.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Stel dat we alle 18 miljoen inwoners van Nederland op een groot v...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Stel dat we alle &lt;strong&gt;18 miljoen inwoners van Nederland&lt;/strong&gt; op een groot veld zetten en het &lt;em&gt;Slim tellen&lt;/em&gt;-algoritme (halveren per ronde) laten uitvoeren. Hoeveel rondes zijn er ongeveer nodig om het exacte eindtotaal te krijgen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;2&lt;sup&gt;24&lt;/sup&gt; ≈ 16,7 miljoen en 2&lt;sup&gt;25&lt;/sup&gt; ≈ 33,5 miljoen. Voor 18 miljoen mensen zijn er dus slechts 25 halveringsrondes nodig om tot 1 eindpersoon te komen!
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Slechts 25 rondes (want 2&lt;sup&gt;25&lt;/sup&gt; ≈ 33,5 miljoen).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ongeveer 9.000 rondes (de helft van 18.000).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ongeveer 4.242 rondes (√18.000.000).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;180 rondes.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De exacte kloktijd in milliseconden op een standaard kantoorcomputer.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is de best-case (het allerbeste geval) voor het binaire zoeka...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de &lt;strong&gt;best-case&lt;/strong&gt; (het allerbeste geval) voor het binaire zoekalgoritme bij het raden van een getal tussen 1 en 100?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De eerste gok bij binair zoeken is altijd het midden (50). Als het gezochte getal toevallig exact 50 is, is het algoritme in 1 stap klaar.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;1 stap (wanneer het gezochte getal toevallig exact de eerste gok '50' is).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;7 stappen (omdat binair zoeken altijd 7 stappen kost).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;0 stappen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;2 stappen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme kan slechts 1 element tegelijk in het geheugen opslaan.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Je gebruikt de simulator voor het getallenraadspel (1-100) in bin...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Je gebruikt de simulator voor het getallenraadspel (1-100) in binaire modus. Je eerste gok is &lt;strong&gt;50&lt;/strong&gt; en de computer zegt: &lt;em&gt;"Het gezochte getal is HOGER"&lt;/em&gt;. Welke getallen worden er in deze ene stap geëlimineerd uit het zoekgebied?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Omdat het getal hoger is dan 50, kunnen de getallen 1 t/m 50 het niet meer zijn. Er blijven nog 50 getallen over (51 t/m 100).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alleen het getal 50.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De getallen 1 t/m 50 (50 getallen in totaal).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De getallen 51 t/m 100 (50 getallen in totaal).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De getallen 1 t/m 25 (25 getallen in totaal).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;O(&lt;i&gt;n&lt;/i&gt;!) schaalt het beste van allemaal bij grote invoer.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Welke uitspraak over het verschil tussen lineaire complexiteit O(...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke uitspraak over het verschil tussen lineaire complexiteit O(&lt;i&gt;n&lt;/i&gt;) en logaritmische complexiteit O(&lt;i&gt;n&lt;/i&gt;) is &lt;strong&gt;volledig juist&lt;/strong&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij O(&lt;i&gt;n&lt;/i&gt;) groeit de tijd recht evenredig mee met de invoergrootte. Bij O(&lt;i&gt;n&lt;/i&gt;) stijgt de zoektijd extreem langzaam: het verdubbelen van de invoer kost slechts 1 extra stap.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+DEEL: LES 4: DOOLHOVEN, GRAFEN &amp; ZOEKALGORITMEN (BFS/DFS)
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Bij O(&lt;i&gt;n&lt;/i&gt;) schaalt de tijd evenredig met de invoer; bij O(&lt;i&gt;n&lt;/i&gt;) kost het verdubbelen van de invoer slechts 1 extra stap.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij O(&lt;i&gt;n&lt;/i&gt;) wordt het probleem in tweeën gesplitst; bij O(&lt;i&gt;n&lt;/i&gt;) wordt de lijst element voor element doorzocht.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;O(&lt;i&gt;n&lt;/i&gt;) is alleen sneller dan O(&lt;i&gt;n&lt;/i&gt;) bij heel kleine lijsten (minder dan 10 items).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;O(&lt;i&gt;n&lt;/i&gt;) gebruikt meer geheugen dan O(&lt;i&gt;n&lt;/i&gt;), maar voert minder vergelijkingen uit.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De grafiek van binair zoeken stijgt sneller dan die van lineair zoeken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij O(&lt;i&gt;n&lt;/i&gt;) stijgt de zoektijd extreem langzaam: het verdubbelen van de invoer kost slechts 1 extra stap.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+DEEL: LES 4: DOOLHOVEN, GRAFEN &amp; ZOEKALGORITMEN (BFS/DFS)
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Hoe wordt een doolhof in de informatica wiskundig gemodelleerd?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe wordt een doolhof in de informatica wiskundig gemodelleerd?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Door gangen en kruispunten voor te stellen als knopen (vertices) en doorgangen als kanten (edges), kan een computer zoekalgoritmen zoals BFS en DFS loslaten op het netwerk van mogelijke routes.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Als een graaf &lt;i&gt;G = (V, E)&lt;/i&gt;, waarin open cellen knopen (&lt;i&gt;v&lt;/i&gt;) zijn en vrije doorgangen kanten (&lt;i&gt;e&lt;/i&gt;) zijn&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Als een tweedimensionale matrix waarin alleen priemgetallen doorgangen zijn&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Als een binaire zoekboom met een vaste diepte van 4 niveaus&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Als een ongeordende stack van willekeurige coördinaten&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Als een hash-tabel waarin locaties worden omgezet naar sleutels&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Welke datastructuur gebruikt Breadth-First Search (BFS) om te bep...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke datastructuur gebruikt Breadth-First Search (BFS) om te bepalen welke knoop als volgende wordt onderzocht?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Breadth-First Search verkent knopen laag voor laag in uitdijende cirkels vanaf het startpunt. Om te zorgen dat de dichtstbijzijnde knopen als eerste aan de beurt komen, worden ze opgeslagen in een Queue (First-In, First-Out).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een Queue (wachtrij) op basis van het FIFO-principe (First-In, First-Out)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Stack (stapel) op basis van het LIFO-principe (Last-In, First-Out)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een binaire heap met prioriteitssleutels&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een hashmap zonder vaste volgorde&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een enkele variabele die alleen het laatst bezochte vakje opslaat&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Welke datastructuur gebruikt Depth-First Search (DFS) bij het ver...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke datastructuur gebruikt Depth-First Search (DFS) bij het verkennen van een doolhof?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Depth-First Search duikt zo diep mogelijk één gang in totdat het vastloopt. Een Stack (Last-In, First-Out) houdt het huidige pad bij, zodat het algoritme bij een doodlopend spoor eenvoudig één stap kan terugkeren (backtracking).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een Stack (stapel) op basis van het LIFO-principe (Last-In, First-Out)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Queue (wachtrij) op basis van het FIFO-principe (First-In, First-Out)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een rood-zwarte boom met gebalanceerde takken&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een cyclische buffer met vaste lengte&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een SQL-database met primaire sleutels&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Welk zoekalgoritme garandeert in een ongewogen doolhof altijd het...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welk zoekalgoritme garandeert in een ongewogen doolhof altijd het kortste pad qua aantal stappen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Doordat BFS concentrisch in lagen zoekt (eerst alle buren op afstand 1, dan afstand 2, etc.), bereikt het de uitgang gegarandeerd via het minimale aantal tussenstappen. DFS kan daarentegen toevallig eerst een enorme omweg verkennen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;BFS (Breadth-First Search)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;DFS (Depth-First Search)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het Muur-volger algoritme&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bogo Search&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Linear Scan Search&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;), bereikt het de uitgang gegarandeerd via het minimale aantal tussenstappen. DFS kan daarentegen toevallig eerst een enorme omweg verkennen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is de tijdscomplexiteit van zowel BFS als DFS om een doolhof ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de tijdscomplexiteit van zowel BFS als DFS om een doolhof volledig te verkennen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Omdat elke gangbare cel (knoop) en doorgang (kant) dankzij een visited-administratie maximaal één keer bezocht en geëvalueerd wordt, schaalt de totale bezoektijd evenredig met de som van het aantal knopen en kanten: O(&lt;i&gt;v&lt;/i&gt; + &lt;i&gt;e&lt;/i&gt;).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;O(&lt;i&gt;v&lt;/i&gt; + &lt;i&gt;e&lt;/i&gt;), waarin v het aantal knopen is en e het aantal kanten&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;O(&lt;i&gt;v&lt;/i&gt; × &lt;i&gt;e&lt;/i&gt;), omdat elke knoop met elke kant vermenigvuldigd moet worden&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;O(1), omdat het algoritme altijd meteen de uitgang ziet&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;O(2&lt;sup&gt;&lt;i&gt;v&lt;/i&gt;&lt;/sup&gt;), omdat het aantal paden exponentieel groeit&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;O(&lt;i&gt;v&lt;/i&gt;&lt;sup&gt;3&lt;/sup&gt;), vanwege drie geneste lussen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Welk groot nadeel heeft de eenvoudige 'Muur-volger' regel (rechte...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welk groot nadeel heeft de eenvoudige 'Muur-volger' regel (rechterhand aan de muur houden)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De muur-volger werkt alleen feilloos als alle muren van het doolhof met de buitenrand verbonden zijn. Bevat het doolhof een losstaand 'eiland' van muren in het midden, dan blijft een wandelaar die de muur volgt eindeloos rondjes om dat eiland lopen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het kan in een oneindige lus raken bij een losstaand 'zwevend eiland'&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het heeft altijd meer geheugen nodig dan BFS en DFS samen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het werkt alleen als de muren van het doolhof een rode kleur hebben&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het kan geen bochten naar links maken&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het veroorzaakt een stack overflow in de browser&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Waarom raakt een BFS- of DFS-algoritme nooit in een oneindige lus...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom raakt een BFS- of DFS-algoritme nooit in een oneindige lus in een doolhof?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Zowel BFS als DFS houden een verzameling van reeds bezochte knopen (visited set) bij. Knooppunten die al een keer onderzocht zijn, worden genegeerd en niet opnieuw aan de wachtrij of stapel toegevoegd.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat ze bijhouden welke knopen al bezocht zijn (visited set) en bezochte knopen overslaan&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de computer na 100 stappen automatisch stopt met rekenen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat doolhoven wiskundig gezien nooit lussen mogen bevatten&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat BFS en DFS de muren uit het doolhof wissen tijdens het zoeken&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat ze alleen recht vooruit kunnen lopen en nooit omdraaien&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat gebeurt er als BFS of DFS wordt uitgevoerd op een doolhof waa...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat gebeurt er als BFS of DFS wordt uitgevoerd op een doolhof waarin het doel volledig ommuurd en onbereikbaar is?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Zonder pad verkennen BFS en DFS systematisch alle bereikbare gangen. Zodra de Queue of Stack leeg is en het doel nog niet gevonden is, stopt het algoritme netjes en concludeert het dat er geen doorgang bestaat.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het algoritme verkent alle bereikbare knopen in O(&lt;i&gt;v&lt;/i&gt; + &lt;i&gt;e&lt;/i&gt;) stappen en meldt dat er geen pad is&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het programma loopt vast in een crash vanwege een geheugenlek&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme breekt de virtuele muur af om toch bij het doel te komen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme blijft oneindig lang zoeken naar een alternatief pad&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme geeft willekeurig een verkeerde coördinaat als oplossing terug&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Welk verschil is er qua geheugengebruik tussen BFS en DFS op bred...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welk verschil is er qua geheugengebruik tussen BFS en DFS op brede doolhoven?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;BFS moet op brede doolhoven het complete 'zoekfront' (alle knopen op dezelfde afstand) gelijktijdig in de Queue bewaren, wat veel geheugen kost. DFS bewaart daarentegen alleen het actieve pad op de Stack van de start tot de huidige cel.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;BFS gebruikt vaak meer geheugen voor het brede zoekfront; DFS bewaart alleen de huidige tak&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;DFS vereist gigantisch veel meer geheugen omdat het alle paden tegelijkertijd opslaat&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Beide algoritmes gebruiken exact 0 bytes extra geheugen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;BFS gebruikt alleen geheugen als het doolhof minder dan 5 cellen groot is&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;DFS slaat alle muren van het doolhof op in een externe database&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is de betekenis van backtracking bij het Depth-First Search (...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de betekenis van backtracking bij het Depth-First Search (DFS) algoritme?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Wanneer DFS in een doodlopende gang strandt, wordt de bovenste knoop van de Stack verwijderd (pop) om terug te stappen naar de vorige splitsing waar nog onverkende gangen openstaan.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+DEEL: LES 5: GRAFEN, STADSGIDS &amp; PAARDENSPRONG
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Bij een doodlopend spoor keert DFS via de Stack terug naar de laatste splitsing met onverkende opties&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het omdraaien van de hele graaf zodat de ingang de uitgang wordt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het wissen van alle reeds bezochte knopen uit het geheugen om opnieuw te beginnen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het automatisch vergroten van het doolhof als er geen oplossing is&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het omzetten van een breedte-eerst zoektocht naar een muur-volger&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat zijn de twee basisonderdelen van een graaf?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat zijn de twee basisonderdelen van een graaf?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een graaf bestaat uit knooppunten (nodes) en verbindingen (edges) die aangeven welke knooppunten aan elkaar gerelateerd zijn.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Rijen en kolommen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Knooppunten (nodes) en verbindingen (edges)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Variabelen en functies&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Pixels en coördinaten&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Servers en datalinks&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is de opdracht bij de eerste uitdaging (de Stadsgids)?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de opdracht bij de eerste uitdaging (de Stadsgids)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De eerste uitdaging is: zoek een route die bij het hotel begint en eindigt, en precies één keer langs alle attracties leidt.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Zo snel mogelijk bij één specifieke attractie komen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een route vinden die bij het hotel begint en eindigt, en precies één keer langs alle attracties leidt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Zoveel mogelijk attracties bezoeken binnen een tijdslimiet&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De kortste afstand tussen twee attracties berekenen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alle straten asfalteren met een zo laag mogelijke kostprijs&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - In de Stadsgids-werkvorm wordt het probleem gemodelleerd als een ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de Stadsgids-werkvorm wordt het probleem gemodelleerd als een graaf. Wat stellen de knooppunten en de verbindingen hier concreet voor?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Door de attracties als knooppunten en de straten als verbindingen te definiëren, wordt het stratenplan geabstraheerd naar een netwerkmodel.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Wat stellen de knooppunten en de verbindingen hier concreet voor?&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Knooppunten zijn de attracties (en het hotel); verbindingen zijn de begaanbare straten daartussen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Knooppunten zijn de toeristen; verbindingen zijn hun loopsnelheden&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Knooppunten zijn de schaakstukken; verbindingen zijn de spelregels van schaken&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Knooppunten zijn vertrektijden; verbindingen zijn de reistijden in minuten&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Knooppunten zijn de stadsplattegronden; verbindingen zijn de routebeschrijvingen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Hoe springt het paard bij de tweede uitdaging (de Paardensprong)?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe springt het paard bij de tweede uitdaging (de Paardensprong)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een paard springt in een L-vorm: twee stappen in één richting, dan één stap opzij (of andersom).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Eén vakje in elke richting, net als een koning&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;In een rechte lijn, zo ver als het wil&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;In een L-vorm: twee stappen in één richting, dan één stap opzij&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Diagonaal, precies twee vakjes&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Drie vakjes vooruit en dan twee opzij&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat ontdek je als je de graaf van alle mogelijke paardsprongen op...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat ontdek je als je de graaf van alle mogelijke paardsprongen op een andere manier tekent?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Als je de graaf van alle mogelijke paardsprongen anders tekent (de knooppunten herschikt, zonder de verbindingen te veranderen), blijkt hij er precies zo uit te zien als de graaf van de Stadsgids.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De graaf krijgt er automatisch extra knooppunten bij&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De graaf blijkt er, anders getekend, precies zo uit te zien als de graaf van de Stadsgids&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Er blijkt geen enkele oplossing te bestaan voor de Paardensprong&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De graaf wordt juist ingewikkelder dan de tekening van het schaakbord&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De graaf transformeert naar een gerichte acyclische graaf (DAG)&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Hoe wordt het verschijnsel genoemd waarbij twee ogenschijnlijk ve...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe wordt het verschijnsel genoemd waarbij twee ogenschijnlijk verschillende structuren onderliggend exact dezelfde opbouw hebben?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Isomorfisme (Grieks voor 'gelijke vorm') betekent dat twee structuren, ondanks een andere weergave, wiskundig gezien identiek zijn opgebouwd.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Algoritme&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Isomorfisme&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Recursie&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Complexiteit&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Homogeniteit&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Waarom werd het makkelijker om een oplossing voor de Paardenspron...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom werd het makkelijker om een oplossing voor de Paardensprong te vinden nadat deze als graaf getekend was?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Het schaakbord met zijn L-vormige sprongen is lastiger te overzien dan een graaf met simpele lijnen tussen knooppunten — dezelfde informatie, maar overzichtelijker weergegeven.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het schaakbord meer vakjes heeft dan de kaart met attracties&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat de L-vormige sprongen op een schaakbord minder overzichtelijk zijn dan directe verbindingslijnen in een graaf&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat er bij de Paardensprong geen oplossing bestaat&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het schaakbord alleen bruikbaar is voor schaakspelers&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een graaf waarin alle knopen met precies 2 andere knopen verbonden zijn&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is de conclusie van deze werkvorm?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de conclusie van deze werkvorm?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De conclusie van deze werkvorm is: soms kun je een probleem eenvoudiger maken door het anders te representeren, bijvoorbeeld als graaf.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Elk probleem moet als een schaakbord getekend worden&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Soms kun je een probleem eenvoudiger maken door het op een andere manier te representeren&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Grafen zijn alleen bruikbaar voor spelletjes&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Representatie heeft geen invloed op hoe makkelijk een probleem op te lossen is&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dijkstra's algoritme (Kortste Pad)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - In de grafentheorie noemt men een route die bij een knooppunt sta...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de grafentheorie noemt men een route die bij een knooppunt start, elk knooppunt van de graaf precies één keer bezoekt, en vervolgens terugkeert naar het startpunt, een specifieke naam. Welke van onderstaande termen is, puur gezien de klank en herkomst van het woord, het meest logische antwoord voor zo'n rondgaande route?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Deze naam komt niet letterlijk in de werkvorm voor, maar beschrijft exact de opdracht bij zowel de Stadsgids als de Paardensprong: begin ergens, bezoek alles precies één keer, en keer terug naar het begin.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een binaire boom&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een Hamiltoncircuit&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een stapel (stack)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een hashtabel&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het is triviaal in lineaire tijd O(&lt;i&gt;n&lt;/i&gt;) op te lossen voor elk netwerk&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Waarom is het herkennen van isomorfismen (zoals tussen deze twee ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom is het herkennen van isomorfismen (zoals tussen deze twee puzzels) in de praktijk van de informatica nuttig?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Als je herkent dat twee problemen isomorf zijn, kun je een bekende oplossingsmethode voor het ene probleem direct toepassen op het andere — dat bespaart werk en geeft nieuw inzicht.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+DEEL: LES 6: MODDERDORP &amp; MINIMALE OPSPANNENDE BOMEN (MST)
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat je dan een oplossing die je al kent voor het ene probleem, direct kunt hergebruiken voor het andere, ogenschijnlijk andere probleem&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het de code sneller laat draaien, ongeacht het probleem&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het altijd betekent dat een probleem geen oplossing heeft&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het alleen relevant is voor schaakproblemen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het verwijderen van code-commentaren om het bestand compacter te maken&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is in de informatica een Spanning Tree (opspannende boom) van...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is in de informatica een Spanning Tree (opspannende boom) van een graaf?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een Spanning Tree zorgt ervoor dat alle knooppunten in een netwerk onderling bereikbaar zijn via precies één route. Omdat er geen lussen (kringen) in zitten, is er geen sprake van overtollige of dubbele verbindingen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een deelgraaf die alle knooppunten verbindt zonder dat er lussen (kringen) ontstaan&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een hiërarchische structuur met precies één wortelknoop en twee kindknoopjes per niveau&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een graaf waarin elk knooppunt met alle andere knooppunten rechtstreeks verbonden is&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een verzameling van losstaande knooppunten zonder enige onderlinge verbinding&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een matrix waarin de kortste afstanden tussen alle paren steden worden opgeslagen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat er geen lussen (kringen) in zitten, is er geen sprake van overtollige of dubbele verbindingen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Hoeveel verbindingen (kanten) heeft een Spanning Tree in een graa...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoeveel verbindingen (kanten) heeft een Spanning Tree in een graaf met &lt;i&gt;N&lt;/i&gt; knooppunten?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Om &lt;i&gt;N&lt;/i&gt; knooppunten zonder kringen met elkaar te verbinden, heb je altijd exact &lt;i&gt;N&lt;/i&gt; - 1 kanten nodig. Met minder dan &lt;i&gt;N&lt;/i&gt; - 1 kanten valt het netwerk uiteen in losse delen; met méér dan &lt;i&gt;N&lt;/i&gt; - 1 kanten ontstaat er altijd minstens één kring.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt; - 1 verbindingen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt; verbindingen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt; + 1 verbindingen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt;&lt;sup&gt;2&lt;/sup&gt; verbindingen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies 2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt; verbindingen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is het hoofddoel bij het berekenen van een Minimum Spanning T...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het hoofddoel bij het berekenen van een Minimum Spanning Tree (MST)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij een Minimum Spanning Tree zoek je de meest economische infrastructuur: alle knooppunten blijven bereikbaar, maar de totale som van de gewichten (zoals asfaltkosten, kilometers leiding of kabelmateriaal) is zo laag mogelijk.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Alle knooppunten verbinden tegen de laagst mogelijke totale kosten (gewicht)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het maximale aantal lussen creëren om zoveel mogelijk alternatieve routes te hebben&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alleen de duurste wegen aanleggen om de hoogste kwaliteit te garanderen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal knooppunten halveren door ze samen te voegen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een rondgang maken die eindigt op de startlocatie&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Hoe werkt het Kruskal-algoritme (Aanleg-strategie) om een Minimum...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe werkt het Kruskal-algoritme (Aanleg-strategie) om een Minimum Spanning Tree te vinden?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Kruskal bouwt de boom stapsgewijs op vanaf nul ('aanleg'). Je sorteert alle verbindingen van goedkoop naar duur en voegt telkens de goedkoopste toe. Als een verbinding twee knopen koppelt die al (indirect) met elkaar verbonden zijn, sla je hem over om een kring te voorkomen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Sorteer alle wegen op kosten (goedkoopste eerst) en voeg een weg toe mits dit geen lus veroorzaakt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Kies steeds willekeurige wegen totdat alle huizen verbonden zijn&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Begin bij de duurste weg en verwijder deze direct uit de graaf&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Maak een lijst van alle mogelijke paden en kies het pad met de meeste bochten&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Verbind alle huizen alleen met de twee dichtstbijzijnde buren&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Als een verbinding twee knopen koppelt die al (indirect) met elkaar verbonden zijn, sla je hem over om een kring te voorkomen.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Hoe werkt het Reverse-Delete algoritme (Eliminatie-strategie) voo...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe werkt het Reverse-Delete algoritme (Eliminatie-strategie) voor het vinden van een MST?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Reverse-Delete start met de volledige graaf en verwijdert overbodige verbindingen ('eliminatie'). Je bekijkt de wegen van duur naar goedkoop en sloopt ze één voor één weg, mits het netwerk niet in losse delen uiteenvalt.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Sorteer alle wegen op kosten (duurste eerst) en verwijder een weg mits het netwerk samenhangend blijft&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Verwijder steeds de goedkoopste weg totdat er slechts één weg overblijft&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Voeg de duurste wegen toe en wis vervolgens alle knooppunten&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Verwijder alle wegen die een oneven gewicht hebben&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Schud de volgorde van wegen willekeurig en wis de helft&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Waarom worden lussen (kringen) vermeden in een Spanning Tree?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom worden lussen (kringen) vermeden in een Spanning Tree?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een kring betekent dat er meerdere routes tussen dezelfde punten lopen. Voor basisbereikbaarheid is één route voldoende; het aanleggen van een tweede parallelle weg kost onnodig extra geld en materiaal.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een lus betekent dat er overtollige wegen zijn, wat onnodige extra kosten veroorzaakt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat computers geen lussen kunnen tekenen op een scherm&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat auto's in een lus altijd tegen elkaar botsen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het gewicht van een lus altijd negatief wordt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een lus de snelheid van het netwerk reduceert naar nul&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Welk type algoritme is het Kruskal-algoritme?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welk type algoritme is het Kruskal-algoritme?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een begerig (greedy) algoritme kiest bij elke stap direct de op dat moment goedkoopste optie zonder vooruit te kijken. Bij het Minimum Spanning Tree probleem leidt deze eenvoudige, begerige aanpak wiskundig bewezen altijd tot het optimale totaalresultaat.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een begerig (greedy) algoritme, omdat het op elk moment de lokaal beste (goedkoopste) keuze maakt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een brute-force algoritme, omdat het alle 2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt; combinaties van bomen doorrekent&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een niet-deterministisch algoritme dat elke keer een andere uitkomst geeft&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een sorteeralgoritme zoals BogoSort&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een recursief backtracking algoritme zonder geheugen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat gebeurt er als je het Reverse-Delete algoritme toepast en het...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat gebeurt er als je het Reverse-Delete algoritme toepast en het verwijderen van een weg zou leiden tot loskoppeling van een huis?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een Spanning Tree moet altijd alle knooppunten verbonden houden. Als het weghalen van een weg het netwerk in losse eilanden zou splitsen (een zogeheten brug), is die weg onmisbaar en moet hij behouden blijven.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Die weg mag NIET worden verwijderd en moet in de Spanning Tree blijven staan&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De weg wordt toch verwijderd en de huizen worden via een helikopter verbonden&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme stopt onmiddellijk en geeft een foutmelding&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het gewicht van de weg wordt automatisch gehalveerd&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alle reeds verwijderde wegen worden weer teruggeplaatst&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Stel dat alle wegen in Modderdorp een uniek gewicht hebben. Hoeve...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Stel dat alle wegen in Modderdorp een uniek gewicht hebben. Hoeveel verschillende Minimum Spanning Trees bestaan er dan?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Als alle kanten verschillende gewichten hebben, is er bij geen enkele stap twijfel tussen twee gelijkwaardige keuzes. Zowel Kruskal, Prim als Reverse-Delete vinden dan exact dezelfde, unieke optimale boom.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Precies 1 unieke Minimum Spanning Tree&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt; verschillende Minimum Spanning Trees&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Oneindig veel Minimum Spanning Trees&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Geen enkele, want unieke gewichten heffen de MST op&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt; - 1 verschillende bomen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - In welk praktisch scenario worden Spanning Trees veel gebruikt?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In welk praktisch scenario worden Spanning Trees veel gebruikt?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Spanning Trees worden breed toegepast bij fysieke en digitale netwerkaanleg: glasvezel, elektriciteitsnetten en waterleidingen. Elk aansluitpunt moet aangesloten zijn, terwijl sleuven graven en kabels leggen zo min mogelijk mag kosten.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+DEEL: LES 7: HET RUGZAKPROBLEEM &amp; HEURISTIEKEN (GREEDY/NP)
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Bij het ontwerpen van elektriciteitsnetwerken, waterleidingen en computernetwerken&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij het bepalen van de snelste route voor een autorace&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij het sorteren van een grote lijst met namen op alfabetische volgorde&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij het comprimeren van afbeeldingen naar JPEG-formaat&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij het versleutelen van wachtwoorden via hashes&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat betekent de term "onoplosbaar probleem" in de informatica?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat betekent de term "onoplosbaar probleem" in de informatica?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In de informatica betekent 'onoplosbaar' niet dat er letterlijk geen antwoord bestaat, maar dat er geen efficiënt algoritme bekend is dat het probleem binnen redelijke tijd (polynomiale tijd) exact kan oplossen voor grote invoer.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Dat er geen efficiënt algoritme bestaat dat het probleem binnen een haalbare tijd kan oplossen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat er wiskundig gezien géén enkele oplossing voor het probleem bestaat&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat de computer vastloopt door een hardwarefout&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat de uitkomst altijd afhankelijk is van het weer&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat het probleem alleen door kwantumcomputers gelezen kan worden&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Hoeveel verschillende combinaties zijn er mogelijk bij een Rugzak...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoeveel verschillende combinaties zijn er mogelijk bij een Rugzakprobleem met &lt;i&gt;N&lt;/i&gt; pakketten?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Voor elk afzonderlijk pakket zijn er precies twee keuzes: wel meenemen (1) of niet meenemen (0). Voor &lt;i&gt;N&lt;/i&gt; items leidt dat tot 2 × 2 × ... × 2 = 2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt; mogelijke combinaties.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt; mogelijke combinaties&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;i&gt;N&lt;/i&gt;&lt;sup&gt;2&lt;/sup&gt; mogelijke combinaties&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;2 × N mogelijke combinaties&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;N! (N-faculteit) combinaties&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;N + 2 mogelijke combinaties&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat gebeurt er met de rekentijd van een brute-force algoritme bij...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat gebeurt er met de rekentijd van een brute-force algoritme bij het Rugzakprobleem als het aantal pakketten (&lt;i&gt;N&lt;/i&gt;) groeit?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij een exponentiële complexiteit O(2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt;) verdubbelt de rekentijd bij elk extra item dat je toevoegt. Bij 60 items zijn er al meer dan 10&lt;sup&gt;18&lt;/sup&gt; combinaties, wat zelfs de snelste supercomputers miljarden jaren kost.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De rekentijd groeit exponentieel (O(2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt;)), waardoor het bij tientallen items al snel miljarden jaren duurt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De rekentijd blijft constant (O(1)) ongeacht het aantal items&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De rekentijd groeit lineair (O(&lt;i&gt;N&lt;/i&gt;)), waardoor 60 items 2 keer zo lang duren als 30 items&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De rekentijd wordt juist korter omdat de computer slimmer wordt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De rekentijd halveert bij elk nieuw item&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is de eigenschap van een Brute-Force algoritme?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de eigenschap van een Brute-Force algoritme?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Brute-force probeert zonder slimme aannames domweg álle mogelijke deelverzamelingen uit. Dit garandeert 100% de theoretisch beste oplossing, maar is in de praktijk onbruikbaar zodra N groter wordt dan ongeveer 30.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het doorzoekt alle mogelijke oplossingen, garandeert 100% de beste oplossing, maar is bij grote &lt;i&gt;N&lt;/i&gt; niet efficiënt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het gokt willekeurig één oplossing en stopt meteen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het werkt supersnel maar geeft altijd een fout antwoord&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het gebruikt geen geheugen en stopt binnen 1 milliseconde&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het werkt alleen op smartphones&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is het voordeel van een Benaderingsalgoritme (heuristiek) bij...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het voordeel van een Benaderingsalgoritme (heuristiek) bij het Rugzakprobleem?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een benaderingsalgoritme (heuristiek) offert de garantie op de allerbeste oplossing op om binnen een fractie van een seconde een oplossing te vinden die in de praktijk vrijwel net zo goed is (vaak binnen 1 à 2% van het optimum).
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het vind razendsnel een uitstekende oplossing die heel dicht bij het optimum ligt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het garandeert altijd 100% de allerbeste combinatie&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het werkt zonder stroom of processor&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het schakelt alle muren in de computer uit&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het verdubbelt het gewicht van de rugzak&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Hoe werkt het benaderingsalgoritme van Dantzig voor het Rugzakpro...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe werkt het benaderingsalgoritme van Dantzig voor het Rugzakprobleem?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Dantzig berekent voor elk item de efficiëntie: hoeveel euro levert één kilo op (€/kg)? Door de items op deze verhouding te sorteren en de meest 'waardevolle' kilo's eerst in te pakken, vul je de rugzak snel en slim.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het sorteert items op de hoogste verhouding van waarde per gewicht (€/kg) en pakt ze in zolang het past&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het pakt steeds het allerkleinste item in ongeacht de waarde&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het kiest willekeurig 3 items en stopt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het sorteert items op alfabetische naam&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het pakt alleen de zwaarste items in&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Waarom gebruiken bedrijven zoals PostNL of DHL benaderingsalgorit...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom gebruiken bedrijven zoals PostNL of DHL benaderingsalgoritmen voor het beladen van vrachtwagens?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Logistieke bedrijven laden dagelijks honderden bestelbussen in. Een computer die via brute-force alle combinaties moet narekenen zou pas ver na het einde van het universum klaar zijn. Benaderingsalgoritmen geven binnen seconden een praktisch laadplan.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat brute-force op tientallen pakketten duizenden tot miljarden jaren zou duren&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat vrachtwagens geen computers aan boord hebben&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de wet verplicht dat chauffeurs zelf de pakketten kiezen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat benaderingsalgoritmen gratis zijn en brute-force geld kost&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat pakketten geen gewicht hebben&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat geeft de Big O-notatie in de informatica aan?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat geeft de Big O-notatie in de informatica aan?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Big O beschrijft het groeigedrag van een algoritme in het slechtste geval (worst-case). Het voorspelt hoe de vereiste rekentijd of het geheugengebruik toeneemt naarmate de hoeveelheid data (&lt;i&gt;N&lt;/i&gt;) groeit.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Hoe de benodigde rekentijd of geheugenruimte van een algoritme schaalt als N toeneemt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De maximale prijs van de hardware die nodig is om de code te draaien&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal regels code in een programmeertaal&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De snelheid van de internetaansluiting in megabits per seconde&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal fouten in een softwareprogramma&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is in de complexiteitstheorie de klasse P?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is in de complexiteitstheorie de klasse P?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De complexiteitsklasse P (Polynomial) bevat alle problemen die in veeltermtijd kunnen worden opgelost: de rekentijd is begrensd door een vaste macht O(&lt;i&gt;N&lt;/i&gt;&lt;sup&gt;&lt;i&gt;k&lt;/i&gt;&lt;/sup&gt;), zoals lineair O(&lt;i&gt;N&lt;/i&gt;) of kwadratisch O(&lt;i&gt;N&lt;/i&gt;&lt;sup&gt;2&lt;/sup&gt;). Ook O(&lt;i&gt;N&lt;/i&gt; log &lt;i&gt;N&lt;/i&gt;) valt hier ruimschoots binnen. Omdat de variabele &lt;i&gt;N&lt;/i&gt; in het grondtal staat en niet in de macht (zoals bij 2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt;), blijven deze problemen praktisch haalbaar.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De klasse van problemen die efficiënt (in polynomiale tijd O(&lt;i&gt;N&lt;/i&gt;&lt;sup&gt;&lt;i&gt;k&lt;/i&gt;&lt;/sup&gt;)) opgelost kunnen worden&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De klasse van problemen die alleen door een printer verwerkt kunnen worden&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De klasse van problemen die onmogelijk op te lossen zijn&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De klasse van problemen met exponentiële tijdscomplexiteit O(2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt;)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De klasse van netwerkprotocollen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes - Wat is de kern van het bekende P vs NP-vraagstuk?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de kern van het bekende P vs NP-vraagstuk?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Het P vs NP-probleem is een van de beroemdste open wiskundevragen ter wereld. Het vraagt of problemen waarvan je een aangedragen oplossing snel kunt controleren (zoals een ingevulde sudoku of een rugzakselectie), ook fundamenteel altijd snel opgelost kunnen worden.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De vraag of elk probleem waarvan een oplossing snel gecontroleerd kan worden (NP), ook snel opgelost kan worden (P)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De vraag of computers sneller zijn dan menselijke hersenen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De vraag of Python sneller is dan Java&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De vraag of binaire getallen omgezet kunnen worden naar tekst&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De vraag of geheugen sneller is dan de harde schijf&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het vraagt of problemen waarvan je een aangedragen oplossing snel kunt controleren (zoals een ingevulde sudoku of een rugzakselectie), ook fundamenteel altijd snel opgelost kunnen worden.
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes</text>
+  </tag>
+  </tags>
+  </question>
+  </quiz>

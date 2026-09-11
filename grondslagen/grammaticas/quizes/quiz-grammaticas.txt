@@ -1,0 +1,142 @@
+========================================================================
+                      QUIZ: FORMELE TALEN & GRAMMATICA'S (B4)
+========================================================================
+
+------------------------------------------------------------------------
+DEEL 1: TALEN & COMPUTERS (3 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 1: Wat is het fundamentele verschil tussen een natuurlijke taal (zoals Nederlands of Engels) en een formele taal (zoals Python of Java)?
+A. Natuurlijke talen zijn inherent dubbelzinnig en evolueren dynamisch, terwijl formele talen strikt wiskundig en eenduidig zijn gedefinieerd.
+B. Formele talen hebben geen grammatica en natuurlijke talen wel.
+C. Natuurlijke talen kunnen alleen door computers worden verwerkt en niet door mensen.
+D. Formele talen bevatten uitsluitend binaire getallen en geen tekstuele instructies.
+E. Formele talen worden uitsluitend gesproken door robots en artificiële intelligentie.
+
+Correct antwoord: A
+Uitleg: Natuurlijke talen bevatten contextafhankelijke betekenissen en dubbelzinnigheden. Een computer heeft strikte, eenduidige syntaxregels nodig (een formele taal) zodat elke instructie exact één betekenis heeft.
+Tags: Grammatica's, Formele Talen
+
+------------------------------------------------------------------------
+
+Vraag 2: Wat is het kenmerkende verschil tussen een imperatieve programmeertaal en een declaratieve programmeertaal?
+A. Imperatief beschrijft stap voor stap wát de computer moet doen (how), terwijl declaratief beschrijft welk resultaat gewenst is (what).
+B. Declaratieve talen vereisen handmatig geheugenbeheer en imperatieve talen niet.
+C. Imperatieve talen zijn altijd visueel en declaratieve talen zijn altijd tekstueel.
+D. Er is geen verschil; beide termen zijn synoniemen voor objectgeoriënteerd programmeren.
+E. Declaratieve code kan niet door een compiler worden gelezen.
+
+Correct antwoord: A
+Uitleg: Imperatieve talen (zoals Python, C, Java) geven expliciete stapsgewijze instructies en manipuleren toestanden. Declaratieve talen (zoals SQL, HTML, Prolog) specificeren het gewenste eindresultaat zonder de exacte stappen voor te schrijven.
+Tags: Grammatica's, Programmeertalen
+
+------------------------------------------------------------------------
+
+Vraag 3: Welke rol vervult een compiler in het softwareontwikkelingsproces?
+A. Een compiler vertaalt de volledige broncode in één keer vooraf naar direct uitvoerbare machinecode of bytecode.
+B. Een compiler voert de code regel voor regel direct uit zonder vooraf een programmabestand aan te maken.
+C. Een compiler controleert uitsluitend of de computer voldoende RAM-geheugen heeft.
+D. Een compiler is een database die variabelen permanent opslaat op de harde schijf.
+E. Een compiler wist tijdelijke internetbestanden van de harde schijf.
+
+Correct antwoord: A
+Uitleg: Een compiler (zoals bij C++ of Rust) vertaalt het hele programma vooraf naar machinetaal. Een interpreter (zoals bij standaard Python of JavaScript) leest en evalueert de code regel voor regel tijdens runtime.
+Tags: Grammatica's, Compilers
+
+------------------------------------------------------------------------
+DEEL 2: SYNTAXIS & TAALNIVEAUS (3 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 4: Op welk taalniveau bevindt zich een fout wanneer een programmeur een ongeldig tekencombinatie gebruikt die niet als identifier of keyword herkend kan worden?
+A. Woordniveau (lexicale analyse)
+B. Zinsniveau (syntactische analyse)
+C. Betekenisniveau (semantische analyse)
+D. Logisch niveau (algoritmische analyse)
+E. Systeemniveau (hardwarematige analyse)
+
+Correct antwoord: A
+Uitleg: Het woordniveau (de scanner/lexer) groepeert individuele karakters tot tokens (woorden). Onbekende symbolen of ongeldige tokens worden op dit niveau direct afgekeurd.
+Tags: Grammatica's, Syntaxis
+
+------------------------------------------------------------------------
+
+Vraag 5: Wat controleert een parser tijdens de syntaxanalyse van een programmeertaal?
+A. Of de volgorde van de herkende tokens voldoet aan de formele grammaticalegels van de taal (vaak weergegeven in een parse-boom).
+B. Of het programma logisch doet wat de programmeur voor ogen had.
+C. Hoeveel stroom de processor verbruikt tijdens de berekening.
+D. Of er een internetverbinding aanwezig is om externe packages te downloaden.
+E. Of de code kan communiceren met draadloze Bluetooth-apparaten.
+
+Correct antwoord: A
+Uitleg: De parser bouwt een syntactische structuur (parse-boom / Abstract Syntax Tree) op basis van de tokens en toetst of de zinsbouw klopt volgens de formele grammatica.
+Tags: Grammatica's, Parser
+
+------------------------------------------------------------------------
+
+Vraag 6: Welke van de onderstaande fouten is een voorbeeld van een semantische fout (betekenisfout)?
+A. Het delen van een getal door een variabele die per ongeluk de waarde 0 heeft gekregen, of het optellen van meters bij seconden.
+B. Het vergeten van een afsluitend haakje ')' in een functie-aanroep.
+C. Het typen van 'whille' in plaats van het gereserveerde woord 'while'.
+D. Het ontbreken van een dubbele punt ':' na een if-statement in Python.
+E. Het typen van prnt("Hello") in plaats van print("Hello").
+
+Correct antwoord: A
+Uitleg: Syntactisch is de code grammaticaal geldig, maar qua betekenis/logica klopt het niet (delen door nul, onjuiste type-bewerking). B, C en D zijn typische syntactische fouten.
+Tags: Grammatica's, Fouten
+
+------------------------------------------------------------------------
+DEEL 3: BACKUS-NAUR FORM (BNF) (4 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 7: Wat is in de Backus-Naur Form (BNF) het verschil tussen een 'terminaal symbool' en een 'niet-terminaal symbool'?
+A. Een niet-terminaal symbool kan verder worden herschreven met regels; een terminaal symbool is een letterlijke eindwaarde.
+B. Terminale symbolen staan altijd tussen punthaken &lt;...&gt; en niet-terminale symbolen tussen aanhalingstekens.
+C. Niet-terminale symbolen beëindigen het programma onmiddellijk (termineren).
+D. Er is geen verschil; beide begrippen worden willekeurig door elkaar gebruikt in BNF.
+E. Terminale symbolen kunnen alleen door VWO-leerlingen worden gebruikt.
+
+Correct antwoord: A
+Uitleg: In BNF staan niet-terminalen (vaak tussen &lt; &gt;) voor abstracte categorieën die vervangen kunnen worden door regels. Terminalen zijn de letterlijke tekens die uiteindelijk in de geldige string verschijnen.
+Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------
+
+Vraag 8: Gegeven de BNF-regel: &lt;cijfer&gt; ::= "0" | "1" | "2". Welk symbool fungeert in BNF als de 'of'-operator (keuzemogelijkheid)?
+A. Het verticale streepje (|)
+B. De dubbele punt (:)
+C. De pijl (-&gt;)
+D. De ampersand (&amp;)
+E. Het gelijkteken (=)
+
+Correct antwoord: A
+Uitleg: Het pipe-symbool | staat in BNF voor een disjunctie (keuze/of) tussen alternatieve productieregels.
+Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------
+
+Vraag 9: Gegeven de recursieve BNF-regels:
+&lt;getal&gt; ::= &lt;cijfer&gt; | &lt;getal&gt; &lt;cijfer&gt;
+&lt;cijfer&gt; ::= "4" | "7"
+Welke van de onderstaande strings is volgens deze grammatica GELDIG?
+A. "474"
+B. "48"
+C. "70"
+D. "cijfer"
+E. "074"
+
+Correct antwoord: A
+Uitleg: Door recursie kan &lt;getal&gt; een willekeurige reeks van cijfers uit de verzameling {"4", "7"} zijn. "474" bestaat uitsluitend uit geldige cijfers. "48" en "70" bevatten tekens die niet zijn gedefinieerd.
+Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------
+
+Vraag 10: Waarom is recursie in BNF-grammatica's essentieel voor het definiëren van moderne programmeertalen?
+A. Omdat je met een eindig aantal regels oneindig lange expressies en geneste structuren (zoals haakjes binnen haakjes) kunt beschrijven.
+B. Omdat recursie voorkomt dat een programma ooit kan crashen met een stack overflow.
+C. Omdat compilers zonder recursie geen getallen groter dan 255 kunnen begrijpen.
+D. Omdat recursieve regels uitsluitend terminale symbolen vereisen.
+E. Omdat recursie verplicht is om variabelen van het type integer aan te maken.
+
+Correct antwoord: A
+Uitleg: Zonder recursie zou je voor elke lengte van een expressie of geneste blokken een aparte regel moeten schrijven. Recursie maakt het mogelijk om met compacte regels oneindig veel geldige programma's te definiëren.
+Tags: Grammatica's, BNF

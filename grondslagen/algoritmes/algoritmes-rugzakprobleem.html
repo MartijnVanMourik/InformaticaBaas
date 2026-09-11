@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onoplosbare Problemen & Het Rugzakprobleem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .package-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 p-4 md:p-8">
+    <div id="app"
+        class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-6 md:p-8 space-y-6">
+
+        <!-- Header -->
+        <div class="text-center space-y-2 pb-4 border-b border-slate-100">
+            <h2 class="text-3xl font-black text-slate-900">Onoplosbare Problemen & Rugzakalgoritmes</h2>
+            <p class="text-sm text-slate-500 max-w-xl mx-auto">
+                Verken het verschil tussen brute-force en benaderingsalgoritmen, het Rugzakprobleem, Big O-complexiteit
+                en P vs NP.
+            </p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 p-1 bg-slate-100 rounded-2xl border border-slate-200">
+            <button onclick="setView('uitleg')" id="btn-uitleg"
+                class="flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm">
+                <i data-lucide="book-open" class="inline-block w-3.5 h-3.5 mr-1"></i> 1. Theorie & Efficiëntie
+            </button>
+            <button onclick="setView('rugzak')" id="btn-rugzak"
+                class="flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all text-slate-600 hover:bg-slate-50">
+                <i data-lucide="package" class="inline-block w-3.5 h-3.5 mr-1"></i> 2. Rugzak Simulator
+            </button>
+            <button onclick="setView('bigo')" id="btn-bigo"
+                class="flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all text-slate-600 hover:bg-slate-50">
+                <i data-lucide="trending-up" class="inline-block w-3.5 h-3.5 mr-1"></i> 3. Big O & Complexiteit
+            </button>
+            <button onclick="setView('pvsnp')" id="btn-pvsnp"
+                class="flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all text-slate-600 hover:bg-slate-50">
+                <i data-lucide="brain" class="inline-block w-3.5 h-3.5 mr-1"></i> 4. P vs NP
+            </button>
+        </div>
+
+        <!-- Main Workspace -->
+        <div id="workspace" class="bg-white border border-slate-100 rounded-3xl p-4 md:p-6 min-h-[450px]"></div>
+
+    </div>
+
+    <script>
+        // State Management
+        let state = {
+            view: 'uitleg', // 'uitleg', 'rugzak', 'bigo', 'pvsnp'
+
+            // Tab 1: Combination Explosion Demo
+            t1N: 10,
+
+            // Tab 2: Rugzak Simulator State
+            mode: 'free', // 'free', 'bruteforce', 'dantzig'
+            capacity: 12,
+            items: [
+                { id: 1, name: "Pakket A", value: 2, weight: 0.5 },
+                { id: 2, name: "Pakket B", value: 8, weight: 3 },
+                { id: 3, name: "Pakket C", value: 2, weight: 1 },
+                { id: 4, name: "Pakket D", value: 3, weight: 2 },
+                { id: 5, name: "Pakket E", value: 12, weight: 11 }
+            ],
+            userSelectedIds: new Set(),
+            freeChecked: false,
+
+            // Tab 2 Animation Controls
+            animRunning: false,
+            animInterval: null,
+            stepIndex: 0,
+            plan: null,
+
+            // Tab 3: Big O Slider
+            bigON: 10,
+
+            // Tab 4: Quiz State
+            quizAnswered: false,
+            quizSelected: null,
+            quizCorrect: false
+        };
+
+        const ITEM_COLORS = ["blue", "emerald", "amber", "purple", "rose", "cyan", "indigo", "slate"];
+
+        // --- Scenario Generator ---
+        function generateRandomScenario(count = 5) {
+            stopAnimation();
+            state.userSelectedIds.clear();
+            state.freeChecked = false;
+
+            let generated = [];
+            let totalW = 0;
+
+            for (let i = 1; i <= count; i++) {
+                let w = Math.round((Math.random() * 7 + 1) * 2) / 2; // 1.0 to 8.0 kg
+                let ratio = Math.round((Math.random() * 2.5 + 0.8) * 10) / 10;
+                let v = Math.max(2, Math.round(w * ratio));
+
+                generated.push({
+                    id: i,
+                    name: `Pakket ${i}`,
+                    value: v,
+                    weight: w
+                });
+                totalW += w;
+            }
+
+            state.capacity = Math.max(6, Math.round(totalW * (Math.random() * 0.2 + 0.45)));
+            state.items = generated;
+            resetAnimationPlan();
+            render();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // --- Algorithmic Animation Plan Builders ---
+        function buildBruteForcePlan() {
+            const history = [];
+            const n = state.items.length;
+            const totalCombos = 1 << n; // 2^n
+
+            let bestVal = 0;
+            let bestWeight = 0;
+            let bestIds = new Set();
+            
+            const totalPlanSteps = totalCombos + 1;
+
+            for (let mask = 0; mask < totalCombos; mask++) {
+                let currentW = 0;
+                let currentV = 0;
+                let currentIds = new Set();
+
+                for (let i = 0; i < n; i++) {
+                    if ((mask & (1 << i)) !== 0) {
+                        currentW += state.items[i].weight;
+                        currentV += state.items[i].value;
+                        currentIds.add(state.items[i].id);
+                    }
+                }
+
+                let isValid = currentW <= state.capacity;
+                let isNewBest = false;
+
+                if (isValid && currentV > bestVal) {
+                    bestVal = currentV;
+                    bestWeight = currentW;
+                    bestIds = new Set(currentIds);
+                    isNewBest = true;
+                }
+
+                history.push({
+                    stepNum: mask + 1,
+                    totalSteps: totalPlanSteps,
+                    mask,
+                    currentIds,
+                    currentW,
+                    currentV,
+                    isValid,
+                    isNewBest,
+                    bestVal,
+                    bestWeight,
+                    bestIds: new Set(bestIds),
+                    statusText: isValid
+                        ? (isNewBest ? `✅ Combinatie ${mask + 1}: €${currentV}, ${currentW}kg — Nieuw beste resultaat!` : `✔️ Combinatie ${mask + 1}: €${currentV}, ${currentW}kg — Past binnen gewicht.`)
+                        : `⚠️ Combinatie ${mask + 1}: ${currentW}kg — Te zwaar (> ${state.capacity}kg)!`
+                });
+            }
+
+            // Final Summary Step
+            history.push({
+                stepNum: totalPlanSteps,
+                totalSteps: totalPlanSteps,
+                isFinalSummary: true,
+                currentIds: new Set(bestIds),
+                currentW: bestWeight,
+                currentV: bestVal,
+                bestVal,
+                bestWeight,
+                bestIds: new Set(bestIds),
+                statusText: `🎉 Brute-force Voltooid! Gegarandeerd optimale oplossing: €${bestVal} (${bestWeight}kg).`
+            });
+
+            return { history, bestVal, bestWeight, bestIds };
+        }
+
+        function buildDantzigPlan() {
+            const history = [];
+            let sorted = [...state.items].map(item => ({
+                ...item,
+                ratio: item.value / item.weight
+            })).sort((a, b) => b.ratio - a.ratio);
+
+            let currentW = 0;
+            let currentV = 0;
+            let currentIds = new Set();
+            
+            const totalPlanSteps = sorted.length + 2;
+
+            // Step 1: Initial Sorting Step
+            history.push({
+                stepNum: 1,
+                totalSteps: totalPlanSteps,
+                currentIds: new Set(),
+                currentW: 0,
+                currentV: 0,
+                testingId: null,
+                statusText: `📊 Stap 1: Pakketten gesorteerd op waarde per kg (€/kg).`
+            });
+
+            sorted.forEach((item, idx) => {
+                let fits = (currentW + item.weight <= state.capacity);
+                if (fits) {
+                    currentW += item.weight;
+                    currentV += item.value;
+                    currentIds.add(item.id);
+                }
+
+                history.push({
+                    stepNum: idx + 2,
+                    totalSteps: totalPlanSteps,
+                    currentIds: new Set(currentIds),
+                    currentW,
+                    currentV,
+                    testingId: item.id,
+                    statusText: fits
+                        ? `➕ Stap ${idx + 2}: ${item.name} (€${item.value}, ${item.weight}kg, €${(item.ratio).toFixed(2).replace('.', ',')}/kg) past! Toegevoegd.`
+                        : `❌ Stap ${idx + 2}: ${item.name} (€${item.value}, ${item.weight}kg) past NIET meer (overschrijdt ${state.capacity}kg). Overgeslagen.`
+                });
+            });
+
+            // Final Summary Step
+            history.push({
+                stepNum: totalPlanSteps,
+                totalSteps: totalPlanSteps,
+                isFinalSummary: true,
+                currentIds: new Set(currentIds),
+                currentW,
+                currentV,
+                bestVal: currentV,
+                bestWeight: currentW,
+                bestIds: new Set(currentIds),
+                statusText: `🏁 Dantzig Algoritme Voltooid! Resultaat: €${currentV} (${currentW}kg).`
+            });
+
+            return { history, bestVal: currentV, bestWeight: currentW, bestIds: currentIds };
+        }
+
+        function resetAnimationPlan() {
+            state.stepIndex = 0;
+            if (state.mode === 'bruteforce') {
+                state.plan = buildBruteForcePlan();
+            } else if (state.mode === 'dantzig') {
+                state.plan = buildDantzigPlan();
+            } else {
+                state.plan = null;
+            }
+        }
+
+        function setMode(m) {
+            stopAnimation();
+            state.mode = m;
+            state.freeChecked = false;
+            resetAnimationPlan();
+            render();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function checkUserSolution() {
+            state.freeChecked = true;
+            render();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // --- Animation Controls ---
+        function toggleAnimation() {
+            if (state.animRunning) {
+                stopAnimation();
+            } else {
+                startAnimation();
+            }
+        }
+
+        function startAnimation() {
+            if (!state.plan || !state.plan.history.length) return;
+            state.animRunning = true;
+            render();
+            if (window.lucide) lucide.createIcons();
+
+            state.animInterval = setInterval(() => {
+                if (state.stepIndex < state.plan.history.length - 1) {
+                    state.stepIndex++;
+                    render();
+                    if (window.lucide) lucide.createIcons();
+                } else {
+                    stopAnimation();
+                }
+            }, 600);
+        }
+
+        function stopAnimation() {
+            state.animRunning = false;
+            if (state.animInterval) {
+                clearInterval(state.animInterval);
+                state.animInterval = null;
+            }
+            render();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function stepAnimation() {
+            stopAnimation();
+            if (!state.plan || !state.plan.history.length) return;
+            if (state.stepIndex < state.plan.history.length - 1) {
+                state.stepIndex++;
+            } else {
+                state.stepIndex = 0;
+            }
+            render();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function resetAnimation() {
+            stopAnimation();
+            state.stepIndex = 0;
+            render();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleItemSelection(id) {
+            if (state.mode !== 'free') return;
+            state.freeChecked = false;
+            if (state.userSelectedIds.has(id)) {
+                state.userSelectedIds.delete(id);
+            } else {
+                state.userSelectedIds.add(id);
+            }
+            render();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // --- Helpers for Display ---
+        function getOptimalResult() {
+            const plan = buildBruteForcePlan();
+            return { value: plan.bestVal, weight: plan.bestWeight, ids: plan.bestIds };
+        }
+
+        function getDantzigResult() {
+            const plan = buildDantzigPlan();
+            return { value: plan.bestVal, weight: plan.bestWeight, ids: plan.bestIds };
+        }
+
+        function getUserResult() {
+            let selected = state.items.filter(item => state.userSelectedIds.has(item.id));
+            let weight = selected.reduce((sum, i) => sum + i.weight, 0);
+            let value = selected.reduce((sum, i) => sum + i.value, 0);
+            return { selected, weight, value, isOverweight: weight > state.capacity };
+        }
+
+        function safeCreateIcons() {
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                try {
+                    lucide.createIcons();
+                } catch (e) {
+                    console.warn("Lucide icon creation error:", e);
+                }
+            }
+        }
+
+        // --- Navigation ---
+        function setView(v) {
+            stopAnimation();
+            state.view = v;
+            render();
+            safeCreateIcons();
+        }
+
+        // --- Render Functions ---
+        function render() {
+            const container = document.getElementById('workspace');
+
+            ['uitleg', 'rugzak', 'bigo', 'pvsnp'].forEach(v => {
+                const btn = document.getElementById(`btn-${v}`);
+                if (btn) {
+                    if (state.view === v) {
+                        btn.className = "flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all bg-slate-900 text-white shadow-sm";
+                    } else {
+                        btn.className = "flex-1 py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider rounded-xl transition-all text-slate-600 hover:bg-slate-50";
+                    }
+                }
+            });
+
+            if (state.view === 'uitleg') renderUitleg(container);
+            else if (state.view === 'rugzak') renderRugzak(container);
+            else if (state.view === 'bigo') renderBigO(container);
+            else if (state.view === 'pvsnp') renderPVsNP(container);
+
+            safeCreateIcons();
+        }
+
+        // --- TAB 1: THEORIE & EFFICIËNTIE ---
+        function renderUitleg(container) {
+            const n = state.t1N;
+            const combosBig = BigInt(2) ** BigInt(n);
+            const combosFormatted = combosBig.toLocaleString('nl-NL');
+
+            const opsPerYearBig = 31536000000000000n; // 10^9 ops/sec * 31,536,000 sec/year
+
+            const seconds = Number(combosBig) / 1000000000;
+
+            let timeStr = "";
+            if (seconds < 0.000001) {
+                timeStr = "< 0,001 ms";
+            } else if (seconds < 1) {
+                timeStr = `${(seconds * 1000).toFixed(2).replace('.', ',')} ms`;
+            } else if (seconds < 60) {
+                timeStr = `${seconds.toFixed(2).replace('.', ',')} sec`;
+            } else if (seconds < 3600) {
+                timeStr = `${(seconds / 60).toFixed(1).replace('.', ',')} min`;
+            } else if (seconds < 86400) {
+                timeStr = `${(seconds / 3600).toFixed(1).replace('.', ',')} uur`;
+            } else if (seconds < 31536000) {
+                timeStr = `${(seconds / 86400).toFixed(1).replace('.', ',')} dagen`;
+            } else {
+                const yearsBig = combosBig / opsPerYearBig;
+                timeStr = `${yearsBig.toLocaleString('nl-NL')} jaar`;
+            }
+
+            container.innerHTML = `
+                <div class="space-y-6 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row gap-6 items-center border-b pb-6">
+                        <div class="space-y-3 flex-1">
+                            <span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest block">Algoritmen & Complexiteit</span>
+                            <h3 class="text-2xl font-black text-slate-900">Wat maakt een probleem "Onoplosbaar"?</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                In de informatica betekent "onoplosbaar" niet dat er géén oplossing bestaat, maar dat er <strong>geen efficiënt algoritme</strong> bestaat dat het probleem binnen een haalbare tijd kan oplossen.
+                            </p>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Bij problemen zoals het <strong>Rugzakprobleem</strong> schiet het aantal mogelijke oplossingen bij een grotere invoer exponentieel omhoog wanneer we alle mogelijke oplossingen willen nagaan (brute-force).
+                            </p>
+                        </div>
+
+                        <div class="w-full md:w-96 bg-slate-900 text-white rounded-2xl p-5 space-y-4 shrink-0 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-300">Explosie van Mogelijke Opties</span>
+                                <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-slate-400">Aantal Pakketten (N):</span>
+                                    <span class="font-bold text-amber-400 font-mono text-sm">${n}</span>
+                                </div>
+                                <input type="range" min="1" max="80" value="${n}" oninput="state.t1N = parseInt(this.value); render(); safeCreateIcons();" class="w-full accent-indigo-500 cursor-pointer">
+                            </div>
+
+                            <div class="p-3 bg-slate-800 rounded-xl space-y-2 font-mono text-xs border border-slate-700">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-400">Formule:</span>
+                                    <span class="text-indigo-300">2<sup>N</sup></span>
+                                </div>
+                                <div class="flex justify-between items-center gap-1">
+                                    <span class="text-slate-400 shrink-0">Combinaties:</span>
+                                    <span class="font-bold text-emerald-400 text-right whitespace-nowrap ${combosFormatted.length > 25 ? 'text-[8.5px]' : (combosFormatted.length > 18 ? 'text-[10px]' : 'text-xs')}">${combosFormatted}</span>
+                                </div>
+                                <div class="flex justify-between items-center gap-1 pt-1.5 border-t border-slate-700">
+                                    <span class="text-slate-400 shrink-0">Reken-tijd (1 GHz):</span>
+                                    <span class="font-bold text-amber-300 text-right whitespace-nowrap ${timeStr.length > 22 ? 'text-[8.5px]' : (timeStr.length > 15 ? 'text-[10px]' : 'text-xs')}">${timeStr}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What is the Knapsack Problem? -->
+                    <div class="p-5 bg-indigo-50/50 border border-indigo-100 rounded-2xl space-y-3 text-xs">
+                        <div class="font-bold text-indigo-900 flex items-center gap-1.5 text-sm">
+                            <i data-lucide="package" class="w-5 h-5 text-indigo-600"></i>
+                            <h4>Wat is het Rugzakprobleem?</h4>
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">
+                            Stel je voor dat je een rugzak hebt die maximaal een bepaald gewicht kan dragen (bijvoorbeeld <strong>12 kg</strong>). Je kunt kiezen uit verschillende spullen of pakketten, elk met een eigen <em>gewicht</em> en een <em>waarde</em> (€).
+                            Het doel is om een combinatie van spullen in te pakken die samen de <strong>hoogst mogelijke totale waarde</strong> opleveren, zonder de gewichtslimiet te overschrijden.
+                        </p>
+                    </div>
+
+                    <!-- Comparison Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 space-y-3">
+                            <div class="flex items-center gap-2 text-indigo-900 font-bold text-sm">
+                                <i data-lucide="shield-alert" class="w-5 h-5 text-indigo-600"></i>
+                                <h4>1. Brute-Force Algoritme</h4>
+                            </div>
+                            <p class="text-xs text-indigo-950 leading-relaxed">
+                                Een algoritme dat <strong>alle mogelijke combinaties</strong> afgaat.
+                            </p>
+                            <ul class="text-xs text-indigo-900 space-y-1.5 list-disc list-outside pl-4 font-medium">
+                                <li><strong>Correctheid:</strong> 100% gegarandeerd correct.</li>
+                                <li><strong>Efficiëntie:</strong> Niet efficiënt! Bij 30 items duurt het al ~1 seconde (2<sup>30</sup>), bij 60 items al 36,5 jaar!</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-3">
+                            <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-emerald-600"></i>
+                                <h4>2. Benaderingsalgoritme (Heuristiek)</h4>
+                            </div>
+                            <p class="text-xs text-emerald-950 leading-relaxed">
+                                Een algoritme dat slim zoekt om zo dicht mogelijk in de buurt te komen.
+                            </p>
+                            <ul class="text-xs text-emerald-900 space-y-1.5 list-disc list-outside pl-4 font-medium">
+                                <li><strong>Begerige aanpak (Greedy):</strong> Kiest bij elke stap direct de lokaal beste optie zonder vooruit te kijken.</li>
+                                <li><strong>Efficiëntie:</strong> Zeer snel en efficiënt.</li>
+                                <li><strong>Correctheid:</strong> Vindt <em>niet altijd</em> de gegarandeerde 100% beste oplossing!</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Practical Application Box -->
+                    <div class="p-5 bg-amber-50/80 border border-amber-200 rounded-2xl space-y-3 text-xs">
+                        <div class="font-bold text-amber-900 flex items-center gap-1.5 text-sm">
+                            <i data-lucide="truck" class="w-5 h-5 text-amber-600"></i>
+                            <h4>In de Praktijk: Benaderingsalgoritmen in de Logistiek</h4>
+                        </div>
+                        <p class="text-amber-950 leading-relaxed">
+                            Omdat het bij een paar tientallen tot honderden pakketten (zoals 60 à 80 items in een vrachtauto) met <em>brute-force</em> al snel <strong>tientallen jaren tot miljarden jaren</strong> zou duren om alle 2<sup>N</sup> combinaties te berekenen, gebruiken bedrijven in de praktijk <strong>vrijwel altijd benaderingsalgoritmen (heuristieken)</strong>.
+                        </p>
+                        <p class="text-amber-950 leading-relaxed">
+                            Denk hierbij aan transportbedrijven (zoals PostNL of DHL) die <strong>vrachtauto's of containers optimaal willen laden</strong> voor maximale winst, of datacenters die rekenkracht slim verdelen over servers. Een slim algoritme dat binnen 1 seconde 99% van het optimale resultaat oplevert, is in de praktijk duizenden keren nuttiger dan miljarden jaren wachten op het 100% perfecte antwoord!
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- TAB 2: RUGZAKPROBLEEM SIMULATOR ---
+        function renderRugzak(container) {
+            const optRes = getOptimalResult();
+            const dantzigRes = getDantzigResult();
+            const userRes = getUserResult();
+            const isDantzigMatch = (dantzigRes.value === optRes.value);
+            const currentStep = (state.mode !== 'free' && state.plan && state.plan.history.length)
+                ? state.plan.history[Math.min(state.stepIndex, state.plan.history.length - 1)]
+                : null;
+            const isFinalStep = !!(currentStep && currentStep.isFinalSummary);
+
+            let activeSelectedIds = new Set();
+            let currentWeight = 0;
+            let currentValue = 0;
+            let statusMessage = "";
+
+            if (state.mode === 'free') {
+                activeSelectedIds = state.userSelectedIds;
+                currentWeight = userRes.weight;
+                currentValue = userRes.value;
+                statusMessage = userRes.isOverweight
+                    ? `⚠️ Rugzak overbelast (${userRes.weight}kg > ${state.capacity}kg)!`
+                    : `Klik op pakketten om in te pakken. Waarde: €${userRes.value}, Gewicht: ${userRes.weight}kg.`;
+            } else if (currentStep) {
+                activeSelectedIds = currentStep.currentIds;
+                currentWeight = currentStep.currentW;
+                currentValue = currentStep.currentV;
+                statusMessage = currentStep.statusText;
+            }
+
+            container.innerHTML = `
+                <div class="space-y-6 animate-fadeIn">
+                    <div class="flex items-center justify-between pb-4 border-b">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Aantal Pakketten:</span>
+                            ${[3, 5, 8, 10].map(cnt => `
+                                <button onclick="generateRandomScenario(${cnt})" class="py-1.5 px-3 text-xs font-bold rounded-xl transition-all ${state.items.length === cnt ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                                    ${cnt} Pakketten
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <button onclick="generateRandomScenario(state.items.length || 5)" class="py-1.5 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow transition-all flex items-center gap-1.5">
+                            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Genereer Nieuw Scenario
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        ${[
+                    { id: 'free', label: '🎮 1. Vrij Spelen (Handmatig)', desc: 'Leerling kiest zelf pakketten' },
+                    { id: 'bruteforce', label: '🛡️ 2. Brute-force Algoritme', desc: 'Test alle 2ⁿ combinaties' },
+                    { id: 'dantzig', label: '⚡ 3. Dantzig Algoritme', desc: 'Sorteert op waarde per kg (€/kg)' }
+                ].map(m => `
+                            <button onclick="setMode('${m.id}')" class="p-3 rounded-2xl text-left transition-all border ${state.mode === m.id ? 'bg-slate-900 text-white border-slate-900 shadow-md' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}">
+                                <span class="font-bold text-xs block">${m.label}</span>
+                                <span class="text-[10px] ${state.mode === m.id ? 'text-slate-300' : 'text-slate-400'}">${m.desc}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                        
+                        <div class="md:col-span-7 space-y-4">
+                            ${state.mode !== 'free' ? `
+                                <div class="bg-slate-900 text-white p-4 rounded-2xl space-y-3 shadow-md">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Algoritme Besturing</span>
+                                        <span class="text-xs font-mono font-bold text-indigo-400">
+                                            Stap ${state.stepIndex + 1} / ${state.plan ? state.plan.history.length : 1}
+                                        </span>
+                                    </div>
+
+                                    <div class="flex gap-2">
+                                        <button onclick="toggleAnimation()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow transition-colors flex items-center justify-center gap-1.5">
+                                            ${state.animRunning ? '<i data-lucide="pause" class="w-4 h-4"></i> Pauzeer' : '<i data-lucide="play" class="w-4 h-4"></i> Speel Af'}
+                                        </button>
+                                        <button onclick="stepAnimation()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-bold text-xs border border-slate-700 shadow-sm transition-colors flex items-center justify-center gap-1.5">
+                                            <i data-lucide="arrow-right-to-line" class="w-4 h-4"></i> Stap
+                                        </button>
+                                        <button onclick="resetAnimation()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-bold text-xs border border-slate-700 shadow-sm transition-colors flex items-center justify-center gap-1.5">
+                                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+                                        </button>
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-black text-slate-800 text-sm flex items-center gap-1.5">
+                                    <i data-lucide="boxes" class="w-4 h-4 text-indigo-600"></i> Beschikbare Pakketten (${state.items.length})
+                                </h4>
+                                ${state.mode === 'free' ? '<span class="text-[11px] text-slate-400 font-mono">Klik om in/uit te pakken</span>' : ''}
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                ${state.items.map(item => {
+                    const isSelected = activeSelectedIds.has(item.id);
+                    const ratio = (item.value / item.weight).toFixed(2).replace('.', ',');
+                    let cardStyle = "bg-white border-slate-200";
+                    let checkIcon = '<div class="w-4 h-4 rounded-full border border-slate-300"></div>';
+
+                    if (isSelected) {
+                        if (isFinalStep) {
+                            cardStyle = "bg-emerald-50 border-emerald-600 shadow-md ring-2 ring-emerald-400/40";
+                            checkIcon = '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>';
+                        } else {
+                            cardStyle = "bg-indigo-50/90 border-indigo-600 shadow-md";
+                            checkIcon = '<i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600"></i>';
+                        }
+                    }
+
+                    return `
+                                        <div onclick="toggleItemSelection(${item.id})" class="package-card p-3 border-2 rounded-2xl relative flex flex-col justify-between space-y-2 ${state.mode === 'free' ? 'cursor-pointer' : 'cursor-default'} ${cardStyle}">
+                                            <div class="flex justify-between items-center">
+                                                <span class="font-extrabold text-xs text-slate-800">${item.name}</span>
+                                                ${checkIcon}
+                                            </div>
+
+                                            <div class="space-y-1 font-mono text-xs">
+                                                <div class="flex justify-between text-emerald-700 font-bold">
+                                                    <span>Waarde:</span>
+                                                    <span>€${item.value}</span>
+                                                </div>
+                                                <div class="flex justify-between text-slate-600 font-medium">
+                                                    <span>Gewicht:</span>
+                                                    <span>${item.weight} kg</span>
+                                                </div>
+                                                <div class="flex justify-between text-indigo-600 text-[10px] pt-1 border-t border-slate-100">
+                                                    <span>Verhouding:</span>
+                                                    <span class="font-bold">€${ratio}/kg</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `;
+                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-5 bg-slate-50 border border-slate-200 rounded-3xl p-5 space-y-4">
+                            <div class="flex items-center justify-between border-b pb-3">
+                                <h4 class="font-black text-slate-800 text-sm flex items-center gap-1.5">
+                                    <i data-lucide="shopping-bag" class="w-4 h-4 text-slate-600"></i> De Rugzak
+                                </h4>
+                                <span class="px-2.5 py-1 bg-slate-900 text-white rounded-lg text-xs font-mono font-bold">
+                                    Max: ${state.capacity} kg
+                                </span>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-slate-600">Huidig Gewicht:</span>
+                                    <span class="${currentWeight > state.capacity ? 'text-red-600 font-black' : 'text-slate-900'}">${currentWeight} / ${state.capacity} kg</span>
+                                </div>
+                                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                                    <div class="h-full rounded-full transition-all duration-300 ${currentWeight > state.capacity ? 'bg-red-500 animate-pulse' : (isFinalStep ? 'bg-emerald-600' : 'bg-indigo-600')}" style="width: ${Math.min(100, (currentWeight / state.capacity) * 100)}%"></div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 bg-white border border-slate-200 rounded-2xl flex items-center justify-between shadow-sm">
+                                <div>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase block">Totale Waarde</span>
+                                    <span class="text-2xl font-black text-slate-900 font-mono">€${currentValue}</span>
+                                </div>
+                                <i data-lucide="award" class="w-8 h-8 ${isFinalStep ? 'text-emerald-500' : 'text-amber-500'}"></i>
+                            </div>
+
+                            <div class="p-3 border rounded-2xl text-xs leading-relaxed font-mono ${currentWeight > state.capacity ? 'bg-red-50 border-red-200 text-red-900' : (isFinalStep ? 'bg-emerald-50 border-emerald-200 text-emerald-900 font-bold' : 'bg-white border-slate-200 text-slate-700')}">
+                                ${statusMessage}
+                            </div>
+
+                            ${state.mode === 'free' ? `
+                                ${!state.freeChecked ? `
+                                    <button onclick="checkUserSolution()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-2xl shadow-md transition-all flex items-center justify-center gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Controleer Mijn Oplossing
+                                    </button>
+                                ` : `
+                                    <div class="space-y-3 animate-fadeIn pt-2 border-t border-slate-200">
+                                        <div class="p-3.5 border-2 rounded-2xl text-xs leading-relaxed space-y-1 ${userRes.isOverweight
+                        ? 'bg-red-50 border-red-200 text-red-950'
+                        : (userRes.value === optRes.value
+                            ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                            : 'bg-amber-50 border-amber-200 text-amber-950')
+                    }">
+                                            <h5 class="font-black text-xs flex items-center gap-1.5">
+                                                ${userRes.isOverweight
+                        ? '⚠️ Rugzak is overbelast!'
+                        : (userRes.value === optRes.value
+                            ? '🎉 Gefeliciteerd! Optimale Oplossing!'
+                            : '💡 Analyse van jouw keuze')}
+                                            </h5>
+                                            <p>
+                                                ${userRes.isOverweight
+                        ? `Jouw selectie weegt ${userRes.weight}kg, maar er past maximaal ${state.capacity}kg in de rugzak. Haal een pakket eruit om binnen het gewicht te blijven.`
+                        : (userRes.value === optRes.value
+                            ? `Jouw waarde van <strong>€${userRes.value}</strong> (${userRes.weight}kg) is de absoluut hoogst haalbare combinatie binnen ${state.capacity}kg!`
+                            : `Jouw waarde is <strong>€${userRes.value}</strong> (${userRes.weight}kg). Het gegarandeerd optimale resultaat voor dit scenario is <strong>€${optRes.value}</strong> (${optRes.weight}kg).`)}
+                                            </p>
+                                        </div>
+
+                                        <button onclick="state.freeChecked = false; render(); safeCreateIcons();" class="w-full py-1 text-slate-500 hover:text-slate-700 text-[11px] font-bold text-center underline block">
+                                            Aanpassen & opnieuw controleren
+                                        </button>
+                                    </div>
+                                `}
+                            ` : `
+                                <div class="space-y-2 pt-2 border-t border-slate-200">
+                                    <div class="flex justify-between items-center text-xs">
+                                        <span class="font-bold text-emerald-700">🎯 Gegarandeerd Optimaal:</span>
+                                        <span class="font-mono font-bold text-emerald-800">€${optRes.value} (${optRes.weight}kg)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-xs">
+                                        <span class="font-bold text-indigo-700">⚡ Dantzig Algoritme:</span>
+                                        <span class="font-mono font-bold text-slate-900">€${dantzigRes.value} (${dantzigRes.weight}kg)</span>
+                                    </div>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+
+                    ${isFinalStep ? `
+                        ${state.mode === 'bruteforce' ? `
+                            <div class="p-5 border-2 rounded-3xl bg-emerald-50 border-emerald-200 text-emerald-950 animate-fadeIn">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6 shrink-0 mt-0.5 text-emerald-600"></i>
+                                    <div class="space-y-1 text-xs leading-relaxed">
+                                        <h4 class="font-black text-sm">
+                                            🎉 Brute-force Voltooid! Gegarandeerd Optimale Oplossing Gevonden!
+                                        </h4>
+                                        <p>
+                                            Het algoritme heeft alle <strong>${Math.pow(2, state.items.length).toLocaleString()}</strong> mogelijke combinaties getest. De gegarandeerd beste combinatie levert <strong>€${optRes.value}</strong> op bij een gewicht van <strong>${optRes.weight}kg</strong>.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="p-5 border-2 rounded-3xl transition-all animate-fadeIn ${isDantzigMatch ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-300 text-amber-950'}">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="${isDantzigMatch ? 'check-circle-2' : 'alert-triangle'}" class="w-6 h-6 shrink-0 mt-0.5 ${isDantzigMatch ? 'text-emerald-600' : 'text-amber-600'}"></i>
+                                    <div class="space-y-1 text-xs leading-relaxed">
+                                        <h4 class="font-black text-sm">
+                                            ${isDantzigMatch ? '✅ Dantzig vindt in dit scenario de OPTIMALE oplossing!' : '⚠️ Dantzig Faalt! Benaderingsalgoritme is NIET optimaal!'}
+                                        </h4>
+                                        <p>
+                                            ${isDantzigMatch ?
+                        `In dit scenario levert het sorteren op waarde per kg (€/kg) de hoogst haalbare score van <strong>€${optRes.value}</strong> op. Dantzig's algoritme is hier snel én correct!` :
+                        `Dantzig is een <strong>begerig (greedy) algoritme</strong>: het pakt steeds direct het pakket met de hoogste €/kg verhouding (€${dantzigRes.value}), maar laat hierdoor te veel ongebruikte ruimte over! De combinatie voor de absolute beste uitkomst is <strong>€${optRes.value}</strong>. Dit bewijst dat een greedy benaderingsalgoritme weliswaar razendsnel is, maar niet altijd 100% de optimale oplossing vindt!`
+                    }
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        `}
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // --- TAB 3: BIG O & COMPLEXITEIT ---
+        function renderBigO(container) {
+            const n = state.bigON;
+
+            const o1 = 1;
+            const oLogN = Math.ceil(Math.log2(n));
+            const oN = n;
+            const oNLogN = Math.ceil(n * Math.log2(n));
+            const oN2 = n * n;
+            const o2N = Math.pow(2, n);
+
+            function fact(num) {
+                if (num <= 1) return 1;
+                let res = 1;
+                for (let i = 2; i <= num; i++) {
+                    res *= i;
+                    if (res > 1e15) return 1e15;
+                }
+                return res;
+            }
+            const oNFact = fact(n);
+
+            container.innerHTML = `
+                <div class="space-y-6 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row gap-6 items-center border-b pb-6">
+                        <div class="space-y-3 flex-1">
+                            <h3 class="text-2xl font-black text-slate-900">Big O-Notatie & Complexiteit</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                <strong>Big O-notatie</strong> meet de efficiëntie van een algoritme in de <em>worst-case</em> situatie wanneer de invoergrootte (<i>n</i>) toeneemt.
+                            </p>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Versleep de slider <i>n</i> hiernaast om live te zien hoe snel exponentiële (2<sup>n</sup>) en factoriële (n!) complexiteiten onhaalbaar worden!
+                            </p>
+                        </div>
+
+                        <!-- Live Slider -->
+                        <div class="w-full md:w-80 bg-slate-900 text-white rounded-2xl p-5 space-y-3 shrink-0 shadow-lg">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-bold text-slate-300">Inputgrootte (n):</span>
+                                <span class="font-bold text-emerald-400 font-mono text-base">${n}</span>
+                            </div>
+                            <input type="range" min="1" max="30" value="${n}" oninput="state.bigON = parseInt(this.value); render(); if(window.lucide) lucide.createIcons();" class="w-full accent-emerald-500 cursor-pointer">
+                            <span class="text-[10px] text-slate-400 text-center block font-mono">Schuif van n = 1 tot n = 30</span>
+                        </div>
+                    </div>
+
+                    <!-- Complexity Table -->
+                    <div class="overflow-x-auto border rounded-2xl shadow-sm">
+                        <table class="w-full text-left text-xs font-mono">
+                            <thead class="bg-slate-100 text-slate-700 uppercase font-sans text-[10px] tracking-wider">
+                                <tr>
+                                    <th class="p-3">Big O Notatie</th>
+                                    <th class="p-3">Naam / Klasse</th>
+                                    <th class="p-3">Voorbeelden van Algoritmen</th>
+                                    <th class="p-3 text-right">Stappen bij n = ${n}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="bg-emerald-50/50">
+                                    <td class="p-3 font-bold text-emerald-700">O(1)</td>
+                                    <td class="p-3">Constant</td>
+                                    <td class="p-3 text-slate-600 font-sans">Opzoeken in array / index</td>
+                                    <td class="p-3 text-right font-bold text-emerald-700">${o1}</td>
+                                </tr>
+                                <tr class="bg-emerald-50/30">
+                                    <td class="p-3 font-bold text-emerald-600">O(log n)</td>
+                                    <td class="p-3">Logaritmisch</td>
+                                    <td class="p-3 text-slate-600 font-sans">Slim tellen, Binair zoeken</td>
+                                    <td class="p-3 text-right font-bold text-emerald-600">${oLogN}</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-indigo-600">O(n)</td>
+                                    <td class="p-3">Lineair</td>
+                                    <td class="p-3 text-slate-600 font-sans">Lineair zoeken, Doolhoven (BFS & DFS)</td>
+                                    <td class="p-3 text-right font-bold text-indigo-600">${oN}</td>
+                                </tr>
+                                <tr class="bg-amber-50/30">
+                                    <td class="p-3 font-bold text-amber-600">O(n log n)</td>
+                                    <td class="p-3">Lineair Logaritmisch</td>
+                                    <td class="p-3 text-slate-600 font-sans">MergeSort, QuickSort, Modderdorp (MST), Rugzakprobleem (Dantzig Heuristiek)</td>
+                                    <td class="p-3 text-right font-bold text-amber-600">${oNLogN}</td>
+                                </tr>
+                                <tr class="bg-amber-50/70">
+                                    <td class="p-3 font-bold text-amber-700">O(n²)</td>
+                                    <td class="p-3">Kwadratisch</td>
+                                    <td class="p-3 text-slate-600 font-sans">Bubble Sort</td>
+                                    <td class="p-3 text-right font-bold text-amber-700">${oN2.toLocaleString('nl-NL')}</td>
+                                </tr>
+                                <tr class="bg-red-50/70">
+                                    <td class="p-3 font-bold text-red-600">O(2ⁿ)</td>
+                                    <td class="p-3">Exponentieel</td>
+                                    <td class="p-3 text-slate-600 font-sans">Rugzakprobleem (Brute Force Optimaal)</td>
+                                    <td class="p-3 text-right font-bold text-red-600">${o2N > 1e12 ? o2N.toExponential(2) : o2N.toLocaleString('nl-NL')}</td>
+                                </tr>
+                                <tr class="bg-red-100/70">
+                                    <td class="p-3 font-bold text-red-800">O(n!)</td>
+                                    <td class="p-3">Factorieel</td>
+                                    <td class="p-3 text-slate-600 font-sans">BogoSort, Handelsreizigersprobleem</td>
+                                    <td class="p-3 text-right font-bold text-red-800">${oNFact > 1e12 ? oNFact.toExponential(2) : oNFact.toLocaleString('nl-NL')}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Knapsack Complexity Comparison Note -->
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2 text-xs">
+                        <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                            <i data-lucide="package-check" class="w-4 h-4 text-indigo-600"></i>
+                            <h4>Rugzakprobleem: Dantzig vs Brute-Force in Complexiteit</h4>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                            <div class="p-3 bg-red-50/50 border border-red-200 rounded-xl space-y-1">
+                                <span class="font-bold text-red-600 block">🛡️ Brute-Force Optimaal — O(2<sup>n</sup>)</span>
+                                <p class="text-red-900 text-[11px] leading-relaxed">
+                                    Test alle 2<sup>n</sup> mogelijke pakketcombinaties. Gegarandeerd 100% optimaal, maar explodeert in rekentijd bij grote <i>n</i>.
+                                </p>
+                            </div>
+                            <div class="p-3 bg-amber-50/30 border border-amber-300/80 rounded-xl space-y-1">
+                                <span class="font-bold text-amber-600 block">⚡ Dantzig Algoritme — O(n log n)</span>
+                                <p class="text-amber-900 text-[11px] leading-relaxed">
+                                    Sorteert de <i>n</i> pakketten op €/kg verhouding (O(n log n)) en vult in 1 pas. Razendsnel, maar niet altijd 100% optimaal.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- TAB 4: P VS NP PROBLEEM & VIDEO ---
+        function renderPVsNP(container) {
+            container.innerHTML = `
+                <div class="space-y-6 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row gap-6 items-center border-b pb-6">
+                        <div class="space-y-3 flex-1">
+                            <span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest block">Het Grootste Raadsel in de Informatica</span>
+                            <h3 class="text-2xl font-black text-slate-900">Is P gelijk aan NP? (P = NP?)</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Informatici verdelen problemen in verschillende moeilijkheidsklassen. Sommige problemen kunnen door computers in minder dan een seconde worden opgelost (<strong>Klasse P</strong>). Bij andere problemen duurt het vinden van de oplossing miljarden jaren, maar kan een voorgestelde oplossing in 1 seconde worden gecontroleerd (<strong>Klasse NP</strong>).
+                            </p>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Het <strong>P vs NP-probleem</strong> stelt de fundamentele vraag: <em>"Als een oplossing voor een probleem snel gecontroleerd kan worden, kan die oplossing dan ook altijd snel worden gevonden?"</em> Dit is een van de 7 beroemde Millennium Prize Problems. Wie de vraag bewijst, wint <strong>1 miljoen dollar</strong>!
+                            </p>
+                        </div>
+
+                        <!-- Video Card -->
+                        <div class="w-full md:w-80 bg-slate-900 text-white rounded-2xl p-4 space-y-3 shrink-0 shadow-lg text-center">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Video: hackerdashery</span>
+                            <div class="aspect-video bg-slate-800 rounded-xl flex flex-col items-center justify-center p-3 space-y-2 border border-slate-700">
+                                <i data-lucide="youtube" class="w-10 h-10 text-red-500"></i>
+                                <span class="text-xs font-bold text-slate-200">P vs. NP and the Computational Complexity Zoo</span>
+                                <a href="https://www.youtube.com/watch?v=YX40hbAHx3s" target="_blank" class="py-1 px-3 bg-red-600 hover:bg-red-700 text-white rounded-lg text-[10px] font-bold transition-all inline-flex items-center gap-1">
+                                    Bekijk op YouTube <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Explainer Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 space-y-2">
+                            <h4 class="font-bold text-indigo-900 text-sm flex items-center gap-1.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600"></i> Klasse P (Polynomial)
+                            </h4>
+                            <p class="text-xs text-indigo-950 leading-relaxed">
+                                Omvat problemen die door een computer <strong>snel en efficiënt opgelost</strong> kunnen worden (in polynomiale tijd, zoals het sorteren van lijsten of het vermenigvuldigen van getallen).
+                            </p>
+                        </div>
+
+                        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-5 space-y-2">
+                            <h4 class="font-bold text-purple-900 text-sm flex items-center gap-1.5">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-purple-600"></i> Klasse NP (Nondeterministic Polynomial)
+                            </h4>
+                            <p class="text-xs text-purple-950 leading-relaxed">
+                                Omvat problemen waarvoor een voorgestelde oplossing <strong>snel geverifieerd/gecontroleerd</strong> kan worden (zoals Sudoku of het Rugzakprobleem).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Quiz -->
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 space-y-4 shadow-xl">
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest block">Kennischeck</span>
+                            <h4 class="text-base font-black text-white">Welk van onderstaande problemen bevindt zich in de NP-klasse?</h4>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${[
+                    { id: 'A', text: 'A. Het oplossen van een doolhof', isCorrect: false },
+                    { id: 'B', text: 'B. Het sorteren van een lijst elementen', isCorrect: false },
+                    { id: 'C', text: 'C. Het oplossen van een Sudoku / Rugzakprobleem', isCorrect: true },
+                    { id: 'D', text: 'D. Het uitvoeren van een vermenigvuldiging', isCorrect: false }
+                ].map(opt => `
+                                <button onclick="checkQuiz('${opt.id}', ${opt.isCorrect})" class="p-3.5 border rounded-2xl font-bold text-xs text-left transition-all ${state.quizAnswered && state.quizSelected === opt.id ? (opt.isCorrect ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-red-600 border-red-500 text-white') : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'}">
+                                    ${opt.text}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        ${state.quizAnswered ? `
+                            <div class="p-4 rounded-2xl text-xs leading-relaxed border transition-all ${state.quizCorrect ? 'bg-emerald-950/80 border-emerald-600 text-emerald-200' : 'bg-red-950/80 border-red-600 text-red-200'}">
+                                ${state.quizCorrect ?
+                        '🎉 <strong>Klopt helemaal!</strong> Sudoku en het Rugzakprobleem zijn NP-problemen: het vinden van de oplossing duurt erg lang, maar als iemand je een oplossing geeft, kun je binnen 1 seconde controleren of deze klopt!' :
+                        '❌ <strong>Helaas!</strong> Doolhoven, sorteren en vermenigvuldigen zitten in klasse P (snel op te lossen). Het oplossen van een <strong>Sudoku</strong> of <strong>Rugzakprobleem</strong> bevindt zich in de NP-klasse!'
+                    }
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkQuiz(id, isCorrect) {
+            state.quizAnswered = true;
+            state.quizSelected = id;
+            state.quizCorrect = isCorrect;
+            render();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Initial Load
+        render();
+        if (window.lucide) lucide.createIcons();
+
+        // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+        function getAppHeight() {
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) {
+                const cardRect = card.getBoundingClientRect();
+                const bodyStyle = window.getComputedStyle(document.body);
+                const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+                const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+                const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+                const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+                return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+            }
+            return Math.ceil(document.body.getBoundingClientRect().height);
+        }
+
+        let resizeTimeout;
+        function sendHeight() {
+            if (window.parent && window.parent !== window) {
+                const height = getAppHeight();
+                if (!height || height < 50) return;
+
+                // Same-origin direct resize
+                try {
+                    const iframe = window.frameElement;
+                    if (iframe) {
+                        iframe.style.height = height + 'px';
+                    }
+                } catch (e) {}
+
+                // Cross-origin message for index.html / custom parent listener
+                window.parent.postMessage({
+                    type: 'resize-iframe',
+                    height: height,
+                    iframeSrc: window.location.pathname
+                }, '*');
+
+                // Cross-origin message for Moodle / standard players
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: height
+                }, '*');
+            }
+        }
+
+        function debouncedSendHeight() {
+            sendHeight();
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(sendHeight, 60);
+        }
+
+        window.addEventListener('load', debouncedSendHeight);
+        window.addEventListener('resize', debouncedSendHeight);
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(debouncedSendHeight);
+            const card = document.getElementById('app') || document.body.firstElementChild;
+            if (card) resizeObserver.observe(card);
+            resizeObserver.observe(document.body);
+        } else if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(debouncedSendHeight);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+        }
+    </script>
+</body>
+
+</html>

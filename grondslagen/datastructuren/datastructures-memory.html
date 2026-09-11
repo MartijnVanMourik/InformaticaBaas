@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geheugen & Typen Visualizer</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Custom scrollbar styling for a cleaner look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-slate-800 font-sans p-2 antialiased">
+  
+  <div class="max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- Config bar -->
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs">
+      <div class="flex flex-wrap items-center gap-4">
+        <div>
+          <span class="font-semibold text-slate-500">Basisadres:</span>
+          <span class="font-mono bg-slate-100 px-2 py-1 rounded text-slate-700">0x1000 (Decimaal: 4096)</span>
+        </div>
+        <div>
+          <span class="font-semibold text-slate-500">RAM Limiet:</span>
+          <span id="ram-limit-badge" class="font-mono bg-slate-100 px-2 py-1 rounded text-slate-700">24 Bytes (3 Rijen)</span>
+        </div>
+      </div>
+      <div class="text-[11px] text-slate-400 font-medium italic">
+        Geheugencellen worden geadresseerd per 1 Byte (8 bits)
+      </div>
+    </div>
+
+    <!-- Main visual grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left side: RAM structure -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+          <div class="flex justify-between items-center mb-4">
+            <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
+              <i data-lucide="cpu" class="w-4 h-4 text-rose-500"></i> RAM Geheugenraster (<span id="ram-cell-count">24</span> Cellen/Bytes)
+            </h4>
+            <span class="text-[10px] text-slate-400 font-semibold">Klik op een variabelecel</span>
+          </div>
+
+          <!-- The RAM Bytes Grid -->
+          <div id="ram-grid" class="grid grid-cols-8 gap-1.5 p-2 bg-slate-50 border border-slate-100 rounded-xl">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Dynamic Tooltip / Cell stats -->
+          <div id="hover-info" class="mt-4 h-6 px-1 text-xs font-semibold text-slate-500 flex items-center">
+            Beweeg over de geheugencellen om hun adressen te inspecteren.
+          </div>
+        </div>
+
+        <!-- Manager panel -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wide">Variabelen in het Geheugen</h4>
+          
+          <!-- Variable Bullets list -->
+          <div id="variables-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Adding new variables -->
+          <div class="border-t border-slate-100 pt-4 space-y-3">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Maak een nieuwe variabele</span>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div class="flex flex-col gap-1">
+                <label class="text-[10.5px] font-semibold text-slate-500">Naam</label>
+                <input
+                  id="new-name"
+                  type="text"
+                  placeholder="bijv. score"
+                  class="border rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-rose-500 outline-none w-full"
+                >
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label class="text-[10.5px] font-semibold text-slate-500">Type (Grootte)</label>
+                <select
+                  id="new-type"
+                  class="border rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-rose-500 outline-none bg-white w-full"
+                >
+                  <option value="int">Integer (4 bytes)</option>
+                  <option value="float">Float (4 bytes)</option>
+                  <option value="string">String (tekst + \0)</option>
+                  <option value="bool">Boolean (1 byte)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label id="value-label" class="text-[10.5px] font-semibold text-slate-500">Waarde</label>
+                <div id="new-value-container">
+                  <!-- Swap between select and input -->
+                  <input
+                    id="new-value"
+                    type="number"
+                    value="42"
+                    class="border rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-rose-500 outline-none w-full"
+                  >
+                </div>
+              </div>
+
+              <div class="flex items-end">
+                <button
+                  id="btn-add-var"
+                  class="bg-rose-500 hover:bg-rose-600 transition-colors text-white font-bold text-xs py-2 px-3 rounded-lg flex items-center justify-center gap-1 w-full shadow-sm shadow-rose-100"
+                >
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Vasteplek geven
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Binary Analysis -->
+      <div class="lg:col-span-5">
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 h-full min-h-[380px] flex flex-col">
+          <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wide border-b border-slate-100 pb-3 mb-4 flex justify-between items-center">
+            <span>Geheugencel Inspecteur</span>
+            <span id="inspect-active-name" class="hidden text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-100"></span>
+          </h4>
+
+          <div id="inspector-placeholder" class="flex-1 flex flex-col items-center justify-center text-center p-6 text-slate-400 space-y-3">
+            <div class="p-3 bg-slate-50 rounded-full border border-slate-100">
+              <i data-lucide="cpu" class="w-8 h-8 text-slate-300"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-600">Geen actieve variabele</p>
+            <p class="text-xs text-slate-400 max-w-xs leading-relaxed">
+              Klik op een gekleurde variabele in de lijst of klik rechtstreeks op een byte in de RAM-tabel om te zien hoe de bytes binair zijn gestructureerd.
+            </p>
+          </div>
+
+          <div id="inspector-content" class="hidden flex-1 space-y-5">
+            <!-- Meta stats -->
+            <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div>
+                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wide block">Startadres</span>
+                <span id="inspect-address" class="font-mono text-xs font-bold text-slate-700"></span>
+              </div>
+              <div>
+                <span id="label-inspect-size" class="text-[9px] font-bold text-slate-400 uppercase tracking-wide block">Grootte in Geheugen</span>
+                <span id="inspect-size" class="text-xs font-bold text-slate-700"></span>
+              </div>
+            </div>
+
+            <!-- Custom representation areas -->
+            <div id="representation-area" class="space-y-4">
+              <!-- Dynamically rendered detailed representation of selected type -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Practicum Section -->
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-600"></i> Practicum: Geheugen &amp; Datatypen Inspecteren
+        </h3>
+
+        <!-- Practicum Instructie 1 -->
+        <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+            <p class="font-bold text-emerald-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i> Opdracht 1: Geheugengrootte van datatypen vergelijken
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-650">
+                <li>Bekijk de RAM-tabel hierboven. Klik op de variabele <code class="bg-white px-1.5 py-0.5 border rounded font-mono font-bold text-rose-700">leeftijd</code> (Integer) en vergelijk deze met <code class="bg-white px-1.5 py-0.5 border rounded font-mono font-bold text-amber-700">isActief</code> (Boolean).</li>
+                <li>Tel hoeveel gekleurde vakjes (bytes) het RAM-geheugen voor elke variabele reserveert.</li>
+            </ol>
+        </div>
+
+        <!-- Practicum Vraag 1 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 1: Hoeveel opeenvolgende geheugencellen (bytes) reserveert het systeem in RAM voor een 32-bit Integer variabele zoals "leeftijd"?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(1, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> 1 byte (adres <code class="font-mono font-bold">0x1000</code>).
+                </button>
+                <button onclick="checkQuestion(1, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> 4 bytes (adressen <code class="font-mono font-bold">0x1000</code> t/m <code class="font-mono font-bold">0x1003</code>).
+                </button>
+                <button onclick="checkQuestion(1, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> 21 bytes (de waarde van het getal).
+                </button>
+                <button onclick="checkQuestion(1, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> 8 bytes.
+                </button>
+            </div>
+            <p id="q1-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+
+        <!-- Practicum Instructie 2 -->
+        <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-xs text-slate-700 space-y-2 pt-4 border-t border-slate-200">
+            <p class="font-bold text-indigo-900 flex items-center gap-1.5">
+                <i data-lucide="play-circle" class="w-4 h-4 text-indigo-600"></i> Opdracht 2: Tekstverwerking in het geheugen
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-650">
+                <li>Bekijk in de geheugentabel de variabele <code class="bg-white px-1.5 py-0.5 border rounded font-mono font-bold text-purple-700">initieel</code> (String, waarde 'Hi').</li>
+                <li>Bekijk de 3 paarse RAM-blokken vanaf adres <code class="font-mono font-bold">0x1008</code>: 'H' (hex <code class="font-mono">48</code>), 'i' (hex <code class="font-mono">69</code>) en het laatste blok (<code class="font-mono">0x00</code>).</li>
+            </ol>
+        </div>
+
+        <!-- Practicum Vraag 2 -->
+        <div class="space-y-3">
+            <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Practicumvraag 2: Waarmee eindigt een String zoals "Hi" in het geheugen zodat de computer weet dat de tekst afgelopen is?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="checkQuestion(2, 'A', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>A.</strong> Met een puntkomma (<code class="font-mono font-bold">0x3B</code>).
+                </button>
+                <button onclick="checkQuestion(2, 'B', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>B.</strong> Met een Null-terminator (<code class="font-mono font-bold">0x00</code>) als 3e byte.
+                </button>
+                <button onclick="checkQuestion(2, 'C', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>C.</strong> De tekst stopt direct na 'i' zonder extra byte (2 bytes totaal).
+                </button>
+                <button onclick="checkQuestion(2, 'D', this)" class="q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors">
+                    <strong>D.</strong> Met een spatie (<code class="font-mono font-bold">0x20</code>).
+                </button>
+            </div>
+            <p id="q2-feedback" class="hidden text-xs font-semibold mt-2.5"></p>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    function checkQuestion(qNum, answer, btn) {
+        const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.q-btn').forEach(b => {
+            b.className = 'q-btn text-left p-3.5 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-50 transition-colors';
+        });
+
+        if (qNum === 1) {
+            if (answer === 'B') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! Een 32-bit Integer neemt exact 4 opeenvolgende geheugencellen (bytes) in het RAM-geheugen in beslag (bijv. 0x1000 t/m 0x1003).";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. Kijk in de tabel bij de variabele 'leeftijd': een 32-bit Integer bezet 4 geheugenblokken.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        } else if (qNum === 2) {
+            if (answer === 'B') {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Correct! Tekst in talen zoals C gebruikt een Null-terminator (0x00) als afsluitende byte in het RAM-geheugen.";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-emerald-600";
+            } else {
+                btn.className = 'q-btn text-left p-3.5 border-2 border-red-500 bg-red-50 text-red-900 rounded-xl text-xs transition-colors font-semibold';
+                feedbackEl.textContent = "Helaas, dat is niet juist. In de tabel zie je dat 'Hi' 3 bytes inneemt: 'H' (48), 'i' (69) en een 0x00 byte (Null-terminator).";
+                feedbackEl.className = "text-xs font-semibold mt-2 text-red-600";
+            }
+        }
+        feedbackEl.classList.remove('hidden');
+    }
+
+    // State
+    const BASE_ADDRESS = 4096;
+    let selectedId = '1';
+
+    function getMemorySize() {
+      let maxOffset = 0;
+      variables.forEach(v => {
+        const endOffset = (v.address - BASE_ADDRESS) + v.size;
+        if (endOffset > maxOffset) maxOffset = endOffset;
+      });
+      // Add a buffer of 1 empty row (8 bytes) below the last allocated byte
+      const neededBytes = maxOffset + 8;
+      let size = Math.ceil(neededBytes / 8) * 8;
+      if (size < 24) size = 24;
+      if (size > 128) size = 128;
+      return size;
+    }
+
+    // Default variable structures
+    let variables = [
+      {
+        id: '1',
+        name: 'leeftijd',
+        type: 'int',
+        value: '21',
+        address: 4096,
+        size: 4,
+        hexBytes: ['00', '00', '00', '15'],
+        color: 'rose'
+      },
+      {
+        id: '2',
+        name: 'pi',
+        type: 'float',
+        value: '3.14',
+        address: 4100,
+        size: 4,
+        hexBytes: ['40', '48', 'f5', 'c3'],
+        color: 'emerald'
+      },
+      {
+        id: '3',
+        name: 'initieel',
+        type: 'string',
+        value: 'Hi',
+        address: 4104,
+        size: 3,
+        hexBytes: ['48', '69', '00'],
+        color: 'purple'
+      },
+      {
+        id: '4',
+        name: 'isActief',
+        type: 'bool',
+        value: 'true',
+        address: 4107,
+        size: 1,
+        hexBytes: ['01'],
+        color: 'amber'
+      }
+    ];
+
+    const colors = ['rose', 'emerald', 'purple', 'amber', 'blue', 'sky', 'indigo', 'orange'];
+
+    const colorMap = {
+      rose: { bg: 'bg-rose-500', text: 'text-rose-700', border: 'border-rose-300', lightBg: 'bg-rose-50', textLight: 'text-rose-800' },
+      emerald: { bg: 'bg-emerald-500', text: 'text-emerald-700', border: 'border-emerald-300', lightBg: 'bg-emerald-50', textLight: 'text-emerald-800' },
+      purple: { bg: 'bg-purple-500', text: 'text-purple-700', border: 'border-purple-300', lightBg: 'bg-purple-50', textLight: 'text-purple-800' },
+      amber: { bg: 'bg-amber-500', text: 'text-amber-700', border: 'border-amber-300', lightBg: 'bg-amber-50', textLight: 'text-amber-800' },
+      blue: { bg: 'bg-blue-500', text: 'text-blue-700', border: 'border-blue-300', lightBg: 'bg-blue-50', textLight: 'text-blue-800' },
+      sky: { bg: 'bg-sky-500', text: 'text-sky-700', border: 'border-sky-300', lightBg: 'bg-sky-50', textLight: 'text-sky-800' },
+      indigo: { bg: 'bg-indigo-500', text: 'text-indigo-700', border: 'border-indigo-300', lightBg: 'bg-indigo-50', textLight: 'text-indigo-800' },
+      orange: { bg: 'bg-orange-500', text: 'text-orange-700', border: 'border-orange-300', lightBg: 'bg-orange-50', textLight: 'text-orange-800' }
+    };
+
+    // Helper functions
+    function getIntBytes(num) {
+      const buffer = new ArrayBuffer(4);
+      const view = new DataView(buffer);
+      view.setInt32(0, num, false);
+      const bytes = [
+        view.getUint8(0).toString(16).padStart(2, '0'),
+        view.getUint8(1).toString(16).padStart(2, '0'),
+        view.getUint8(2).toString(16).padStart(2, '0'),
+        view.getUint8(3).toString(16).padStart(2, '0')
+      ];
+      const uintValue = view.getUint32(0);
+      const bits = uintValue.toString(2).padStart(32, '0');
+      return { hex: bytes, bits };
+    }
+
+    function getFloatBytes(num) {
+      const buffer = new ArrayBuffer(4);
+      const view = new DataView(buffer);
+      view.setFloat32(0, num, false);
+      const bytes = [
+        view.getUint8(0).toString(16).padStart(2, '0'),
+        view.getUint8(1).toString(16).padStart(2, '0'),
+        view.getUint8(2).toString(16).padStart(2, '0'),
+        view.getUint8(3).toString(16).padStart(2, '0')
+      ];
+      const uintValue = view.getUint32(0);
+      const binary = uintValue.toString(2).padStart(32, '0');
+      const sign = binary[0];
+      const exponent = binary.substring(1, 9);
+      const mantissa = binary.substring(9);
+      return { hex: bytes, sign, exponent, mantissa, bits: binary };
+    }
+
+    function getStringBytes(str) {
+      const hex = [];
+      const chars = [];
+      const bits = [];
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i);
+        hex.push((code & 0xff).toString(16).padStart(2, '0'));
+        chars.push(str[i]);
+        bits.push((code & 0xff).toString(2).padStart(8, '0'));
+      }
+      hex.push('00');
+      chars.push('\\0');
+      bits.push('00000000');
+      return { hex, chars, bits };
+    }
+
+    function getBoolBytes(val) {
+      const byte = val ? '01' : '00';
+      const bits = val ? '00000001' : '00000000';
+      return { hex: [byte], bits };
+    }
+
+    // UI render functions
+    function renderGrid() {
+      const ramGrid = document.getElementById('ram-grid');
+      ramGrid.innerHTML = '';
+
+      const currentMemorySize = getMemorySize();
+
+      // Update header & title badges
+      const limitBadge = document.getElementById('ram-limit-badge');
+      if (limitBadge) limitBadge.innerText = `${currentMemorySize} Bytes (${currentMemorySize / 8} Rijen)`;
+      const countSpan = document.getElementById('ram-cell-count');
+      if (countSpan) countSpan.innerText = currentMemorySize;
+
+      // Create owner map
+      const cellOwnerMap = {};
+      variables.forEach(v => {
+        for (let i = 0; i < v.size; i++) {
+          cellOwnerMap[v.address + i] = { var: v, offset: i };
+        }
+      });
+
+      for (let i = 0; i < currentMemorySize; i++) {
+        const addr = BASE_ADDRESS + i;
+        const ownerInfo = cellOwnerMap[addr];
+        
+        let cellClass = 'bg-white border-slate-200 text-slate-400 hover:bg-slate-100/90 ';
+        let displayByte = '00';
+
+        if (ownerInfo) {
+          const v = ownerInfo.var;
+          const activeColor = colorMap[v.color];
+          cellClass = `${activeColor.lightBg} border-${v.color}-300 ${activeColor.text} `;
+          
+          if (v.id === selectedId) {
+            cellClass += `ring-2 ring-${v.color}-400 border-opacity-0 font-bold scale-[1.02] shadow-sm `;
+          }
+
+          displayByte = v.hexBytes[ownerInfo.offset] || '00';
+        }
+
+        const btn = document.createElement('button');
+        btn.className = `h-11 border rounded-lg flex flex-col justify-between p-1 transition-all text-left ${cellClass}`;
+        btn.innerHTML = `
+          <span class="text-[8px] font-mono opacity-60 block select-none">0x${addr.toString(16).toUpperCase()}</span>
+          <span class="text-xs font-mono font-semibold self-center z-10 ${ownerInfo ? '' : 'text-slate-300'}">${displayByte.toUpperCase()}</span>
+        `;
+
+        btn.onmouseenter = () => {
+          const info = document.getElementById('hover-info');
+          if (ownerInfo) {
+            info.innerHTML = `Adres: <b class="font-mono text-slate-800">0x${addr.toString(16).toUpperCase()} (${addr})</b> &middot; Behoort tot: <b class="text-slate-800">${ownerInfo.var.name}</b> &middot; Offset: <b class="font-mono text-slate-850">+${ownerInfo.offset} byte</b>`;
+          } else {
+            info.innerHTML = `Adres: <b class="font-mono text-slate-800">0x${addr.toString(16).toUpperCase()} (${addr})</b> &middot; <span class="text-emerald-600 font-semibold">Vrije byte in geheugen</span>`;
+          }
+        };
+
+        btn.onmouseleave = () => {
+          document.getElementById('hover-info').innerHTML = 'Beweeg over de geheugencellen om hun adressen te inspecteren.';
+        };
+
+        btn.onclick = () => {
+          if (ownerInfo) {
+            selectedId = ownerInfo.var.id;
+            updateUI();
+          }
+        };
+
+        ramGrid.appendChild(btn);
+      }
+    }
+
+    function renderVariables() {
+      const listDiv = document.getElementById('variables-list');
+      listDiv.innerHTML = '';
+
+      if (variables.length === 0) {
+        listDiv.className = 'col-span-2 block';
+        listDiv.innerHTML = `
+          <div class="text-xs italic text-slate-400 py-6 text-center border border-dashed rounded-xl">
+             Er staan op dit moment geen variabelen in het geheugen. Voeg er een toe om te beginnen!
+          </div>
+        `;
+        return;
+      } else {
+        listDiv.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      }
+
+      variables.forEach(v => {
+        const isSelected = selectedId === v.id;
+        const colSetup = colorMap[v.color];
+        
+        let borderClass = isSelected ? 'border-rose-500 bg-rose-50/10 shadow-sm' : 'border-slate-100 bg-slate-50/50 hover:bg-slate-50 hover:border-slate-200';
+        if (v.color !== 'rose' && isSelected) {
+          borderClass = `border-${v.color}-500 bg-${v.color}-50/10 shadow-sm`;
+        }
+
+        const div = document.createElement('div');
+        div.className = `flex justify-between items-center px-3 py-2.5 rounded-xl border-2 cursor-pointer transition-all ${borderClass}`;
+        
+        div.onclick = () => {
+          selectedId = v.id;
+          updateUI();
+        };
+
+        div.innerHTML = `
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full ${colSetup.bg} shrink-0"></div>
+            <div class="text-left leading-tight">
+              <div class="flex items-baseline gap-1">
+                <span class="text-[9px] font-mono text-slate-400 font-bold">${v.type}</span>
+                <span class="font-bold text-slate-800 text-sm">${v.name}</span>
+              </div>
+              <div class="text-[9.5px] text-slate-400 font-medium">
+                Adres: <span class="font-mono text-slate-600">0x${v.address.toString(16).toUpperCase()}</span> (+${v.size}B)
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 ml-2">
+            <span class="text-[11px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded max-w-[80px] overflow-hidden text-ellipsis whitespace-nowrap" title="${v.value}">
+              ${v.type === 'string' ? `"${v.value}"` : v.value}
+            </span>
+            <button class="btn-delete p-1 text-slate-300 hover:text-red-500 transition-colors" data-id="${v.id}">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+
+        div.querySelector('.btn-delete').onclick = (e) => {
+          e.stopPropagation();
+          variables = variables.filter(item => item.id !== v.id);
+          if (selectedId === v.id) {
+            selectedId = variables.length > 0 ? variables[0].id : null;
+          }
+          updateUI();
+        };
+
+        listDiv.appendChild(div);
+      });
+    }
+
+    function renderInspector() {
+      const activeName = document.getElementById('inspect-active-name');
+      const placeholder = document.getElementById('inspector-placeholder');
+      const content = document.getElementById('inspector-content');
+      const activeVar = variables.find(v => v.id === selectedId);
+
+      if (!activeVar) {
+        activeName.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        content.classList.add('hidden');
+        return;
+      }
+
+      activeName.classList.remove('hidden');
+      activeName.innerText = activeVar.name;
+      placeholder.classList.add('hidden');
+      content.classList.remove('hidden');
+
+      // Set class based on custom variable color
+      activeName.className = `text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-${activeVar.color}-50 text-${activeVar.color}-700 border border-${activeVar.color}-100`;
+
+      document.getElementById('inspect-address').innerText = `0x${activeVar.address.toString(16).toUpperCase()} (Dec: ${activeVar.address})`;
+      document.getElementById('inspect-size').innerText = `${activeVar.size} ${activeVar.size === 1 ? 'byte' : 'bytes'} (${activeVar.size * 8} bits)`;
+
+      const repArea = document.getElementById('representation-area');
+      repArea.innerHTML = '';
+
+      if (activeVar.type === 'int') {
+        const val = parseInt(activeVar.value) || 0;
+        const { hex, bits } = getIntBytes(val);
+
+        repArea.innerHTML = `
+          <div class="space-y-4">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Waarde in decimaal getal</span>
+              <div class="text-base font-mono font-bold text-slate-800">${val}</div>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">32-bit Binaire Layout (Integer &bull; 4 Bytes)</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                ${[0, 1, 2, 3].map(logicalIdx => {
+                  const subBits = bits.substring(logicalIdx * 8, (logicalIdx * 8) + 8);
+                  const isLSB = logicalIdx === 3;
+                  const isMSB = logicalIdx === 0;
+                  return `
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 text-center relative overflow-hidden">
+                      <div class="text-[7.5px] font-bold text-slate-400 mb-0.5 uppercase">Byte ${logicalIdx} ${isLSB ? '(LSB)' : (isMSB ? '(MSB)' : '')}</div>
+                      <div class="font-mono text-[10.5px] font-bold text-rose-600 tracking-wider">${subBits}</div>
+                      <div class="absolute bottom-0 right-0 left-0 h-0.5 bg-rose-500/10"></div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="mt-1.5 flex justify-between px-1">
+                <span class="text-[8px] font-bold text-slate-300 uppercase leading-none">Startadres (0x${activeVar.address.toString(16).toUpperCase()})</span>
+                <span class="text-[8px] font-bold text-slate-300 uppercase leading-none">Eindadres (0x${(activeVar.address + 3).toString(16).toUpperCase()})</span>
+              </div>
+            </div>
+            <div class="bg-rose-50/50 p-3.5 rounded-xl border border-rose-100/30 text-xs text-slate-600 leading-relaxed">
+              <span class="font-bold text-rose-800 flex items-center gap-1 mb-1">
+                <i data-lucide="info" class="w-3.5 h-3.5 shrink-0 text-rose-600"></i> Geheugenanalyse
+              </span>
+              Een 32-bit Integer claimt exact <b>4 opeenvolgende bytes</b> in het RAM-geheugen. In de tabel zie je de hexadecimale bytes netjes verdeeld:
+              <div class="flex gap-1.5 mt-2 font-mono text-[10px] font-bold">
+                ${hex.map(hb => `<span class="px-1.5 py-0.5 bg-white border border-rose-200 rounded text-rose-700">0x${hb.toUpperCase()}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeVar.type === 'float') {
+        const val = parseFloat(activeVar.value) || 0.0;
+        const { hex, sign, exponent, mantissa } = getFloatBytes(val);
+
+        repArea.innerHTML = `
+          <div class="space-y-4">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Waarde in kommagetal</span>
+              <div class="text-base font-mono font-bold text-slate-800">${val}</div>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">32-bit Floating-Point Opbouw (4 Bytes)</span>
+              <div class="flex flex-col gap-1.5 font-sans text-xs">
+                <div class="bg-red-50/70 border border-red-200/60 px-3 py-2 rounded-xl flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-red-800 block">1. Teken (Sign bit) &bull; 1 bit</span>
+                    <span class="text-[10px] text-slate-500">Bepaalt plus (+) of min (-)</span>
+                  </div>
+                  <span class="text-xs font-mono font-bold bg-white px-2 py-0.5 border border-red-300 rounded">${sign} (${sign === '0' ? 'Positief +' : 'Negatief -'})</span>
+                </div>
+                <div class="bg-amber-50/70 border border-amber-200/60 px-3 py-2 rounded-xl flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-amber-800 block">2. Exponent (Macht / Schaal) &bull; 8 bits</span>
+                    <span class="text-[10px] text-slate-500">Bepaalt de grootteorde / plaats van de komma</span>
+                  </div>
+                  <span class="text-xs font-mono font-bold bg-white px-2 py-0.5 border border-amber-300 rounded">${exponent}</span>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-200/60 px-3 py-2 rounded-xl flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-emerald-800 block">3. Mantisse (Cijfers) &bull; 23 bits</span>
+                    <span class="text-[10px] text-slate-500">De exacte binaire cijfers van het getal</span>
+                  </div>
+                  <span class="text-xs font-mono font-bold bg-white px-2 py-0.5 border border-emerald-300 rounded select-all" title="Mantisse bits">${mantissa.substring(0, 8)}...</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Eenvoudige uitleg -->
+            <div class="bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-100/50 text-xs text-slate-700 space-y-2 leading-relaxed">
+              <span class="font-bold text-emerald-900 flex items-center gap-1.5">
+                <i data-lucide="info" class="w-4 h-4 text-emerald-600"></i> Hoe bewaart een computer een kommagetal?
+              </span>
+              <p>
+                Een <strong>Float</strong> (kommagetal) gebruikt net als een Integer exact <strong>4 bytes (32 bits)</strong> in het geheugen. 
+                De computer verdeelt deze 32 bits slim in drie onderdelen:
+              </p>
+              <ul class="list-disc list-inside space-y-1 text-slate-650 text-[11px] pl-1">
+                <li><strong>1 bit</strong> voor het <em>teken</em> (positief of negatief).</li>
+                <li><strong>8 bits</strong> voor de <em>exponent</em> (bepaalt waar de komma komt te staan).</li>
+                <li><strong>23 bits</strong> voor de <em>mantisse</em> (de cijfers zelf).</li>
+              </ul>
+              <p class="text-[11px] text-emerald-800 font-medium pt-1 border-t border-emerald-100">
+                💡 <em>Zo kan een computer heel grote én heel kleine kommagetallen efficiënt opslaan in 4 vaste geheugenblokjes!</em>
+              </p>
+            </div>
+          </div>
+        `;
+      } else if (activeVar.type === 'string') {
+        const { hex, chars, bits } = getStringBytes(activeVar.value);
+
+        repArea.innerHTML = `
+          <div class="space-y-3">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Inhoud (String)</span>
+              <div class="text-base font-mono font-bold text-slate-800 overflow-x-auto font-bold">"${activeVar.value}"</div>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">ASCII Karakterbytes in Geheugen (${chars.length} Bytes)</span>
+              <div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-h-[190px] overflow-y-auto pr-1">
+                ${chars.map((char, index) => {
+                  const isNull = char === '\\0';
+                  return `
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-1.5 flex flex-col justify-between items-center text-center">
+                      <span class="text-[11px] font-mono font-extrabold ${isNull ? 'bg-slate-200 text-slate-600' : 'bg-purple-100 text-purple-800'} px-1.5 py-0.5 rounded border ${isNull ? 'border-slate-300' : 'border-purple-200'}">
+                        ${isNull ? '\\0' : char}
+                      </span>
+                      <span class="text-[9.5px] font-mono font-bold text-slate-700 mt-1">0x${hex[index].toUpperCase()}</span>
+                      <span class="text-[7.5px] font-mono text-slate-400 tracking-tighter">${bits[index]}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-100/40 text-[11px] text-slate-600 leading-relaxed">
+              In talen zoals C/C++ eindigt een string altijd met een extra lege byte genaamd de <b>Null-terminator (\\0 of 0x00)</b> zodat de computer weet waar de tekst ophoudt. Dat is waarom deze string <b>${activeVar.size} bytes</b> groot is (tekstlengte + 1).
+            </div>
+          </div>
+        `;
+      } else if (activeVar.type === 'bool') {
+        const val = activeVar.value === 'true';
+        const { hex, bits } = getBoolBytes(val);
+
+        repArea.innerHTML = `
+          <div class="space-y-3.5">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Logische Waarde</span>
+              <div class="text-base font-mono font-bold ${val ? 'text-amber-700' : 'text-slate-600'} flex items-center gap-2">
+                <span>${val ? 'TRUE (Waar)' : 'FALSE (Niet Waar)'}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full ${val ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'} font-sans font-semibold">
+                  ${val ? 'Bit 0 = 1' : 'Bit 0 = 0'}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">8-bit Binaire Layout (1 Byte in RAM)</span>
+              <div class="grid grid-cols-8 gap-1">
+                ${bits.split('').map((bit, idx) => {
+                  const isValueBit = idx === 7;
+                  return `
+                    <div class="border rounded-lg p-1 text-center font-mono ${isValueBit ? (val ? 'bg-amber-100 border-amber-300 text-amber-900 font-bold' : 'bg-slate-100 border-slate-300 text-slate-700 font-bold') : 'bg-slate-50 border-slate-200 text-slate-400'}">
+                      <div class="text-[7.5px] opacity-70">b${7 - idx}</div>
+                      <div class="text-xs">${bit}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="mt-1 flex justify-between text-[8px] text-slate-400 font-semibold uppercase">
+                <span>7 Ongebruikte bits (0)</span>
+                <span>Bit 0 (Waarde)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 font-mono">
+              <div class="bg-slate-50 border border-slate-200 p-2 text-center rounded-xl">
+                <span class="text-[9px] font-sans font-semibold text-slate-400 block mb-0.5">Binaire Representatie</span>
+                <span class="text-xs font-bold text-amber-700">${bits}</span>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 p-2 text-center rounded-xl">
+                <span class="text-[9px] font-sans font-semibold text-slate-400 block mb-0.5">Geheugencel Hex</span>
+                <span class="text-xs font-bold text-amber-700">0x${hex[0].toUpperCase()}</span>
+              </div>
+            </div>
+
+            <div class="bg-amber-50/60 p-3 rounded-xl border border-amber-100/60 text-xs text-slate-700 leading-relaxed space-y-1">
+              <span class="font-bold text-amber-900 flex items-center gap-1.5">
+                <i data-lucide="info" class="w-3.5 h-3.5 shrink-0 text-amber-600"></i> Waarom 1 hele Byte voor 1 Bit?
+              </span>
+              <p class="text-[11px] text-slate-650 leading-relaxed">
+                Een <strong>Boolean</strong> heeft technisch maar 1 bit nodig (0 of 1), maar de computer wijst toch een complete <strong>Byte (8 bits)</strong> toe. Dit komt doordat het geheugen geadresseerd wordt per byte. We kunnen geen losse bits direct van een adres voorzien!
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      // Re-trigger Lucide icons render for dynamic icons
+      try {
+        lucide.createIcons();
+      } catch (e) {}
+    }
+
+    function updateUI() {
+      renderGrid();
+      renderVariables();
+      renderInspector();
+    }
+
+    // Input swap events
+    const newType = document.getElementById('new-type');
+    const newValContainer = document.getElementById('new-value-container');
+
+    newType.onchange = () => {
+      const type = newType.value;
+      if (type === 'int') {
+        newValContainer.innerHTML = '<input id="new-value" type="number" value="42" class="border rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-rose-500 outline-none w-full">';
+      } else if (type === 'float') {
+        newValContainer.innerHTML = '<input id="new-value" type="text" value="12.5" class="border rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-rose-500 outline-none w-full">';
+      } else if (type === 'string') {
+        newValContainer.innerHTML = '<input id="new-value" type="text" value="ZOO" class="border rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-rose-500 outline-none w-full">';
+      } else if (type === 'bool') {
+        newValContainer.innerHTML = `
+          <select id="new-value" class="border rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-rose-500 outline-none bg-white w-full">
+            <option value="true">true</option>
+            <option value="false">false</option>
+          </select>
+        `;
+      }
+    };
+
+    // Allocation logic
+    document.getElementById('btn-add-var').onclick = () => {
+      const nameInput = document.getElementById('new-name');
+      const valInput = document.getElementById('new-value');
+      const name = nameInput.value.trim().replace(/[^a-zA-Z0-9]/g, '');
+
+      if (!name) {
+        alert('Vul een geldige variabelenaam in (geen spaties of symbolen).');
+        return;
+      }
+
+      if (variables.some(v => v.name.toLowerCase() === name.toLowerCase())) {
+        alert(`Er bestaat al een variabele met de naam "${name}"!`);
+        return;
+      }
+
+      const type = newType.value;
+      const rawVal = valInput.value;
+      let size = 0;
+      let hexBytes = [];
+
+      if (type === 'int') {
+        const parsed = parseInt(rawVal) || 0;
+        const res = getIntBytes(parsed);
+        hexBytes = res.hex;
+        size = 4;
+      } else if (type === 'float') {
+        const parsed = parseFloat(rawVal) || 0.0;
+        const res = getFloatBytes(parsed);
+        hexBytes = res.hex;
+        size = 4;
+      } else if (type === 'string') {
+        const res = getStringBytes(rawVal || '');
+        hexBytes = res.hex;
+        size = hexBytes.length;
+      } else if (type === 'bool') {
+        const parsed = rawVal === 'true';
+        const res = getBoolBytes(parsed);
+        hexBytes = res.hex;
+        size = 1;
+      }
+
+      // Check free consecutive memory slots
+      const usedBytes = new Set();
+      variables.forEach(v => {
+        for (let idx = 0; idx < v.size; idx++) {
+          usedBytes.add(v.address + idx);
+        }
+      });
+
+      const MAX_ALLOC_LIMIT = 128;
+      let targetAddress = -1;
+      for (let addr = BASE_ADDRESS; addr <= BASE_ADDRESS + MAX_ALLOC_LIMIT - size; addr++) {
+        let fits = true;
+        for (let s = 0; s < size; s++) {
+          if (usedBytes.has(addr + s)) {
+            fits = false;
+            break;
+          }
+        }
+        if (fits) {
+          targetAddress = addr;
+          break;
+        }
+      }
+
+      if (targetAddress === -1) {
+        alert('Fout: Geen aaneengesloten vrije ruimte van ' + size + ' bytes geadresseerd in het RAM-geheugen!');
+        return;
+      }
+
+      // Select random unused color
+      const usedColors = variables.map(v => v.color);
+      const chosenColor = colors.find(c => !usedColors.includes(c)) || colors[Math.floor(Math.random() * colors.length)];
+
+      const newVar = {
+        id: Date.now().toString(),
+        name,
+        type,
+        value: rawVal,
+        address: targetAddress,
+        size,
+        hexBytes,
+        color: chosenColor
+      };
+
+      variables.push(newVar);
+      selectedId = newVar.id;
+      nameInput.value = '';
+      updateUI();
+    };
+
+    // Start
+    updateUI();
+    lucide.createIcons();
+
+
+    // Auto-resizing logic that accurately measures true content height (allows shrinking down cleanly)
+    function getAppHeight() {
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) {
+            const cardRect = card.getBoundingClientRect();
+            const bodyStyle = window.getComputedStyle(document.body);
+            const padTop = parseFloat(bodyStyle.paddingTop) || 0;
+            const padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+            const marginTop = parseFloat(bodyStyle.marginTop) || 0;
+            const marginBottom = parseFloat(bodyStyle.marginBottom) || 0;
+            return Math.ceil(cardRect.height + padTop + padBottom + marginTop + marginBottom + 4);
+        }
+        return Math.ceil(document.body.getBoundingClientRect().height);
+    }
+
+    let resizeTimeout;
+    function sendHeight() {
+        if (window.parent && window.parent !== window) {
+            const height = getAppHeight();
+            if (!height || height < 50) return;
+
+            // Same-origin direct resize
+            try {
+                const iframe = window.frameElement;
+                if (iframe) {
+                    iframe.style.height = height + 'px';
+                }
+            } catch (e) {}
+
+            // Cross-origin message for index.html / custom parent listener
+            window.parent.postMessage({
+                type: 'resize-iframe',
+                height: height,
+                iframeSrc: window.location.pathname
+            }, '*');
+
+            // Cross-origin message for Moodle / standard players
+            window.parent.postMessage({
+                type: 'resize',
+                height: height
+            }, '*');
+        }
+    }
+
+    function debouncedSendHeight() {
+        sendHeight();
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(sendHeight, 60);
+    }
+
+    window.addEventListener('load', debouncedSendHeight);
+    window.addEventListener('resize', debouncedSendHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(debouncedSendHeight);
+        const card = document.querySelector('.max-w-7xl') || document.body.firstElementChild;
+        if (card) resizeObserver.observe(card);
+        resizeObserver.observe(document.body);
+    } else if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(debouncedSendHeight);
+        observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+    }
+  </script>
+</body>
+</html>

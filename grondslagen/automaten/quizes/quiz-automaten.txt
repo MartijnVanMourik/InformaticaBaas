@@ -1,0 +1,256 @@
+========================================================================
+  QUIZ: EINDIGE AUTOMATEN (B3)
+========================================================================
+
+Vraag 1: Wat is de juiste definitie van een <strong>eindige automaat</strong> (<em>Finite State Machine</em> of FSM) in de informatica?
+A. Een wiskundig rekenmodel met een vastgesteld (eindig) aantal toestanden dat op basis van invoer stapsgewijs overgaat van de ene toestand naar de andere.
+B. Een rekenmodel dat tijdens de uitvoering dynamisch nieuwe toestanden en variabelen aanmaakt in het geheugen naarmate de invoerreeks toeneemt.
+C. Een processorarchitectuur die instructies parallel verwerkt doordat het systeem gelijktijdig in meerdere actieve toestanden kan verkeren.
+D. Een algoritme dat uitsluitend invoerreeksen van een vooraf begrensde, vaste lengte kan inlezen en verwerken.
+E. Een zelfrijdend transportsysteem dat zonder menselijke tussenkomst navigeert.
+
+Correct antwoord: A
+Uitleg: Een eindige automaat is een formeel rekenmodel met een vastgesteld (eindig) aantal toestanden. Het bevindt zich op ieder moment in exact één toestand en verandert stapsgewijs van toestand op basis van de ontvangen invoer.
+
+------------------------------------------------------------------------
+
+Vraag 2: In de introductie wordt een <strong>slimme thermostaat</strong> gemodelleerd met twee toestanden: <em>CV UIT</em> en <em>CV AAN</em>. Wat fungeert in dit systeem als de <strong>invoer</strong> die een toestandsovergang activeert?
+A. De sensorvergelijking van de gemeten kamertemperatuur ten opzichte van de richttemperatuur (bijv. temperatuur < of > gewenst).
+B. De actuele status van de verwarmingsketel (namelijk of de brander op dit moment fysiek aan of uit staat).
+C. Het elektronische stuursignaal (actuator) dat de thermostaat naar de pomp stuurt om warm water rond te pompen.
+D. Het berekende daggemiddelde van de buitentemperatuur dat in het geheugen van de thermostaat wordt opgeslagen.
+E. Het merk en typenummer van de geïnstalleerde cv-ketel.
+
+Correct antwoord: A
+Uitleg: De sensorvergelijking ten opzichte van de gewenste doeltemperatuur is de invoer. Is de temperatuur lager dan gewenst, dan triggert die invoerconditie een overgang naar CV AAN; is de richttemperatuur bereikt of overschreden, dan leidt die invoer tot CV UIT.
+
+------------------------------------------------------------------------
+
+Vraag 3: Een eindige automaat wordt visueel weergegeven als een <strong>toestandsdiagram</strong>. Welke grafische symbolen worden standaard gebruikt voor respectievelijk de <strong>toestanden</strong> en de <strong>transities</strong>?
+A. Toestanden worden weergegeven als cirkels; transities worden weergegeven als gerichte pijlen.
+B. Toestanden worden weergegeven als ruiten (voor beslissingen); transities worden weergegeven als rechte verbindingslijnen zonder richting.
+C. Toestanden worden weergegeven als rechthoeken (voor acties); transities worden weergegeven als genummerde knooppunten.
+D. Toestanden worden weergegeven als gerichte pijlen; transities worden weergegeven als cirkelvormige tussenstations.
+E. Toestanden zijn tabellen; transities zijn SQL-queries.
+
+Correct antwoord: A
+Uitleg: In een toestandsdiagram worden de toestanden weergegeven met cirkels (knopen in een graaf), en de overgangen (transities) met gerichte pijlen die voorzien zijn van een invoerlabel.
+
+------------------------------------------------------------------------
+
+Vraag 4: Hoe herken je het <strong>beginpunt</strong> (de starttoestand) in een formeel toestandsdiagram?
+A. Aan een losse pijl die van buitenaf naar de toestand wijst zonder dat deze uit een andere toestand komt.
+B. Aan een dubbele cirkelrand om de betreffende toestand.
+C. Aan het feit dat er vanuit die toestand uitsluitend uitgaande pijlen vertrekken en er nooit een transitie naar mag terugkeren.
+D. Aan een toestand die verplicht altijd aangeduid moet zijn met het label 'S1' of 'Toestand 1'.
+E. Aan een toestand die gearceerd is met een zebrapatroon.
+
+Correct antwoord: A
+Uitleg: De starttoestand wordt aangeduid met een binnenkomende pijl die van buitenaf direct naar de toestand wijst, zonder dat deze uit een andere toestand afkomstig is.
+
+------------------------------------------------------------------------
+
+Vraag 5: Hoe herken je een <strong>eindtoestand</strong> (accepttoestand) in een toestandsdiagram, en wat betekent het wanneer de automaat hier eindigt na het verwerken van alle invoer?
+A. Aan een dubbele cirkel; het betekent dat de volledige invoerreeks volgens de regels van de automaat geldig is en wordt geaccepteerd.
+B. Aan een toestand waar géén uitgaande pijlen meer uit vertrekken; het betekent dat de automaat direct stopt en een foutmelding geeft.
+C. Aan een enkele cirkel met een pijl die naar buiten het diagram wijst; het betekent dat de automaat automatisch reset naar de begintoestand.
+D. Aan een stippellijn rondom de cirkel; het betekent dat de automaat in een pauzestand staat voor aanvullende invoer.
+E. Aan een toestand die rood gekleurd is in het schema.
+
+Correct antwoord: A
+Uitleg: Een eindtoestand wordt weergegeven met een dubbele cirkel. Als een invoerreeks volledig is verwerkt en de automaat staat in een accepttoestand, is de invoerreeks goedgekeurd (geaccepteerd/geldig).
+
+------------------------------------------------------------------------
+
+Vraag 6: In het lift-voorbeeld (paragraaf 3.4) staat de lift op de <strong>eerste verdieping (1)</strong>. Een passagier drukt op knop <strong>1</strong>. Wat gebeurt er volgens de theorie van eindige automaten?
+A. Er vindt een zelf-loop plaats: een transitie van toestand 1 naar dezelfde toestand 1; de actieve toestand verandert niet.
+B. De invoer wordt als ongeldig afgewezen, omdat een formele transitie in een automaat verplicht naar een andere toestand moet leiden.
+C. De automaat raakt in een oneindige lus (deadlock) waardoor er geen opvolgende knopdrukken meer geregistreerd kunnen worden.
+D. De knopdruk wordt genegeerd zonder dat er een transitie in het wiskundig model plaatsvindt.
+E. De automaat loopt vast omdat er geen transitie voor die knop bestaat.
+
+Correct antwoord: A
+Uitleg: Dit is een zelf-loop (self-loop): een formele transitie van toestand 1 naar dezelfde toestand 1. De toestand verandert niet, maar de invoer wordt wél conform de overgangsregels verwerkt.
+
+------------------------------------------------------------------------
+
+Vraag 7: Wat maakt een eindige automaat <strong>deterministisch</strong> (zoals in <em>Deterministic Finite Automaton</em>, DFA)?
+A. Vanuit elke toestand is er voor ieder mogelijk invoersymbool precies één eenduidige overgang naar een volgende toestand.
+B. De automaat bereikt bij iedere willekeurige invoerreeks gegarandeerd altijd een acceptatietoestand.
+C. Vanuit een toestand kunnen voor één enkel invoersymbool meerdere overgangen tegelijk actief zijn langs parallelle paden.
+D. De automaat analyseert van tevoren de volledige invoerreeks om de kortste route naar de eindtoestand te bepalen.
+E. De automaat kan meerdere invoertekens tegelijkertijd inlezen.
+
+Correct antwoord: A
+Uitleg: Deterministisch betekent dat het verloop volledig eenduidig vastligt: vanuit iedere toestand is er voor elk mogelijk invoersymbool precies één gedefinieerde overgang naar een volgende toestand. Er is geen sprake van toeval of parallelle keuzepaden.
+
+------------------------------------------------------------------------
+
+Vraag 8: Wat is de functie van een <strong>transitietabel</strong> bij het ontwerpen of analyseren van een eindige automaat?
+A. Het overzichtelijk vastleggen naar welke toestand het systeem overgaat voor elke combinatie van huidige toestand en invoersymbool.
+B. Het in chronologische volgorde loggen van alle eerder bezochte toestanden tijdens een actieve sessie van de automaat.
+C. Het compleet opsommen van alle mogelijke geldige woorden en reeksen die de automaat kan accepteren.
+D. Het bijhouden van de statistische frequentie waarmee specifieke transities door gebruikers gekozen worden.
+E. NFA's werken alleen met letters, terwijl DFA's alleen cijfers kunnen inlezen.
+
+Correct antwoord: A
+Uitleg: Een transitietabel legt de overgangsfunctie (δ) vast in tabelvorm: voor elke combinatie van huidige toestand en invoersymbool zie je direct wat de volgende toestand wordt.
+
+------------------------------------------------------------------------
+
+Vraag 9: In paragraaf 3.7 wordt beschreven dat eindige automaten kunnen worden gebruikt als <strong>generator</strong>. Wat houdt deze toepassing in?
+A. Het stapsgewijs produceren van gegarandeerd geldige reeksen symbolen (zoals postcodes of zinnen) door transities in het diagram te volgen.
+B. Het analyseren en controleren van een door de gebruiker ingevoerde reeks tekens om te verifiëren of deze aan de grammaticaregels voldoet.
+C. Het automatisch corrigeren en herstellen van foutieve invoerreeksen naar de dichtstbijzijnde geldige toestand in het diagram.
+D. Het dynamisch aanmaken van nieuwe toestanden en overgangen wanneer een gegenereerd patroon te complex wordt.
+E. Een generator converteert tekst naar binaire getallen, een validator converteert getallen naar tekst.
+
+Correct antwoord: A
+Uitleg: Als generator genereert de automaat geldige output (zoals postcodes of grammaticaal correcte zinnen) door willekeurige of geplande geldige paden door de toestandsovergangen te volgen.
+
+------------------------------------------------------------------------
+
+Vraag 10: Hieronder zie je het toestandsdiagram van een eindige automaat die Nederlandse postcodes modelleert:
+
+  <svg viewBox="0 0 650 110" width="100%" height="110" style="max-width:650px; display:block; margin:0 auto; font-family:sans-serif;">
+    <defs>
+      <marker id="arr-pc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        
+      </marker>
+    </defs>
+    <line x1="8" y1="55" x2="28" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" />
+    <line x1="68" y1="55" x2="108" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" />
+    <text x="88" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">[1-9]</text>
+    <line x1="148" y1="55" x2="188" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" />
+    <text x="168" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">[0-9]</text>
+    <line x1="228" y1="55" x2="268" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" />
+    <text x="248" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">[0-9]</text>
+    <line x1="308" y1="55" x2="348" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" />
+    <text x="328" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">[0-9]</text>
+    <line x1="388" y1="55" x2="428" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" />
+    <text x="408" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">spatie</text>
+    <line x1="468" y1="55" x2="508" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" />
+    <text x="488" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">[A-Z]</text>
+    <line x1="548" y1="55" x2="588" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" />
+    <text x="568" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">[A-Z]</text>
+
+    <circle cx="48" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" />
+    <text x="48" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">S₀</text>
+    <circle cx="128" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" />
+    <text x="128" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">S₁</text>
+    <circle cx="208" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" />
+    <text x="208" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">S₂</text>
+    <circle cx="288" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" />
+    <text x="288" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">S₃</text>
+    <circle cx="368" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" />
+    <text x="368" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">S₄</text>
+    <circle cx="448" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" />
+    <text x="448" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">S₅</text>
+    <circle cx="528" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" />
+    <text x="528" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">S₆</text>
+
+    <circle cx="608" cy="55" r="19" fill="#ffffff" stroke="#0d9488" stroke-width="2" />
+    <circle cx="608" cy="55" r="15" fill="#ffffff" stroke="#0d9488" stroke-width="1.5" />
+    <text x="608" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">S₇</text>
+  </svg>
+  
+    <strong>Overgangen:</strong> Start → S₀ → [1-9] → S₁ → [0-9] → S₂ → [0-9] → S₃ → [0-9] → S₄ → [spatie] → S₅ → [A-Z] → S₆ → [A-Z] → S₇ (dubbele cirkel / accepttoestand)
+  
+
+Welke conclusie over de <strong>structuur van een geldige postcode</strong> stel je vast aan de hand van de toestanden en transities van deze automaat?
+A. Een postcode bestaat uit precies 4 cijfers (begint met 1-9, nooit met een 0), gevolgd door een verplichte spatie en precies 2 letters, omdat het pad van S₀ naar accepttoestand S₇ precies 7 opeenvolgende stappen zonder lussen telt.
+B. Een postcode mag ook met een 0 beginnen en een willekeurig aantal cijfers bevatten, omdat er lussen aanwezig zijn op de cijfertoestanden.
+C. Een postcode mag na 4 cijfers stoppen of na 1 letter eindigen, omdat toestand S₄ en S₆ eveneens als accepttoestanden zijn gedefinieerd.
+D. De spatie tussen de cijfers en letters is optioneel, omdat de automaat een directe overgang heeft van S₄ naar toestand S₆.
+E. Een automaat kan nooit getallen optellen die groter zijn dan 100.
+
+Correct antwoord: A
+Uitleg: Uit het toestandsdiagram kun je de structuur direct afleiden:<br>
+1. <strong>Eerste cijfer:</strong> De overgang van begintoestand S₀ naar S₁ staat uitsluitend [1-9] toe, dus een postcode mag nooit met een 0 beginnen.<br>
+2. <strong>Lengte van het getal:</strong> Omdat er geen herhaallussen (self-loops) zijn, moeten precies de 4 opeenvolgende cijferovergangen (S₀→S₁→S₂→S₃→S₄) worden doorlopen.<br>
+3. <strong>Spatie:</strong> De overgang van S₄ naar S₅ vereist verplicht een spatie.<br>
+4. <strong>Twee letters:</strong> Vanaf S₅ zijn er nog precies 2 letterovergangen [A-Z] nodig om de enige accepttoestand (S₇, herkenbaar aan de dubbele cirkel) te bereiken.
+
+------------------------------------------------------------------------
+
+Vraag 11: Wanneer wordt een invoerreeks door een eindige automaat die fungeert als <strong>validator</strong> (controleur) als <strong>geldig</strong> beoordeeld?
+A. Als alle invoertekens stapsgewijs via geldige transities zijn verwerkt én de automaat na het laatste teken in een accepttoestand (eindtoestand) staat.
+B. Zodra de automaat tijdens het verwerken van de invoer minstens één keer een accepttoestand passeert, ongeacht in welke toestand hij uiteindelijk stopt.
+C. Als alle invoertekens succesvol zijn afgewikkeld zonder dat de automaat vastloopt, ongeacht of de bereikte toestand een accepttoestand is.
+D. Alleen wanneer de automaat na het verwerken van de volledige reeks via een terugkoppeling weer precies terugkeert in de begintoestand.
+E. Ja, mits het alfabet uit niet meer dan twee symbolen bestaat.
+
+Correct antwoord: A
+Uitleg: Een validator accepteert een invoerreeks als alle karakters van de invoer volgens geldige transities zijn afgewikkeld én de automaat na het laatste karakter in een accepttoestand (eindtoestand) staat.
+
+------------------------------------------------------------------------
+
+Vraag 12: In de Kasteel-automaat (<em>Escape Room: Vind de schat en ontsnap uit het Kasteel</em>) begin je bij de Poort (Kamer 1). De overgangen zijn:<br>
+• Kamer 1: A → 2, B → 4<br>
+• Kamer 2: A → 3, B → 5<br>
+• Kamer 3: A → 4, B → 2<br>
+• Kamer 4: A → 1, B → 3<br>
+• Kamer 5: A → 2, B → 6 (Schatkamer)<br>
+Welke van de onderstaande routes leidt vanaf de startpoort direct naar de Schatkamer (Kamer 6)?
+A. A B B
+B. A B A
+C. B B B
+D. A A B
+E. 1234
+
+Correct antwoord: A
+Uitleg: We lopen de routes na:<br>
+• <strong>A B B:</strong> 1 → 2 → 5 → 6 (Schatkamer, juist!).<br>
+• <strong>A B A:</strong> 1 → 2 → 5 → keert via Deur A terug naar Kamer 2.<br>
+• <strong>B B B:</strong> 1 → 4 → 3 → 2 (eindigt in Kamer 2).<br>
+• <strong>A A B:</strong> 1 → 2 → 3 → 2 (keert via Deur B terug naar Kamer 2).
+
+------------------------------------------------------------------------
+
+Vraag 13: In sommige automaten kan een geldige invoerreeks <strong>oneindig lang</strong> worden gemaakt en tóch succesvol eindigen in de accepttoestand. Waardoor wordt deze mogelijkheid veroorzaakt?
+A. Doordat er lussen (cycli) in het diagram zitten, waardoor een pad willekeurig vaak kan ronddraaien voor het naar de accepttoestand doorreist.
+B. Doordat de automaat beschikt over een dynamische geheugenbuffer die automatisch meegroeit met de lengte van de invoerreeks.
+C. Doordat een invoerreeks altijd geldig is zolang de automaat niet tegen een toestand zonder uitgaande transities aanloopt.
+D. Doordat de begintoestand en de accepttoestand altijd exact dezelfde toestand moeten zijn om oneindige herhaling mogelijk te maken.
+E. Door alle mogelijke paden parallel in een relationele database op te slaan.
+
+Correct antwoord: A
+Uitleg: Als een automaat lussen of cycli bevat (waarbij je via een reeks transities weer terugkeert in dezelfde toestand), kan een route deze lus willekeurig vaak doorlopen alvorens door te reizen naar de accepttoestand.
+
+------------------------------------------------------------------------
+
+Vraag 14: In de meesteropdracht van de escape room wordt gevraagd om een route te vinden die <strong>alle kamers (toestanden) van het kasteel precies één keer bezoekt</strong> en eindigt in de Schatkamer. Welke term uit de grafentheorie beschrijft zo'n pad?
+A. Een Hamiltoniaans pad (een pad dat elke toestand/knoop precies één keer aandoet).
+B. Een Eulerpad (een pad dat elke deur/transitie precies één keer aandoet).
+C. Een Hamiltoniaanse cyclus (een gesloten route die alle toestanden aandoet en weer terugkeert naar het startpunt).
+D. Een Eulercyclus (een gesloten route die alle transities van het diagram exact één keer doorloopt).
+E. De toestand waarin de automaat overschakelt op batterijvoeding.
+
+Correct antwoord: A
+Uitleg: Een pad dat elke toestandsknoop (vertex) van een graaf precies één keer bezoekt heet een Hamiltoniaans pad. Als het pad ook weer zou terugkeren naar het beginpunt, zou het een Hamiltoniaanse cyclus heten. Een pad dat elke kant/transitie precies één keer aandoet heet daarentegen een Eulerpad.
+
+------------------------------------------------------------------------
+
+Vraag 15: In paragraaf 3.10 worden de <strong>beperkingen aan automaten</strong> behandeld. Wat is de fundamentele zwakte van een eindige automaat (FSM)?
+A. Een eindige automaat heeft geen extern geheugen; hij kan niet tellen of onthouden wat hij eerder heeft verwerkt.
+B. Een eindige automaat kan geen invoerreeksen verwerken die langer zijn dan het totale aantal toestanden in zijn diagram.
+C. Een eindige automaat kan uitsluitend deterministische overgangen uitvoeren en kan daarom niet omgaan met keuzemogelijkheden of vertakkingen.
+D. Een eindige automaat kan alleen lineaire ketens doorlopen en raakt defect zodra transities elkaar kruisen of teruglopen.
+E. Nee, een automaat crasht onmiddellijk als er meer dan één dubbele cirkel in het diagram staat.
+
+Correct antwoord: A
+Uitleg: Een eindige automaat heeft geen extern geheugen. Hij 'weet' alleen in welke toestand hij zich op dit moment bevindt. Hij kan niet tellen hoe vaak hij ergens is geweest en kan eerdere invoer niet onthouden.
+
+------------------------------------------------------------------------
+
+Vraag 16: Waarom kan een standaard eindige automaat (FSM) niet controleren of willekeurig diep geneste HTML-tags (zoals <code><span>...</span></code>) correct zijn geopend en gesloten?
+A. Omdat het matchen van willekeurig diepe sluitingstags een stapelgeheugen (stack) vereist om te onthouden welke tags in welke volgorde zijn geopend.
+B. Omdat een eindige automaat alleen invoerreeksen van een vooraf begrensde maximumlengte kan valideren en HTML-documenten onbegrensd groot kunnen zijn.
+C. Omdat HTML een niet-deterministische taal is en een automaat uitsluitend deterministische overgangen ondersteunt.
+D. Omdat het invoeralfabet van een automaat beperkt is tot binaire symbolen en geen speciale tekens zoals haakjes (<, >) of slashes (/) kan bevatten.
+E. Om te zorgen dat de broncode automatisch in machinetaal wordt gecompileerd.
+
+Correct antwoord: A
+Uitleg: Om willekeurig diep geneste tags te controleren moet je kunnen onthouden welke tags in welke volgorde zijn geopend om te controleren of de juiste sluitingstags volgen. Hiervoor is een stapelgeheugen (stack) nodig, wat een eindige automaat van nature niet heeft.
+
+------------------------------------------------------------------------

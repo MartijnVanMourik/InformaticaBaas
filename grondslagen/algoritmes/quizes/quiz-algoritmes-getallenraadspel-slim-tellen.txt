@@ -1,0 +1,171 @@
+========================================================================
+  QUIZ: LES 2 & 3: SLIM TELLEN & HET GETALLENRAADSPEL
+========================================================================
+
+Vraag 1: Je speelt het getallenraadspel tussen 1 en 100 met de <strong>lineaire methode</strong> (je gokt 1, 2, 3, 4, ...). Hoeveel stappen heb je in het <strong>slechtste geval (worst-case)</strong> nodig om het gezochte getal te vinden?
+A. 1 stap
+B. 50 stappen
+C. 100 stappen
+D. 500 stappen
+E. 101 stappen
+
+Correct antwoord: C
+Uitleg: In het slechtste geval is het gezochte getal 100. Bij lineair zoeken moet je dan alle 100 getallen één voor één proberen.
+
+------------------------------------------------------------------------
+
+Vraag 2: Bij het <strong>binair zoeken (verdeel-en-heers)</strong> in het bereik 1 t/m 100, welk getal kies je als je <strong>allereerste gok</strong> om het zoekgebied direct optimaal te verdelen?
+A. 1
+B. 25
+C. 50
+D. 100
+E. 75
+
+Correct antwoord: C
+Uitleg: Bij binair zoeken kies je altijd exact het midden van het zoekgebied. Tussen 1 en 100 is de eerste gok dus 50.
+
+------------------------------------------------------------------------
+
+Vraag 3: Wat is de kern van de <strong>Verdeel-en-heers (Divide and Conquer)</strong> strategie bij zoekalgoritmen?
+A. Je splitst de lijst in twee helften en doorzoekt daarna beide helften tegelijkertijd.
+B. Je kiest telkens het middelste element en elimineert direct de helft die het niet kan zijn.
+C. Je zoekt eerst in de eerste 10 elementen; als het er niet in zit, sla je steeds 10 elementen over.
+D. Je sorteert de lijst opnieuw na elke foutieve gok om de afstand kleiner te maken.
+E. Je probeert alleen oneven getallen omdat even getallen statistisch minder vaak voorkomen.
+
+Correct antwoord: B
+Uitleg: Verdeel-en-heers houdt in dat je het probleem opbreekt door telkens het midden te kiezen en de helft die het niet kan zijn volledig uit te sluiten.
+
+------------------------------------------------------------------------
+
+Vraag 4: Stel dat je een getal moet zoeken in een gesorteerde lijst van <strong>1.000.000 items</strong>. Hoeveel stappen kost dit in de <strong>worst-case</strong> voor respectievelijk Lineair zoeken O(<i>n</i>) en Binair zoeken O(<i>n</i>)?
+A. Lineair: 1.000.000 stappen | Binair: 20 stappen
+B. Lineair: 500.000 stappen | Binair: 1.000 stappen
+C. Lineair: 1.000.000 stappen | Binair: 500.000 stappen
+D. Lineair: 500.000 stappen | Binair: 50 stappen
+E. Lineair: 20 stappen | Binair: 1.000.000 stappen
+
+Correct antwoord: A
+Uitleg: Bij lineair zoeken O(<i>n</i>) heeft de worst-case 1.000.000 stappen nodig. Bij binair zoeken O(<i>n</i>) halveert de lijst steeds, wat in maximaal 20 stappen klaar is (2<sup>20</sup> ≈ 1.048.576).
+
+------------------------------------------------------------------------
+
+Vraag 5: Je weet dat binair zoeken O(<i>n</i>) bij 1.000.000 getallen in de worst-case maximaal 20 stappen kost. Wat gebeurt er met het aantal worst-case stappen als het zoekgebied wordt <strong>verdubbeld naar 2.000.000 getallen</strong>?
+A. Het aantal stappen verdubbelt naar 40 stappen.
+B. Er schieten 10 stappen bij (totaal 30 stappen).
+C. Er komt slechts 1 extra stap bij (totaal 21 stappen).
+D. Het aantal stappen stijgt met het kwadraat (20<sup>2</sup> = 400 stappen).
+E. Het aantal stappen halveert naar 10 stappen.
+
+Correct antwoord: C
+Uitleg: Bij een logaritmische complexiteit O(<i>n</i>) met grondtal 2 kost het verdubbelen van de invoergrootte slechts 1 extra stap. Na 1 stap halveren is het probleem immers weer gereduceerd tot 1.000.000 items (20 + 1 = 21 stappen).
+
+------------------------------------------------------------------------
+
+Vraag 6: Welke belangrijke voorwaarde geldt er <strong>verplicht</strong> voor een lijst voordat je er het binaire zoekalgoritme op mag toepassen?
+A. De lijst moet een even aantal elementen bevatten.
+B. De lijst moet vooraf gesorteerd zijn op volgorde.
+C. De elementen in de lijst moeten uniek zijn (geen dubbelingen).
+D. Het aantal elementen moet een exacte macht van 2 zijn (zoals 16, 32, 64).
+E. Alle getallen in de lijst moeten strikt positief zijn.
+
+Correct antwoord: B
+Uitleg: Binair zoeken kan uitsluitend werken als de gegevens vooraf gesorteerd zijn. Anders kun je na het vergelijken met het midden niet weten welke helft geëlimineerd kan worden.
+
+------------------------------------------------------------------------
+
+Vraag 7: In de les wordt het tellen van leerlingen op het schoolplein vergeleken. Wat is het kenmerkende verschil tussen een <strong>lineair algoritme</strong> (1 docent telt) en een <strong>gedistribueerd algoritme</strong> (de groep telt slim zelf)?
+A. Een gedistribueerd algoritme voert in totaal minder optellingen uit dan een lineair algoritme.
+B. Een gedistribueerd algoritme verdeelt het werk over meerdere rekenpartijen die gelijktijdig (parallel) werken.
+C. Een gedistribueerd algoritme werkt alleen als het aantal mensen vooraf onbekend is.
+D. Een gedistribueerd algoritme vervangt de computer door een analoge stroomkaart.
+E. Een gedistribueerd algoritme slaat de getallen op in cloud-servers in plaats van werkgeheugen.
+
+Correct antwoord: B
+Uitleg: Een gedistribueerd/parallel algoritme verdeelt het rekenwerk over meerdere verwerkers die gelijktijdig (in parallel) werken, in plaats van dat één verwerker alles volgtijdelijk doet.
+
+------------------------------------------------------------------------
+
+Vraag 8: Bij het <em>Slim tellen</em>-algoritme op het schoolplein starten <strong>32 leerlingen</strong>. Iedereen staat en heeft het getal 1 in het hoofd. Nadat <strong>ronde 1</strong> voorbij is (koppels gevormd, 1 persoon per koppel gaat zitten en geeft zijn getal door): hoeveel mensen staan er nog en welk getal hebben zij in hun hoofd?
+A. 16 mensen staan nog, met elk het getal 1.
+B. 16 mensen staan nog, met elk het getal 2.
+C. 32 mensen staan nog, met elk het getal 2.
+D. 8 mensen staan nog, met elk het getal 4.
+E. 10.000 (100 × 100)
+
+Correct antwoord: B
+Uitleg: Ronde 1: 32 mensen vormen 16 koppels. Per koppel gaat 1 persoon zitten en geeft zijn getal (1) aan de staande partner. Er blijven 16 mensen staan met elks het getal 1 + 1 = 2.
+
+------------------------------------------------------------------------
+
+Vraag 9: Wat gebeurt er bij het <em>Slim tellen</em>-algoritme precies met de waarde van de leerling die besluit om te gaan zitten?
+A. De waarde gaat verloren en telt pas aan het eind weer mee.
+B. De waarde wordt opgeteld bij het getal van de staande partner, waarna de zittende leerling stopt met actief tellen.
+C. De waarde wordt direct doorgegeven aan de docent op het klembord.
+D. De zittende leerling vermenigvuldigt zijn getal met het getal van de staande partner.
+E. <i>n</i> + (<i>n</i> - 1)
+
+Correct antwoord: B
+Uitleg: De zittende leerling geeft zijn getal door aan de staande partner, die het optelt bij zijn eigen getal. Daarna hoeft de zittende leerling niets meer te doen.
+
+------------------------------------------------------------------------
+
+Vraag 10: Waarom heeft een groep van <strong>1.024 leerlingen</strong> bij het <em>Slim tellen</em>-algoritme exact <strong>10 rondes</strong> nodig om tot één eindtotaal te komen?
+A. Omdat 1024 / 10 = 102,4 (ongeveer 10 stappen per persoon).
+B. Omdat de groep elke ronde halveert en 2<sup>10</sup> = 1024.
+C. Omdat er in elke ronde 100 mensen tegelijk gaan zitten (1024 / 100 ≈ 10).
+D. Omdat de wortel van 1.024 gelijk is aan 32.
+E. Gauss heeft O(<i>n</i>) stappen nodig, lineair heeft O(log <i>n</i>) stappen nodig.
+
+Correct antwoord: B
+Uitleg: Omdat het aantal staande mensen elke ronde halveert (deel door 2). Na 10 rondes is de groep teruggebracht met een factor 2<sup>10</sup> = 1024 naar 1 eindpersoon.
+
+------------------------------------------------------------------------
+
+Vraag 11: Stel dat we alle <strong>18 miljoen inwoners van Nederland</strong> op een groot veld zetten en het <em>Slim tellen</em>-algoritme (halveren per ronde) laten uitvoeren. Hoeveel rondes zijn er ongeveer nodig om het exacte eindtotaal te krijgen?
+A. Slechts 25 rondes (want 2<sup>25</sup> ≈ 33,5 miljoen).
+B. Ongeveer 9.000 rondes (de helft van 18.000).
+C. Ongeveer 4.242 rondes (√18.000.000).
+D. 180 rondes.
+E. De exacte kloktijd in milliseconden op een standaard kantoorcomputer.
+
+Correct antwoord: A
+Uitleg: 2<sup>24</sup> ≈ 16,7 miljoen en 2<sup>25</sup> ≈ 33,5 miljoen. Voor 18 miljoen mensen zijn er dus slechts 25 halveringsrondes nodig om tot 1 eindpersoon te komen!
+
+------------------------------------------------------------------------
+
+Vraag 12: Wat is de <strong>best-case</strong> (het allerbeste geval) voor het binaire zoekalgoritme bij het raden van een getal tussen 1 en 100?
+A. 1 stap (wanneer het gezochte getal toevallig exact de eerste gok '50' is).
+B. 7 stappen (omdat binair zoeken altijd 7 stappen kost).
+C. 0 stappen.
+D. 2 stappen.
+E. Het algoritme kan slechts 1 element tegelijk in het geheugen opslaan.
+
+Correct antwoord: A
+Uitleg: De eerste gok bij binair zoeken is altijd het midden (50). Als het gezochte getal toevallig exact 50 is, is het algoritme in 1 stap klaar.
+
+------------------------------------------------------------------------
+
+Vraag 13: Je gebruikt de simulator voor het getallenraadspel (1-100) in binaire modus. Je eerste gok is <strong>50</strong> en de computer zegt: <em>"Het gezochte getal is HOGER"</em>. Welke getallen worden er in deze ene stap geëlimineerd uit het zoekgebied?
+A. Alleen het getal 50.
+B. De getallen 1 t/m 50 (50 getallen in totaal).
+C. De getallen 51 t/m 100 (50 getallen in totaal).
+D. De getallen 1 t/m 25 (25 getallen in totaal).
+E. O(<i>n</i>!) schaalt het beste van allemaal bij grote invoer.
+
+Correct antwoord: B
+Uitleg: Omdat het getal hoger is dan 50, kunnen de getallen 1 t/m 50 het niet meer zijn. Er blijven nog 50 getallen over (51 t/m 100).
+
+------------------------------------------------------------------------
+
+Vraag 14: Welke uitspraak over het verschil tussen lineaire complexiteit O(<i>n</i>) en logaritmische complexiteit O(<i>n</i>) is <strong>volledig juist</strong>?
+A. Bij O(<i>n</i>) schaalt de tijd evenredig met de invoer; bij O(<i>n</i>) kost het verdubbelen van de invoer slechts 1 extra stap.
+B. Bij O(<i>n</i>) wordt het probleem in tweeën gesplitst; bij O(<i>n</i>) wordt de lijst element voor element doorzocht.
+C. O(<i>n</i>) is alleen sneller dan O(<i>n</i>) bij heel kleine lijsten (minder dan 10 items).
+D. O(<i>n</i>) gebruikt meer geheugen dan O(<i>n</i>), maar voert minder vergelijkingen uit.
+E. De grafiek van binair zoeken stijgt sneller dan die van lineair zoeken.
+
+Correct antwoord: A
+Uitleg: Bij O(<i>n</i>) groeit de tijd recht evenredig mee met de invoergrootte. Bij O(<i>n</i>) stijgt de zoektijd extreem langzaam: het verdubbelen van de invoer kost slechts 1 extra stap.
+
+------------------------------------------------------------------------

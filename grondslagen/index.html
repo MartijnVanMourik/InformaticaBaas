@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InformaticaBaas - Grondslagen (B3 &amp; B4)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .animate-pulse-subtle {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .85;
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- Navigatiebalk bovenkant -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2 sm:gap-4">
+                <div class="flex items-center space-x-3 shrink-0">
+                    <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl transition-all shadow-sm">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-slate-600"></i>
+                        <span class="hidden sm:inline">Hoofddashboard</span>
+                    </a>
+                    <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+                    <div id="header-module-badge"
+                        class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-indigo-100 transition-colors duration-300 shrink-0">
+                        🧰
+                    </div>
+                    <div class="min-w-0">
+                        <span id="header-title"
+                            class="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight transition-all duration-300 block truncate">Grondslagen:
+                            Datastructuren</span>
+                        <span
+                            class="hidden md:inline-block text-xs font-semibold px-2 py-0.5 bg-teal-100 text-teal-800 rounded-full">Havo
+                            / Vwo</span>
+                    </div>
+                </div>
+
+                <!-- Module Switcher -->
+                <div class="flex items-center bg-slate-100 p-1 rounded-xl h-10 my-auto shrink-0">
+                    <button onclick="switchModule('b2')" id="btn-module-b2"
+                        class="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all bg-indigo-600 text-white shadow-sm whitespace-nowrap">🧰
+                        B1: Datastructuren</button>
+                    <button onclick="switchModule('algo')" id="btn-module-algo"
+                        class="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700 whitespace-nowrap">⚡
+                        B2: Algoritmen</button>
+                    <button onclick="switchModule('b3')" id="btn-module-b3"
+                        class="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700 whitespace-nowrap">🔄
+                        B3: Automaten</button>
+                    <button onclick="switchModule('b4')" id="btn-module-b4"
+                        class="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700 whitespace-nowrap">🔤
+                        B4: Grammatica's</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hoofdcontainer met Sidebar en Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full flex flex-col md:flex-row gap-8">
+
+        <!-- Sidebar Menu -->
+        <aside class="w-full md:w-64 shrink-0">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sticky top-24 shadow-sm space-y-1">
+                <!-- B2 SIDEBAR -->
+                <div class="pb-2.5 mb-2.5 border-b border-slate-100">
+                    <a href="../index.html" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-all">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-slate-400"></i>
+                        <span>← Naar Hoofddashboard</span>
+                    </a>
+                </div>
+                <div id="sidebar-algo" class="space-y-1">
+                    <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">De Lessenserie</p>
+
+                    <button onclick="switchTab('algo-intro')" id="menu-algo-intro"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-amber-500 text-white transition-all">
+                        <i data-lucide="book-open" class="w-5 h-5 shrink-0"></i>
+                        <span>Intro &amp; Syllabus</span>
+                    </button>
+
+                    <button onclick="switchTab('algo-kaarten')" id="menu-algo-kaarten"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">1</span>
+                        <span>Les 1: Kaarten &amp; RAM</span>
+                    </button>
+
+                    <button onclick="switchTab('algo-slimtellen')" id="menu-algo-slimtellen"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">2</span>
+                        <span>Les 2: Slim Tellen &amp; Gauss</span>
+                    </button>
+
+                    <button onclick="switchTab('algo-raadspel')" id="menu-algo-raadspel"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">3</span>
+                        <span>Les 3: Het Getallenraadspel</span>
+                    </button>
+
+                    <button onclick="switchTab('algo-doolhof')" id="menu-algo-doolhof"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">4</span>
+                        <span>Les 4: Doolhof &amp; Zoeken</span>
+                    </button>
+
+                    <button onclick="switchTab('algo-zoekvergelijker')" id="menu-algo-zoekvergelijker"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">5</span>
+                        <span>Les 5: Zoekvergelijker</span>
+                    </button>
+
+                    <button onclick="switchTab('algo-sorteervergelijker')" id="menu-algo-sorteervergelijker"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">6</span>
+                        <span>Les 6: Sorteervergelijker</span>
+                    </button>
+
+                    <button onclick="switchTab('algo-stadsgids')" id="menu-algo-stadsgids"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">7</span>
+                        <span>Les 7: Stadsgids (Grafen)</span>
+                    </button>
+
+                    <button onclick="switchTab('algo-modderdorp')" id="menu-algo-modderdorp"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">8</span>
+                        <span>Les 8: Modderdorp (MST)</span>
+                    </button>
+
+                    <button onclick="switchTab('algo-rugzak')" id="menu-algo-rugzak"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">9</span>
+                        <span>Les 9: Het Rugzakprobleem</span>
+                    </button>
+                </div>
+
+                <!-- B2 SIDEBAR -->
+                
+<div id="sidebar-b2" class="space-y-1 hidden">
+                    <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">De Lessenserie</p>
+
+                    <button onclick="switchTab('ds-intro')" id="menu-ds-intro"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="book-open" class="w-5 h-5 shrink-0"></i>
+                        <span>Intro &amp; Syllabus</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-von-neumann')" id="menu-ds-von-neumann"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">1</span>
+                        <span>Les 1: Von Neumann</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-memory')" id="menu-ds-memory"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">2</span>
+                        <span>Les 2: RAM &amp; Typen</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-array')" id="menu-ds-array"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">3</span>
+                        <span>Les 3: De Array</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-stack')" id="menu-ds-stack"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">4</span>
+                        <span>Les 4: De Stack</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-queue')" id="menu-ds-queue"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">5</span>
+                        <span>Les 5: De Queue</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-linked-list')" id="menu-ds-linked-list"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">6</span>
+                        <span>Les 6: Linked List</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-hashmap')" id="menu-ds-hashmap"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">7</span>
+                        <span>Les 7: Hashmap (Hashtabel)</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-binary-tree')" id="menu-ds-binary-tree"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">8</span>
+                        <span>Les 8: Binaire Zoekboom</span>
+                    </button>
+
+                    <button onclick="switchTab('ds-graph')" id="menu-ds-graph"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">9</span>
+                        <span>Les 9: Grafen (Graphs)</span>
+                    </button>
+                </div>
+
+                <!-- B3 SIDEBAR -->
+                <div id="sidebar-b3" class="space-y-1">
+                    <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">De Lessenserie</p>
+
+                    <button onclick="switchTab('syllabus')" id="menu-syllabus"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-teal-600 text-white transition-all">
+                        <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                        <span>Intro &amp; Syllabus</span>
+                    </button>
+
+                    <button onclick="switchTab('les1')" id="menu-les1"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">1</span>
+                        <span>Les 1: Wat is een FSM?</span>
+                    </button>
+
+                    <button onclick="switchTab('les2')" id="menu-les2"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">2</span>
+                        <span>Les 2: Toestanden &amp; Trein</span>
+                    </button>
+
+                    <button onclick="switchTab('les3')" id="menu-les3"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">3</span>
+                        <span>Les 3: De Generator</span>
+                    </button>
+
+                    <button onclick="switchTab('les4')" id="menu-les4"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">4</span>
+                        <span>Les 4: De Validator</span>
+                    </button>
+
+                    <button onclick="switchTab('les5')" id="menu-les5"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">5</span>
+                        <span>Les 5: Beperkingen</span>
+                    </button>
+
+                    <div class="pt-4 border-t border-slate-100 mt-4">
+                        <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">Extra &amp;
+                            Verdieping</p>
+                        <button onclick="switchTab('verdieping')" id="menu-verdieping"
+                            class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-teal-600 hover:bg-teal-50 transition-all">
+                            <svg class="w-5 h-5 text-teal-500 shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                            <span>Vwo Verdieping (NFA)</span>
+                        </button>
+                        <button onclick="switchTab('simulator-tab')" id="menu-simulator-tab"
+                            class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-teal-600 hover:bg-teal-50 transition-all">
+                            <svg class="w-5 h-5 text-teal-500 shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>Spoorwegen Simulator</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- B4 SIDEBAR -->
+                <div id="sidebar-b4" class="space-y-1 hidden">
+                    <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">De Lessenserie</p>
+
+                    <button onclick="switchTab('gram-intro')" id="menu-gram-intro"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="book-open" class="w-5 h-5 shrink-0"></i>
+                        <span>Intro &amp; Syllabus</span>
+                    </button>
+
+                    <button onclick="switchTab('gram-talen')" id="menu-gram-talen"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">1</span>
+                        <span>Les 1: Soorten Talen</span>
+                    </button>
+
+                    <button onclick="switchTab('gram-syntaxis')" id="menu-gram-syntaxis"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">2</span>
+                        <span>Les 2: Syntaxis</span>
+                    </button>
+
+                    <button onclick="switchTab('gram-bnf')" id="menu-gram-bnf"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">3</span>
+                        <span>Les 3: Grammatica's (BNF)</span>
+                    </button>
+
+                    <button onclick="switchTab('gram-fouten')" id="menu-gram-fouten"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <span
+                            class="w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500">4</span>
+                        <span>Les 4: Fouten &amp; Bugs</span>
+                    </button>
+                </div>
+
+                <!-- SHARED GLOSSARY BUTTON -->
+                <div class="pt-4 border-t border-slate-100 mt-4">
+                    <p class="text-xs font-bold text-slate-400 px-3 uppercase tracking-wider mb-2">Naslag &amp; Hulp</p>
+                    <button onclick="switchTab('begrippenkader')" id="menu-begrippenkader"
+                        class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="tag" class="w-5 h-5 text-slate-400 shrink-0"></i>
+                        <span>Begrippenkader</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Hoofdcontent panels -->
+        <main class="flex-grow min-w-0">
+
+            <!-- TAB 1: SYLLABUS / INTRO -->
+            <section id="tab-syllabus" class="space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Grondslagen (B) &bull;
+                        Subdomein B3</span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mt-1 mb-4">Eindige
+                        Automaten</h1>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Welkom bij de interactieve lessenserie over eindige automaten! Deze website sluit direct aan bij
+                        het schoolexamenprogramma voor het vak <strong>Informatica bovenbouw (havo/vwo)</strong>. We
+                        baseren ons op de officiële richtlijnen en didactische slides van de Radboud Universiteit.
+                    </p>
+
+                    <!-- PDF Referenties -->
+                    <div
+                        class="mt-6 p-4 bg-teal-50 border border-teal-100 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <span class="text-2xl mt-0.5">📂</span>
+                            <div>
+                                <h4 class="font-bold text-teal-900 text-sm">Gekoppelde bronnen</h4>
+                                <p class="text-xs text-teal-700 leading-normal">Tijdens deze lessen gebruiken we het
+                                    bestand <strong class="underline">examenprogramma_Informatica_havo-vwo.pdf</strong>,
+                                    en de lesbrieven <strong class="underline">Les 1 &amp; 2 - Eindige automaten en een
+                                        nooddienstregeling bij de spoorwegen.pdf</strong> en <strong
+                                        class="underline">Les 3 &amp; 4 - Toepassing eindige automaten.pdf</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Sectie -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div
+                        class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900 mb-2">📺 Introductievideo: Finite State Machines
+                            </h2>
+                            <p class="text-sm text-slate-600 mb-4">Bekijk deze korte, heldere animatie over hoe eindige
+                                automaten (of Finite State Machines) simpele processen, zoals een snoepautomaat, een
+                                game-vijand of een code-validator, wiskundig modelleren.</p>
+                        </div>
+                        <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 shadow">
+                            <iframe class="absolute inset-0 w-full h-full"
+                                src="https://www.youtube.com/embed/4XEK7OU2gIw"
+                                title="Finite State Machines - Computerphile" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Leerdoelen Card -->
+                    <div
+                        class="bg-gradient-to-br from-teal-500 to-emerald-600 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-teal-100">Jouw Doelen</span>
+                            <h2 class="text-2xl font-extrabold tracking-tight mt-1 mb-4">Wat leer je hier?</h2>
+                            <ul class="space-y-3 text-sm text-teal-50">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-300 font-bold">✓</span>
+                                    <span>Je legt uit wat een eindige automaat is en noemt de eigenschappen.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-300 font-bold">✓</span>
+                                    <span>Je leest en ontwerpt toestandsdiagrammen.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-300 font-bold">✓</span>
+                                    <span>Je past automaten toe als generator en als controlemiddel (validator).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-300 font-bold">✓</span>
+                                    <span>Je kent de structurele beperkingen (zoals het gebrek aan geheugen).</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="switchTab('les1')"
+                            class="mt-6 w-full py-3 bg-white text-teal-700 font-bold rounded-xl text-center shadow-lg shadow-teal-900/10 hover:bg-teal-50 transition-all">Start
+                            Les 1 &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: LES 1 -->
+            <section id="tab-les1" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Les 1 &bull; Theorie</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Wat is een Eindige Automaat?</h2>
+
+                    <p class="text-slate-600 mb-4 leading-relaxed text-sm">
+                        In het dagelijks leven zijn er veel apparaten die eenvoudige, voorspelbare taken hebben en
+                        steeds hetzelfde gedrag vertonen. Denk aan een <strong>snoepautomaat</strong>, een
+                        <strong>verkeerslicht</strong> of een <strong>lift</strong>. Dit soort systemen kunnen we
+                        uitstekend modelleren met een <strong>eindige automaat</strong> (Engels: <em>Finite State
+                            Machine</em> of <em>FSM</em>).
+                    </p>
+
+                    <!-- Informatica Toepassing Box -->
+                    <div
+                        class="mb-6 p-4 bg-slate-50 border border-slate-100 rounded-xl text-sm leading-relaxed text-slate-600">
+                        <h4 class="font-extrabold text-slate-900 text-xs mb-1.5 flex items-center gap-2">
+                            <span class="text-base">💻</span> Wat is een automaat in de informatica?
+                        </h4>
+                        <p class="text-xs">
+                            Binnen de <strong>informatica</strong> is een eindige automaat een fundamenteel wiskundig en
+                            logisch model. Het helpt software- en hardware-engineers om de werking van opeenvolgende
+                            stappen en systemen met vaste gedragingen foutloos te ontwerpen en te valideren.
+                        </p>
+                        <p class="text-xs mt-2 font-bold text-slate-700">
+                            We gebruiken eindige automaten in de informatica met name voor:
+                        </p>
+                        <ul class="list-disc list-inside mt-1.5 space-y-1 text-[11px] text-slate-500 ml-2">
+                            <li><strong>State Management &amp; Logica:</strong> Het beheren van de status in applicaties
+                                (zoals laadschermen, interactieve formulieren, webshop-bestelprocessen of het gedrag van
+                                vijanden in computergames).</li>
+                            <li><strong>Tekstverwerking &amp; Regex:</strong> Reguliere expressies (regex) gebruiken
+                                onder water eindige automaten om patronen in teksten (zoals e-mailadressen of postcodes)
+                                razendsnel te controleren op geldigheid.</li>
+                            <li><strong>Compilers &amp; Parsers:</strong> Het scannen van geschreven code in
+                                programmeertalen (zoals Java, Python of JavaScript) om te controleren op syntaxfouten
+                                voordat de code door de computer kan worden uitgevoerd.</li>
+                        </ul>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+                        <div class="p-4 bg-slate-50 border border-slate-100 rounded-xl">
+                            <span class="text-xs font-bold text-teal-600 uppercase">Eigenschap 1</span>
+                            <h4 class="font-bold text-slate-800 text-sm mt-1">Eén actieve toestand</h4>
+                            <p class="text-xs text-slate-500 mt-1">De automaat bevindt zich op elk moment in precies één
+                                specifieke toestand.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 border border-slate-100 rounded-xl">
+                            <span class="text-xs font-bold text-teal-600 uppercase">Eigenschap 2</span>
+                            <h4 class="font-bold text-slate-800 text-sm mt-1">Toestandsovergangen</h4>
+                            <p class="text-xs text-slate-500 mt-1">De automaat kan door invoer (triggers) wisselen van
+                                toestand (de transities).</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 border border-slate-100 rounded-xl">
+                            <span class="text-xs font-bold text-teal-600 uppercase">Eigenschap 3</span>
+                            <h4 class="font-bold text-slate-800 text-sm mt-1">Eindig veel toestanden</h4>
+                            <p class="text-xs text-slate-500 mt-1">Er is een strikt gelimiteerd, telbaar aantal
+                                mogelijke toestanden aanwezig.</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactieve Thermostaat Widget Embed -->
+                    <div class="my-6">
+                        <iframe src="automaten/automaten-thermostaat.html"
+                            style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 500px; overflow: hidden;"
+                            onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                            title="Slimme Thermostaat Simulator"></iframe>
+                    </div>
+                </div>
+
+                <!-- Casus & Transities: De Lift -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6">
+                    <div>
+                        <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Les 1 &bull; Diepere
+                            Duik</span>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-3">Toestandsovergangen (Transities) &amp;
+                            De Lift</h2>
+                        <p class="text-slate-600 leading-relaxed text-sm">
+                            Een van de belangrijkste onderdelen van een eindige automaat is de
+                            <strong>transitie</strong> (de toestandsovergang). Dit beschrijft hoe het systeem reageert
+                            op een bepaalde invoer door van de ene toestand naar de andere over te gaan.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm mt-2">
+                            Laten we kijken naar een <strong>lift</strong> die 3 verdiepingen bedient: de begane grond
+                            (<strong>BG</strong>), de eerste verdieping (<strong>1</strong>) en de tweede verdieping
+                            (<strong>2</strong>). Dit zijn onze 3 toestanden.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm mt-2">
+                            De invoer voor deze automaat is de verdiepingsknop die een passagier indrukt. Omdat je vanaf
+                            elke verdieping naar elk van de drie verdiepingen kunt reizen, kent deze automaat in totaal
+                            <strong>9 mogelijke transities</strong>:
+                        </p>
+                        <ul class="list-disc list-inside text-xs text-slate-500 mt-2 space-y-1 ml-2">
+                            <li><strong>Reizen tussen verdiepingen:</strong> Bijvoorbeeld van <code>BG</code> naar
+                                <code>1</code> (omhoog) of van <code>2</code> naar <code>BG</code> (omlaag).</li>
+                            <li><strong>Zelf-loops (Self-loops):</strong> Als de lift al op verdieping <code>1</code>
+                                staat en er wordt op knop <code>1</code> gedrukt, blijft de lift op <code>1</code>. De
+                                toestand verandert niet, maar er vindt wél een transitie plaats naar dezelfde toestand!
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- De Twee Basiselementen Uitleg (Toestand & Transitie) -->
+                    <div class="border-t border-slate-100 pt-4">
+                        <h4 class="font-extrabold text-slate-900 text-xs mb-3 flex items-center gap-2">
+                            <span class="text-base">🎨</span> De Twee Basis-Symbolen in het Schema
+                        </h4>
+                        <p class="text-slate-600 text-xs leading-relaxed mb-3">
+                            Aangezien de lift altijd stand-by staat en oneindig in bedrijf is, heeft dit
+                            toestandsdiagram <strong>geen begin- of eindtoestanden</strong>. De FSM wordt puur opgebouwd
+                            uit de twee basiselementen:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-3 bg-slate-50 border border-slate-100 rounded-xl flex items-start gap-3">
+                                <div
+                                    class="w-10 h-10 shrink-0 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-teal-600 shadow-sm">
+                                    <svg class="w-6 h-6" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="32" stroke="currentColor" stroke-width="6"
+                                            fill="none" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-xs">De Toestand (Cirkel)</h4>
+                                    <p class="text-[11px] text-slate-500 mt-0.5 leading-normal">
+                                        Dit is de cirkel in het schema. Het geeft de huidige status van het systeem of
+                                        apparaat aan. Bij de lift is de toestand de verdieping waar de lift stilstaat
+                                        (<code>BG</code>, <code>1</code> of <code>2</code>).
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-slate-50 border border-slate-100 rounded-xl flex items-start gap-3">
+                                <div
+                                    class="w-10 h-10 shrink-0 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-teal-600 shadow-sm">
+                                    <svg class="w-8 h-8" viewBox="0 0 100 100">
+                                        <line x1="15" y1="50" x2="70" y2="50" stroke="currentColor" stroke-width="6" />
+                                        <polygon points="70,42 85,50 70,58" fill="currentColor" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-xs">De Transitie (Gerichte Pijl)</h4>
+                                    <p class="text-[11px] text-slate-500 mt-0.5 leading-normal">
+                                        De gerichte pijl. Deze geeft de overgang aan van de ene toestand naar de andere
+                                        door een trigger (invoer). Bij de lift is dit de beweging na het indrukken van
+                                        een knop.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactieve Lift Widget (iframe embed) -->
+                    <iframe src="automaten/automaten-lift.html"
+                        style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 700px; overflow: hidden;"
+                        onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                        title="Lift Simulator"></iframe>
+                </div>
+
+                <!-- Game Opdracht Inleiding -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-4">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Opdracht &bull; Les 1
+                        Voorbereiding</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-2">🎮 Inleiding Tekenopdracht: Game-gedrag
+                        ontwerpen</h2>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Ter voorbereiding op de tekenopdracht waarin je het gedrag van een game-karakter modelleert met
+                        een toestandsdiagram, vind je hieronder de complete naslag van de theorie uit Les 1. Bestudeer
+                        de bouwstenen en de drie belangrijkste eigenschappen, en test je kennis met de Quick Check
+                        onderaan!
+                    </p>
+
+                    <!-- Theorie-Introductie Embed (iframe) -->
+                    <div class="my-4">
+                        <iframe src="automaten/automaten-eigenschappen.html"
+                            style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 1070px; overflow: hidden;"
+                            onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                            title="Theorie-Introductie Automaat"></iframe>
+                    </div>
+                </div>
+
+                <!-- Praktische Opdracht: Game-Bewaker Modelleren -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-4">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Praktische Opdracht &bull;
+                        Les 1 &amp; 2</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-2">🎮 Praktische Opdracht: Game-Bewaker
+                        Modelleren</h2>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Bekijk het fragment van de bewaker in de game en let goed op zijn gedrag. Ontwerp daarna een
+                        toestandsdiagram dat dit gedrag modelleert met behulp van de ingebouwde FSM Designer.
+                    </p>
+
+                    <!-- Game-Bewaker Opdracht Embed (iframe) -->
+                    <div class="my-4">
+                        <iframe src="automaten/automaten-bewaker-opdracht.html"
+                            style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 900px; overflow: hidden;"
+                            onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                            title="Game-Bewaker Modelleren (Opdracht)"></iframe>
+                    </div>
+                </div>
+
+                <!-- Uitwerking: Game-Bewaker Modelleren -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-4">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Uitwerking &bull; Les 1
+                        &amp; 2</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-2">🔓 Uitwerking: Game-Bewaker Modelleren</h2>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Heb je zelf een poging gedaan om het gedrag te modelleren? Bekijk hier de interactieve
+                        uitwerking van het toestandsdiagram met een toelichting per toestand en een complete
+                        transitietabel.
+                    </p>
+
+                    <!-- Game-Bewaker Uitwerking Embed (iframe) -->
+                    <div class="my-4">
+                        <iframe src="automaten/automaten-bewaker-uitwerking.html"
+                            style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 680px; overflow: hidden;"
+                            onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                            title="Game-Bewaker Modelleren (Uitwerking)"></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: LES 2 -->
+            <section id="tab-les2" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Les 2 &bull; Theorie</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Toestandsdiagrammen &amp; De
+                        Nooddienstregeling</h2>
+                    <p class="text-slate-600 mb-4">
+                        In deze les kijken we direct naar de casus uit de lesbrief <strong>"Les 1 &amp; 2 - Eindige
+                            automaten en een nooddienstregeling bij de spoorwegen.pdf"</strong>. Bij Code Rood rijden
+                        treinen alleen over specifieke trajecten gemarkeerd met de letters <strong>A</strong> of
+                        <strong>B</strong>.
+                    </p>
+
+                    <div class="bg-teal-50 border border-teal-100 rounded-xl p-4 mb-4 text-sm text-teal-800">
+                        <strong>Wat maakt een route geldig?</strong>
+                        <ol class="list-decimal ml-5 mt-2 space-y-1">
+                            <li>De route begint altijd bij de <strong>begintoestand</strong> (in dit geval Toestand 1).
+                            </li>
+                            <li>Bij elk karakter uit de invoer (bijv. A of B) volg je de bijbehorende pijl.</li>
+                            <li>Wanneer de gehele invoer is verwerkt, moeten we eindigen in een
+                                <strong>eindtoestand</strong> (Toestand 7, de dubbele cirkel).
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Simulator Embed Referentie -->
+                    <div
+                        class="p-6 bg-slate-100 rounded-xl border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-slate-900 text-base">💻 Interactieve Simulator Ingebouwd!</h4>
+                            <p class="text-xs text-slate-600">Simuleer direct de routes en test of ze geldig zijn voor
+                                de nooddienstregeling.</p>
+                        </div>
+                        <button onclick="switchTab('simulator-tab')"
+                            class="px-5 py-2.5 bg-teal-600 text-white font-bold rounded-xl text-sm shadow hover:bg-teal-700 transition">Naar
+                            de Simulator &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Begintoestand en Eindtoestand Introductie -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-4">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Les 2 &bull; Nieuwe
+                        Elementen</span>
+                    <h3 class="text-xl font-bold text-slate-950 mt-1 mb-2">🚦 De Begin- en Eindtoestand</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        In tegenstelling tot de lift (die altijd stand-by staat en oneindig in rondjes kan draaien),
+                        hebben veel informaticasystemen en processen een duidelijk startpunt en een gewenst eindpunt.
+                        Binnen een toestandsdiagram introduceren we daarvoor twee cruciale nieuwe symbolen: de
+                        <strong>begintoestand</strong> en de <strong>eindtoestand</strong>.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div class="p-4 border border-slate-200 rounded-xl flex gap-3 items-start bg-slate-50">
+                            <div
+                                class="w-12 h-12 shrink-0 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-teal-600 shadow-sm">
+                                <svg class="w-8 h-8" viewBox="0 0 100 100">
+                                    <line x1="10" y1="50" x2="45" y2="50" stroke="currentColor" stroke-width="4" />
+                                    <polygon points="40,45 50,50 40,55" fill="currentColor" />
+                                    <circle cx="70" cy="50" r="20" stroke="currentColor" stroke-width="4" fill="none" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-xs">De Begintoestand</h4>
+                                <p class="text-[11px] text-slate-500 mt-1 leading-normal">
+                                    Dit is een cirkel met een 'losse' binnenkomende pijl aan de linkerkant die nergens
+                                    anders vandaan komt. Dit markeert exact waar de verwerking van de invoer start. In
+                                    onze nooddienstregeling is dit <strong>Station 1 (Den Haag / Utrecht)</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 border border-slate-200 rounded-xl flex gap-3 items-start bg-slate-50">
+                            <div
+                                class="w-12 h-12 shrink-0 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-teal-600 shadow-sm">
+                                <svg class="w-8 h-8" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="4" fill="none" />
+                                    <circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="3" fill="none" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-xs">De Eindtoestand (Acceptatietoestand)</h4>
+                                <p class="text-[11px] text-slate-500 mt-1 leading-normal">
+                                    Dit is een dubbele cirkel. Het is het einddoel van de invoer. Als de volledige route
+                                    (invoer) is afgelopen en de trein staat stil op een van de eindtoestanden, dan is de
+                                    route <strong>geldig (geaccepteerd)</strong>. In onze casus is dit <strong>Station 7
+                                        (Groningen)</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Les 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">✏️ Vragen &amp; Oefeningen: Les 2</h3>
+                    <div class="space-y-6">
+                        <!-- Vraag 1 -->
+                        <div>
+                            <p class="text-sm font-semibold text-slate-700 mb-2">Vraag 1: Welke van de volgende
+                                invoerstrings (routes) leidt tot een geldige aankomst op station Groningen (Toestand 7)?
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <button onclick="checkAnswer('q2', 'incorrect1')" id="btn-q2-incorrect1"
+                                    class="p-3 text-left border rounded-xl text-sm hover:bg-slate-50 transition">A)
+                                    AAB</button>
+                                <button onclick="checkAnswer('q2', 'correct')" id="btn-q2-correct"
+                                    class="p-3 text-left border rounded-xl text-sm hover:bg-slate-50 transition">B)
+                                    ABABAB</button>
+                                <button onclick="checkAnswer('q2', 'incorrect2')" id="btn-q2-incorrect2"
+                                    class="p-3 text-left border rounded-xl text-sm hover:bg-slate-50 transition">C)
+                                    BBBAA</button>
+                            </div>
+                            <div id="feedback-q2" class="mt-2 text-xs font-medium hidden"></div>
+                        </div>
+
+                        <!-- Vraag 2 -->
+                        <div class="pt-4 border-t border-slate-100">
+                            <p class="text-sm font-semibold text-slate-700 mb-2">Vraag 2: Kun je op basis van dit
+                                diagram de *langste* mogelijke route bepalen?</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <button onclick="checkAnswer('q3', 'incorrect1')" id="btn-q3-incorrect1"
+                                    class="p-3 text-left border rounded-xl text-sm hover:bg-slate-50 transition">A) Ja,
+                                    dat is 12 stappen</button>
+                                <button onclick="checkAnswer('q3', 'correct')" id="btn-q3-correct"
+                                    class="p-3 text-left border rounded-xl text-sm hover:bg-slate-50 transition">B) Nee,
+                                    er is een oneindige loop</button>
+                                <button onclick="checkAnswer('q3', 'incorrect2')" id="btn-q3-incorrect2"
+                                    class="p-3 text-left border rounded-xl text-sm hover:bg-slate-50 transition">C)
+                                    Hangt af van de rails</button>
+                            </div>
+                            <div id="feedback-q3" class="mt-2 text-xs font-medium hidden"></div>
+                        </div>
+
+                        <!-- Vraag 3 (Kortste route) -->
+                        <div class="pt-4 border-t border-slate-100">
+                            <p class="text-sm font-semibold text-slate-700 mb-2">Oefening 3: Wat is de kortst mogelijke
+                                geldige route van Toestand 1 naar Toestand 7?</p>
+                            <div class="flex gap-2">
+                                <input type="text" id="shortest-route-input" placeholder="Bijv. AB"
+                                    class="px-4 py-2 border rounded-xl text-sm uppercase font-mono max-w-xs focus:ring-2 focus:ring-teal-500">
+                                <button onclick="checkShortestRoute()"
+                                    class="px-4 py-2 bg-teal-600 text-white text-sm font-bold rounded-xl hover:bg-teal-700 transition">Controleer</button>
+                            </div>
+                            <div id="shortest-route-feedback" class="mt-2 text-xs font-medium hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- TAB 4: LES 3 -->
+            <section id="tab-les3" class="space-y-6 hidden">
+                <!-- Header -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Les 3 &bull; De
+                        Generator</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-2">Automaten in actie: De Generator</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        In deze les leer je hoe een eindige automaat ingezet kan worden als generator om geldige data te
+                        maken. Lees de theorie, probeer het interactieve postcode- en zinnengenerator voorbeeld en los
+                        daarna de opdrachten op in de live editor.
+                    </p>
+                </div>
+
+                <!-- Standalone Module Embed (Theorie & Opdrachten) -->
+                <div class="my-4 space-y-6">
+                    <iframe src="automaten/automaten-generators.html"
+                        style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 800px; overflow: hidden;"
+                        onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                        title="Generatoren Theorie"></iframe>
+                    <iframe src="automaten/automaten-generators-validators-opdracht.html?tab=kenteken&type=generator"
+                        style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 900px; overflow: hidden;"
+                        onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                        title="Generatoren Opdracht"></iframe>
+                </div>
+
+                <!-- Docent Knop voor Uitwerking -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-xs text-slate-500">Heb je beide generatoren getekend? Klik op de knop om de
+                            interactieve uitwerkingen te bekijken.</p>
+                        <button onclick="toggleGeneratorSolution()" id="gen-solution-btn"
+                            class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg shadow transition active:scale-95">
+                            🔓 Toon Uitwerkingen
+                        </button>
+                    </div>
+
+                    <!-- Generator Uitwerking Embed (gehidet) -->
+                    <div id="generators-solution-container" class="hidden mt-4 pt-4 border-t border-slate-100">
+                        <iframe src="automaten/automaten-generators-validators-uitwerking.html?tab=kenteken"
+                            style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 520px; overflow: hidden;"
+                            onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                            title="Generatoren Uitwerkingen"></iframe>
+                    </div>
+                </div>
+            </section>
+            <!-- TAB 5: LES 4 -->
+            <section id="tab-les4" class="space-y-6 hidden">
+                <!-- Header -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Les 4 &bull; De
+                        Validator</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-2">Automaten in actie: De Validator</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        In deze les leer je hoe een eindige automaat gebruikt kan worden als controlemiddel (validator)
+                        om te bepalen of invoer klopt. Lees de theorie, probeer het telefoonnummer-validator voorbeeld
+                        en modelleer daarna de opdrachten in de editor.
+                    </p>
+                </div>
+
+                <!-- Standalone Module Embed (Theorie & Opdrachten) -->
+                <div class="my-4 space-y-6">
+                    <iframe src="automaten/automaten-validators.html"
+                        style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 800px; overflow: hidden;"
+                        onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                        title="Validators Theorie"></iframe>
+                    <iframe src="automaten/automaten-generators-validators-opdracht.html?tab=iban&type=validator"
+                        style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 900px; overflow: hidden;"
+                        onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                        title="Validators Opdracht"></iframe>
+                </div>
+
+                <!-- Docent Knop voor Uitwerking -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div
+                        class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-xs text-slate-500">Heb je beide validators getekend? Klik op de knop om de
+                            interactieve uitwerkingen te bekijken.</p>
+                        <button onclick="toggleValidatorSolution()" id="val-solution-btn"
+                            class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg shadow transition active:scale-95">
+                            🔓 Toon Uitwerkingen
+                        </button>
+                    </div>
+
+                    <!-- Validator Uitwerking Embed (gehidet) -->
+                    <div id="validators-solution-container" class="hidden mt-4 pt-4 border-t border-slate-100">
+                        <iframe src="automaten/automaten-generators-validators-uitwerking.html?tab=iban"
+                            style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 520px; overflow: hidden;"
+                            onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                            title="Validators Uitwerkingen"></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: LES 5 (Nieuw) -->
+            <section id="tab-les5" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Les 5 &bull; Theorie &amp;
+                        Beperking</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-2">De Beperkingen van Eindige Automaten</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Hoewel eindige automaten krachtig zijn voor het genereren en controleren van gestructureerde
+                        patronen (zoals postcodes of telefoonnummers), hebben ze één fundamentele zwakte: <strong>een
+                            eindige automaat heeft geen extern geheugen</strong>. Hij 'weet' alleen in welke toestand
+                        hij zich op dit moment bevindt; hij kan niet onthouden hoe vaak hij ergens is geweest of wat hij
+                        eerder heeft verwerkt.
+                    </p>
+                </div>
+
+                <!-- Standalone Module Embed (Theorie, Visualisatie & Quiz) -->
+                <div class="my-4">
+                    <iframe src="automaten/automaten-beperkingen.html"
+                        style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 1400px; overflow: hidden;"
+                        title="HTML-Parser: FSM versus stack demo"
+                        onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}">
+                    </iframe>
+                </div>
+            </section>
+
+            <!-- TAB 6: VWO VERDIEPING -->
+            <section id="tab-verdieping" class="space-y-6 hidden">
+                <div class="bg-teal-50 border border-teal-100 rounded-2xl p-6 shadow-sm">
+                    <span class="text-xs font-bold text-teal-700 uppercase tracking-widest">🎓 Vwo Verdieping &bull;
+                        Academisch</span>
+                    <h2 class="text-2xl font-bold text-teal-950 mt-1 mb-4">DFA versus NFA</h2>
+                    <p class="text-teal-900 mb-4 leading-relaxed">
+                        Voor de vwo-leerling die dieper wil gaan dan de basis: binnen de theoretische informatica
+                        verdelen we eindige automaten in twee hoofdcategorieën:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+                        <div class="bg-white p-5 rounded-xl border border-teal-100 shadow-sm">
+                            <h4 class="font-extrabold text-teal-950 mb-2">DFA (Deterministisch)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                                <strong>Deterministic Finite Automaton:</strong> Vanuit elke toestand leidt een
+                                specifieke invoer naar exact één unieke volgende toestand. Er is geen onduidelijkheid of
+                                keuze.
+                            </p>
+                            <span
+                                class="inline-block px-2 py-1 bg-teal-50 text-teal-700 text-[10px] font-bold rounded-md">Simpel
+                                te bouwen in hardware</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-teal-100 shadow-sm">
+                            <h4 class="font-extrabold text-teal-950 mb-2">NFA (Niet-deterministisch)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                                <strong>Nondeterministic Finite Automaton:</strong> Vanuit een toestand kan dezelfde
+                                invoer naar meerdere verschillende toestanden leiden. Ook zijn er spontane transities
+                                (epsilon-transities) mogelijk zonder invoer.
+                            </p>
+                            <span
+                                class="inline-block px-2 py-1 bg-teal-50 text-teal-700 text-[10px] font-bold rounded-md">Vaak
+                                veel compacter te tekenen</span>
+                        </div>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-teal-950 mb-2">Equivalente Kracht</h3>
+                    <p class="text-xs text-teal-900 leading-relaxed">
+                        Hoewel een NFA flexibeler lijkt, is de theoretische rekenkracht exact gelijk aan die van een
+                        DFA! Met de zogeheten <strong>subsetconstructie</strong> (of powersetconstructie) kunnen we elke
+                        NFA wiskundig omschrijven naar een gelijkwaardige DFA.
+                    </p>
+                </div>
+            </section>
+
+            <!-- TAB 7: STANDALONE INTERACTIVE SIMULATOR (SPOORWEGEN) -->
+            <section id="tab-simulator-tab" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Ingebouwde Interactive
+                        Tool</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-2">💻 Nooddienstregeling Simulator</h2>
+                    <p class="text-sm text-slate-500 mb-6">
+                        Dit element is gebouwd als een op zichzelf staande, interactieve applicatie. Test je routes en
+                        help de passagiers op hun bestemming te komen!
+                    </p>
+
+                    <!-- Het Simulator Element (iframe embed) -->
+                    <div class="my-4">
+                        <iframe src="automaten/automaten-nooddienst.html"
+                            style="width: 100%; border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.1); background: transparent; height: 920px; overflow: hidden;"
+                            onload="try { this.style.height = this.contentWindow.document.documentElement.scrollHeight + 'px'; } catch(e) {}"
+                            title="Nooddienstregeling Simulator"></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: B4 INTRO -->
+            <section id="tab-gram-intro" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Grondslagen (B) &bull;
+                        Subdomein B4</span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mt-1 mb-4">Grammatica's
+                    </h1>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Welkom bij de interactieve module over grammatica's en talen! Deze module sluit direct aan bij
+                        het schoolexamenprogramma voor het vak <strong>Informatica bovenbouw (havo/vwo)</strong>.
+                    </p>
+                </div>
+
+                <!-- Leerdoelen Card -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div
+                        class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm prose prose-slate max-w-none flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-4">📖 Introductie</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Talen zijn overal om ons heen. Van een gesprek bij de koffieautomaat tot de code achter
+                                deze website. Maar hoe communiceren we precies? En waarom begrijpt een computer ons vaak
+                                verkeerd als we een typefout maken?
+                            </p>
+                            <p class="text-sm text-slate-600 leading-relaxed mt-3">
+                                In deze module duiken we in de wereld van de 'Grondslagen'. We kijken naar de regels die
+                                een taal een taal maken en hoe we deze regels zo eenduidig mogelijk kunnen opschrijven
+                                voor computers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-100">Jouw Doelen</span>
+                            <h2 class="text-2xl font-extrabold tracking-tight mt-1 mb-4">Wat leer je hier?</h2>
+                            <ul class="space-y-3 text-sm text-blue-50">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-300 font-bold">✓</span>
+                                    <span>Je legt het verschil uit tussen natuurlijke, kunstmatige en formele
+                                        talen.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-300 font-bold">✓</span>
+                                    <span>Je begrijpt syntaxis op woord-, zins- en contextniveau.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-300 font-bold">✓</span>
+                                    <span>Je leest en noteert grammatica's met BNF (Backus-Naur Form).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-300 font-bold">✓</span>
+                                    <span>Je herkent verschillende soorten programmeerfouten.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="switchTab('gram-talen')"
+                            class="mt-6 w-full py-3 bg-white text-blue-700 font-bold rounded-xl text-center shadow-lg shadow-blue-900/10 hover:bg-blue-50 transition-all">Start
+                            Les 1 &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: B4 LES 1 (Soorten Talen) -->
+            <section id="tab-gram-talen" class="space-y-6 hidden">
+                <!-- Begrippenkader box -->
+                <div class="p-5 bg-indigo-50/50 border border-indigo-100 rounded-2xl">
+                    <h4
+                        class="text-xs font-bold text-indigo-900 uppercase tracking-widest mb-3 flex items-center gap-2">
+                        <i data-lucide="tag" class="w-4 h-4"></i> Begrippenkader
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                            <span class="font-bold text-xs text-indigo-950">Syntaxis</span>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Het geheel van regels die de
+                                structuur van een taal bepalen.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                            <span class="font-bold text-xs text-indigo-950">Semantiek</span>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">De betekenis van een zin of
+                                commando.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classifier Embed -->
+                <div class="w-full">
+                    <iframe src="grammaticas/taal-classifier.html"
+                        style="width: 100%; border: none; background: transparent; height: 1600px; overflow: hidden;"
+                        title="Taal Classifier"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: B4 LES 2 (Syntaxis) -->
+            <section id="tab-gram-syntaxis" class="space-y-6 hidden">
+                <!-- Begrippenkader box -->
+                <div class="p-5 bg-indigo-50/50 border border-indigo-100 rounded-2xl">
+                    <h4
+                        class="text-xs font-bold text-indigo-900 uppercase tracking-widest mb-3 flex items-center gap-2">
+                        <i data-lucide="tag" class="w-4 h-4"></i> Begrippenkader
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                            <span class="font-bold text-xs text-indigo-950">Token</span>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Een klein betekenisvol onderdeel
+                                van de code (bijv. keyword `if`, operator `+`).</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                            <span class="font-bold text-xs text-indigo-950">Literal</span>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Een vaste, directe waarde in de
+                                code (bijv. getal `5`, tekst `"Hallo"`).</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                            <span class="font-bold text-xs text-indigo-950">Identifier</span>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">De naam van een variabele,
+                                functie of klasse die je zelf kiest (bijv. `teller`).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tokenizer / Syntaxis Embed -->
+                <div class="w-full">
+                    <iframe src="grammaticas/taal-syntaxis.html"
+                        style="width: 100%; border: none; background: transparent; height: 1600px; overflow: hidden;"
+                        title="Niveaus van Syntaxis"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: B4 LES 3 (Grammatica's BNF) -->
+            <section id="tab-gram-bnf" class="space-y-6 hidden">
+                <!-- Begrippenkader box -->
+                <div class="p-5 bg-indigo-50/50 border border-indigo-100 rounded-2xl">
+                    <h4
+                        class="text-xs font-bold text-indigo-900 uppercase tracking-widest mb-3 flex items-center gap-2">
+                        <i data-lucide="tag" class="w-4 h-4"></i> Begrippenkader
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                            <span class="font-bold text-xs text-indigo-950">BNF (Backus-Naur Form)</span>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Een formele notatievorm om de
+                                syntactische regels van een taal eenduidig te definiëren.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                            <span class="font-bold text-xs text-indigo-950">Recursie</span>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Wanneer een grammatica-regel naar
+                                zichzelf verwijst (om bijvoorbeeld oneindig lange herhalingen mogelijk te maken).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BNF Embed -->
+                <div class="w-full">
+                    <iframe src="grammaticas/taal-bnf.html"
+                        style="width: 100%; border: none; background: transparent; height: 1600px; overflow: hidden;"
+                        title="Grammatica's (BNF)"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: B4 LES 4 (Fouten) -->
+            <section id="tab-gram-fouten" class="space-y-6 hidden">
+                <!-- Begrippenkader box -->
+                <div class="p-5 bg-indigo-50/50 border border-indigo-100 rounded-2xl">
+                    <h4
+                        class="text-xs font-bold text-indigo-900 uppercase tracking-widest mb-3 flex items-center gap-2">
+                        <i data-lucide="tag" class="w-4 h-4"></i> Begrippenkader
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                            <span class="font-bold text-xs text-indigo-950">Parser</span>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Het software-onderdeel dat
+                                controleert of code syntactisch klopt voordat het kan worden uitgevoerd.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-indigo-50">
+                            <span class="font-bold text-xs text-indigo-950">Interpreter</span>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Een programma dat de code stap
+                                voor stap vertaalt en direct uitvoert op de computer.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fouten Embed -->
+                <div class="w-full">
+                    <iframe src="grammaticas/taal-fouten.html"
+                        style="width: 100%; border: none; background: transparent; height: 1600px; overflow: hidden;"
+                        title="Fouten & Bugs"></iframe>
+                </div>
+            </section>
+
+            </section>
+
+            <!-- ========================================== -->
+            <!-- B2: DATASTRUCTUREN TABS -->
+            <!-- ========================================== -->
+
+            <!-- TAB: DS INTRO -->
+            <section id="tab-algo-intro" class="space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+                        <div>
+                            <span class="text-xs font-bold text-amber-600 uppercase tracking-widest">Grondslagen (B) &bull; Subdomein B2</span>
+                            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">⚡ Module Algoritmen &amp; Complexiteit</h1>
+                        </div>
+                        <span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full font-bold text-xs self-start sm:self-auto">9 Interactieve Werkvormen</span>
+                    </div>
+                    <p class="text-base md:text-lg text-slate-600 leading-relaxed">
+                        Welkom bij de module <strong>Algoritmen &amp; Complexiteit</strong>! In deze lessenserie onderzoeken we hoe we stapsgewijze instructies ontwerpen om problemen efficiënt op te lossen, hoe we de uitvoeringstijd (Big-O) en geheugenruimte berekenen, en hoe data binair in de Von Neumann-architectuur wordt verwerkt.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="compass" class="w-5 h-5 text-amber-500"></i>
+                            Wat ontdek je in deze module?
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-700">
+                            <div class="p-3 bg-amber-50/60 border border-amber-200/70 rounded-xl space-y-1">
+                                <strong class="text-amber-900 block font-bold text-xs">1. Kaarten &amp; RAM</strong>
+                                <p>Bits &amp; bytes en geheugenadressen.</p>
+                            </div>
+                            <div class="p-3 bg-amber-50/60 border border-amber-200/70 rounded-xl space-y-1">
+                                <strong class="text-amber-900 block font-bold text-xs">2. Slim Tellen (Gauss)</strong>
+                                <p>O(1) CPU Accumulators &amp; Verdeel-en-Heers.</p>
+                            </div>
+                            <div class="p-3 bg-amber-50/60 border border-amber-200/70 rounded-xl space-y-1">
+                                <strong class="text-amber-900 block font-bold text-xs">3. Getallenraadspel</strong>
+                                <p>Hoger/Lager, Binair Zoeken &amp; BST.</p>
+                            </div>
+                            <div class="p-3 bg-amber-50/60 border border-amber-200/70 rounded-xl space-y-1">
+                                <strong class="text-amber-900 block font-bold text-xs">4. Doolhof &amp; Zoeken</strong>
+                                <p>DFS (Stack LIFO) vs BFS (Queue FIFO).</p>
+                            </div>
+                            <div class="p-3 bg-amber-50/60 border border-amber-200/70 rounded-xl space-y-1">
+                                <strong class="text-amber-900 block font-bold text-xs">5. Zoekvergelijker</strong>
+                                <p>Lineair, BST en Hashing O(1).</p>
+                            </div>
+                            <div class="p-3 bg-amber-50/60 border border-amber-200/70 rounded-xl space-y-1">
+                                <strong class="text-amber-900 block font-bold text-xs">6. Sorteervergelijker</strong>
+                                <p>Bubble, Quick (BST) &amp; Merge (RAM).</p>
+                            </div>
+                            <div class="p-3 bg-amber-50/60 border border-amber-200/70 rounded-xl space-y-1">
+                                <strong class="text-amber-900 block font-bold text-xs">7. Stadsgids (Grafen)</strong>
+                                <p>Knopen, kanten, isomorfie &amp; paden.</p>
+                            </div>
+                            <div class="p-3 bg-amber-50/60 border border-amber-200/70 rounded-xl space-y-1">
+                                <strong class="text-amber-900 block font-bold text-xs">8. Modderdorp (MST)</strong>
+                                <p>Gewogen grafen, Begerige (Greedy) MST &amp; Kruskal.</p>
+                            </div>
+                            <div class="p-3 bg-amber-50/60 border border-amber-200/70 rounded-xl space-y-1">
+                                <strong class="text-amber-900 block font-bold text-xs">9. Het Rugzakprobleem</strong>
+                                <p>Brute Force vs Greedy &amp; Heuristieken.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-100">Start direct</span>
+                            <h2 class="text-2xl font-extrabold tracking-tight mt-1 mb-3">Begin met Les 1</h2>
+                            <p class="text-xs text-amber-50 leading-relaxed mb-4">
+                                Ontdek hoe getallen, variabelen en geheugenadressen fysiek in de computer werken via het kaart-algoritme.
+                            </p>
+                        </div>
+                        <button onclick="switchTab('algo-kaarten')"
+                            class="w-full py-3 bg-white text-amber-700 font-bold rounded-xl text-center shadow-lg shadow-amber-900/10 hover:bg-amber-50 transition-all">Start
+                            Les 1 &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: ALGO KAARTEN -->
+            <section id="tab-algo-kaarten" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-2 md:p-4 shadow-sm overflow-hidden">
+                    <iframe src="algoritmes/algoritmes-tellenmetkaarten.html" class="w-full border-0 rounded-xl min-h-[680px]" loading="lazy" title="Tellen met Kaarten"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: ALGO SLIMTELLEN -->
+            <section id="tab-algo-slimtellen" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-2 md:p-4 shadow-sm overflow-hidden">
+                    <iframe src="algoritmes/algoritmes-slimtellen.html" class="w-full border-0 rounded-xl min-h-[750px]" loading="lazy" title="Slim Tellen"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: ALGO RAADSPEL -->
+            <section id="tab-algo-raadspel" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-2 md:p-4 shadow-sm overflow-hidden">
+                    <iframe src="algoritmes/algoritmes-getallenraadspel.html" class="w-full border-0 rounded-xl min-h-[750px]" loading="lazy" title="Getallenraadspel"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: ALGO DOOLHOF -->
+            <section id="tab-algo-doolhof" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-2 md:p-4 shadow-sm overflow-hidden">
+                    <iframe src="algoritmes/algoritmes-doolhof.html" class="w-full border-0 rounded-xl min-h-[750px]" loading="lazy" title="Doolhof Simulator"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: ALGO ZOEKVERGELIJKER -->
+            <section id="tab-algo-zoekvergelijker" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-2 md:p-4 shadow-sm overflow-hidden">
+                    <iframe src="algoritmes/algoritmes-zoekvergelijker.html" class="w-full border-0 rounded-xl min-h-[800px]" loading="lazy" title="Zoekvergelijker"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: ALGO SORTEERVERGELIJKER -->
+            <section id="tab-algo-sorteervergelijker" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-2 md:p-4 shadow-sm overflow-hidden">
+                    <iframe src="algoritmes/algoritmes-sorteervergelijker.html" class="w-full border-0 rounded-xl min-h-[850px]" loading="lazy" title="Sorteervergelijker"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: ALGO STADSGIDS -->
+            <section id="tab-algo-stadsgids" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-2 md:p-4 shadow-sm overflow-hidden">
+                    <iframe src="algoritmes/algoritmes-stadsgids-paardensprong.html" class="w-full border-0 rounded-xl min-h-[750px]" loading="lazy" title="Stadsgids & Paardensprong"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: ALGO MODDERDORP -->
+            <section id="tab-algo-modderdorp" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-2 md:p-4 shadow-sm overflow-hidden">
+                    <iframe src="algoritmes/algoritmes-modderdorp.html" class="w-full border-0 rounded-xl min-h-[750px]" loading="lazy" title="Modderdorp MST"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: ALGO RUGZAK -->
+            <section id="tab-algo-rugzak" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-2 md:p-4 shadow-sm overflow-hidden">
+                    <iframe src="algoritmes/algoritmes-rugzakprobleem.html" class="w-full border-0 rounded-xl min-h-[750px]" loading="lazy" title="Het Rugzakprobleem"></iframe>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- B2: DATASTRUCTUREN TABS -->
+            <!-- ========================================== -->
+
+            <!-- TAB: DS INTRO -->
+            
+<section id="tab-ds-intro" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Grondslagen (B) &bull; Subdomein B2</span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mt-1 mb-4">Datastructuren</h1>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Welkom bij de interactieve module over datastructuren en het computergeheugen! Deze lessenserie sluit direct aan bij het schoolexamenprogramma voor het vak <strong>Informatica bovenbouw (havo/vwo)</strong>. We onderzoeken hoe computers gegevens in het geheugen opslaan en met welke structuren we deze gegevens efficiënt kunnen beheren.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm prose prose-slate max-w-none flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-4">📖 Introductie</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Een computer heeft een werkgeheugen (RAM) om gegevens tijdelijk te onthouden. Maar hoe leg je die gegevens daar neer? Als we één los getal willen opslaan, reserveren we een paar bytes. Maar wat als we duizenden getallen, een lijst met namen, of een hiërarchische stamboom willen beheren?
+                            </p>
+                            <p class="text-sm text-slate-600 leading-relaxed mt-3">
+                                Daarvoor gebruiken we <strong>datastructuren</strong>. Elk type structuur (zoals een Array, Stack, Queue, Linked List of Tree) heeft zijn eigen specifieke voor- en nadelen wat betreft snelheid en geheugengebruik.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-100">Jouw Doelen</span>
+                            <h2 class="text-2xl font-extrabold tracking-tight mt-1 mb-4">Wat leer je hier?</h2>
+                            <ul class="space-y-3 text-sm text-indigo-50">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-300 font-bold">&bull;</span>
+                                    <span>Je begrijpt de Von Neumann-architectuur en de rol van de bussen.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-300 font-bold">&bull;</span>
+                                    <span>Je legt uit hoe integers, floats, booleans en strings binair in bytes in het RAM liggen.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-300 font-bold">&bull;</span>
+                                    <span>Je snapt de Array en de bijbehorende adresberekening formule.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-300 font-bold">&bull;</span>
+                                    <span>Je past Stacks (LIFO) en Queues (FIFO) toe in simulaties.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-300 font-bold">&bull;</span>
+                                    <span>Je snapt pointers bij Linked Lists en de sorteerregels van Binaire Zoekbomen.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="switchTab('ds-von-neumann')"
+                            class="mt-6 w-full py-3 bg-white text-indigo-700 font-bold rounded-xl text-center shadow-lg shadow-indigo-900/10 hover:bg-indigo-50 transition-all">Start
+                            Les 1 &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: DS VON NEUMANN -->
+            <section id="tab-ds-von-neumann" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Datastructuren &bull; Les 1</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Von Neumann-architectuur</h2>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                        De universele blauwdruk van vrijwel elke moderne computer is gebaseerd op het <strong>Von Neumann-model</strong>. Hierin maken we onderscheid tussen de processor (CPU) en het interne geheugen (RAM). De processor voert continu instructies uit via de <strong>Fetch-Decode-Execute-cyclus</strong> (ophalen, vertalen en uitvoeren).
+                    </p>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed mt-2">
+                        Binnen de processor onderscheiden we het <strong>besturingsorgaan</strong> (dat de commando's ophaalt en coördineert tijdens de Fetch- en Decode-fase) en het <strong>rekenorgaan (ALU)</strong> (dat de daadwerkelijke sommen en vergelijkingen uitvoert tijdens de Execute-fase). Gegevens reizen heen en weer via verbindingen die we <strong>bussen</strong> noemen.
+                    </p>
+                    
+                    <div class="mt-5 p-4 md:p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+                        <h3 class="text-xs md:text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4 text-indigo-600"></i> Stappenverloop van de Fetch-Decode-Execute-cyclus:
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-700 font-medium leading-relaxed">
+                            <span class="bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs font-semibold text-indigo-900">1. Instructieadres in CPU</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 text-amber-950 font-semibold">2. Instructie uit RAM ophalen (Fetch)</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-950 font-semibold">3. Instructie decoderen (Decode)</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200 text-sky-950 font-semibold">4. Gegevens ophalen</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 text-emerald-950 font-semibold">5. Bewerking uitvoeren (Execute)</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200 text-teal-950 font-semibold">6. Resultaat opslaan</span>
+                            <span class="text-slate-400 font-bold">&rarr;</span>
+                            <span class="bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-700 font-semibold">7. Volgende instructie</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Von Neumann-architectuur
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Bekijk de bus-stromen</span>
+                    </div>
+                    <iframe src="datastructuren/datastructures-von-neumann.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-von-neumann" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS MEMORY -->
+            <section id="tab-ds-memory" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Datastructuren &bull; Les 2</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Geheugen &amp; Variabelen</h2>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                        Voordat we naar datastructuren kijken, moeten we weten hoe het fysieke geheugen (RAM) van de computer werkt. Zie het RAM-geheugen als een gigantisch hotel waarin miljoenen kamers zijn genummerd. Elke kamer is exact <strong>1 byte (8 bits)</strong> groot. De unieke kamernummers noemen we <strong>geheugenadressen</strong>.
+                    </p>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed mt-2">
+                        Verschillende datatypen nemen verschillende hoeveelheden bytes in: een Integer en Float kosten 4 bytes, een Boolean krijgt 1 byte (omdat bytes de kleinste adresseerbare eenheid zijn), en een String bestaat uit een ketting van bytes afgesloten met een verborgen byte <code>0x00</code> (de Null-terminator). Tevens bepaalt <strong>Endianness</strong> de bytevolgorde: Big Endian legt de belangrijkste byte eerst in het geheugen, Little Endian legt de minst belangrijke byte eerst.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: RAM Variabelen &amp; Endianness
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Reserveer variabelen in het RAM</span>
+                    </div>
+                    <iframe src="datastructuren/datastructures-memory.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-memory" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS ARRAY -->
+            <section id="tab-ds-array" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Datastructuren &bull; Les 3</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">De Array (Tabel)</h2>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                        Een <strong>Array</strong> is de meest eenvoudige en oer-klassieke datastructuur. Het is een reeks gereserveerde cellen in het geheugen dat <strong>strak aaneengesloten</strong> (contiguous) naast elkaar liggen.
+                    </p>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed mt-2">
+                        Omdat ze strak naast elkaar liggen, berekent de processor de locatie van een willekeurige index direct via een formule: <code>Adres = Basisadres + Index * ElementGrootte</code>. Dit kost constante tijd <code>O(1)</code>. De nadelen zijn dat een traditionele array een vaste grootte heeft (waardoor bij volraken een resize nodig is) en dat invoegen/verwijderen tussendoor schuiven met data vereist (wat <code>O(n)</code> kost).
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Array &amp; Adresberekening
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Voeg elementen toe en bekijk het adresverloop</span>
+                    </div>
+                    <iframe src="datastructuren/datastructures-array.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-array" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS STACK -->
+            <section id="tab-ds-stack" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Datastructuren &bull; Les 4</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">De Stack (Stapel)</h2>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                        Een <strong>Stack</strong> werkt volgens het principe <strong>LIFO (Last In, First Out)</strong>. Denk hierbij aan een stapel pannenkoeken of borden: je kunt alleen bovenop een nieuw element toevoegen (<strong>Push</strong>) of het bovenste element eraf halen (<strong>Pop</strong>).
+                    </p>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed mt-2">
+                        Dit is uitermate handig voor functies zoals de 'Vorige'-knop in je browser, de 'Undo'-functie (Ctrl+Z) in tekstverwerkers of de Call Stack in programmeertalen om functie-aanroepen te onthouden.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Stack (Stapel) LIFO
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Push en Pop elementen</span>
+                    </div>
+                    <iframe src="datastructuren/datastructures-stack.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-stack" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS QUEUE -->
+            <section id="tab-ds-queue" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Datastructuren &bull; Les 5</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">De Queue (Wachtrij)</h2>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                        Een <strong>Queue</strong> werkt volgens het principe <strong>FIFO (First In, First Out)</strong>. Dit is exact vergelijkbaar met een gewone wachtrij bij een kassa: wie het eerst aansluit (<strong>Enqueue</strong>), wordt ook als eerste geholpen en verlaat de rij (<strong>Dequeue</strong>).
+                    </p>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed mt-2">
+                        Queues worden overal gebruikt waar taken op hun beurt moeten wachten. Denk aan printtaken die naar de printer worden gestuurd, netwerkpakketjes in een router, of wachtrijen bij online games.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Queue (Wachtrij) FIFO
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Enqueue en Dequeue elementen</span>
+                    </div>
+                    <iframe src="datastructuren/datastructures-queue.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-queue" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS LINKED LIST -->
+            <section id="tab-ds-linked-list" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Datastructuren &bull; Les 6</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Linked List (Gelinkte Rij)</h2>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                        In tegenstelling tot een Array liggen de elementen van een <strong>Linked List</strong> kriskras verspreid door het RAM-geheugen. Elk element noemen we een <strong>Node (Knoop)</strong>.
+                    </p>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed mt-2">
+                        Elke Node bevat de data (de eigenlijke waarde) en een referentie genaamd <strong>Pointer (Next)</strong> die naar het geheugenadres van het volgende element wijst. De eerste wagon noemen we de <strong>Head</strong>. Dit maakt het toevoegen of verwijderen van elementen extreem flexibel (<code>O(1)</code>), maar direct springen naar index i kan niet: we moeten altijd vanaf de Head de hele rij afgaan (<code>O(<span>n</span>)</code>).
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Gelinkte Rij Pointers
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Koppel elementen aan elkaar via pointers</span>
+                    </div>
+                    <iframe src="datastructuren/datastructures-linked-list.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-linked-list" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS HASHMAP -->
+            <section id="tab-ds-hashmap" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Datastructuren &bull; Les 7</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Hashmaps (Hashtabellen &amp; Dictionaries)</h2>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                        Een <strong>Hashmap (Hashtabel)</strong> is een van de meest gebruikte datastructuren. Het slaat gegevens op als <strong>Sleutel-Waarde paren (Key ➔ Value pairs)</strong>, vergelijkbaar met een echt woordenboek waarin je een woord (sleutel) opzoekt om de betekenis (waarde) te vinden. In veel programmeertalen heet deze datastructuur dan ook een <strong>Dictionary</strong> (zoals <code>dict</code> in Python: <code>{ "naam": "Alice", "leeftijd": 17 }</code>).
+                    </p>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed mt-2">
+                        De magische kracht achter een Hashmap is de <strong>Hashfunctie</strong>. Deze berekent uit elke unieke sleutel direct het exacte geheugenadres in het RAM. Het grote voordeel hiervan is dat <strong>Invoegen (Insert)</strong>, <strong>Opzoeken (Lookup)</strong> én <strong>Verwijderen (Delete)</strong> gemiddeld allemaal in <code>O(1)</code> constante tijd verlopen!
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Hashmaps &amp; Python Dictionaries
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Beheer Key-Value paren en voer O(1) operaties uit</span>
+                    </div>
+                    <iframe src="datastructuren/datastructures-hashmap.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-hashmap" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: DS BINARY TREE -->
+            <section id="tab-ds-binary-tree" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Datastructuren &bull; Les 8</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Binaire Zoekboom (BST)</h2>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                        Een <strong>Binaire Zoekboom</strong> is een hiërarchische structuur. Hij begint bovenaan bij de <strong>Root (Wortel)</strong>. Elke knoop (Node) kan maximaal twee kinderen hebben (links en rechts).
+                    </p>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed mt-2">
+                        De gouden regel is: alle waarden in de linker-subboom van een knoop zijn <strong>kleiner</strong> dan die knoop, en alle waarden in de rechter-subboom zijn <strong>groter</strong>. Dankzij deze regel kunnen we elementen razendsnel opzetten of opzoeken in logaritmische tijd <code>O(log n)</code>. Bij elke stap naar beneden halveren we namelijk de overgebleven opties!
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Binaire Zoekboom BST
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Voeg elementen in volgens de sorteerregels</span>
+                    </div>
+                    <iframe src="datastructuren/datastructures-binary-tree.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-binary-tree" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: LES 9 - GRAFEN -->
+            <section id="tab-ds-graph" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Datastructuren &bull; Les 9</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1 mb-4">Grafen (Graphs)</h2>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                        Een <strong>Graaf (Graph)</strong> is de meest flexibele datastructuur om complexe netwerken zoals wegenkaarten, sociale media (vriendennetwerken) of internetverbindingen te modelleren. Een graaf bestaat uit <strong>Knopen (Nodes/Vertices)</strong> en <strong>Kanten (Edges)</strong> tussen die knopen.
+                    </p>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed mt-2">
+                        In het werkgeheugen (RAM) slaan we een graaf meestal op als een <strong>Adjacency List</strong> (lijst van buren per knoop) of als een 2D <strong>Adjacency Matrix</strong> (tabel van verbindingen).
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="share-2" class="w-4 h-4 text-indigo-500"></i> Interactief Lab: Grafen &amp; Geheugenrepresentaties
+                        </span>
+                        <span class="text-slate-400 italic">Simulatie &middot; Verbind knopen en vergelijk Adjacency List &amp; Matrix</span>
+                    </div>
+                    <iframe src="datastructuren/datastructures-graph.html" style="width: 100%; border: none; border-radius: 0 0 16px 16px; background: transparent; min-height: 850px; overflow: hidden;" onload="try { this.style.height = (this.contentWindow.document.documentElement.scrollHeight + 30) + 'px'; } catch(e) {}" allow="fullscreen" id="iframe-ds-graph" scrolling="no"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB: BEGRIPPENKADER -->
+            <section id="tab-begrippenkader" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Gezamenlijk
+                        Begrippenkader</span>
+                    <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-1 mb-4">Begrippen &amp;
+                        Definities</h1>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Dit overzicht bevat alle belangrijke termen en definities voor zowel subdomein B3 (Eindige
+                        Automaten) als B4 (Grammatica's). Gebruik de zoekbalk en de filters om snel begrippen terug te
+                        vinden.
+                    </p>
+
+                    <!-- Zoekbalk en Filter -->
+                    <div class="mt-6 flex flex-col sm:flex-row gap-4">
+                        <div class="relative flex-grow">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+                            <input type="text" id="glossary-search" oninput="filterGlossary()"
+                                placeholder="Zoek op begrip of betekenis..."
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-indigo-500/20">
+                        </div>
+                        <div class="flex bg-slate-100 p-1 rounded-xl h-11 shrink-0">
+                            <button onclick="setGlossaryFilter('all')" id="filter-all"
+                                class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-indigo-600 shadow-sm">Alles</button>
+                            <button onclick="setGlossaryFilter('B3')" id="filter-B3"
+                                class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700">B3:
+                                Automaten</button>
+                            <button onclick="setGlossaryFilter('B4')" id="filter-B4"
+                                class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700">B4:
+                                Grammatica's</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Glossary Items Container -->
+                <div id="glossary-items" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Injected dynamically by JS -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-400 space-y-2">
+            <p>&copy; 2026 &bull; Lessenserie Eindige Automaten (B3) &bull; Informatica Havo/Vwo</p>
+            <p>Gebaseerd op de open-source werkvormen van <a class="underline" href="https://classic.csunplugged.org/"
+                    target="_blank">CS Unplugged</a> en Radboud Universiteit.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+                // State variables
+        let activeTab = 'algo-intro';
+        let activeModule = 'algo';
+        let currentSimulatorState = 1;
+
+        // Dynamic Header Helpers
+        function handleHeaderSyllabus() {
+            if (activeModule === 'algo') {
+                switchTab('algo-intro');
+            } else if (activeModule === 'b2') {
+                switchTab('ds-intro');
+            } else if (activeModule === 'b3') {
+                switchTab('syllabus');
+            } else {
+                switchTab('gram-intro');
+            }
+        }
+
+        // Simulator / Lab mapping
+        function handleHeaderSimulator() {
+            if (activeModule === 'algo') {
+                switchTab('algo-zoekvergelijker');
+            } else if (activeModule === 'b2') {
+                switchTab('ds-memory');
+            } else if (activeModule === 'b3') {
+                switchTab('simulator-tab');
+            } else {
+                switchTab('gram-bnf');
+            }
+        }
+
+        function switchModule(modId) {
+            activeModule = modId;
+
+            const sidebarAlgo = document.getElementById('sidebar-algo');
+            const sidebarB2 = document.getElementById('sidebar-b2');
+            const sidebarB3 = document.getElementById('sidebar-b3');
+            const sidebarB4 = document.getElementById('sidebar-b4');
+            const badge = document.getElementById('header-module-badge');
+            const title = document.getElementById('header-title');
+            const btnAlgo = document.getElementById('btn-module-algo');
+            const btnB2 = document.getElementById('btn-module-b2');
+            const btnB3 = document.getElementById('btn-module-b3');
+            const btnB4 = document.getElementById('btn-module-b4');
+            const simBtn = document.getElementById('nav-simulator');
+
+            // Hide all sidebars
+            if (sidebarAlgo) sidebarAlgo.classList.add('hidden');
+            if (sidebarB2) sidebarB2.classList.add('hidden');
+            if (sidebarB3) sidebarB3.classList.add('hidden');
+            if (sidebarB4) sidebarB4.classList.add('hidden');
+
+            // Reset buttons
+            const resetStyle = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all text-slate-500 hover:text-slate-700 whitespace-nowrap";
+            if (btnAlgo) btnAlgo.className = resetStyle;
+            if (btnB2) btnB2.className = resetStyle;
+            if (btnB3) btnB3.className = resetStyle;
+            if (btnB4) btnB4.className = resetStyle;
+
+            if (modId === 'algo') {
+                if (sidebarAlgo) sidebarAlgo.classList.remove('hidden');
+                badge.className = "w-9 h-9 sm:w-10 sm:h-10 bg-amber-500 rounded-xl flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md shadow-amber-100 transition-colors duration-300 shrink-0";
+                badge.innerText = "⚡";
+                title.innerText = "Grondslagen: Algoritmen";
+                if (btnAlgo) btnAlgo.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all bg-amber-500 text-white shadow-sm whitespace-nowrap";
+                if (simBtn) simBtn.innerText = "⚡ Zoekvergelijker";
+                switchTab('algo-intro');
+            } else if (modId === 'b2') {
+                if (sidebarB2) sidebarB2.classList.remove('hidden');
+                badge.className = "w-9 h-9 sm:w-10 sm:h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md shadow-indigo-100 transition-colors duration-300 shrink-0";
+                badge.innerText = "🧰";
+                title.innerText = "Grondslagen: Datastructuren";
+                if (btnB2) btnB2.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all bg-indigo-600 text-white shadow-sm whitespace-nowrap";
+                if (simBtn) simBtn.innerText = "🛠 RAM Simulator";
+                switchTab('ds-intro');
+            } else if (modId === 'b3') {
+                if (sidebarB3) sidebarB3.classList.remove('hidden');
+                badge.className = "w-9 h-9 sm:w-10 sm:h-10 bg-teal-600 rounded-xl flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md shadow-teal-100 transition-colors duration-300 shrink-0";
+                badge.innerText = "🔄";
+                title.innerText = "Grondslagen: Automaten";
+                if (btnB3) btnB3.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all bg-teal-600 text-white shadow-sm whitespace-nowrap";
+                if (simBtn) simBtn.innerText = "💻 Simulator";
+                switchTab('syllabus');
+            } else {
+                if (sidebarB4) sidebarB4.classList.remove('hidden');
+                badge.className = "w-9 h-9 sm:w-10 sm:h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md shadow-blue-100 transition-colors duration-300 shrink-0";
+                badge.innerText = "🔤";
+                title.innerText = "Grondslagen: Grammatica's";
+                if (btnB4) btnB4.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all bg-blue-600 text-white shadow-sm whitespace-nowrap";
+                if (simBtn) simBtn.innerText = "🎲 BNF Challenge";
+                switchTab('gram-intro');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            const tabs = [
+                'algo-intro', 'algo-kaarten', 'algo-slimtellen', 'algo-raadspel', 'algo-doolhof', 'algo-zoekvergelijker', 'algo-sorteervergelijker', 'algo-stadsgids', 'algo-modderdorp', 'algo-rugzak',
+                'syllabus', 'les1', 'les2', 'les3', 'les4', 'les5', 'verdieping', 'simulator-tab',
+                'gram-intro', 'gram-talen', 'gram-syntaxis', 'gram-bnf', 'gram-fouten',
+                'begrippenkader',
+                'ds-intro', 'ds-von-neumann', 'ds-memory', 'ds-array', 'ds-stack', 'ds-queue', 'ds-linked-list', 'ds-hashmap', 'ds-binary-tree', 'ds-graph'
+            ];
+
+            tabs.forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                if (el) el.classList.add('hidden');
+
+                const menuEl = document.getElementById('menu-' + t);
+                if (menuEl) {
+                    menuEl.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all";
+                    const pill = menuEl.querySelector('span');
+                    if (pill && pill.classList.contains('w-5')) {
+                        pill.className = "w-5 h-5 shrink-0 bg-slate-100 rounded-md text-xs font-bold flex items-center justify-center text-slate-500";
+                    }
+                    const svg = menuEl.querySelector('svg, i');
+                    if (svg) svg.classList.remove('text-teal-500', 'text-blue-500', 'text-indigo-500', 'text-amber-500');
+                }
+            });
+
+            // Show current tab
+            const activeEl = document.getElementById('tab-' + tabId);
+            if (activeEl) activeEl.classList.remove('hidden');
+
+            // Highlight menu
+            const activeMenu = document.getElementById('menu-' + tabId);
+            if (activeMenu) {
+                if (tabId.startsWith('algo-')) {
+                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-amber-500 text-white shadow-sm shadow-amber-100 transition-all";
+                } else if (tabId.startsWith('gram-')) {
+                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-blue-600 text-white shadow-sm shadow-blue-100 transition-all";
+                } else if (tabId.startsWith('ds-') || tabId === 'begrippenkader') {
+                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-indigo-600 text-white shadow-sm shadow-indigo-100 transition-all";
+                } else {
+                    activeMenu.className = "w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 bg-teal-600 text-white shadow-sm shadow-teal-100 transition-all";
+                }
+
+                const activePill = activeMenu.querySelector('span');
+                if (activePill && activePill.classList.contains('w-5')) {
+                    activePill.className = "w-5 h-5 shrink-0 bg-white/20 rounded-md text-xs font-bold flex items-center justify-center text-white";
+                }
+            }
+
+            // Sync top header buttons
+            const navSyllabus = document.getElementById('nav-syllabus');
+            const navSimulator = document.getElementById('nav-simulator');
+
+            const activeSyllabus = (tabId === 'algo-intro' || tabId === 'syllabus' || tabId === 'gram-intro' || tabId === 'ds-intro');
+            const activeSimulator = (tabId === 'algo-zoekvergelijker' || tabId === 'simulator-tab' || tabId === 'gram-bnf' || tabId === 'ds-memory');
+
+            let activeThemeBg = 'bg-teal-50 text-teal-700';
+            if (activeModule === 'algo') activeThemeBg = 'bg-amber-50 text-amber-700';
+            if (activeModule === 'b4') activeThemeBg = 'bg-blue-50 text-blue-700';
+            if (activeModule === 'b2') activeThemeBg = 'bg-indigo-50 text-indigo-700';
+
+            if (navSyllabus) {
+                if (activeSyllabus) {
+                    navSyllabus.className = "px-3 py-2 text-sm font-medium rounded-lg " + activeThemeBg;
+                } else {
+                    navSyllabus.className = "px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100";
+                }
+            }
+            if (navSimulator) {
+                if (activeSimulator) {
+                    navSimulator.className = "px-3 py-2 text-sm font-medium rounded-lg " + activeThemeBg;
+                } else {
+                    navSimulator.className = "px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100";
+                }
+            }
+
+            activeTab = tabId;
+            if (tabId === 'begrippenkader') {
+                renderGlossary();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            setTimeout(() => {
+                if (activeEl) {
+                    const iframes = activeEl.querySelectorAll('iframe');
+                    iframes.forEach(iframe => {
+                        try {
+                            if (iframe.contentWindow && iframe.contentWindow.document && iframe.contentWindow.document.documentElement) {
+                                const h = iframe.contentWindow.document.documentElement.scrollHeight;
+                                if (h && h > 100) {
+                                    iframe.style.height = (h + 30) + 'px';
+                                }
+                            }
+                        } catch (e) {}
+                    });
+                }
+                reportHeightToMoodle();
+            }, 100);
+        }
+
+        // Listen to cross-origin or same-origin postMessage requests to resize child iframes
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'resize-iframe') {
+                const iframes = document.querySelectorAll('iframe');
+                iframes.forEach(iframe => {
+                    try {
+                        const srcAttr = iframe.getAttribute('src') || '';
+                        const srcName = srcAttr.split('?')[0].split('/').pop();
+                        const targetName = (event.data.iframeSrc || '').split('?')[0].split('/').pop();
+                        
+                        const iframeUrl = new URL(iframe.src, window.location.href);
+                        const isMatch = (srcName && targetName && srcName === targetName) ||
+                                        iframeUrl.pathname.endsWith(event.data.iframeSrc) ||
+                                        (event.data.iframeSrc && event.data.iframeSrc.endsWith(iframeUrl.pathname));
+
+                        if (isMatch && event.data.height) {
+                            iframe.style.height = (event.data.height + 25) + 'px';
+                        }
+                    } catch (e) {}
+                });
+                setTimeout(reportHeightToMoodle, 50);
+            }
+        });
+
+        // Report own height to parent window (Moodle) if embedded
+        function reportHeightToMoodle() {
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({
+                    type: 'resize',
+                    height: document.documentElement.scrollHeight
+                }, '*');
+            }
+        }
+        window.addEventListener('resize', reportHeightToMoodle);
+        if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(reportHeightToMoodle);
+            observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+        }
+
+        // Quiz Feedback Data
+        const feedbacks = {
+            q1: {
+                correct: "Correct! Een deterministische eindige automaat (DFA) kan zich nooit in meer dan één toestand tegelijk bevinden.",
+                incorrect1: "Fout. Dat is een eigenschap van een NFA (Niet-deterministisch), maar een standaard DFA heeft er altijd exact één.",
+                incorrect2: "Fout. Er is altijd minimaal de begintoestand actief."
+            },
+            q2: {
+                correct: "Geweldig! Route ABABAB leidt stap-voor-stap keurig naar station Groningen (Toestand 7).",
+                incorrect1: "Helaas, AAB strandt op Utrecht (Toestand 5). Dat is geen eindtoestand.",
+                incorrect2: "Nee, BBBAA strandt op Den Haag (Toestand 1)."
+            },
+            q3: {
+                correct: "Klopt! Omdat er loops in de automaat zitten (zoals tussen station 2 en 3), kan een route oneindig lang worden gemaakt.",
+                incorrect1: "Fout. Vanwege de loop (bijvoorbeeld heen en weer reizen tussen station 2 en 3) is er geen limiet aan de routelengte.",
+                incorrect2: "Fout. We kunnen puur wiskundig beredeneren dat de routes oneindig lang kunnen zijn."
+            },
+            q4: {
+                correct: "Uitstekend! Het woord 'eindig' slaat uitsluitend op het aantal *toestanden* (cirkels) van de automaat, niet op de lengte of hoeveelheid van de mogelijke strings.",
+                incorrect: "Nee, de automaat kan in theorie oneindig lange strings genereren (bijv. door loops)."
+            }
+        };
+
+        function checkAnswer(question, answer) {
+            const feedbackBox = document.getElementById('feedback-' + question);
+            feedbackBox.classList.remove('hidden');
+
+            const isCorrect = answer === 'correct';
+            feedbackBox.className = "mt-2 text-xs font-semibold p-3 rounded-lg " + (isCorrect ? "bg-emerald-50 text-emerald-800 border border-emerald-100" : "bg-red-50 text-red-800 border border-red-100");
+            feedbackBox.innerText = feedbacks[question][answer];
+
+            // Highlight selected button
+            const buttons = ['correct', 'incorrect1', 'incorrect2', 'incorrect'];
+            buttons.forEach(btn => {
+                const b = document.getElementById(`btn-${question}-${btn}`);
+                if (b) {
+                    if (btn === answer) {
+                        b.className = "p-3 text-left border rounded-xl text-sm font-bold " + (isCorrect ? "border-emerald-500 bg-emerald-50 text-emerald-900" : "border-red-500 bg-red-50 text-red-900");
+                    } else {
+                        b.className = "p-3 text-left border rounded-xl text-sm text-slate-400 border-slate-100 cursor-not-allowed";
+                    }
+                }
+            });
+        }
+
+        // Les 2: Shortest Route Check
+        function checkShortestRoute() {
+            const val = document.getElementById('shortest-route-input').value.toUpperCase().trim();
+            const feedback = document.getElementById('shortest-route-feedback');
+            feedback.classList.remove('hidden');
+
+            if (val === 'BAB' || val === 'BBA') {
+                feedback.className = "mt-2 text-xs font-semibold p-3 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-100";
+                feedback.innerText = "Helemaal goed! Zowel 'BAB' als 'BBA' brengt je in precies 3 stappen naar Groningen (Toestand 7).";
+            } else {
+                feedback.className = "mt-2 text-xs font-semibold p-3 rounded-lg bg-red-50 text-red-800 border border-red-100";
+                feedback.innerText = `Helaas, '${val}' is niet de kortste geldige route. Probeer het nog eens!`;
+            }
+        }
+
+        // stand-alone generator/validator components are now encapsulated in automaten/automaten-generators.html and automaten/automaten-validators.html.
+
+        // Standalone spoorwegen simulator engine has been moved to automaten/automaten-nooddienst.html and is now loaded via iframe.
+
+        function toggleGeneratorSolution() {
+            const container = document.getElementById('generators-solution-container');
+            const btn = document.getElementById('gen-solution-btn');
+            if (container.classList.contains('hidden')) {
+                container.classList.remove('hidden');
+                btn.innerText = "🔒 Verberg Uitwerkingen";
+                btn.classList.replace('bg-teal-600', 'bg-slate-600');
+                btn.classList.replace('hover:bg-teal-700', 'hover:bg-slate-700');
+            } else {
+                container.classList.add('hidden');
+                btn.innerText = "🔓 Toon Uitwerkingen";
+                btn.classList.replace('bg-slate-600', 'bg-teal-600');
+                btn.classList.replace('hover:bg-slate-700', 'hover:bg-teal-700');
+            }
+        }
+
+        function toggleValidatorSolution() {
+            const container = document.getElementById('validators-solution-container');
+            const btn = document.getElementById('val-solution-btn');
+            if (container.classList.contains('hidden')) {
+                container.classList.remove('hidden');
+                btn.innerText = "🔒 Verberg Uitwerkingen";
+                btn.classList.replace('bg-teal-600', 'bg-slate-600');
+                btn.classList.replace('hover:bg-teal-700', 'hover:bg-slate-700');
+            } else {
+                container.classList.add('hidden');
+                btn.innerText = "🔓 Toon Uitwerkingen";
+                btn.classList.replace('bg-slate-600', 'bg-teal-600');
+                btn.classList.replace('hover:bg-slate-700', 'hover:bg-teal-700');
+            }
+        }
+
+        // GLOSSARY DATA & LOGIC
+        const GLOSSARY_TERMS = [
+            // B3 Automaten
+            { term: 'Eindige automaat', definition: 'Een wiskundig en logisch model met een begintoestand, overgangen en eindtoestanden om processen te modelleren.', category: 'Automaten', module: 'B3' },
+            { term: 'Toestand', definition: 'De status waarin een automaat zich op een specifiek moment bevindt.', category: 'Automaten', module: 'B3' },
+            { term: 'Transitie', definition: 'De overgang van de ene naar de andere toestand door een specifieke invoer (trigger).', category: 'Automaten', module: 'B3' },
+            { term: 'Begintoestand', definition: 'Het startpunt van de automaat, gemarkeerd met een losse binnenkomende pijl aan de linkerkant.', category: 'Automaten', module: 'B3' },
+            { term: 'Eindtoestand', definition: 'De acceptatietoestand (gemarkeerd met een dubbele cirkel) waarin invoer succesvol eindigt.', category: 'Automaten', module: 'B3' },
+            { term: 'NFA', definition: 'Niet-deterministische eindige automaat; kan meerdere mogelijke paden hebben (of geen overgang) voor dezelfde invoer.', category: 'Automaten', module: 'B3' },
+            { term: 'DFA', definition: 'Deterministische eindige automaat; heeft voor elke toestand en invoer exact één unieke overgang.', category: 'Automaten', module: 'B3' },
+            { term: 'Validator', definition: 'Een automaat die controleert of invoerstrings voldoen aan bepaalde regels (zoals telefoonnummers of postcodes).', category: 'Automaten', module: 'B3' },
+            { term: 'Generator', definition: 'Een automaat die wordt gebruikt om geldige invoerstrings te genereren (zoals postcodes of nummerplaten).', category: 'Automaten', module: 'B3' },
+            // B4 Grammatica's
+            { term: 'Syntaxis', definition: 'Het geheel van regels dat de structuur en vorm van een taal bepaalt.', category: 'Algemeen', module: 'B4' },
+            { term: 'Semantiek', definition: 'De daadwerkelijke betekenis van een zin, commando of codefragment.', category: 'Algemeen', module: 'B4' },
+            { term: 'Natuurlijke taal', definition: 'Een taal die spontaan is ontstaan door menselijke evolutie (zoals Nederlands of Engels).', category: 'Algemeen', module: 'B4' },
+            { term: 'Kunstmatige taal', definition: 'Een taal die bewust is ontworpen door individuen (zoals Esperanto of Klingon).', category: 'Algemeen', module: 'B4' },
+            { term: 'Formele taal', definition: 'Een taal met strikte, wiskundige regels waarbinnen geen ruimte is voor dubbelzinnigheid (zoals Python of wiskunde).', category: 'Algemeen', module: 'B4' },
+            { term: 'Ambiguïteit', definition: 'Meerduidigheid of dubbelzinnigheid; het feit dat een zin of expressie op meerdere manieren kan worden geïnterpreteerd.', category: 'Algemeen', module: 'B4' },
+            { term: 'Programmeerparadigma', definition: 'Een specifieke programmeerstijl of denkwijze over hoe software gestructureerd en uitgevoerd moet worden.', category: 'Algemeen', module: 'B4' },
+            { term: 'Imperatief programmeren', definition: 'Een programmeerstijl waarbij de code stap voor stap beschrijft HOE de computer een taak moet uitvoeren.', category: 'Algemeen', module: 'B4' },
+            { term: 'Declaratief programmeren', definition: 'Een programmeerstijl waarbij de code beschrijft WAT het gewenste resultaat is, in plaats van de exacte stappen (zoals SQL of HTML).', category: 'Algemeen', module: 'B4' },
+            { term: 'Objectgeoriënteerd programmeren', definition: 'Een programmeerstijl waarbij code wordt gestructureerd rondom objecten met eigen gegevens en gedrag.', category: 'Algemeen', module: 'B4' },
+            { term: 'Functioneel programmeren', definition: 'Een programmeerstijl gebaseerd op het toepassen van wiskundige functies en het vermijden van veranderbare gegevens.', category: 'Algemeen', module: 'B4' },
+            { term: 'BNF', definition: 'Backus-Naur Form; een formele notatiewijze om de grammatica van een taal eenduidig vast te leggen.', category: 'Grammatica', module: 'B4' },
+            { term: 'Recursie', definition: 'Een regel of functie die naar zichzelf verwijst om herhaling of oneindige structuren mogelijk te maken.', category: 'Grammatica', module: 'B4' },
+            { term: 'Terminaal symbool', definition: 'Een letterlijk karakter of symbool in een grammatica dat niet verder vervangen kan worden (het eindstation, bijv. "a" of "0").', category: 'Grammatica', module: 'B4' },
+            { term: 'Niet-terminaal symbool', definition: 'Een placeholder of regelnaam in een grammatica die nog verder moet worden uitgeschreven (gemarkeerd met < >).', category: 'Grammatica', module: 'B4' },
+            { term: 'Metasymbool', definition: 'Symbolen die worden gebruikt om de grammatica zelf te beschrijven (zoals ::= en |) en geen deel uitmaken van de geproduceerde taal.', category: 'Grammatica', module: 'B4' },
+            { term: 'Token', definition: 'Het kleinste betekenisvolle onderdeel van de code (zoals een keyword, literal of operator).', category: 'Syntaxis', module: 'B4' },
+            { term: 'Tokenizer', definition: 'Het proces (of programma) dat de broncode opknipt in losse, betekenisvolle tokens.', category: 'Syntaxis', module: 'B4' },
+            { term: 'Literal', definition: 'Een vaste, directe waarde in de code, zoals het getal 42 of de tekst "Hallo".', category: 'Syntaxis', module: 'B4' },
+            { term: 'Identifier', definition: 'De naam van een variabele of functie die door de programmeur zelf is gekozen.', category: 'Syntaxis', module: 'B4' },
+            { term: 'Gereserveerd woord', definition: 'Een woord dat een speciale, ingebouwde betekenis heeft in een programmeertaal en niet als variabelenaam mag worden gebruikt (bijv. if, while).', category: 'Syntaxis', module: 'B4' },
+            { term: 'Operator', definition: 'Een symbool dat een wiskundige, logische of vergelijkende bewerking uitvoert (bijv. +, ==).', category: 'Syntaxis', module: 'B4' },
+            { term: 'Scheidingsteken', definition: 'Tekens die structuur aanbrengen in de code en tokens scheiden (bijv. haakjes of komma\'s).', category: 'Syntaxis', module: 'B4' },
+            { term: 'Parser', definition: 'Het onderdeel van een vertaler dat controleert of de stroom van tokens voldoet aan de syntaxisregels van de taal.', category: 'Technisch', module: 'B4' },
+            { term: 'Compiler', definition: 'Een vertaalprogramma dat de volledige broncode in één keer omzet naar uitvoerbare objectcode.', category: 'Technisch', module: 'B4' },
+            { term: 'Interpreter', definition: 'Een programma dat de code regel voor regel vertaalt en direct uitvoert.', category: 'Technisch', module: 'B4' },
+            { term: 'Broncode', definition: 'De door een mens geschreven programmeercode.', category: 'Technisch', module: 'B4' },
+            { term: 'Objectcode', definition: 'De code die door de computer kan worden uitgevoerd (bijv. machinecode of bytecode), gegenereerd door een compiler.', category: 'Technisch', module: 'B4' },
+            { term: 'Executable', definition: 'Een uitvoerbaar bestand dat de gecompileerde objectcode bevat.', category: 'Technisch', module: 'B4' },
+            { term: 'Syntaxfout', definition: 'Een vormfout in de code waardoor deze niet voldoet aan de grammaticale regels (ontdekt door de parser).', category: 'Technisch', module: 'B4' },
+            { term: 'Runtime-fout', definition: 'Een fout of crash die pas optreedt tijdens het daadwerkelijk uitvoeren van de code (bijv. ZeroDivisionError).', category: 'Technisch', module: 'B4' },
+            { term: 'Semantische fout', definition: 'Een logische fout waarbij het programma correct draait, maar door een reken- of denkfout een onjuist resultaat oplevert.', category: 'Technisch', module: 'B4' }
+        ];
+
+        let glossaryFilter = 'all';
+
+        function renderGlossary() {
+            const container = document.getElementById('glossary-items');
+            if (!container) return;
+
+            const searchVal = document.getElementById('glossary-search').value.toLowerCase();
+
+            const filtered = GLOSSARY_TERMS.filter(item => {
+                const matchesSearch = item.term.toLowerCase().includes(searchVal) || item.definition.toLowerCase().includes(searchVal);
+                const matchesFilter = glossaryFilter === 'all' || item.module === glossaryFilter;
+                return matchesSearch && matchesFilter;
+            });
+
+            container.innerHTML = '';
+            filtered.forEach(item => {
+                const badgeColor = item.module === 'B3' ? 'bg-teal-100 text-teal-800' : 'bg-blue-100 text-blue-800';
+                const div = document.createElement('div');
+                div.className = "bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-indigo-200 transition-colors";
+                div.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-extrabold text-slate-900 text-base">${item.term}</h3>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${badgeColor}">${item.module} &bull; ${item.category}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${item.definition}</p>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 text-slate-400 italic text-sm">
+                        Geen begrippen gevonden die voldoen aan je zoekcriteria.
+                    </div>
+                `;
+            }
+        }
+
+        function filterGlossary() {
+            renderGlossary();
+        }
+
+        function setGlossaryFilter(filter) {
+            glossaryFilter = filter;
+            const filters = ['all', 'B3', 'B4'];
+            filters.forEach(f => {
+                const btn = document.getElementById('filter-' + f);
+                if (btn) {
+                    if (f === filter) {
+                        btn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-indigo-600 shadow-sm";
+                    } else {
+                        btn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700";
+                    }
+                }
+            });
+            renderGlossary();
+        }
+
+        // Window Load
+        window.onload = function () {
+            drawSimulatorActiveNode();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+        // URL query param support for deep-linking from main portal
+        const urlParams = new URLSearchParams(window.location.search);
+        const modParam = urlParams.get('module');
+        if (modParam && ['algo', 'b1', 'b2', 'b3', 'b4'].includes(modParam)) {
+            switchModule(modParam === 'b1' ? 'b2' : modParam);
+        } else {
+            switchModule('b2');
+        }
+    </script>
+</body>
+
+</html>

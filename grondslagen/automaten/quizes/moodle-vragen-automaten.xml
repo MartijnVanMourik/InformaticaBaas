@@ -1,0 +1,718 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+  <category>
+  <text>$/top/Automaten</text>
+  </category>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - Wat is de juiste definitie van een eindige automaat (Finite State...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de juiste definitie van een &lt;strong&gt;eindige automaat&lt;/strong&gt; (&lt;em&gt;Finite State Machine&lt;/em&gt; of FSM) in de informatica?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een eindige automaat is een formeel rekenmodel met een vastgesteld (eindig) aantal toestanden. Het bevindt zich op ieder moment in exact één toestand en verandert stapsgewijs van toestand op basis van de ontvangen invoer.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een wiskundig rekenmodel met een vastgesteld (eindig) aantal toestanden dat op basis van invoer stapsgewijs overgaat van de ene toestand naar de andere.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een rekenmodel dat tijdens de uitvoering dynamisch nieuwe toestanden en variabelen aanmaakt in het geheugen naarmate de invoerreeks toeneemt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een processorarchitectuur die instructies parallel verwerkt doordat het systeem gelijktijdig in meerdere actieve toestanden kan verkeren.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een algoritme dat uitsluitend invoerreeksen van een vooraf begrensde, vaste lengte kan inlezen en verwerken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een zelfrijdend transportsysteem dat zonder menselijke tussenkomst navigeert.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - In de introductie wordt een slimme thermostaat gemodelleerd met t...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de introductie wordt een &lt;strong&gt;slimme thermostaat&lt;/strong&gt; gemodelleerd met twee toestanden: &lt;em&gt;CV UIT&lt;/em&gt; en &lt;em&gt;CV AAN&lt;/em&gt;. Wat fungeert in dit systeem als de &lt;strong&gt;invoer&lt;/strong&gt; die een toestandsovergang activeert?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De sensorvergelijking ten opzichte van de gewenste doeltemperatuur is de invoer. Is de temperatuur lager dan gewenst, dan triggert die invoerconditie een overgang naar CV AAN; is de richttemperatuur bereikt of overschreden, dan leidt die invoer tot CV UIT.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De sensorvergelijking van de gemeten kamertemperatuur ten opzichte van de richttemperatuur (bijv. temperatuur &lt; of &gt; gewenst).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De actuele status van de verwarmingsketel (namelijk of de brander op dit moment fysiek aan of uit staat).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het elektronische stuursignaal (actuator) dat de thermostaat naar de pomp stuurt om warm water rond te pompen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het berekende daggemiddelde van de buitentemperatuur dat in het geheugen van de thermostaat wordt opgeslagen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het merk en typenummer van de geïnstalleerde cv-ketel.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - Een eindige automaat wordt visueel weergegeven als een toestandsd...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Een eindige automaat wordt visueel weergegeven als een &lt;strong&gt;toestandsdiagram&lt;/strong&gt;. Welke grafische symbolen worden standaard gebruikt voor respectievelijk de &lt;strong&gt;toestanden&lt;/strong&gt; en de &lt;strong&gt;transities&lt;/strong&gt;?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In een toestandsdiagram worden de toestanden weergegeven met cirkels (knopen in een graaf), en de overgangen (transities) met gerichte pijlen die voorzien zijn van een invoerlabel.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Toestanden worden weergegeven als cirkels; transities worden weergegeven als gerichte pijlen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Toestanden worden weergegeven als ruiten (voor beslissingen); transities worden weergegeven als rechte verbindingslijnen zonder richting.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Toestanden worden weergegeven als rechthoeken (voor acties); transities worden weergegeven als genummerde knooppunten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Toestanden worden weergegeven als gerichte pijlen; transities worden weergegeven als cirkelvormige tussenstations.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Toestanden zijn tabellen; transities zijn SQL-queries.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - Hoe herken je het beginpunt (de starttoestand) in een formeel toe...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe herken je het &lt;strong&gt;beginpunt&lt;/strong&gt; (de starttoestand) in een formeel toestandsdiagram?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De starttoestand wordt aangeduid met een binnenkomende pijl die van buitenaf direct naar de toestand wijst, zonder dat deze uit een andere toestand afkomstig is.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Aan een losse pijl die van buitenaf naar de toestand wijst zonder dat deze uit een andere toestand komt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Aan een dubbele cirkelrand om de betreffende toestand.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Aan het feit dat er vanuit die toestand uitsluitend uitgaande pijlen vertrekken en er nooit een transitie naar mag terugkeren.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Aan een toestand die verplicht altijd aangeduid moet zijn met het label 'S1' of 'Toestand 1'.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Aan een toestand die gearceerd is met een zebrapatroon.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - Hoe herken je een eindtoestand (accepttoestand) in een toestandsd...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe herken je een &lt;strong&gt;eindtoestand&lt;/strong&gt; (accepttoestand) in een toestandsdiagram, en wat betekent het wanneer de automaat hier eindigt na het verwerken van alle invoer?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een eindtoestand wordt weergegeven met een dubbele cirkel. Als een invoerreeks volledig is verwerkt en de automaat staat in een accepttoestand, is de invoerreeks goedgekeurd (geaccepteerd/geldig).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Aan een dubbele cirkel; het betekent dat de volledige invoerreeks volgens de regels van de automaat geldig is en wordt geaccepteerd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Aan een toestand waar géén uitgaande pijlen meer uit vertrekken; het betekent dat de automaat direct stopt en een foutmelding geeft.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Aan een enkele cirkel met een pijl die naar buiten het diagram wijst; het betekent dat de automaat automatisch reset naar de begintoestand.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Aan een stippellijn rondom de cirkel; het betekent dat de automaat in een pauzestand staat voor aanvullende invoer.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Aan een toestand die rood gekleurd is in het schema.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - In het lift-voorbeeld (paragraaf 3.4) staat de lift op de eerste ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In het lift-voorbeeld (paragraaf 3.4) staat de lift op de &lt;strong&gt;eerste verdieping (1)&lt;/strong&gt;. Een passagier drukt op knop &lt;strong&gt;1&lt;/strong&gt;. Wat gebeurt er volgens de theorie van eindige automaten?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Dit is een zelf-loop (self-loop): een formele transitie van toestand 1 naar dezelfde toestand 1. De toestand verandert niet, maar de invoer wordt wél conform de overgangsregels verwerkt.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Er vindt een zelf-loop plaats: een transitie van toestand 1 naar dezelfde toestand 1; de actieve toestand verandert niet.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De invoer wordt als ongeldig afgewezen, omdat een formele transitie in een automaat verplicht naar een andere toestand moet leiden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De automaat raakt in een oneindige lus (deadlock) waardoor er geen opvolgende knopdrukken meer geregistreerd kunnen worden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De knopdruk wordt genegeerd zonder dat er een transitie in het wiskundig model plaatsvindt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De automaat loopt vast omdat er geen transitie voor die knop bestaat.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - Wat maakt een eindige automaat deterministisch (zoals in Determin...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat maakt een eindige automaat &lt;strong&gt;deterministisch&lt;/strong&gt; (zoals in &lt;em&gt;Deterministic Finite Automaton&lt;/em&gt;, DFA)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Deterministisch betekent dat het verloop volledig eenduidig vastligt: vanuit iedere toestand is er voor elk mogelijk invoersymbool precies één gedefinieerde overgang naar een volgende toestand. Er is geen sprake van toeval of parallelle keuzepaden.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Vanuit elke toestand is er voor ieder mogelijk invoersymbool precies één eenduidige overgang naar een volgende toestand.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De automaat bereikt bij iedere willekeurige invoerreeks gegarandeerd altijd een acceptatietoestand.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Vanuit een toestand kunnen voor één enkel invoersymbool meerdere overgangen tegelijk actief zijn langs parallelle paden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De automaat analyseert van tevoren de volledige invoerreeks om de kortste route naar de eindtoestand te bepalen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De automaat kan meerdere invoertekens tegelijkertijd inlezen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Er is geen sprake van toeval of parallelle keuzepaden.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - Wat is de functie van een transitietabel bij het ontwerpen of ana...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is de functie van een &lt;strong&gt;transitietabel&lt;/strong&gt; bij het ontwerpen of analyseren van een eindige automaat?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een transitietabel legt de overgangsfunctie (δ) vast in tabelvorm: voor elke combinatie van huidige toestand en invoersymbool zie je direct wat de volgende toestand wordt.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het overzichtelijk vastleggen naar welke toestand het systeem overgaat voor elke combinatie van huidige toestand en invoersymbool.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het in chronologische volgorde loggen van alle eerder bezochte toestanden tijdens een actieve sessie van de automaat.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het compleet opsommen van alle mogelijke geldige woorden en reeksen die de automaat kan accepteren.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het bijhouden van de statistische frequentie waarmee specifieke transities door gebruikers gekozen worden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;NFA's werken alleen met letters, terwijl DFA's alleen cijfers kunnen inlezen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - In paragraaf 3.7 wordt beschreven dat eindige automaten kunnen wo...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In paragraaf 3.7 wordt beschreven dat eindige automaten kunnen worden gebruikt als &lt;strong&gt;generator&lt;/strong&gt;. Wat houdt deze toepassing in?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Als generator genereert de automaat geldige output (zoals postcodes of grammaticaal correcte zinnen) door willekeurige of geplande geldige paden door de toestandsovergangen te volgen.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het stapsgewijs produceren van gegarandeerd geldige reeksen symbolen (zoals postcodes of zinnen) door transities in het diagram te volgen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het analyseren en controleren van een door de gebruiker ingevoerde reeks tekens om te verifiëren of deze aan de grammaticaregels voldoet.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het automatisch corrigeren en herstellen van foutieve invoerreeksen naar de dichtstbijzijnde geldige toestand in het diagram.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het dynamisch aanmaken van nieuwe toestanden en overgangen wanneer een gegenereerd patroon te complex wordt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een generator converteert tekst naar binaire getallen, een validator converteert getallen naar tekst.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - Hieronder zie je het toestandsdiagram van een eindige automaat di...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hieronder zie je het toestandsdiagram van een eindige automaat die Nederlandse postcodes modelleert:
+
+  &lt;svg viewBox="0 0 650 110" width="100%" height="110" style="max-width:650px; display:block; margin:0 auto; font-family:sans-serif;"&gt;
+    &lt;defs&gt;
+      &lt;marker id="arr-pc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"&gt;
+        
+      &lt;/marker&gt;
+    &lt;/defs&gt;
+    &lt;line x1="8" y1="55" x2="28" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" /&gt;
+    &lt;line x1="68" y1="55" x2="108" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" /&gt;
+    &lt;text x="88" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e"&gt;[1-9]&lt;/text&gt;
+    &lt;line x1="148" y1="55" x2="188" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" /&gt;
+    &lt;text x="168" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e"&gt;[0-9]&lt;/text&gt;
+    &lt;line x1="228" y1="55" x2="268" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" /&gt;
+    &lt;text x="248" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e"&gt;[0-9]&lt;/text&gt;
+    &lt;line x1="308" y1="55" x2="348" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" /&gt;
+    &lt;text x="328" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e"&gt;[0-9]&lt;/text&gt;
+    &lt;line x1="388" y1="55" x2="428" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" /&gt;
+    &lt;text x="408" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e"&gt;spatie&lt;/text&gt;
+    &lt;line x1="468" y1="55" x2="508" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" /&gt;
+    &lt;text x="488" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e"&gt;[A-Z]&lt;/text&gt;
+    &lt;line x1="548" y1="55" x2="588" y2="55" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-pc)" /&gt;
+    &lt;text x="568" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e"&gt;[A-Z]&lt;/text&gt;
+
+    &lt;circle cx="48" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" /&gt;
+    &lt;text x="48" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b"&gt;S₀&lt;/text&gt;
+    &lt;circle cx="128" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" /&gt;
+    &lt;text x="128" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b"&gt;S₁&lt;/text&gt;
+    &lt;circle cx="208" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" /&gt;
+    &lt;text x="208" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b"&gt;S₂&lt;/text&gt;
+    &lt;circle cx="288" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" /&gt;
+    &lt;text x="288" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b"&gt;S₃&lt;/text&gt;
+    &lt;circle cx="368" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" /&gt;
+    &lt;text x="368" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b"&gt;S₄&lt;/text&gt;
+    &lt;circle cx="448" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" /&gt;
+    &lt;text x="448" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b"&gt;S₅&lt;/text&gt;
+    &lt;circle cx="528" cy="55" r="19" fill="#ffffff" stroke="#475569" stroke-width="2" /&gt;
+    &lt;text x="528" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b"&gt;S₆&lt;/text&gt;
+
+    &lt;circle cx="608" cy="55" r="19" fill="#ffffff" stroke="#0d9488" stroke-width="2" /&gt;
+    &lt;circle cx="608" cy="55" r="15" fill="#ffffff" stroke="#0d9488" stroke-width="1.5" /&gt;
+    &lt;text x="608" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e"&gt;S₇&lt;/text&gt;
+  &lt;/svg&gt;
+  
+    &lt;strong&gt;Overgangen:&lt;/strong&gt; Start → S₀ → [1-9] → S₁ → [0-9] → S₂ → [0-9] → S₃ → [0-9] → S₄ → [spatie] → S₅ → [A-Z] → S₆ → [A-Z] → S₇ (dubbele cirkel / accepttoestand)
+  
+
+Welke conclusie over de &lt;strong&gt;structuur van een geldige postcode&lt;/strong&gt; stel je vast aan de hand van de toestanden en transities van deze automaat?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Uit het toestandsdiagram kun je de structuur direct afleiden:&lt;br&gt;
+1. &lt;strong&gt;Eerste cijfer:&lt;/strong&gt; De overgang van begintoestand S₀ naar S₁ staat uitsluitend [1-9] toe, dus een postcode mag nooit met een 0 beginnen.&lt;br&gt;
+2. &lt;strong&gt;Lengte van het getal:&lt;/strong&gt; Omdat er geen herhaallussen (self-loops) zijn, moeten precies de 4 opeenvolgende cijferovergangen (S₀→S₁→S₂→S₃→S₄) worden doorlopen.&lt;br&gt;
+3. &lt;strong&gt;Spatie:&lt;/strong&gt; De overgang van S₄ naar S₅ vereist verplicht een spatie.&lt;br&gt;
+4. &lt;strong&gt;Twee letters:&lt;/strong&gt; Vanaf S₅ zijn er nog precies 2 letterovergangen [A-Z] nodig om de enige accepttoestand (S₇, herkenbaar aan de dubbele cirkel) te bereiken.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een postcode bestaat uit precies 4 cijfers (begint met 1-9, nooit met een 0), gevolgd door een verplichte spatie en precies 2 letters, omdat het pad van S₀ naar accepttoestand S₇ precies 7 opeenvolgende stappen zonder lussen telt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een postcode mag ook met een 0 beginnen en een willekeurig aantal cijfers bevatten, omdat er lussen aanwezig zijn op de cijfertoestanden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een postcode mag na 4 cijfers stoppen of na 1 letter eindigen, omdat toestand S₄ en S₆ eveneens als accepttoestanden zijn gedefinieerd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De spatie tussen de cijfers en letters is optioneel, omdat de automaat een directe overgang heeft van S₄ naar toestand S₆.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een automaat kan nooit getallen optellen die groter zijn dan 100.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;&lt;br&gt;
+4. &lt;strong&gt;Twee letters:&lt;/strong&gt; Vanaf S₅ zijn er nog precies 2 letterovergangen [A-Z] nodig om de enige accepttoestand (S₇, herkenbaar aan de dubbele cirkel) te bereiken.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - Wanneer wordt een invoerreeks door een eindige automaat die funge...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wanneer wordt een invoerreeks door een eindige automaat die fungeert als &lt;strong&gt;validator&lt;/strong&gt; (controleur) als &lt;strong&gt;geldig&lt;/strong&gt; beoordeeld?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een validator accepteert een invoerreeks als alle karakters van de invoer volgens geldige transities zijn afgewikkeld én de automaat na het laatste karakter in een accepttoestand (eindtoestand) staat.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Als alle invoertekens stapsgewijs via geldige transities zijn verwerkt én de automaat na het laatste teken in een accepttoestand (eindtoestand) staat.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Zodra de automaat tijdens het verwerken van de invoer minstens één keer een accepttoestand passeert, ongeacht in welke toestand hij uiteindelijk stopt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Als alle invoertekens succesvol zijn afgewikkeld zonder dat de automaat vastloopt, ongeacht of de bereikte toestand een accepttoestand is.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alleen wanneer de automaat na het verwerken van de volledige reeks via een terugkoppeling weer precies terugkeert in de begintoestand.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ja, mits het alfabet uit niet meer dan twee symbolen bestaat.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - In de Kasteel-automaat (Escape Room: Vind de schat en ontsnap uit...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de Kasteel-automaat (&lt;em&gt;Escape Room: Vind de schat en ontsnap uit het Kasteel&lt;/em&gt;) begin je bij de Poort (Kamer 1). De overgangen zijn:&lt;br&gt;
+• Kamer 1: A → 2, B → 4&lt;br&gt;
+• Kamer 2: A → 3, B → 5&lt;br&gt;
+• Kamer 3: A → 4, B → 2&lt;br&gt;
+• Kamer 4: A → 1, B → 3&lt;br&gt;
+• Kamer 5: A → 2, B → 6 (Schatkamer)&lt;br&gt;
+Welke van de onderstaande routes leidt vanaf de startpoort direct naar de Schatkamer (Kamer 6)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;We lopen de routes na:&lt;br&gt;
+• &lt;strong&gt;A B B:&lt;/strong&gt; 1 → 2 → 5 → 6 (Schatkamer, juist!).&lt;br&gt;
+• &lt;strong&gt;A B A:&lt;/strong&gt; 1 → 2 → 5 → keert via Deur A terug naar Kamer 2.&lt;br&gt;
+• &lt;strong&gt;B B B:&lt;/strong&gt; 1 → 4 → 3 → 2 (eindigt in Kamer 2).&lt;br&gt;
+• &lt;strong&gt;A A B:&lt;/strong&gt; 1 → 2 → 3 → 2 (keert via Deur B terug naar Kamer 2).
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;A B B&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;A B A&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;B B B&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;A A B&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;1234&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - In sommige automaten kan een geldige invoerreeks oneindig lang wo...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In sommige automaten kan een geldige invoerreeks &lt;strong&gt;oneindig lang&lt;/strong&gt; worden gemaakt en tóch succesvol eindigen in de accepttoestand. Waardoor wordt deze mogelijkheid veroorzaakt?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Als een automaat lussen of cycli bevat (waarbij je via een reeks transities weer terugkeert in dezelfde toestand), kan een route deze lus willekeurig vaak doorlopen alvorens door te reizen naar de accepttoestand.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Waardoor wordt deze mogelijkheid veroorzaakt?&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Doordat er lussen (cycli) in het diagram zitten, waardoor een pad willekeurig vaak kan ronddraaien voor het naar de accepttoestand doorreist.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Doordat de automaat beschikt over een dynamische geheugenbuffer die automatisch meegroeit met de lengte van de invoerreeks.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Doordat een invoerreeks altijd geldig is zolang de automaat niet tegen een toestand zonder uitgaande transities aanloopt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Doordat de begintoestand en de accepttoestand altijd exact dezelfde toestand moeten zijn om oneindige herhaling mogelijk te maken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door alle mogelijke paden parallel in een relationele database op te slaan.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - In de meesteropdracht van de escape room wordt gevraagd om een ro...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In de meesteropdracht van de escape room wordt gevraagd om een route te vinden die &lt;strong&gt;alle kamers (toestanden) van het kasteel precies één keer bezoekt&lt;/strong&gt; en eindigt in de Schatkamer. Welke term uit de grafentheorie beschrijft zo'n pad?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een pad dat elke toestandsknoop (vertex) van een graaf precies één keer bezoekt heet een Hamiltoniaans pad. Als het pad ook weer zou terugkeren naar het beginpunt, zou het een Hamiltoniaanse cyclus heten. Een pad dat elke kant/transitie precies één keer aandoet heet daarentegen een Eulerpad.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een Hamiltoniaans pad (een pad dat elke toestand/knoop precies één keer aandoet).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Eulerpad (een pad dat elke deur/transitie precies één keer aandoet).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Hamiltoniaanse cyclus (een gesloten route die alle toestanden aandoet en weer terugkeert naar het startpunt).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Eulercyclus (een gesloten route die alle transities van het diagram exact één keer doorloopt).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De toestand waarin de automaat overschakelt op batterijvoeding.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Als het pad ook weer zou terugkeren naar het beginpunt, zou het een Hamiltoniaanse cyclus heten. Een pad dat elke kant/transitie precies één keer aandoet heet daarentegen een Eulerpad.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - In paragraaf 3.10 worden de beperkingen aan automaten behandeld. ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In paragraaf 3.10 worden de &lt;strong&gt;beperkingen aan automaten&lt;/strong&gt; behandeld. Wat is de fundamentele zwakte van een eindige automaat (FSM)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een eindige automaat heeft geen extern geheugen. Hij 'weet' alleen in welke toestand hij zich op dit moment bevindt. Hij kan niet tellen hoe vaak hij ergens is geweest en kan eerdere invoer niet onthouden.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Wat is de fundamentele zwakte van een eindige automaat (FSM)?&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een eindige automaat heeft geen extern geheugen; hij kan niet tellen of onthouden wat hij eerder heeft verwerkt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een eindige automaat kan geen invoerreeksen verwerken die langer zijn dan het totale aantal toestanden in zijn diagram.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een eindige automaat kan uitsluitend deterministische overgangen uitvoeren en kan daarom niet omgaan met keuzemogelijkheden of vertakkingen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een eindige automaat kan alleen lineaire ketens doorlopen en raakt defect zodra transities elkaar kruisen of teruglopen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Nee, een automaat crasht onmiddellijk als er meer dan één dubbele cirkel in het diagram staat.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Automaten - Waarom kan een standaard eindige automaat (FSM) niet controleren ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom kan een standaard eindige automaat (FSM) niet controleren of willekeurig diep geneste HTML-tags (zoals &lt;code&gt;&lt;span&gt;...&lt;/span&gt;&lt;/code&gt;) correct zijn geopend en gesloten?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Om willekeurig diep geneste tags te controleren moet je kunnen onthouden welke tags in welke volgorde zijn geopend om te controleren of de juiste sluitingstags volgen. Hiervoor is een stapelgeheugen (stack) nodig, wat een eindige automaat van nature niet heeft.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat het matchen van willekeurig diepe sluitingstags een stapelgeheugen (stack) vereist om te onthouden welke tags in welke volgorde zijn geopend.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een eindige automaat alleen invoerreeksen van een vooraf begrensde maximumlengte kan valideren en HTML-documenten onbegrensd groot kunnen zijn.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat HTML een niet-deterministische taal is en een automaat uitsluitend deterministische overgangen ondersteunt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het invoeralfabet van een automaat beperkt is tot binaire symbolen en geen speciale tekens zoals haakjes (&lt;, &gt;) of slashes (/) kan bevatten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Om te zorgen dat de broncode automatisch in machinetaal wordt gecompileerd.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  </quiz>

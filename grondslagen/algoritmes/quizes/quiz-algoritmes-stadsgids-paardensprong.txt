@@ -1,0 +1,123 @@
+========================================================================
+  QUIZ: LES 5: GRAFEN, STADSGIDS & PAARDENSPRONG
+========================================================================
+
+Vraag 1: Wat zijn de twee basisonderdelen van een graaf?
+A. Rijen en kolommen
+B. Knooppunten (nodes) en verbindingen (edges)
+C. Variabelen en functies
+D. Pixels en coördinaten
+E. Servers en datalinks
+
+Correct antwoord: B
+Uitleg: Een graaf bestaat uit knooppunten (nodes) en verbindingen (edges) die aangeven welke knooppunten aan elkaar gerelateerd zijn.
+
+------------------------------------------------------------------------
+
+Vraag 2: Wat is de opdracht bij de eerste uitdaging (de Stadsgids)?
+A. Zo snel mogelijk bij één specifieke attractie komen
+B. Een route vinden die bij het hotel begint en eindigt, en precies één keer langs alle attracties leidt
+C. Zoveel mogelijk attracties bezoeken binnen een tijdslimiet
+D. De kortste afstand tussen twee attracties berekenen
+E. Alle straten asfalteren met een zo laag mogelijke kostprijs
+
+Correct antwoord: B
+Uitleg: De eerste uitdaging is: zoek een route die bij het hotel begint en eindigt, en precies één keer langs alle attracties leidt.
+
+------------------------------------------------------------------------
+
+Vraag 3: In de Stadsgids-werkvorm wordt het probleem gemodelleerd als een graaf. Wat stellen de knooppunten en de verbindingen hier concreet voor?
+A. Knooppunten zijn de attracties (en het hotel); verbindingen zijn de begaanbare straten daartussen
+B. Knooppunten zijn de toeristen; verbindingen zijn hun loopsnelheden
+C. Knooppunten zijn de schaakstukken; verbindingen zijn de spelregels van schaken
+D. Knooppunten zijn vertrektijden; verbindingen zijn de reistijden in minuten
+E. Knooppunten zijn de stadsplattegronden; verbindingen zijn de routebeschrijvingen
+
+Correct antwoord: A
+Uitleg: Door de attracties als knooppunten en de straten als verbindingen te definiëren, wordt het stratenplan geabstraheerd naar een netwerkmodel.
+
+------------------------------------------------------------------------
+
+Vraag 4: Hoe springt het paard bij de tweede uitdaging (de Paardensprong)?
+A. Eén vakje in elke richting, net als een koning
+B. In een rechte lijn, zo ver als het wil
+C. In een L-vorm: twee stappen in één richting, dan één stap opzij
+D. Diagonaal, precies twee vakjes
+E. Drie vakjes vooruit en dan twee opzij
+
+Correct antwoord: C
+Uitleg: Een paard springt in een L-vorm: twee stappen in één richting, dan één stap opzij (of andersom).
+
+------------------------------------------------------------------------
+
+Vraag 5: Wat ontdek je als je de graaf van alle mogelijke paardsprongen op een andere manier tekent?
+A. De graaf krijgt er automatisch extra knooppunten bij
+B. De graaf blijkt er, anders getekend, precies zo uit te zien als de graaf van de Stadsgids
+C. Er blijkt geen enkele oplossing te bestaan voor de Paardensprong
+D. De graaf wordt juist ingewikkelder dan de tekening van het schaakbord
+E. De graaf transformeert naar een gerichte acyclische graaf (DAG)
+
+Correct antwoord: B
+Uitleg: Als je de graaf van alle mogelijke paardsprongen anders tekent (de knooppunten herschikt, zonder de verbindingen te veranderen), blijkt hij er precies zo uit te zien als de graaf van de Stadsgids.
+
+------------------------------------------------------------------------
+
+Vraag 6: Hoe wordt het verschijnsel genoemd waarbij twee ogenschijnlijk verschillende structuren onderliggend exact dezelfde opbouw hebben?
+A. Algoritme
+B. Isomorfisme
+C. Recursie
+D. Complexiteit
+E. Homogeniteit
+
+Correct antwoord: B
+Uitleg: Isomorfisme (Grieks voor 'gelijke vorm') betekent dat twee structuren, ondanks een andere weergave, wiskundig gezien identiek zijn opgebouwd.
+
+------------------------------------------------------------------------
+
+Vraag 7: Waarom werd het makkelijker om een oplossing voor de Paardensprong te vinden nadat deze als graaf getekend was?
+A. Omdat het schaakbord meer vakjes heeft dan de kaart met attracties
+B. Omdat de L-vormige sprongen op een schaakbord minder overzichtelijk zijn dan directe verbindingslijnen in een graaf
+C. Omdat er bij de Paardensprong geen oplossing bestaat
+D. Omdat het schaakbord alleen bruikbaar is voor schaakspelers
+E. Een graaf waarin alle knopen met precies 2 andere knopen verbonden zijn
+
+Correct antwoord: B
+Uitleg: Het schaakbord met zijn L-vormige sprongen is lastiger te overzien dan een graaf met simpele lijnen tussen knooppunten — dezelfde informatie, maar overzichtelijker weergegeven.
+
+------------------------------------------------------------------------
+
+Vraag 8: Wat is de conclusie van deze werkvorm?
+A. Elk probleem moet als een schaakbord getekend worden
+B. Soms kun je een probleem eenvoudiger maken door het op een andere manier te representeren
+C. Grafen zijn alleen bruikbaar voor spelletjes
+D. Representatie heeft geen invloed op hoe makkelijk een probleem op te lossen is
+E. Dijkstra's algoritme (Kortste Pad)
+
+Correct antwoord: B
+Uitleg: De conclusie van deze werkvorm is: soms kun je een probleem eenvoudiger maken door het anders te representeren, bijvoorbeeld als graaf.
+
+------------------------------------------------------------------------
+
+Vraag 9: In de grafentheorie noemt men een route die bij een knooppunt start, elk knooppunt van de graaf precies één keer bezoekt, en vervolgens terugkeert naar het startpunt, een specifieke naam. Welke van onderstaande termen is, puur gezien de klank en herkomst van het woord, het meest logische antwoord voor zo'n rondgaande route?
+A. Een binaire boom
+B. Een Hamiltoncircuit
+C. Een stapel (stack)
+D. Een hashtabel
+E. Het is triviaal in lineaire tijd O(<i>n</i>) op te lossen voor elk netwerk
+
+Correct antwoord: B
+Uitleg: Deze naam komt niet letterlijk in de werkvorm voor, maar beschrijft exact de opdracht bij zowel de Stadsgids als de Paardensprong: begin ergens, bezoek alles precies één keer, en keer terug naar het begin.
+
+------------------------------------------------------------------------
+
+Vraag 10: Waarom is het herkennen van isomorfismen (zoals tussen deze twee puzzels) in de praktijk van de informatica nuttig?
+A. Omdat je dan een oplossing die je al kent voor het ene probleem, direct kunt hergebruiken voor het andere, ogenschijnlijk andere probleem
+B. Omdat het de code sneller laat draaien, ongeacht het probleem
+C. Omdat het altijd betekent dat een probleem geen oplossing heeft
+D. Omdat het alleen relevant is voor schaakproblemen
+E. Het verwijderen van code-commentaren om het bestand compacter te maken
+
+Correct antwoord: A
+Uitleg: Als je herkent dat twee problemen isomorf zijn, kun je een bekende oplossingsmethode voor het ene probleem direct toepassen op het andere — dat bespaart werk en geeft nieuw inzicht.
+
+------------------------------------------------------------------------

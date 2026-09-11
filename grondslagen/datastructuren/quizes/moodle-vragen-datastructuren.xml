@@ -1,0 +1,767 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+  <category>
+  <text>$/top/Datastructuren</text>
+  </category>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Welke vier hoofdonderdelen vormen samen de basis van de klassieke...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke vier hoofdonderdelen vormen samen de basis van de klassieke Von Neumann-architectuur?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De Von Neumann-architectuur vormt de blauwdruk van vrijwel elke moderne computer: de CPU voert berekeningen en sturing uit, het RAM bewaart data en programma-instructies, I/O verzorgt communicatie met de buitenwereld en de bus transporteert signalen.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;CPU (Centrale Verwerkingseenheid), Werkgeheugen (RAM), Invoer-/Uitvoerapparaten (I/O) en de Bus.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Harde schijf, Beeldscherm, Toetsenbord en Muis.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;ALU, Control Unit, Registers en Voeding.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Compiler, Interpreter, Besturingssysteem en Webbrowser.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Stack, Queue, Array en Hashmap.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Welk onderdeel binnen de Processor (CPU) haalt de instructies op ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welk onderdeel binnen de Processor (CPU) haalt de instructies op uit het werkgeheugen (RAM) en stelt vast welke acties moeten worden uitgevoerd?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Binnen de Von Neumann-cyclus (Fetch-Decode-Execute) haalt de Control Unit continu instructies op uit het RAM, decodeert wat er moet gebeuren en stuurt het rekenorgaan (ALU) en het geheugen aan.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het Besturingsorgaan (Control Unit).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het Rekenorgaan (ALU).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De Invoer-/Uitvoerbus.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het Uitvoerscherm.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De harde schijf.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Hoe vind de CPU een specifieke variabele terug in het werkgeheuge...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe vind de CPU een specifieke variabele terug in het werkgeheugen (RAM)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Het RAM-geheugen is opgebouwd als een genummerde straat van bytes. Elk byte heeft een uniek binair adres. De CPU stuurt dit adres over de adresbus om de bijbehorende waarde direct te lezen of overschrijven.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Via een uniek binair geheugenadres dat wijst naar de exacte byte-locatie in het RAM.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de hele lijst van variabelen alfabetisch af te zoeken op naam.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de waarde van de variabele te raadplegen op de harde schijf.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Via een willekeurige unieke sleutel die elk milliseconde verandert.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de variabele via het internet op te vragen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Waarom heeft het datatype van een variabele (bijv. int vs char) i...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom heeft het datatype van een variabele (bijv. int vs char) invloed op de indeling van het RAM-geheugen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Omdat een geheugencel in het RAM slechts 1 byte (8 bits) kan bevatten, bepaalt het datatype hoeveel opeenvolgende cellen nodig zijn (bijv. 1 byte voor een bool of char, 4 bytes voor een integer, 8 bytes voor een float).&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het datatype bepaalt het aantal opeenvolgende bytes dat gereserveerd wordt in het RAM.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het datatype bepaalt de kloksnelheid van de processor.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Tekstvariabelen kunnen alleen op de harde schijf staan en getallen in het RAM.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het datatype heeft geen invloed; elke variabele neemt exact 1 bit in beslag.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het datatype bepaalt of de variabele wel of niet gewist mag worden.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Waarom kost het opvragen van een element via een index in een Arr...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom kost het opvragen van een element via een index in een Array (bijv. &lt;code&gt;A[4]&lt;/code&gt;) altijd O(1) constante tijd?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Omdat alle elementen van een array direct aaneengesloten in het RAM liggen en even groot zijn, kan de hardware het exacte doeladres direct berekenen: &lt;code&gt;Adres = Startadres + (Index × Elementgrootte)&lt;/code&gt;. Dit kost altijd 1 rekensom, ongeacht hoe groot de array is.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het RAM-adres wordt direct berekend met de formule: Startadres + (Index * Elementgrootte).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de CPU alle elementen van de Array tegelijkertijd in de cache scant.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een Array elementen automatisch op waarde sorteert.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de computer pointers gebruikt om van element 0 naar element 4 te springen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een Array maximaal 10 elementen kan bevatten.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Waarom kost het invoegen van een nieuw element aan het begin of i...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom kost het invoegen van een nieuw element aan het begin of in het midden van een Array O(&lt;i&gt;n&lt;/i&gt;) tijd?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In een aaneengesloten geheugenblok is geen lege tussenruimte. Om vooraan of in het midden een nieuwe waarde in te voegen, moeten alle elementen vanaf die positie één cel naar rechts worden opgeschoven in het RAM.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Alle achterliggende elementen moeten in het RAM één positie worden opgeschoven.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de hele Array opnieuw moet worden gecompileerd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het werkgeheugen eerst volledig gewist moet worden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de hashfunctie alle indexen opnieuw moet berekenen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een Array alleen aan het einde elementen kan accepteren.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Om vooraan of in het midden een nieuwe waarde in te voegen, moeten alle elementen vanaf die positie één cel naar rechts worden opgeschoven in het RAM.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Welke volgorde van verwerking hanteert een Stack (stapel)?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke volgorde van verwerking hanteert een Stack (stapel)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een Stack werkt zoals een stapel borden: je legt een nieuw element bovenop (Push) en haalt ook altijd het bovenste element er als eerste weer af (Pop). Het recentste element verlaat de stapel dus het eerst.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;LIFO (Last In, First Out): het laatst toegevoegde element wordt als eerste verwijderd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;FIFO (First In, First Out): het oudste element wordt als eerste verwijderd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;LILO (Last In, Last Out): elementen blijven permanent op de stapel staan.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Random Access: elk element op de stapel kan willekeurig gekozen worden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Sorted Order: het kleinste element ligt altijd bovenaan.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Hoe gebruikt een computer het geheugen bij het aanroepen van func...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe gebruikt een computer het geheugen bij het aanroepen van functies (en recursie) in een programma?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij elke functieaanroep reserveert de computer een zogeheten stack frame op de Call Stack met lokale variabelen en het terugkeeradres. Als de functie klaar is, wordt dat frame van de stapel afgehaald (pop) en springt de computer terug naar waar hij gebleven was.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Via een Call Stack waarop per functieaanroep een frame met lokale variabelen en terugkeeradres wordt ge-pusht.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Via een Queue die functie-aanroepen op volgorde van lengte sorteert.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Via een Binaire Zoekboom die functies op alfabetische volgorde zet.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Via een Hashmap die de uitkomst vooraf berekent.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Functies gebruiken geen werkgeheugen, alleen de videokaart.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Welke volgorde van verwerking hanteert een Queue (wachtrij)?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke volgorde van verwerking hanteert een Queue (wachtrij)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een Queue werkt zoals een rij bij de kassa: wie het eerst aansluit (Enqueue), wordt ook als eerste geholpen (Dequeue). Nieuwe elementen sluiten achteraan aan, verwerking vindt vooraan plaats.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;FIFO (First In, First Out): het als eerste binnengekomen element wordt als eerste verwerkt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;LIFO (Last In, First Out): het nieuwste element wordt als eerste verwerkt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;FILO (First In, Last Out): het eerste element wordt als laatste verwerkt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Priority Only: het hoogste getal wordt altijd als eerste verwerkt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Direct Access: elementen in het midden worden als eerste gepopt.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Waarom gebruikt een besturingssysteem een Queue voor een netwerkp...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom gebruikt een besturingssysteem een Queue voor een netwerkprinter waar meerdere gebruikers afdrukopdrachten naar sturen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een printer kan slechts één document tegelijk afdrukken. Een Queue garandeert dat printopdrachten van verschillende collega's eerlijk op chronologische volgorde van binnenkomst worden afgehandeld.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat opdrachten zo eerlijk op volgorde van binnenkomst (eerste aanvraag eerst) worden afgedrukt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een Queue de documenten automatisch sorteert van klein naar groot.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het nieuwste document altijd voorrang moet krijgen op oudere documenten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een Queue minder geheugen verbruikt dan een enkele variabele.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat printerkabels alleen gegevens in een cirkel kunnen versturen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Tags: Datastructuren, Queue
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Waaruit bestaat elke afzonderlijke knoop (node) in een enkelvoudi...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waaruit bestaat elke afzonderlijke knoop (node) in een enkelvoudig gekoppelde Linked List?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In tegenstelling tot een array liggen knopen van een Linked List verspreid door het RAM. Elke knoop bewaart daarom twee dingen: zijn eigen gegevenswaarde en een pointer (RAM-geheugenadres) die doorverwijst naar de volgende knoop in de keten.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Uit een dataveld (waarde) en een pointer (adres) naar de volgende knoop (next).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Uit een vaste index en twee gehele getallen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Uit een sleutel (key) en een hashcode.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Uit een root-knoop en twee kind-pointers (links en rechts).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Uit een rij-nummer en een kolom-nummer.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Wat is een belangrijk voordeel van een Linked List t.o.v. een Arr...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is een belangrijk voordeel van een Linked List t.o.v. een Array bij het invoegen van een element aan het begin (Head)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Om vooraan een Linked List in te voegen hoeft er niets in het RAM te verschuiven: je maakt simpelweg een nieuwe knoop aan en laat diens pointer wijzen naar de oude Head. Dat kost altijd een vaste, minimale hoeveelheid werk.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het kost O(1) tijd omdat alleen de Head-pointer verlegd hoeft te worden, zonder elementen te verschuiven.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Linked List gebruikt 50% minder geheugen per element dan een Array.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Elementen in een Linked List zijn altijd direct op te zoeken via een indexnummer.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Linked List staat automatisch gesorteerd in het RAM.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Er is geen voordeel; invoegen bij een Linked List kost O(&lt;i&gt;n&lt;/i&gt;&lt;sup&gt;2&lt;/sup&gt;) tijd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dat kost altijd een vaste, minimale hoeveelheid werk.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Waarom kan een Hashmap (of Python dict) een waarde opzoeken in ge...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom kan een Hashmap (of Python dict) een waarde opzoeken in gemiddeld O(1) constante tijd?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een hashfunctie rekent een tekstuele sleutel (zoals een gebruikersnaam) via wiskundige bewerkingen direct om in een numeriek tabel-indexnummer. De computer springt direct naar dat berekende geheugenadres zonder een lijst te hoeven doorzoeken.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De hashfunctie berekent uit de sleutel direct het exacte RAM-geheugenadres.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alle sleutels staan vooraf gesorteerd in het geheugen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De computer scant alle sleutels in de tabel een voor een af.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De sleutels worden opgeslagen in een binaire boom van 2 niveaus.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De Hashmap gebruikt meerdere processoren tegelijk om te zoeken.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Wat is het belangrijkste verschil tussen een Hashmap en een gewon...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het belangrijkste verschil tussen een Hashmap en een gewone Array bij het opslaan van gegevens?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een array is strikt numeriek geordend (index 0, 1, 2...). Een hashmap (zoals een Python dict of JavaScript object) koppelt willekeurige sleutels (bijv. strings, codes of ID's) direct aan bijbehorende waarden.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een Hashmap gebruikt willekeurige sleutels (bijv. tekst) als index; een Array gebruikt opeenvolgende nummers (0, 1, 2...).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Hashmap kan alleen getallen opslaan; een Array alleen tekst.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Array slaat gegevens dynamisch op; een Hashmap heeft een vaste lengte.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Hashmap bewaart gegevens op de harde schijf; een Array in het RAM.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Array kent geen indexen; een Hashmap wel.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Welke vaste ordeningsregel geldt voor elke knoop in een Binaire Z...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke vaste ordeningsregel geldt voor elke knoop in een Binaire Zoekboom (BST)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;De fundamentele zoekregel van een BST is: voor elke knoop geldt dat álle waarden in zijn linkertak strikt kleiner zijn, en álle waarden in zijn rechtertak strikt groter zijn. Hierdoor weet je bij het zoeken direct welke kant je op moet.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Waarden in de linkersubboom zijn kleiner; waarden in de rechtersubboom zijn groter.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Waarden in de linkersubboom zijn groter; waarden in de rechtersubboom zijn kleiner.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alle even getallen staan links; alle oneven getallen staan rechts.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De wortelknoop bevat altijd de grootste waarde van de hele boom.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Knopen hebben geen vaste volgorde, zolang ze maar verbonden zijn.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Waarom is het zoeken van een waarde in een gebalanceerde Binaire ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom is het zoeken van een waarde in een gebalanceerde Binaire Zoekboom zo snel (O(log &lt;i&gt;n&lt;/i&gt;))?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij elke vergelijking op een knoop kies je voor links of rechts. Daarmee halveer je in één stap het aantal overgebleven mogelijkheden. Hierdoor zijn voor 1.000 elementen slechts ca. 10 stappen nodig, en voor 1.000.000 elementen slechts 20 stappen.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat je bij elke stap/vergelijking de helft van de overgebleven takken kunt uitsluiten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat alle waarden op dezelfde hoogte in het werkgeheugen staan.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de boom alle waarden vooraf omzet naar een hashcode.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de computer alle takken tegelijkertijd parallel doorzoekt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een Binaire Zoekboom maximaal 8 knopen kan bevatten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;10 stappen nodig, en voor 1.000.000 elementen slechts 20 stappen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Uit welke twee hoofdelementen bestaat een wiskundige of informati...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Uit welke twee hoofdelementen bestaat een wiskundige of informaticagraaf (Graph)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een graaf modelleert netwerken en relaties. De knopen (nodes of vertices) vertegenwoordigen de entiteiten (zoals steden, mensen of webpagina's) en de kanten (edges) vormen de verbindingen daartussen.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Knopen (Nodes) en Kanten (Edges).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Pointers en Indexes.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Rijen (Rows) en Kolommen (Columns).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Stacks en Queues.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Keys en Values.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Wat is het belangrijkste verschil tussen een Graaf (Graph) en een...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het belangrijkste verschil tussen een Graaf (Graph) en een Boom (Tree)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een boom is een speciale, sterk gestructureerde graaf met precies één hoofdknoop (root) en strikt zonder lussen (kringen). Een algemene graaf heeft geen vaste top en mag willekeurige kringen en kruisverbindingen bevatten.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een graaf heeft geen vaste wortel (root) en mag lussen (cycli) bevatten; een boom heeft wel een root en geen lussen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een boom slaat knopen in het RAM op; een graaf op de harde schijf.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een graaf kan maximaal 2 knopen bevatten; een boom een onbeperkt aantal.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een boom heeft kanten (edges); een graaf bevat alleen losse punten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een graaf slaat elementen altijd gesorteerd van klein naar groot op.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Wat is het fundamentele verschil in het werkgeheugen (RAM) tussen...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het fundamentele verschil in het werkgeheugen (RAM) tussen een statische Array en een dynamische Linked List?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een array vereist één aaneengesloten (contigu) blok geheugencellen in het RAM. Knopen van een Linked List kunnen daarentegen kris-kras overal waar een vrij plekje in het RAM is worden opgeslagen, omdat ze via pointers aan elkaar gelinkt zijn.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Elementen van een Array liggen aaneengesloten in het RAM; knopen van een Linked List liggen verspreid en zijn verbonden via pointers.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Array kan alleen getallen opslaan; een Linked List alleen teksten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Linked List heeft een vast aantal elementen; een Array kan oneindig meegroeien.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Array gebruikt pointers om van het ene element naar het volgende te springen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Linked List staat altijd automatisch gesorteerd in het geheugen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Datastructuren - Welke datastructuur is het meest geschikt om een Undo-knop (laats...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welke datastructuur is het meest geschikt om een Undo-knop (laatste actie als eerste terugdraaien) te implementeren in een tekstverwerker?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij tekstverwerken wil je bij Ctrl+Z altijd de allermeest recente wijziging ongedaan maken. Een Stack is hiervoor perfect: elke typactie wordt op de stapel ge-pusht, en bij 'Ongedaan maken' wordt de bovenste actie ge-popt en teruggedraaid.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een Stack (LIFO: Last In, First Out).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Queue (FIFO: First In, First Out).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Binaire Zoekboom (BST).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Adjacency Matrix.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een Hashmap.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Tags: Datastructuren, Vergelijken
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Datastructuren</text>
+  </tag>
+  </tags>
+  </question>
+  </quiz>

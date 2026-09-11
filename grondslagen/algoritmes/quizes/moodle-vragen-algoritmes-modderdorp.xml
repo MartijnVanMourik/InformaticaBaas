@@ -1,0 +1,408 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+  <category>
+  <text>$/top/Algoritmes Modderdorp</text>
+  </category>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Modderdorp - Wat is in de informatica een Spanning Tree (opspannende boom) van...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is in de informatica een Spanning Tree (opspannende boom) van een graaf?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een Spanning Tree zorgt ervoor dat alle knooppunten in een netwerk onderling bereikbaar zijn via precies één route. Omdat er geen lussen (kringen) in zitten, is er geen sprake van overtollige of dubbele verbindingen.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een deelgraaf die alle knooppunten verbindt zonder dat er lussen (kringen) ontstaan&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een hiërarchische structuur met precies één wortelknoop en twee kindknoopjes per niveau&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een graaf waarin elk knooppunt met alle andere knooppunten rechtstreeks verbonden is&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een verzameling van losstaande knooppunten zonder enige onderlinge verbinding&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een matrix waarin de kortste afstanden tussen alle paren steden worden opgeslagen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat er geen lussen (kringen) in zitten, is er geen sprake van overtollige of dubbele verbindingen.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Modderdorp</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Modderdorp - Hoeveel verbindingen (kanten) heeft een Spanning Tree in een graa...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoeveel verbindingen (kanten) heeft een Spanning Tree in een graaf met &lt;i&gt;N&lt;/i&gt; knooppunten?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Om &lt;i&gt;N&lt;/i&gt; knooppunten zonder kringen met elkaar te verbinden, heb je altijd exact &lt;i&gt;N&lt;/i&gt; - 1 kanten nodig. Met minder dan &lt;i&gt;N&lt;/i&gt; - 1 kanten valt het netwerk uiteen in losse delen; met méér dan &lt;i&gt;N&lt;/i&gt; - 1 kanten ontstaat er altijd minstens één kring.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt; - 1 verbindingen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt; verbindingen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt; + 1 verbindingen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt;&lt;sup&gt;2&lt;/sup&gt; verbindingen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies 2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt; verbindingen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Modderdorp</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Modderdorp - Wat is het hoofddoel bij het berekenen van een Minimum Spanning T...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het hoofddoel bij het berekenen van een Minimum Spanning Tree (MST)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Bij een Minimum Spanning Tree zoek je de meest economische infrastructuur: alle knooppunten blijven bereikbaar, maar de totale som van de gewichten (zoals asfaltkosten, kilometers leiding of kabelmateriaal) is zo laag mogelijk.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Alle knooppunten verbinden tegen de laagst mogelijke totale kosten (gewicht)&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het maximale aantal lussen creëren om zoveel mogelijk alternatieve routes te hebben&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alleen de duurste wegen aanleggen om de hoogste kwaliteit te garanderen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het aantal knooppunten halveren door ze samen te voegen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een rondgang maken die eindigt op de startlocatie&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Modderdorp</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Modderdorp - Hoe werkt het Kruskal-algoritme (Aanleg-strategie) om een Minimum...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe werkt het Kruskal-algoritme (Aanleg-strategie) om een Minimum Spanning Tree te vinden?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Kruskal bouwt de boom stapsgewijs op vanaf nul ('aanleg'). Je sorteert alle verbindingen van goedkoop naar duur en voegt telkens de goedkoopste toe. Als een verbinding twee knopen koppelt die al (indirect) met elkaar verbonden zijn, sla je hem over om een kring te voorkomen.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Sorteer alle wegen op kosten (goedkoopste eerst) en voeg een weg toe mits dit geen lus veroorzaakt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Kies steeds willekeurige wegen totdat alle huizen verbonden zijn&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Begin bij de duurste weg en verwijder deze direct uit de graaf&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Maak een lijst van alle mogelijke paden en kies het pad met de meeste bochten&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Verbind alle huizen alleen met de twee dichtstbijzijnde buren&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Als een verbinding twee knopen koppelt die al (indirect) met elkaar verbonden zijn, sla je hem over om een kring te voorkomen.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Modderdorp</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Modderdorp - Hoe werkt het Reverse-Delete algoritme (Eliminatie-strategie) voo...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe werkt het Reverse-Delete algoritme (Eliminatie-strategie) voor het vinden van een MST?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Reverse-Delete start met de volledige graaf en verwijdert overbodige verbindingen ('eliminatie'). Je bekijkt de wegen van duur naar goedkoop en sloopt ze één voor één weg, mits het netwerk niet in losse delen uiteenvalt.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Sorteer alle wegen op kosten (duurste eerst) en verwijder een weg mits het netwerk samenhangend blijft&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Verwijder steeds de goedkoopste weg totdat er slechts één weg overblijft&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Voeg de duurste wegen toe en wis vervolgens alle knooppunten&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Verwijder alle wegen die een oneven gewicht hebben&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Schud de volgorde van wegen willekeurig en wis de helft&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Modderdorp</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Modderdorp - Waarom worden lussen (kringen) vermeden in een Spanning Tree?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom worden lussen (kringen) vermeden in een Spanning Tree?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een kring betekent dat er meerdere routes tussen dezelfde punten lopen. Voor basisbereikbaarheid is één route voldoende; het aanleggen van een tweede parallelle weg kost onnodig extra geld en materiaal.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een lus betekent dat er overtollige wegen zijn, wat onnodige extra kosten veroorzaakt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat computers geen lussen kunnen tekenen op een scherm&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat auto's in een lus altijd tegen elkaar botsen&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het gewicht van een lus altijd negatief wordt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een lus de snelheid van het netwerk reduceert naar nul&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Modderdorp</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Modderdorp - Welk type algoritme is het Kruskal-algoritme?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Welk type algoritme is het Kruskal-algoritme?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een begerig (greedy) algoritme kiest bij elke stap direct de op dat moment goedkoopste optie zonder vooruit te kijken. Bij het Minimum Spanning Tree probleem leidt deze eenvoudige, begerige aanpak wiskundig bewezen altijd tot het optimale totaalresultaat.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een begerig (greedy) algoritme, omdat het op elk moment de lokaal beste (goedkoopste) keuze maakt&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een brute-force algoritme, omdat het alle 2&lt;sup&gt;&lt;i&gt;N&lt;/i&gt;&lt;/sup&gt; combinaties van bomen doorrekent&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een niet-deterministisch algoritme dat elke keer een andere uitkomst geeft&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een sorteeralgoritme zoals BogoSort&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een recursief backtracking algoritme zonder geheugen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Modderdorp</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Modderdorp - Wat gebeurt er als je het Reverse-Delete algoritme toepast en het...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat gebeurt er als je het Reverse-Delete algoritme toepast en het verwijderen van een weg zou leiden tot loskoppeling van een huis?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een Spanning Tree moet altijd alle knooppunten verbonden houden. Als het weghalen van een weg het netwerk in losse eilanden zou splitsen (een zogeheten brug), is die weg onmisbaar en moet hij behouden blijven.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Die weg mag NIET worden verwijderd en moet in de Spanning Tree blijven staan&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De weg wordt toch verwijderd en de huizen worden via een helikopter verbonden&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het algoritme stopt onmiddellijk en geeft een foutmelding&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Het gewicht van de weg wordt automatisch gehalveerd&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Alle reeds verwijderde wegen worden weer teruggeplaatst&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Modderdorp</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Modderdorp - Stel dat alle wegen in Modderdorp een uniek gewicht hebben. Hoeve...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Stel dat alle wegen in Modderdorp een uniek gewicht hebben. Hoeveel verschillende Minimum Spanning Trees bestaan er dan?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Als alle kanten verschillende gewichten hebben, is er bij geen enkele stap twijfel tussen twee gelijkwaardige keuzes. Zowel Kruskal, Prim als Reverse-Delete vinden dan exact dezelfde, unieke optimale boom.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Precies 1 unieke Minimum Spanning Tree&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt; verschillende Minimum Spanning Trees&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Oneindig veel Minimum Spanning Trees&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Geen enkele, want unieke gewichten heffen de MST op&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Precies &lt;i&gt;N&lt;/i&gt; - 1 verschillende bomen&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Modderdorp</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Algoritmes Modderdorp - In welk praktisch scenario worden Spanning Trees veel gebruikt?...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In welk praktisch scenario worden Spanning Trees veel gebruikt?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Spanning Trees worden breed toegepast bij fysieke en digitale netwerkaanleg: glasvezel, elektriciteitsnetten en waterleidingen. Elk aansluitpunt moet aangesloten zijn, terwijl sleuven graven en kabels leggen zo min mogelijk mag kosten.
+
+------------------------------------------------------------------------&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Bij het ontwerpen van elektriciteitsnetwerken, waterleidingen en computernetwerken&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij het bepalen van de snelste route voor een autorace&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij het sorteren van een grote lijst met namen op alfabetische volgorde&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij het comprimeren van afbeeldingen naar JPEG-formaat&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Bij het versleutelen van wachtwoorden via hashes&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Algoritmes Modderdorp</text>
+  </tag>
+  </tags>
+  </question>
+  </quiz>

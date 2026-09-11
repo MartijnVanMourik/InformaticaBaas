@@ -1,0 +1,20 @@
+# Begrippen - Datastructuren & Geheugen (B2)
+
+Dit bestand bevat de begrippen voor het subdomein B2 (Datastructuren & Geheugen) van het examenprogramma Informatica.
+
+| Begrip | Categorie | Module | Definitie / Beschrijving |
+| :--- | :--- | :--- | :--- |
+| **Von Neumann-architectuur** | Architectuur | B2 | Het basisontwerp van de moderne computer, bestaande uit een CPU (met Besturingsorgaan en ALU), intern geheugen (RAM) voor zowel data als programma-instructies, en invoer-/uitvoerapparaten verbonden via bussen. |
+| **Centrale Verwerkingseenheid (CPU)** | Architectuur | B2 | Het "brein" van de computer dat instructies ophaalt, decodeert en uitvoert (Fetch-Decode-Execute). |
+| **Rekenkundige Logische Eenheid (ALU)** | Architectuur | B2 | Het onderdeel binnen de CPU dat rekenkundige berekeningen en logische vergelijkingen uitvoert. |
+| **Registers** | Architectuur | B2 | Zeer kleine, extreem snelle geheugenlocaties direct in de CPU voor directe tussenresultaten. |
+| **Werkgeheugen (RAM)** | Geheugen | B2 | Het vluchtige hoofdgeheugen waarin actieve programma's, instructies en data tijdelijk worden bewaard. |
+| **Geheugenadres** | Geheugen | B2 | Het unieke numerieke volgnummer van een 1-byte cel in het werkgeheugen (RAM). |
+| **Array (Rij)** | Datastructuren | B2 | Een aaneengesloten reeks genummerde geheugencellen van vast type in het RAM. Directe index-toegang in O(1). |
+| **Stack (Stapel)** | Datastructuren | B2 | Een lineaire datastructuur gebaseerd op het LIFO-principe (Last In, First Out). Bewerkingen: Push en Pop. |
+| **Queue (Wachtrij)** | Datastructuren | B2 | Een lineaire datastructuur gebaseerd op het FIFO-principe (First In, First Out). Bewerkingen: Enqueue en Dequeue. |
+| **Gelinkte Lijst (Linked List)** | Datastructuren | B2 | Een datastructuur waarbij elementen via pointers naar het volgende element ketenen. Ideaal voor O(1) invoegen en chaining. |
+| **Binaire Zoekboom (BST)** | Datastructuren | B2 | Een boomstructuur waarbij de linkertak kleiner is (<) en de rechtertak groter (>). Zoeken in O(log n). |
+| **Hash Map (Hashtabel)** | Datastructuren | B2 | Koppelt sleutels aan waarden (Key-Value) via een hashfunctie voor O(1) zoektijd. |
+| **Chaining** | Datastructuren | B2 | Een collisie-oplossing bij Hash Maps waarbij elementen met dezelfde hashcode in een Linked List worden geplaatst. |
+| **Graaf (Graph)** | Datastructuren | B2 | Een netwerk van knopen (vertices) en verbindingen (edges). Kan gericht/ongericht en gewogen/ongewogen zijn. |

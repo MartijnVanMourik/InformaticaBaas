@@ -1,0 +1,263 @@
+========================================================================
+  QUIZ: DATASTRUCTUREN & GEHEUGEN (B1)
+========================================================================
+
+Vraag 1: Welke vier hoofdonderdelen vormen samen de basis van de klassieke Von Neumann-architectuur?
+A. CPU (Centrale Verwerkingseenheid), Werkgeheugen (RAM), Invoer-/Uitvoerapparaten (I/O) en de Bus.
+B. Harde schijf, Beeldscherm, Toetsenbord en Muis.
+C. ALU, Control Unit, Registers en Voeding.
+D. Compiler, Interpreter, Besturingssysteem en Webbrowser.
+E. Stack, Queue, Array en Hashmap.
+
+Correct antwoord: A
+Uitleg: De Von Neumann-architectuur vormt de blauwdruk van vrijwel elke moderne computer: de CPU voert berekeningen en sturing uit, het RAM bewaart data en programma-instructies, I/O verzorgt communicatie met de buitenwereld en de bus transporteert signalen.
+Tags: Datastructuren, Von Neumann
+
+------------------------------------------------------------------------
+
+Vraag 2: Welk onderdeel binnen de Processor (CPU) haalt de instructies op uit het werkgeheugen (RAM) en stelt vast welke acties moeten worden uitgevoerd?
+A. Het Besturingsorgaan (Control Unit).
+B. Het Rekenorgaan (ALU).
+C. De Invoer-/Uitvoerbus.
+D. Het Uitvoerscherm.
+E. De harde schijf.
+
+Correct antwoord: A
+Uitleg: Binnen de Von Neumann-cyclus (Fetch-Decode-Execute) haalt de Control Unit continu instructies op uit het RAM, decodeert wat er moet gebeuren en stuurt het rekenorgaan (ALU) en het geheugen aan.
+Tags: Datastructuren, Von Neumann
+
+------------------------------------------------------------------------
+
+Vraag 3: Hoe vind de CPU een specifieke variabele terug in het werkgeheugen (RAM)?
+A. Via een uniek binair geheugenadres dat wijst naar de exacte byte-locatie in het RAM.
+B. Door de hele lijst van variabelen alfabetisch af te zoeken op naam.
+C. Door de waarde van de variabele te raadplegen op de harde schijf.
+D. Via een willekeurige unieke sleutel die elk milliseconde verandert.
+E. Door de variabele via het internet op te vragen.
+
+Correct antwoord: A
+Uitleg: Het RAM-geheugen is opgebouwd als een genummerde straat van bytes. Elk byte heeft een uniek binair adres. De CPU stuurt dit adres over de adresbus om de bijbehorende waarde direct te lezen of overschrijven.
+Tags: Datastructuren, Geheugen
+
+------------------------------------------------------------------------
+
+Vraag 4: Waarom heeft het datatype van een variabele (bijv. int vs char) invloed op de indeling van het RAM-geheugen?
+A. Het datatype bepaalt het aantal opeenvolgende bytes dat gereserveerd wordt in het RAM.
+B. Het datatype bepaalt de kloksnelheid van de processor.
+C. Tekstvariabelen kunnen alleen op de harde schijf staan en getallen in het RAM.
+D. Het datatype heeft geen invloed; elke variabele neemt exact 1 bit in beslag.
+E. Het datatype bepaalt of de variabele wel of niet gewist mag worden.
+
+Correct antwoord: A
+Uitleg: Omdat een geheugencel in het RAM slechts 1 byte (8 bits) kan bevatten, bepaalt het datatype hoeveel opeenvolgende cellen nodig zijn (bijv. 1 byte voor een bool of char, 4 bytes voor een integer, 8 bytes voor een float).
+Tags: Datastructuren, Geheugen
+
+------------------------------------------------------------------------
+
+Vraag 5: Waarom kost het opvragen van een element via een index in een Array (bijv. <code>A[4]</code>) altijd O(1) constante tijd?
+A. Het RAM-adres wordt direct berekend met de formule: Startadres + (Index * Elementgrootte).
+B. Omdat de CPU alle elementen van de Array tegelijkertijd in de cache scant.
+C. Omdat een Array elementen automatisch op waarde sorteert.
+D. Omdat de computer pointers gebruikt om van element 0 naar element 4 te springen.
+E. Omdat een Array maximaal 10 elementen kan bevatten.
+
+Correct antwoord: A
+Uitleg: Omdat alle elementen van een array direct aaneengesloten in het RAM liggen en even groot zijn, kan de hardware het exacte doeladres direct berekenen: <code>Adres = Startadres + (Index × Elementgrootte)</code>. Dit kost altijd 1 rekensom, ongeacht hoe groot de array is.
+Tags: Datastructuren, Array
+
+------------------------------------------------------------------------
+
+Vraag 6: Waarom kost het invoegen van een nieuw element aan het begin of in het midden van een Array O(<i>n</i>) tijd?
+A. Alle achterliggende elementen moeten in het RAM één positie worden opgeschoven.
+B. Omdat de hele Array opnieuw moet worden gecompileerd.
+C. Omdat het werkgeheugen eerst volledig gewist moet worden.
+D. Omdat de hashfunctie alle indexen opnieuw moet berekenen.
+E. Omdat een Array alleen aan het einde elementen kan accepteren.
+
+Correct antwoord: A
+Uitleg: In een aaneengesloten geheugenblok is geen lege tussenruimte. Om vooraan of in het midden een nieuwe waarde in te voegen, moeten alle elementen vanaf die positie één cel naar rechts worden opgeschoven in het RAM.
+Tags: Datastructuren, Array
+
+------------------------------------------------------------------------
+
+Vraag 7: Welke volgorde van verwerking hanteert een Stack (stapel)?
+A. LIFO (Last In, First Out): het laatst toegevoegde element wordt als eerste verwijderd.
+B. FIFO (First In, First Out): het oudste element wordt als eerste verwijderd.
+C. LILO (Last In, Last Out): elementen blijven permanent op de stapel staan.
+D. Random Access: elk element op de stapel kan willekeurig gekozen worden.
+E. Sorted Order: het kleinste element ligt altijd bovenaan.
+
+Correct antwoord: A
+Uitleg: Een Stack werkt zoals een stapel borden: je legt een nieuw element bovenop (Push) en haalt ook altijd het bovenste element er als eerste weer af (Pop). Het recentste element verlaat de stapel dus het eerst.
+Tags: Datastructuren, Stack
+
+------------------------------------------------------------------------
+
+Vraag 8: Hoe gebruikt een computer het geheugen bij het aanroepen van functies (en recursie) in een programma?
+A. Via een Call Stack waarop per functieaanroep een frame met lokale variabelen en terugkeeradres wordt ge-pusht.
+B. Via een Queue die functie-aanroepen op volgorde van lengte sorteert.
+C. Via een Binaire Zoekboom die functies op alfabetische volgorde zet.
+D. Via een Hashmap die de uitkomst vooraf berekent.
+E. Functies gebruiken geen werkgeheugen, alleen de videokaart.
+
+Correct antwoord: A
+Uitleg: Bij elke functieaanroep reserveert de computer een zogeheten stack frame op de Call Stack met lokale variabelen en het terugkeeradres. Als de functie klaar is, wordt dat frame van de stapel afgehaald (pop) en springt de computer terug naar waar hij gebleven was.
+Tags: Datastructuren, Stack
+
+------------------------------------------------------------------------
+
+Vraag 9: Welke volgorde van verwerking hanteert een Queue (wachtrij)?
+A. FIFO (First In, First Out): het als eerste binnengekomen element wordt als eerste verwerkt.
+B. LIFO (Last In, First Out): het nieuwste element wordt als eerste verwerkt.
+C. FILO (First In, Last Out): het eerste element wordt als laatste verwerkt.
+D. Priority Only: het hoogste getal wordt altijd als eerste verwerkt.
+E. Direct Access: elementen in het midden worden als eerste gepopt.
+
+Correct antwoord: A
+Uitleg: Een Queue werkt zoals een rij bij de kassa: wie het eerst aansluit (Enqueue), wordt ook als eerste geholpen (Dequeue). Nieuwe elementen sluiten achteraan aan, verwerking vindt vooraan plaats.
+Tags: Datastructuren, Queue
+
+------------------------------------------------------------------------
+
+Vraag 10: Waarom gebruikt een besturingssysteem een Queue voor een netwerkprinter waar meerdere gebruikers afdrukopdrachten naar sturen?
+A. Omdat opdrachten zo eerlijk op volgorde van binnenkomst (eerste aanvraag eerst) worden afgedrukt.
+B. Omdat een Queue de documenten automatisch sorteert van klein naar groot.
+C. Omdat het nieuwste document altijd voorrang moet krijgen op oudere documenten.
+D. Omdat een Queue minder geheugen verbruikt dan een enkele variabele.
+E. Omdat printerkabels alleen gegevens in een cirkel kunnen versturen.
+
+Correct antwoord: A
+Uitleg: Een printer kan slechts één document tegelijk afdrukken. Een Queue garandeert dat printopdrachten van verschillende collega's eerlijk op chronologische volgorde van binnenkomst worden afgehandeld.
+Tags: Datastructuren, Queue
+
+------------------------------------------------------------------------
+
+Vraag 11: Waaruit bestaat elke afzonderlijke knoop (node) in een enkelvoudig gekoppelde Linked List?
+A. Uit een dataveld (waarde) en een pointer (adres) naar de volgende knoop (next).
+B. Uit een vaste index en twee gehele getallen.
+C. Uit een sleutel (key) en een hashcode.
+D. Uit een root-knoop en twee kind-pointers (links en rechts).
+E. Uit een rij-nummer en een kolom-nummer.
+
+Correct antwoord: A
+Uitleg: In tegenstelling tot een array liggen knopen van een Linked List verspreid door het RAM. Elke knoop bewaart daarom twee dingen: zijn eigen gegevenswaarde en een pointer (RAM-geheugenadres) die doorverwijst naar de volgende knoop in de keten.
+Tags: Datastructuren, Linked List
+
+------------------------------------------------------------------------
+
+Vraag 12: Wat is een belangrijk voordeel van een Linked List t.o.v. een Array bij het invoegen van een element aan het begin (Head)?
+A. Het kost O(1) tijd omdat alleen de Head-pointer verlegd hoeft te worden, zonder elementen te verschuiven.
+B. Een Linked List gebruikt 50% minder geheugen per element dan een Array.
+C. Elementen in een Linked List zijn altijd direct op te zoeken via een indexnummer.
+D. Een Linked List staat automatisch gesorteerd in het RAM.
+E. Er is geen voordeel; invoegen bij een Linked List kost O(<i>n</i><sup>2</sup>) tijd.
+
+Correct antwoord: A
+Uitleg: Om vooraan een Linked List in te voegen hoeft er niets in het RAM te verschuiven: je maakt simpelweg een nieuwe knoop aan en laat diens pointer wijzen naar de oude Head. Dat kost altijd een vaste, minimale hoeveelheid werk.
+Tags: Datastructuren, Linked List
+
+------------------------------------------------------------------------
+
+Vraag 13: Waarom kan een Hashmap (of Python dict) een waarde opzoeken in gemiddeld O(1) constante tijd?
+A. De hashfunctie berekent uit de sleutel direct het exacte RAM-geheugenadres.
+B. Alle sleutels staan vooraf gesorteerd in het geheugen.
+C. De computer scant alle sleutels in de tabel een voor een af.
+D. De sleutels worden opgeslagen in een binaire boom van 2 niveaus.
+E. De Hashmap gebruikt meerdere processoren tegelijk om te zoeken.
+
+Correct antwoord: A
+Uitleg: Een hashfunctie rekent een tekstuele sleutel (zoals een gebruikersnaam) via wiskundige bewerkingen direct om in een numeriek tabel-indexnummer. De computer springt direct naar dat berekende geheugenadres zonder een lijst te hoeven doorzoeken.
+Tags: Datastructuren, Hashmaps
+
+------------------------------------------------------------------------
+
+Vraag 14: Wat is het belangrijkste verschil tussen een Hashmap en een gewone Array bij het opslaan van gegevens?
+A. Een Hashmap gebruikt willekeurige sleutels (bijv. tekst) als index; een Array gebruikt opeenvolgende nummers (0, 1, 2...).
+B. Een Hashmap kan alleen getallen opslaan; een Array alleen tekst.
+C. Een Array slaat gegevens dynamisch op; een Hashmap heeft een vaste lengte.
+D. Een Hashmap bewaart gegevens op de harde schijf; een Array in het RAM.
+E. Een Array kent geen indexen; een Hashmap wel.
+
+Correct antwoord: A
+Uitleg: Een array is strikt numeriek geordend (index 0, 1, 2...). Een hashmap (zoals een Python dict of JavaScript object) koppelt willekeurige sleutels (bijv. strings, codes of ID's) direct aan bijbehorende waarden.
+Tags: Datastructuren, Hashmaps
+
+------------------------------------------------------------------------
+
+Vraag 15: Welke vaste ordeningsregel geldt voor elke knoop in een Binaire Zoekboom (BST)?
+A. Waarden in de linkersubboom zijn kleiner; waarden in de rechtersubboom zijn groter.
+B. Waarden in de linkersubboom zijn groter; waarden in de rechtersubboom zijn kleiner.
+C. Alle even getallen staan links; alle oneven getallen staan rechts.
+D. De wortelknoop bevat altijd de grootste waarde van de hele boom.
+E. Knopen hebben geen vaste volgorde, zolang ze maar verbonden zijn.
+
+Correct antwoord: A
+Uitleg: De fundamentele zoekregel van een BST is: voor elke knoop geldt dat álle waarden in zijn linkertak strikt kleiner zijn, en álle waarden in zijn rechtertak strikt groter zijn. Hierdoor weet je bij het zoeken direct welke kant je op moet.
+Tags: Datastructuren, Bomen
+
+------------------------------------------------------------------------
+
+Vraag 16: Waarom is het zoeken van een waarde in een gebalanceerde Binaire Zoekboom zo snel (O(log <i>n</i>))?
+A. Omdat je bij elke stap/vergelijking de helft van de overgebleven takken kunt uitsluiten.
+B. Omdat alle waarden op dezelfde hoogte in het werkgeheugen staan.
+C. Omdat de boom alle waarden vooraf omzet naar een hashcode.
+D. Omdat de computer alle takken tegelijkertijd parallel doorzoekt.
+E. Omdat een Binaire Zoekboom maximaal 8 knopen kan bevatten.
+
+Correct antwoord: A
+Uitleg: Bij elke vergelijking op een knoop kies je voor links of rechts. Daarmee halveer je in één stap het aantal overgebleven mogelijkheden. Hierdoor zijn voor 1.000 elementen slechts ca. 10 stappen nodig, en voor 1.000.000 elementen slechts 20 stappen.
+Tags: Datastructuren, Bomen
+
+------------------------------------------------------------------------
+
+Vraag 17: Uit welke twee hoofdelementen bestaat een wiskundige of informaticagraaf (Graph)?
+A. Knopen (Nodes) en Kanten (Edges).
+B. Pointers en Indexes.
+C. Rijen (Rows) en Kolommen (Columns).
+D. Stacks en Queues.
+E. Keys en Values.
+
+Correct antwoord: A
+Uitleg: Een graaf modelleert netwerken en relaties. De knopen (nodes of vertices) vertegenwoordigen de entiteiten (zoals steden, mensen of webpagina's) en de kanten (edges) vormen de verbindingen daartussen.
+Tags: Datastructuren, Grafen
+
+------------------------------------------------------------------------
+
+Vraag 18: Wat is het belangrijkste verschil tussen een Graaf (Graph) en een Boom (Tree)?
+A. Een graaf heeft geen vaste wortel (root) en mag lussen (cycli) bevatten; een boom heeft wel een root en geen lussen.
+B. Een boom slaat knopen in het RAM op; een graaf op de harde schijf.
+C. Een graaf kan maximaal 2 knopen bevatten; een boom een onbeperkt aantal.
+D. Een boom heeft kanten (edges); een graaf bevat alleen losse punten.
+E. Een graaf slaat elementen altijd gesorteerd van klein naar groot op.
+
+Correct antwoord: A
+Uitleg: Een boom is een speciale, sterk gestructureerde graaf met precies één hoofdknoop (root) en strikt zonder lussen (kringen). Een algemene graaf heeft geen vaste top en mag willekeurige kringen en kruisverbindingen bevatten.
+Tags: Datastructuren, Grafen
+
+------------------------------------------------------------------------
+
+Vraag 19: Wat is het fundamentele verschil in het werkgeheugen (RAM) tussen een statische Array en een dynamische Linked List?
+A. Elementen van een Array liggen aaneengesloten in het RAM; knopen van een Linked List liggen verspreid en zijn verbonden via pointers.
+B. Een Array kan alleen getallen opslaan; een Linked List alleen teksten.
+C. Een Linked List heeft een vast aantal elementen; een Array kan oneindig meegroeien.
+D. Een Array gebruikt pointers om van het ene element naar het volgende te springen.
+E. Een Linked List staat altijd automatisch gesorteerd in het geheugen.
+
+Correct antwoord: A
+Uitleg: Een array vereist één aaneengesloten (contigu) blok geheugencellen in het RAM. Knopen van een Linked List kunnen daarentegen kris-kras overal waar een vrij plekje in het RAM is worden opgeslagen, omdat ze via pointers aan elkaar gelinkt zijn.
+Tags: Datastructuren, Vergelijken
+
+------------------------------------------------------------------------
+
+Vraag 20: Welke datastructuur is het meest geschikt om een Undo-knop (laatste actie als eerste terugdraaien) te implementeren in een tekstverwerker?
+A. Een Stack (LIFO: Last In, First Out).
+B. Een Queue (FIFO: First In, First Out).
+C. Een Binaire Zoekboom (BST).
+D. Een Adjacency Matrix.
+E. Een Hashmap.
+
+Correct antwoord: A
+Uitleg: Bij tekstverwerken wil je bij Ctrl+Z altijd de allermeest recente wijziging ongedaan maken. Een Stack is hiervoor perfect: elke typactie wordt op de stapel ge-pusht, en bij 'Ongedaan maken' wordt de bovenste actie ge-popt en teruggedraaid.
+Tags: Datastructuren, Vergelijken
+
+------------------------------------------------------------------------

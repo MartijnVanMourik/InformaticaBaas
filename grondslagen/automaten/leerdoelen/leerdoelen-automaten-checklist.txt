@@ -1,0 +1,6 @@
+Ik kan uitleggen wat een eindige automaat is en wat de theoretische eigenschappen zijn.
+Ik kan een toestandsdiagram lezen, uitbreiden en zelf maken door de symbolen (toestanden en transities) correct te gebruiken.
+Ik kan testen of een invoerreeks of route door een automaat geldig is.
+Ik kan aantonen hoe een automaat werkt als generator (bijv. voor reeksen of postcodes).
+Ik kan aantonen hoe een automaat werkt als validator (voor het controleren van invoer).
+Ik kan de beperkingen van een automaat (zoals het ontbreken van een geheugen) uitleggen.
