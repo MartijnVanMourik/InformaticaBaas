@@ -70,14 +70,14 @@ InformaticaBaas/
     │   ├── algoritmes-stadsgids-paardensprong.html
     │   ├── algoritmes-tellenmetkaarten.html
     │   ├── algoritmes-zoekvergelijker.html
-    │   ├── quizes/                            # ODS & Moodle XML bestanden
+    │   ├── quizes/                            # quiz-algoritmes.txt & Moodle XML bestanden
     │   ├── leerdoelen/                        # leerdoelen-algoritmes.html, .csv, checklist
     │   └── begrippen/                         # begrippen-algoritmes.txt
     │
     ├── automaten/                             # Subdomein B3: Eindige Automaten
     │   ├── automaten-*.html                   # (lift, thermostaat, bewaker, routes, validators, etc.)
     │   ├── automaten-fsm.js                   # Lokale runtime engine voor FSM visualisatie
-    │   ├── quizes/                            # moodle-vragen-eindige-automaten.xml
+    │   ├── quizes/                            # quiz-automaten.txt, moodle-vragen-automaten.xml
     │   ├── leerdoelen/                        # leerdoelen-automaten.html
     │   ├── begrippen/                         # begrippen-automaten.txt
     │   └── bronnen/                           # Les 1 t/m 4 lesbrieven en theorie (PDF's)
