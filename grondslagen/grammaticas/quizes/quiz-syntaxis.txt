@@ -1,0 +1,149 @@
+========================================================================
+                      QUIZ: SYNTAXIS VAN PROGRAMMEERTALEN
+========================================================================
+
+------------------------------------------------------------------------
+DEEL 1: WAT IS SYNTAXIS & DE DRIE NIVEAUS (6 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 1: Wat is binnen de informatica het belangrijkste verschil tussen de 'grammatica' en de 'syntaxis' van een programmeertaal?
+A. Grammatica omvat de volledige set regels van de taal, terwijl syntaxis zich specifiek richt op de precieze vormgeving, structuur en volgorde van tekens en woorden binnen een coderegel.
+B. Grammatica geldt uitsluitend voor natuurlijke talen, terwijl syntaxis het enige regelsysteem is dat bij formele programmeertalen bestaat.
+C. Grammatica controleert alleen of de processor snel genoeg is, terwijl syntaxis controleert of er een internetverbinding is.
+D. Er is geen enkel verschil; beide termen zijn exacte synoniemen voor het compileren van code naar machinetaal.
+E. Syntaxis bepaalt welke kleuren de code-editor gebruikt, terwijl grammatica bepaalt welke programmeur de code mag bewerken.
+
+Correct antwoord: A
+Uitleg: Grammatica is het overkoepelende geheel van alle regels van een taal. De syntaxis richt zich specifiek op de 'spelregels' voor de opbouw: hoe woorden, operatoren en leestekens met elkaar gecombineerd mogen worden tot een geldige instructie.
+Tags: Grammatica's, Syntaxis
+
+------------------------------------------------------------------------
+
+Vraag 2: Een docent Nederlands kan een opstel met een vergeten punt of een ontbrekende komma meestal nog prima begrijpen. Waarom weigert een computer code uit te voeren zodra er één leesteken verkeerd staat?
+A. Een computer bezit geen menselijke intuïtie of interpretatievermogen en kan code uitsluitend uitvoeren als de structuur 100% exact voldoet aan de formele grammaticaregels.
+B. Een ontbrekend leesteken zorgt ervoor dat de harde schijf van de server direct fysiek beschadigd raakt.
+C. Moderne computers kunnen syntaxfouten technisch wel begrijpen, maar blokkeren de uitvoering om energie te besparen.
+D. Dit geldt alleen bij HTML en CSS, maar niet bij programmeertalen zoals Python en JavaScript.
+E. De computer schakelt bij een ontbrekend leesteken automatisch over naar een kunstmatige taal zoals Klingon.
+
+Correct antwoord: A
+Uitleg: Mensen kunnen ontbrekende leestekens automatisch corrigeren door context en logisch nadenken. Een computer voert een strikt formeel parseerproces uit: als een coderegel niet exact klopt volgens de syntaxisregels, kan de parser geen geldige programmaboom opbouwen en stopt het programma direct met een SyntaxError.
+Tags: Grammatica's, Syntaxis
+
+------------------------------------------------------------------------
+
+Vraag 3: In de informatica analyseren we de syntaxis van een programmeertaal op drie niveaus: woordniveau, zinsniveau en contextniveau. Welke beschrijving koppelt deze niveaus aan de juiste betekenis?
+A. Woordniveau toetst de spelling van losse tokens; zinsniveau toetst de structuur en volgorde van tokens in een regel; contextniveau toetst de geldigheid (zoals scope en types) binnen het gehele programma.
+B. Woordniveau controleert de bestandsgrootte; zinsniveau controleert het aantal regels code; contextniveau controleert de auteur van de code.
+C. Woordniveau geldt alleen voor strings; zinsniveau geldt alleen voor getallen; contextniveau geldt alleen voor booleans.
+D. Woordniveau toetst of functies zijn gedefinieerd; zinsniveau toetst de spelling van trefwoorden; contextniveau toetst of er haakjes ontbreken.
+E. Woordniveau controleert de processor; zinsniveau controleert het RAM-geheugen; contextniveau controleert het beeldscherm.
+
+Correct antwoord: A
+Uitleg: Op woordniveau kijkt de lexer of individuele tokens correct zijn gevormd (spelling). Op zinsniveau controleert de parser of de volgorde en opbouw kloppen (grammatica/structuur). Op contextniveau wordt gecontroleerd of variabelen en functies wel bestaan en binnen de juiste scope en datatypen worden gebruikt.
+Tags: Grammatica's, Syntaxis
+
+------------------------------------------------------------------------
+
+Vraag 4: Een leerling programmeert in Python en schrijft per ongeluk de volgende regel:
+retun basisprijs * 1.21
+In plaats van het trefwoord 'return' staat er 'retun'. Op welk syntaxisniveau bevindt deze fout zich?
+A. Op woordniveau (lexicaal niveau), omdat het token 'retun' geen geldig woord of symbool is binnen het lexicon van Python.
+B. Op zinsniveau, omdat de berekening 'basisprijs * 1.21' achterstevoren had moeten staan.
+C. Op contextniveau, omdat het getal 1.21 niet als kommagetal mag worden ingevoerd.
+D. Op hardwareniveau, omdat het toetsenbord van de programmeur een typefout heeft doorgestuurd naar de CPU.
+E. Op semantisch niveau, omdat btw-berekeningen in Python altijd moeten worden afgerond op twee decimalen.
+
+Correct antwoord: A
+Uitleg: De interpreter verdeelt code eerst in losse elementen (tokens). Omdat 'retun' niet voorkomt in de lijst van geldige keywords of identifiers in Python, faalt de herkenning direct op woordniveau (spelling van het token).
+Tags: Grammatica's, Syntaxis
+
+------------------------------------------------------------------------
+
+Vraag 5: Bekijk de volgende Python-regel:
+if temperatuur > 25
+Alle woorden en symbolen zijn correct gespeld, maar Python geeft direct een SyntaxError. Op welk niveau bevindt deze fout zich en waarom?
+A. Op zinsniveau, omdat de grammaticale structuur van een if-statement in Python voorschrijft dat de conditie moet worden afgesloten met een dubbele punt (:).
+B. Op woordniveau, omdat het woord 'temperatuur' te lang is voor een geldige variabele.
+C. Op contextniveau, omdat een getal zoals 25 niet vergeleken mag worden met het groter-dan-teken (>).
+D. Op woordniveau, omdat het symbool '>' uitsluitend in wiskunde en niet in programmeertalen gebruikt mag worden.
+E. Op contextniveau, omdat Python vereist dat een if-statement altijd met hoofdletters wordt geschreven.
+
+Correct antwoord: A
+Uitleg: Alle individuele tokens ('if', 'temperatuur', '>', '25') zijn op zichzelf geldig gespeld (woordniveau is in orde). De fout zit in de zinsbouw (zinsniveau): volgens de regels van Python moet een if-regel verplicht eindigen met een dubbele punt om aan te geven dat er een codeblok volgt.
+Tags: Grammatica's, Syntaxis
+
+------------------------------------------------------------------------
+
+Vraag 6: Een programma bevat de volgende instructie:
+resultaat = bereken_korting(factuurbedrag)
+De spelling van alle woorden klopt en de zinsopbouw is grammaticaal foutloos. Toch stopt het programma tijdens runtime met: 'NameError: name bereken_korting is not defined'. Op welk syntaxisniveau bevindt deze fout zich?
+A. Op contextniveau, omdat de grammaticale regel klopt, maar de functie nergens in de context of scope van het programma is gedefinieerd.
+B. Op woordniveau, omdat de underscore (_) niet is toegestaan in een functienaam.
+C. Op zinsniveau, omdat een functie in Python nooit parameters tussen haakjes mag meekrijgen.
+D. Op woordniveau, omdat het woord 'resultaat' een beschermd gereserveerd woord is in Python.
+E. Op zinsniveau, omdat een toekenning met '=' altijd rechts van de functie-aanroep moet staan.
+
+Correct antwoord: A
+Uitleg: De spelling van de tokens is juist (geen woordfout) en de structuur 'variabele = functie(argument)' klopt grammaticaal (geen zinsfout). De fout ontstaat doordat de functie in de bredere context van de code niet bestaat of buiten bereik (scope) ligt. Dit hoort bij het contextniveau.
+Tags: Grammatica's, Syntaxis
+
+------------------------------------------------------------------------
+DEEL 2: SYNTAXISVERSCHILLEN & WOORDSOORTEN (4 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 7: In elke programmeertaal bestaat een vaste lijst met zogeheten 'gereserveerde woorden' (keywords, zoals 'if', 'while', 'def' of 'class'). Waarom mag een programmeur een variabele niet de naam van zo'n gereserveerd woord geven?
+A. Omdat deze woorden een vaste, ingebouwde betekenis hebben in de grammatica van de taal; de parser zou anders niet weten of het om een programmastructuur of om dataopslag gaat.
+B. Omdat gereserveerde woorden uitsluitend uit hoofdletters mogen bestaan en variabelen altijd uit kleine letters.
+C. Omdat een computer bij het gebruik van een gereserveerd woord direct stopt met stroomtoevoer naar het werkgeheugen.
+D. Omdat gereserveerde woorden alleen door de beheerder van het computernetwerk mogen worden gebruikt.
+E. Omdat variabelenamen verplicht minimaal tien letters lang moeten zijn om verwarring te voorkomen.
+
+Correct antwoord: A
+Uitleg: Gereserveerde woorden (keywords) bepalen de structuur en logica van de taal (zoals lussen en condities). Om dubbelzinnigheid voor de compiler of interpreter te voorkomen, is het verboden om deze woorden te hergebruiken als zelfgekozen variabelenaam.
+Tags: Grammatica's, Woordsoorten
+
+------------------------------------------------------------------------
+
+Vraag 8: Voordat een computer zinnen controleert, deelt de interpreter broncode op in losse elementen: tokens (woordniveau). Gegeven is de volgende Python-regel:
+for speler in team_lijst:
+Wat is de juiste classificatie van de tokens 'for' en 'speler' op woordniveau?
+A. 'for' is een gereserveerd woord (keyword) en 'speler' is een variabelenaam (identifier).
+B. 'for' is een variabelenaam en 'speler' is een gereserveerd woord.
+C. 'for' is een operator en 'speler' is een vaste waarde (literal).
+D. 'for' is een scheidingsteken en 'speler' is een functienaam.
+E. Zowel 'for' als 'speler' zijn vaste waarden (literals).
+
+Correct antwoord: A
+Uitleg: 'for' heeft een vaste, ingebouwde betekenis in de programmeertaal die de programmeur niet mag aanpassen (gereserveerd woord/keyword). 'speler' is een zelfgekozen naam waarin data tijdelijk wordt bewaard (variabele identifier).
+Tags: Grammatica's, Woordsoorten
+
+------------------------------------------------------------------------
+
+Vraag 9: Bekijk de volgende Python-instructie:
+korting = round(prijs * 0.15, 2)
+Welke rij geeft de juiste woordsoort (token-categorie) voor de onderdelen 'round', '*', '0.15' en '(' in de juiste volgorde weer?
+A. round = functienaam, * = operator, 0.15 = waarde (literal), ( = scheidingsteken (delimiter)
+B. round = gereserveerd woord, * = scheidingsteken, 0.15 = variabele, ( = operator
+C. round = variabele, * = operator, 0.15 = functienaam, ( = scheidingsteken
+D. round = functienaam, * = scheidingsteken, 0.15 = waarde (literal), ( = operator
+E. round = waarde (literal), * = operator, 0.15 = variabele, ( = gereserveerd woord
+
+Correct antwoord: A
+Uitleg: 'round' is de naam van een actie/functie die wordt uitgevoerd (functienaam); '*' voert een vermenigvuldiging uit (operator); '0.15' is een vast ingevoerd getal (waarde/literal); '(' geeft de afbakening van de functie-argumenten aan (scheidingsteken/delimiter).
+Tags: Grammatica's, Woordsoorten
+
+------------------------------------------------------------------------
+
+Vraag 10: In veel programmeertalen (zoals JavaScript, C# en Java) kom je de volgende tekens tegen:
+( ), { } en ;
+Wat is de algemene informatica-benaming en functie van deze tekens in de syntaxis?
+A. Het zijn scheidingstekens (delimiters); ze bakenen structuren zoals condities, codeblokken en het einde van een instructie af.
+B. Het zijn operatoren; ze voeren rekenkundige bewerkingen en vergelijkingen uit tussen getallen.
+C. Het zijn gereserveerde woorden; ze bepalen of een variabele globaal of lokaal wordt opgeslagen.
+D. Het zijn literals; ze vertegenwoordigen vaste binaire gegevens in het computergeheugen.
+E. Het zijn functienamen; ze roepen voorgeprogrammeerde routines aan in het besturingssysteem.
+
+Correct antwoord: A
+Uitleg: Haakjes ( ), accolades { }, komma's, dubbele punten en puntkomma's zijn scheidingstekens (delimiters). Ze bevatten zelf geen rekenbewerking of data, maar geven de parser duidelijke grenzen voor expressies, codeblokken en regelafsluitingen.
+Tags: Grammatica's, Woordsoorten

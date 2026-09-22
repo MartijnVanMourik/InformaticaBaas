@@ -76,6 +76,9 @@
                             kwadraat gelijk is aan 4, dan is dat getal 2 of -2."</em>
                     </p>
                     <p class="text-xs md:text-sm leading-relaxed text-blue-950/90">
+                        Buiten programmeertalen kom je formele talen ook tegen in de <strong>wiskunde</strong>, <strong>formele logica</strong>, <strong>scheikunde (reactievergelijkingen)</strong> en zelfs in <strong>wetteksten</strong> (waar de formulering net als broncode extreem nauw luistert om dubbelzinnigheid te voorkomen).
+                    </p>
+                    <p class="text-xs md:text-sm leading-relaxed text-blue-950/90">
                         Formele talen voor computers heten <strong>programmeertalen</strong>. Deze vallen uiteen
                         in <strong>imperatieve talen</strong> en <strong>declaratieve talen</strong>.
                     </p>
@@ -152,6 +155,96 @@
                 </div>
             </div>
 
+            <!-- Verdieping: Objectgeoriënteerd Programmeren (OOP) -->
+            <div class="border-t border-slate-100 pt-6 mt-6">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Verdieping</span>
+                    <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-teal-100 text-teal-800 rounded-full">Moderne standaard</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mt-1 mb-3">Objectgeoriënteerde Talen (OOP)</h3>
+                
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed mb-4">
+                    De meeste moderne imperatieve talen zijn tegenwoordig <strong>objectgeoriënteerd</strong> (zoals <strong>Python, C#, Java, PHP</strong> en <strong>JavaScript</strong>). In plaats van losse variabelen en functies overal in de code te plaatsen, bouwen deze talen een programma modulair op uit <strong>objecten</strong>. Objecten zijn de zelfstandige bouwstenen van een applicatie.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                    <!-- Eigenschappen / Attributen -->
+                    <div class="bg-teal-50/50 border border-teal-100 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+                                <h4 class="font-bold text-slate-900 text-xs md:text-sm">1. Eigenschappen (Attributen / Data)</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Dit is de data en toestand die binnenin het object is opgeslagen. Het beschrijft wat het object <em>weet</em> of <em>heeft</em> (zoals coördinaten, snelheid of het aantal levens).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Methoden -->
+                    <div class="bg-blue-50/50 border border-blue-100 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                                <h4 class="font-bold text-slate-900 text-xs md:text-sm">2. Methoden (Acties / Functies)</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Dit zijn de acties die bij het object horen. Het beschrijft wat het object <em>kan doen</em> (zoals springen, bewegen of schade ontvangen).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Taakverdeling & Verantwoordelijkheid -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <p class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                        <span>🤝</span> Taakverdeling en Verantwoordelijkheid
+                    </p>
+                    <p>
+                        Elk object heeft een eigen, afgebakende taak en dus een <strong>eigen verantwoordelijkheid</strong>. Door deze verantwoordelijkheden netjes te verdelen, blijft software overzichtelijk en kun je gemakkelijk met <strong>meerdere programmeurs tegelijk</strong> aan één project werken (programmeur A bouwt het <code>player</code>-object, programmeur B programmeert de <code>enemy</code>-objecten, en programmeur C bouwt het <code>scorebord</code>).
+                    </p>
+                </div>
+
+                <!-- Microstudio Voorbeeld Card -->
+                <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 border border-slate-800 shadow-md">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">🎮</span>
+                            <div>
+                                <h4 class="font-bold text-xs md:text-sm text-white">Praktijkvoorbeeld: Game-engine Microstudio</h4>
+                                <p class="text-[11px] text-slate-400">In Microstudio programmeer je in <strong>microScript</strong> (een vereenvoudigde subset / variant van <strong>JavaScript</strong>).</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 bg-slate-800 text-emerald-400 font-mono text-[10px] rounded border border-slate-700 font-bold self-start sm:self-auto">
+                            Object: player
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+                        <!-- Attributen Code -->
+                        <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800/80">
+                            <span class="text-slate-500 block mb-2 font-sans font-bold text-[11px] uppercase tracking-wider">🔹 Eigenschappen / Attributen (Data)</span>
+                            <div class="text-emerald-400 space-y-1">
+                                <div><span class="text-sky-300">player</span>.x = <span class="text-amber-300">0</span> <span class="text-slate-500 font-sans text-[11px]">// x-positie</span></div>
+                                <div><span class="text-sky-300">player</span>.y = <span class="text-amber-300">-50</span> <span class="text-slate-500 font-sans text-[11px]">// y-positie</span></div>
+                                <div><span class="text-sky-300">player</span>.levens = <span class="text-amber-300">3</span> <span class="text-slate-500 font-sans text-[11px]">// resterende levens</span></div>
+                                <div><span class="text-sky-300">player</span>.naam = <span class="text-amber-200">"Held"</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Methoden Code -->
+                        <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800/80">
+                            <span class="text-slate-500 block mb-2 font-sans font-bold text-[11px] uppercase tracking-wider">⚡ Methoden (Acties / Functies)</span>
+                            <div class="text-teal-400 space-y-1">
+                                <div><span class="text-sky-300">player</span>.<span class="text-yellow-300">spring</span>() <span class="text-slate-500 font-sans text-[11px]">// laat held springen</span></div>
+                                <div><span class="text-sky-300">player</span>.<span class="text-yellow-300">raakVijand</span>() <span class="text-slate-500 font-sans text-[11px]">// trekt 1 leven af</span></div>
+                                <div><span class="text-sky-300">player</span>.<span class="text-yellow-300">reset</span>() <span class="text-slate-500 font-sans text-[11px]">// terug naar start</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- AI & Formele Talen -->
             <div class="mt-6 border-t border-slate-100 pt-6">
                 <div class="bg-violet-50/80 border-2 border-violet-200 p-5 rounded-xl flex gap-3 text-sm text-violet-950 shadow-sm shadow-violet-100">
@@ -183,7 +276,7 @@
                     </h3>
                     <p class="text-xs md:text-sm text-slate-600 mt-1 leading-relaxed">Classificeer de getoonde talen en test je kennis over de taalsoorten.</p>
                 </div>
-                <div id="score-display" class="text-xs font-mono bg-slate-100 px-3 py-1 rounded-full text-slate-600">Score: 0 / 6</div>
+                <div id="score-display" class="text-xs font-mono bg-slate-100 px-3 py-1 rounded-full text-slate-600">Score: 0 / 10</div>
             </div>
             
             <div id="quiz-active-state" class="text-center py-4 bg-slate-50 rounded-2xl border border-slate-100 p-6">
@@ -229,7 +322,7 @@
         <!-- Extra Vragen over Paradigma's & AI -->
         <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 md:p-8 space-y-6 shadow-sm">
             <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-3">
-                Oefenvragen: Paradigma's &amp; AI
+                Oefenvragen: Paradigma's, OOP &amp; AI
             </h3>
             
             <!-- Vraag 1 -->
@@ -282,25 +375,66 @@
                 </div>
                 <p id="q3-feedback" class="hidden text-xs font-semibold mt-1"></p>
             </div>
+
+            <!-- Vraag 4 -->
+            <div class="space-y-3 pt-4 border-t border-slate-200">
+                <p class="text-xs md:text-sm font-semibold text-slate-700 mb-2 leading-tight">Vraag 4: In een game-engine zoals Microstudio heeft een object <code>player</code> onder andere de code <code>player.levens = 3</code> en <code>player.spring()</code>. Wat is de juiste typering hiervan?</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="checkQuestion(4, 'A', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>A.</strong> <code>player.levens</code> is een methode (actie) en <code>player.spring()</code> is een attribuut (opgeslagen data).
+                    </button>
+                    <button onclick="checkQuestion(4, 'B', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>B.</strong> <code>player.levens</code> is een eigenschap/attribuut (opgeslagen data) en <code>player.spring()</code> is een methode (actie die het object kan uitvoeren).
+                    </button>
+                    <button onclick="checkQuestion(4, 'C', this)" class="q-btn text-left p-3 border border-slate-200 bg-white rounded-xl text-xs hover:bg-slate-100 transition-colors">
+                        <strong>C.</strong> Beide zijn declaratieve instructies die het gewenste eindresultaat zonder stappen beschrijven.
+                    </button>
+                </div>
+                <p id="q4-feedback" class="hidden text-xs font-semibold mt-1"></p>
+            </div>
           <script>
         const ALL_ITEMS = [
-            { text: 'Wiskunde (z = x + y)', category: 'formeel', isProgramming: false, explanation: 'Wiskundige notaties zijn precies en eenduidig vastgelegd, maar het is geen computertaal.' },
-            { text: 'Klingon (Star Trek)', category: 'kunstmatig', isProgramming: false, explanation: 'Klingon is een kunsttaal die bewust is ontworpen door Marc Okrand voor Star Trek.' },
-            { text: 'Nederlands', category: 'natuurlijk', isProgramming: false, explanation: 'Nederlands is een natuurlijke mensentaal die organisch is ontstaan.' },
+            // Formeel - Imperatief (Klassiek & OOP)
             { text: 'Python (print("Hallo Wereld"))', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'Python is een formele imperatieve programmeertaal waarin je stap voor stap instructies en stappen voorschrijft.' },
-            { text: 'Esperanto', category: 'kunstmatig', isProgramming: false, explanation: 'Esperanto is een kunsttaal ontworpen in 1887 door L.L. Zamenhof.' },
-            { text: 'Emoji-taal 😀', category: 'kunstmatig', isProgramming: false, explanation: 'Emoji-communicatie is een bewust ontworpen symbolisch systeem, maar heeft geen formele grammatica.' },
-            { text: 'HTML (<div>Hallo</div>)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'HTML is een formele declaratieve opmaaktaal: het beschrijft de structuur van een webpagina (wat), niet hoe het getekend moet worden.' },
-            { text: 'SQL (SELECT * FROM gebruikers)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'SQL is een formele declaratieve databasetaal: je geeft aan welke gegevens je wilt hebben, niet de stappen om ze te zoeken.' },
-            { text: 'Dothraki (Game of Thrones)', category: 'kunstmatig', isProgramming: false, explanation: 'Dothraki is een kunsttaal speciaal ontworpen door David J. Peterson voor de televisieserie.' },
-            { text: 'Engels', category: 'natuurlijk', isProgramming: false, explanation: 'Engels is een natuurlijke taal die organisch is gegroeid.' },
-            { text: 'Latijn', category: 'natuurlijk', isProgramming: false, explanation: 'Latijn is een historische natuurlijke taal die organisch door menselijke interactie is ontstaan.' },
-            { text: 'JSON ({ "id": 42 })', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'JSON is een formele declaratieve datastructuurtaal: het beschrijft puur de structuur en inhoud van data.' },
-            { text: 'Elvish (Lord of the Rings)', category: 'kunstmatig', isProgramming: false, explanation: 'Elfen-talen zoals Sindarijns zijn door J.R.R. Tolkien ontworpen kunsttalen.' },
-            { text: 'Java (public class Main {})', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'Java is een formele imperatieve (objectgeoriënteerde) programmeertaal waarin je stap voor stap instructies geeft.' },
+            { text: 'Microstudio / microScript (player.spring())', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'microScript (een vereenvoudigde subset van JavaScript in Microstudio) is formeel en imperatief. Hier roept het object "player" de methode ".spring()" aan.' },
+            { text: 'C# (player.levens = 3;)', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'C# is een formele imperatieve (objectgeoriënteerde) taal. Hier wordt de eigenschap/attribuut "levens" van het object "player" ingesteld.' },
+            { text: 'PHP ($gebruiker->verstuurMail())', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'PHP is een formele imperatieve taal waarin objecten methoden aanroepen om acties uit te voeren.' },
             { text: 'JavaScript (let x = 5;)', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'JavaScript is een formele imperatieve programmeertaal waarin je stappen en acties voor de browser voorschrijft.' },
-            { text: 'C++ (std::cout << "Hi";)', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'C++ is een formele imperatieve programmeertaal die direct compileert naar objectcode.' },
-            { text: 'XML (<gebruiker><id>42</id></gebruiker>)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'XML is een formele declaratieve datamarkuptaal die structuur aanbrengt in gegevens (wat), zonder stappen voor te schrijven.' }
+            { text: 'Java (public class Main {})', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'Java is een formele imperatieve (objectgeoriënteerde) programmeertaal waarin je stap voor stap instructies geeft.' },
+            { text: 'C++ (std::cout << "Hi";)', category: 'formeel', isProgramming: true, paradigm: 'imperatief', explanation: 'C++ is een formele imperatieve programmeertaal die direct compileert naar binaire machinecode.' },
+
+            // Formeel - Declaratief
+            { text: 'HTML (<div>Hallo</div>)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'HTML is een formele declaratieve opmaaktaal: het beschrijft de structuur van een webpagina (wat), niet hoe de browser het moet tekenen.' },
+            { text: 'SQL (SELECT * FROM gebruikers)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'SQL is een formele declaratieve databasetaal: je geeft aan welke gegevens je wilt hebben (wat), niet de stappen om ze te zoeken.' },
+            { text: 'CSS (color: blue; font-size: 16px;)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'CSS is een formele declaratieve stylingtaal: je beschrijft hoe elementen eruit moeten zien (wat), zonder stapsgewijze instructies.' },
+            { text: 'JSON ({ "id": 42 })', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'JSON is een formele declaratieve datastructuurtaal: het beschrijft puur de structuur en inhoud van data.' },
+            { text: 'XML (<gebruiker><id>42</id></gebruiker>)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'XML is een formele declaratieve markuptaal die structuur aanbrengt in gegevens, zonder uitvoerbare stappen.' },
+            { text: 'Markdown (# Hoofdstuk 1)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'Markdown is een formele declaratieve tekststructuurtaal: je geeft aan wat een kop of lijst is zonder stappen te programmeren.' },
+
+            // Formeel - Wiskundig / Logisch / Wetenschappelijk / Juridisch (Geen programmeertaal)
+            { text: 'Wiskunde (z = x + y)', category: 'formeel', isProgramming: false, explanation: 'Wiskundige notaties zijn precies en eenduidig vastgelegd, maar vormen geen computertaal.' },
+            { text: 'Booleaanse logica (A AND (B OR NOT C))', category: 'formeel', isProgramming: false, explanation: 'Booleaanse logica is een formele wiskundige taal met strikte waarheidswaarden (True/False).' },
+            { text: 'Chemische reactievergelijking (2H₂ + O₂ → 2H₂O)', category: 'formeel', isProgramming: false, explanation: 'Chemische formules vormen een formele wetenschappelijke taal: elementen, moleculen en reacties liggen wiskundig en exact vast.' },
+            { text: 'Wettekst (Wetboek / Artikel 1 Grondwet)', category: 'formeel', isProgramming: false, explanation: 'Wetteksten worden binnen dit domein gezien als een formele taal: net als bij broncode luistert de formulering van een wet extreem nauw om te voorkomen dat mensen de regels op verschillende manieren kunnen interpreteren.' },
+            { text: 'Reguliere expressie (RegEx: /^[0-9]+$/)', category: 'formeel', isProgramming: true, paradigm: 'declaratief', explanation: 'RegEx is een formele declaratieve taal: je beschrijft exact aan welk patroon tekst moet voldoen (wat), zonder uitvoerstappen.' },
+
+            // Natuurlijke Talen
+            { text: 'Nederlands', category: 'natuurlijk', isProgramming: false, explanation: 'Nederlands is een natuurlijke mensentaal die organisch door interactie is ontstaan.' },
+            { text: 'Engels', category: 'natuurlijk', isProgramming: false, explanation: 'Engels is een natuurlijke taal die organisch is gegroeid.' },
+            { text: 'Frans (Bonjour le monde)', category: 'natuurlijk', isProgramming: false, explanation: 'Frans is een natuurlijke mensentaal ontstaan uit het Latijn.' },
+            { text: 'Latijn', category: 'natuurlijk', isProgramming: false, explanation: 'Latijn is een historische natuurlijke taal die organisch door menselijke interactie is ontstaan.' },
+            { text: 'Fries (Frysk)', category: 'natuurlijk', isProgramming: false, explanation: 'Fries is een officiële natuurlijke taal in Nederland die organisch door de eeuwen heen is ontstaan.' },
+            { text: 'Limburgs', category: 'natuurlijk', isProgramming: false, explanation: 'Limburgs is een erkende natuurlijke streektaal die organisch is ontstaan door menselijke interactie.' },
+            { text: 'Nederlandse Gebarentaal (NGT)', category: 'natuurlijk', isProgramming: false, explanation: 'Verrassend voor velen: NGT is een volwaardige natuurlijke taal! Het is niet aan een bureau ontworpen, maar spontaan ontstaan in dovengemeenschappen met een eigen complexe grammatica.' },
+
+            // Kunstmatige Talen
+            { text: 'Klingon (Star Trek)', category: 'kunstmatig', isProgramming: false, explanation: 'Klingon is een kunsttaal die bewust is ontworpen door taalkundige Marc Okrand voor Star Trek.' },
+            { text: 'Esperanto', category: 'kunstmatig', isProgramming: false, explanation: 'Esperanto is een kunsttaal ontworpen in 1887 door L.L. Zamenhof als universele hulptaal.' },
+            { text: 'Emoji-taal 😀', category: 'kunstmatig', isProgramming: false, explanation: 'Emoji-communicatie is een bewust ontworpen symbolisch systeem, maar heeft geen formele grammatica.' },
+            { text: 'Dothraki (Game of Thrones)', category: 'kunstmatig', isProgramming: false, explanation: 'Dothraki is een kunsttaal speciaal ontworpen door David J. Peterson voor de televisieserie.' },
+            { text: 'Elvish / Sindarijns (Lord of the Rings)', category: 'kunstmatig', isProgramming: false, explanation: 'Elfen-talen zoals Sindarijns zijn door J.R.R. Tolkien ontworpen kunsttalen.' },
+            { text: 'Na\'vi (Avatar)', category: 'kunstmatig', isProgramming: false, explanation: 'Na\'vi is een kunsttaal ontworpen door taalkundige Paul Frommer voor de film Avatar.' },
+            { text: 'Morsecode (··· --- ···)', category: 'kunstmatig', isProgramming: false, explanation: 'Morsecode is een bewust ontworpen coderingssysteem om letters via piepjes of lichtflitsen over te brengen.' }
         ];
 
         // Shuffle function
@@ -315,8 +449,8 @@
             return array;
         }
 
-        // Select 6 random items
-        let ITEMS = shuffle([...ALL_ITEMS]).slice(0, 6);
+        // Select 10 random items
+        let ITEMS = shuffle([...ALL_ITEMS]).slice(0, 10);
 
         let currentIndex = 0;
         let score = 0;
@@ -426,12 +560,12 @@
                 if (score === ITEMS.length) {
                     emojiEl.textContent = "🏆";
                     resultText.innerHTML += "<br><span class='text-emerald-600 font-bold mt-2 block'>Perfecte score! Je bent een echte taalkoning! 👑</span>";
-                } else if (score >= 4) {
+                } else if (score >= 7) {
                     emojiEl.textContent = "🎉";
-                    resultText.innerHTML += "<br><span class='text-blue-600 font-bold mt-2 block'>Goed gedaan! Je hebt de basis goed onder de knie. 👍</span>";
+                    resultText.innerHTML += "<br><span class='text-blue-600 font-bold mt-2 block'>Heel goed gedaan! Je beheerst de verschillende taalsoorten uitstekend! 🚀</span>";
                 } else {
-                    emojiEl.textContent = "😅";
-                    resultText.innerHTML += "<br><span class='text-slate-500 font-bold mt-2 block'>Oefen nog een keertje om je score te verbeteren!</span>";
+                    emojiEl.textContent = "📚";
+                    resultText.innerHTML += "<br><span class='text-slate-600 font-bold mt-2 block'>Goed geprobeerd! Bekijk de theorie hierboven nog eens en probeer het opnieuw. 💪</span>";
                 }
                 
                 document.getElementById('quiz-end-state').classList.remove('hidden');
@@ -444,8 +578,8 @@
         function resetClassifier() {
             score = 0;
             currentIndex = 0;
-            // Select 6 new random items
-            ITEMS = shuffle([...ALL_ITEMS]).slice(0, 6);
+            // Select 10 new random items
+            ITEMS = shuffle([...ALL_ITEMS]).slice(0, 10);
             
             // Toggle visibility
             document.getElementById('quiz-end-state').classList.add('hidden');
@@ -489,6 +623,16 @@
                 } else {
                     btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
                     feedbackEl.textContent = "Helaas, dat is niet juist. De processor en compiler tolereren nog steeds geen enkele syntaxfout. AI vertaalt onze invoer achter de schermen naar foutloze formele code.";
+                    feedbackEl.className = "text-xs font-semibold mt-1 text-red-600";
+                }
+            } else if (qNum === 4) {
+                if (answer === 'B') {
+                    btn.className = 'q-btn text-left p-3 border-2 border-teal-500 bg-teal-50 text-teal-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Correct! player.levens slaat een eigenschap/attribuut (toestand/data) op, terwijl player.spring() een methode (actie) is die het object kan uitvoeren.";
+                    feedbackEl.className = "text-xs font-semibold mt-1 text-teal-600";
+                } else {
+                    btn.className = 'q-btn text-left p-3 border-2 border-red-500 bg-red-50 text-red-700 rounded-xl text-xs transition-colors';
+                    feedbackEl.textContent = "Helaas, dat is niet juist. Attributen slaan data/eigenschappen op (zoals het aantal levens), en methoden zijn de acties/functies die het object kan uitvoeren (zoals springen).";
                     feedbackEl.className = "text-xs font-semibold mt-1 text-red-600";
                 }
             }

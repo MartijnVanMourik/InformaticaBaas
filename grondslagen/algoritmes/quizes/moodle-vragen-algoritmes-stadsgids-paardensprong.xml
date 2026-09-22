@@ -101,9 +101,6 @@
   <single>true</single>
   <shuffleanswers>true</shuffleanswers>
   <answernumbering>abc</answernumbering>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Wat stellen de knooppunten en de verbindingen hier concreet voor?&lt;/p&gt;</text>
-  </answer>
   <answer fraction="100" format="html">
   <text>&lt;p&gt;Knooppunten zijn de attracties (en het hotel); verbindingen zijn de begaanbare straten daartussen&lt;/p&gt;</text>
   </answer>
@@ -236,9 +233,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Homogeniteit&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes Stadsgids Paardensprong</text>
@@ -316,9 +310,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Dijkstra's algoritme (Kortste Pad)&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>

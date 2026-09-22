@@ -389,11 +389,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;De vraag of geheugen sneller is dan de harde schijf&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Het vraagt of problemen waarvan je een aangedragen oplossing snel kunt controleren (zoals een ingevulde sudoku of een rugzakselectie), ook fundamenteel altijd snel opgelost kunnen worden.
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes Rugzakprobleem</text>

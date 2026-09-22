@@ -155,11 +155,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Rechthoek = Start/Eind, Ruit = Actie/Berekening&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;&lt;br&gt;Rechthoek = Actie of Berekening (bijv. &lt;code&gt;som = som + waarde&lt;/code&gt;).
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes Tellen Met Kaarten</text>
@@ -237,9 +232,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Het geheugen weigert nieuwe waarden als de variabele al gevuld is.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -343,9 +335,6 @@
   <single>true</single>
   <shuffleanswers>true</shuffleanswers>
   <answernumbering>abc</answernumbering>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Welke twee variabelen moet het geheugen stapsgewijs bijhouden om op het einde het gemiddelde te kunnen berekenen?&lt;/p&gt;</text>
-  </answer>
   <answer fraction="100" format="html">
   <text>&lt;p&gt;&lt;code&gt;som&lt;/code&gt; en &lt;code&gt;aantal&lt;/code&gt;&lt;/p&gt;</text>
   </answer>
@@ -399,9 +388,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Door de kaartwaarde te delen door het aantal reeds bekeken kaarten.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -480,11 +466,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Dat computers alleen taken kunnen uitvoeren als ze gekoppeld zijn aan een touchscreen.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Dit laat zien dat computers instructies uiterst letterlijk uitvoeren en dat een algoritme elke kleinste tussenstap expliciet moet uitschrijven.
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>

@@ -1,0 +1,397 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+  <category>
+  <text>$/top/Soorten Talen</text>
+  </category>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Soorten Talen - Wat is binnen de taalkunde en informatica de definitie van een gr...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is binnen de taalkunde en informatica de definitie van een grammatica, en in welke drie hoofdcategorieën worden talen verdeeld om ze te analyseren?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een grammatica is het stelsel van regels dat aangeeft hoe geldige zinnen worden opgebouwd uit woorden. In de informatica onderscheiden we natuurlijke talen (organisch gegroeid), kunstmatige talen (ontworpen door mensen) en formele talen (strikt wiskundig en eenduidig).&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een grammatica is de verzameling regels die bepalen hoe losse woorden een logische en correcte zin vormen; we verdelen talen in natuurlijke, kunstmatige en formele talen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een grammatica controleert uitsluitend de spelling van losse woorden; we verdelen talen in menselijke, binaire en grafische talen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een grammatica vertaalt broncode direct naar machinecode; we verdelen talen in tekstuele, visuele en wiskundige talen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een grammatica bepaalt de rekensnelheid van een computer; we verdelen talen in spreektaal, schrijftaal en computertaal.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een grammatica definieert uitsluitend het alfabet van een taal; we verdelen talen in westerse, oosterse en digitale talen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Soorten Talen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Soorten Talen - Wat is het belangrijkste kenmerk van een natuurlijke taal (zoals ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het belangrijkste kenmerk van een natuurlijke taal (zoals het Nederlands of Engels)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Natuurlijke talen ontstaan spontaan door menselijke communicatie. Ze evolueren voortdurend, bieden grote creatieve vrijheid, maar zijn daardoor ook inherent contextafhankelijk en dubbelzinnig.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;De taal is spontaan en organisch ontstaan door eeuwenlange menselijke interactie en cultuur.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De regels voor grammatica en spelling zijn vooraf aan een bureau door één commissie ontworpen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De taal kent geen enkele grammaticale regel of afspraak over zinsbouw.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De taal is speciaal ontworpen om zonder enige interpretatieruimte door computers gelezen te worden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De taal maakt uitsluitend gebruik van wiskundige formules en logische operatoren.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Soorten Talen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Soorten Talen - Waarom worden talen zoals Esperanto, Klingon (Star Trek) en Dothr...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom worden talen zoals Esperanto, Klingon (Star Trek) en Dothraki (Game of Thrones) geclassificeerd als kunstmatige talen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Kunstmatige talen zijn bewust gecreëerd door mensen (zoals Zamenhof bij Esperanto, of Okrand bij Klingon). De regels en woordenschat liggen vooraf vast, maar net als bij natuurlijke talen blijft er menselijke interpretatieruimte bestaan.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Ze zijn bewust ontworpen door één of enkele personen met vooraf vastgelegde regels, in plaats van spontaan ontstaan.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ze kunnen uitsluitend door computers en microprocessors worden begrepen en uitgevoerd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ze bevatten geen woorden of grammatica, maar uitsluitend binaire getallen en machine-instructies.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ze hebben per definitie geen enkele vorm van dubbelzinnigheid of interpretatieruimte.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ze zijn automatisch gegenereerd door zelflerende neurale netwerken en kunstmatige intelligentie.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Soorten Talen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Soorten Talen - Waarom werken computers in de informatica uitsluitend met formele...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom werken computers in de informatica uitsluitend met formele talen (zoals programmeertalen en wiskunde)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een computer werkt met strikte logica en kan niet 'raden' wat een programmeur bedoelt. Bij een formele taal liggen zowel de vorm (syntaxis) als de betekenis (semantiek) wiskundig en eenduidig vast, waardoor elke instructie precies één betekenis heeft.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat computers geen menselijke intuïtie of contextgevoel bezitten en instructies daarom strikt logisch, exact en ondubbelzinnig moeten zijn.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat formele talen veel meer synoniemen en stijlfiguren bevatten dan natuurlijke talen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat natuurlijke talen te weinig woorden bezitten om complexe algoritmes uit te drukken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat formele talen geen grammatica of syntaxisregels hebben, wat rekentijd bespaart.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat formele talen uitsluitend door één enkele softwareontwikkelaar mogen worden aangepast.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Soorten Talen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Soorten Talen - De Nederlandse zin "De politieagent achtervolgde de inbreker op d...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;De Nederlandse zin "De politieagent achtervolgde de inbreker op de fiets" kan taalkundig op twee manieren worden uitgelegd: de agent fietst, óf de inbreker fietst. Waarom kan een formele computertaal dergelijke dubbelzinnigheid (ambiguïteit) niet toestaan?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Mensen gebruiken context en logisch redeneren om te achterhalen wie er fietst. Een computer bezit geen intuïtie en kan een meervoudig interpreteerbare opdracht niet deterministisch uitvoeren; formele instructies moeten daarom 100% eenduidig zijn.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een processor voert instructies strikt deterministisch uit; als een instructie meerdere interpretaties toelaat, kan het systeem niet autonoom beslissen welke actie uitgevoerd moet worden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dubbelzinnige zinnen veroorzaken direct fysieke oververhitting in het werkgeheugen van de processor.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dubbelzinnigheid is uitsluitend toegestaan in geïnterpreteerde talen zoals Python, maar nooit in gecompileerde talen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een compiler weigert code uit te voeren zodra een programmabestand meer dan één variabele tegelijk gebruikt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Dubbelzinnigheid dwingt het besturingssysteem om over te schakelen van een formele taal naar een natuurlijke taal.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Soorten Talen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Soorten Talen - Bekijk de volgende vier uitingen:
+1. Wiskunde: x² = 4 ⇒ x = 2 ∨ x...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Bekijk de volgende vier uitingen:
+1. Wiskunde: x² = 4 ⇒ x = 2 ∨ x = -2
+2. Nederlandse Gebarentaal (NGT)
+3. Esperanto
+4. Een officiële wettekst (bijvoorbeeld Artikel 1 van de Grondwet)
+Welke optie geeft de juiste categorie (natuurlijk, kunstmatig of formeel) per uiting weer?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Wiskunde en wetteksten zijn formele talen waarin vorm en betekenis exact en eenduidig vastliggen. NGT is spontaan ontstaan in dovengemeenschappen en is een volwaardige natuurlijke taal. Esperanto is bewust ontworpen door L.L. Zamenhof en is een kunstmatige taal.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;1 = Formeel, 2 = Natuurlijk, 3 = Kunstmatig, 4 = Formeel&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;1 = Kunstmatig, 2 = Kunstmatig, 3 = Natuurlijk, 4 = Formeel&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;1 = Formeel, 2 = Kunstmatig, 3 = Kunstmatig, 4 = Natuurlijk&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;1 = Natuurlijk, 2 = Natuurlijk, 3 = Formeel, 4 = Kunstmatig&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;1 = Formeel, 2 = Formeel, 3 = Natuurlijk, 4 = Kunstmatig&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Soorten Talen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Soorten Talen - Wat is het fundamentele kenmerk van een imperatieve programmeerta...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is het fundamentele kenmerk van een imperatieve programmeertaal (zoals Python of JavaScript)?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Imperatieve talen lijken sterk op de werking van de processor: ze schrijven stap voor stap voor wát de computer moet doen en in welke volgorde (als een kookrecept). Met if-statements en lussen kan die volgorde worden gestuurd.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Het programma bestaat uit een stapsgewijze reeks instructies (hoe het moet) die op volgorde worden uitgevoerd en waarvan de volgorde de werking bepaalt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De code beschrijft uitsluitend het gewenste eindresultaat (wat het moet zijn) zonder uitvoeringsvolgorde.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De taal kan geen gebruikmaken van variabelen, condities (if-statements) of herhalingen (loops).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De instructies worden altijd gelijktijdig en in willekeurige volgorde door de processor verwerkt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;De taal is uitsluitend ontworpen om datastructuren en webpagina's visueel op te maken.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Soorten Talen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Soorten Talen - Gegeven het volgende fragment imperatieve Python-code voor een ga...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Gegeven het volgende fragment imperatieve Python-code voor een gamescore:
+Regel 1: score = 1250
+Regel 2: bonusgrens = 1000
+Regel 3: if score &gt;= bonusgrens:
+Regel 4:     print("Gefeliciteerd, je ontvangt een extra leven!")
+Regel 5: else:
+Regel 6:     print("Helaas, speel nog even door voor de bonus.")
+Welke twee regels kun je met elkaar omwisselen zonder dat de werking of de uitvoer van het programma verandert?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Regel 1 en 2 kennen onafhankelijke waarden toe aan twee verschillende variabelen. Of 'score' of 'bonusgrens' eerst in het geheugen wordt gezet, heeft geen enkele invloed op de evaluatie op regel 3. Het omwisselen van de andere regels verstoort de control flow of de if-else logica.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Regel 1 en Regel 2&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Regel 3 en Regel 4&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Regel 4 en Regel 6&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Regel 3 en Regel 5&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Regel 2 en Regel 3&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Soorten Talen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Soorten Talen - De meeste imperatieve programmeertalen zijn tegenwoordig objectge...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;De meeste imperatieve programmeertalen zijn tegenwoordig objectgeoriënteerd (OOP). In een racegame heeft een object 'raceauto' bijvoorbeeld de code:
+raceauto.topsnelheid = 180
+raceauto.activeerTurbo()
+Wat is de juiste informatica-benaming voor 'topsnelheid' en 'activeerTurbo()'?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Binnen OOP beschrijven attributen/eigenschappen de toestand of data van een object (wat het object heeft of is, zoals topsnelheid = 180), terwijl methoden de gedragingen en acties zijn (wat het object kan doen, zoals activeerTurbo()).&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;'topsnelheid' is een eigenschap of attribuut (opgeslagen data/toestand) en 'activeerTurbo()' is een methode (een actie of functie die het object kan uitvoeren).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;'topsnelheid' is een methode (actie) en 'activeerTurbo()' is een attribuut (opgeslagen data).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Beide zijn declaratieve databasequery's die gegevens opvragen zonder stappen uit te voeren.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;'topsnelheid' is een compiler-instructie en 'activeerTurbo()' is een wiskundige constante.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;'topsnelheid' is een natuurlijke taaluiting en 'activeerTurbo()' is een formele syntaxisregel.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Soorten Talen</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Soorten Talen - HTML, SQL en JSON zijn voorbeelden van declaratieve formele talen...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;HTML, SQL en JSON zijn voorbeelden van declaratieve formele talen. Een webbrowser gebruikt uitsluitend HTML om de structuur van webpagina's weer te geven. Betekent dit dat interactieve streamingplatforms zoals Spotify of YouTube uitsluitend declaratieve talen gebruiken?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;HTML beschrijft uitsluitend het gewenste uiterlijk en de structuur van een webpagina. Om gebruikersgegevens op te halen, algoritmes uit te voeren en afspeellijsten te laden, voeren servers programma's uit in imperatieve talen (zoals Python, Java of C#). De uitvoer van die programma's is de uiteindelijke HTML die naar de browser wordt gestuurd.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Nee; de browser toont weliswaar het resultaat in declaratieve HTML, maar op de server draaien imperatieve programma's (bijv. in Python of Java) die data verwerken en dynamisch HTML genereren.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ja; streamingplatforms kunnen in een browser technisch alleen functioneren als alle achterliggende code 100% declaratief is opgebouwd.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Nee; HTML is zelf een imperatieve programmeertaal die berekeningen en audiostreams zelfstandig in de browser decodeert.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Ja; zodra er een imperatieve taal op de server wordt ingezet, weigert een webbrowser de ontvangen webpagina weer te geven.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Nee; streamingdiensten gebruiken uitsluitend kunstmatige talen zoals Klingon om hun mediacatalogus te coderen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammatica's</text>
+  </tag>
+  <tag>
+  <text>Programmeertalen</text>
+  </tag>
+  </tags>
+  </question>
+  </quiz>

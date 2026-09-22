@@ -1,0 +1,154 @@
+========================================================================
+                      QUIZ: VERTALERS & BUGS (FOUTEN IN CODE)
+========================================================================
+
+------------------------------------------------------------------------
+DEEL 1: PARSER, COMPILER & INTERPRETER (4 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 1: Welke specifieke taak vervult de parser in het proces voordat geschreven broncode door de computer kan worden uitgevoerd?
+A. De parser controleert of de broncode strikt voldoet aan de formele syntaxisregels van de programmeertaal voordat er vertaald of uitgevoerd wordt.
+B. De parser slaat het programma permanent op in het flashgeheugen van de videokaart.
+C. De parser controleert of de programmeur voldoende wiskundige berekeningen in zijn code heeft opgenomen.
+D. De parser voert de code direct met dubbele kloksnelheid uit op de processor.
+E. De parser downloadt automatisch ontbrekende bestanden van het internet.
+
+Correct antwoord: A
+Uitleg: De parser controleert de zinsbouw van de broncode aan de hand van de formele grammatica. Voldoet de code niet aan de syntaxisregels, dan stopt de parser het proces direct met een syntax error.
+Tags: Grammatica's, Parser, Fouten
+
+------------------------------------------------------------------------
+
+Vraag 2: Wat is het fundamentele verschil in werking tussen een compiler en een interpreter?
+A. Een compiler vertaalt de broncode vooraf in zijn geheel naar een zelfstandig uitvoerbaar bestand (executable met objectcode), terwijl een interpreter de code regel voor regel direct tijdens runtime uitvoert.
+B. Een compiler kan alleen overweg met natuurlijke talen, terwijl een interpreter uitsluitend binaire code verwerkt.
+C. Een compiler zoekt uitsluitend naar semantische fouten, terwijl een interpreter alleen de spelling van variabelen controleert.
+D. Een compiler voert code direct uit in de browser, terwijl een interpreter altijd een fysieke installatie-cd vereist.
+E. Er is geen enkel verschil; beide begrippen zijn synoniemen voor het opslaan van code in een teksteditor.
+
+Correct antwoord: A
+Uitleg: Een compiler (zoals bij C++ of Rust) compileert de volledige broncode vooraf naar machinecode (executable). Een interpreter (zoals bij JavaScript in een browser of Python) leest en evalueert de instructies direct regel voor regel tijdens de uitvoering.
+Tags: Grammatica's, Compiler, Interpreter
+
+------------------------------------------------------------------------
+
+Vraag 3: Wanneer broncode door een compiler wordt vertaald, ontstaat er 'objectcode' die wordt opgeslagen in een 'executable'. Wat houdt dit in?
+A. Dit zijn machine-instructies die direct door de processor kunnen worden uitgevoerd als een zelfstandig programmabestand, zonder dat de broncode of de compiler nog aanwezig hoeft te zijn.
+B. Dit is een versleuteld tekstdocument dat alleen door de docent kan worden geopend met een wachtwoord.
+C. Dit is een lijst met alle spelfouten die de parser tijdens het controleren heeft genegeerd.
+D. Dit is een tijdelijk backup-bestand dat automatisch wordt gewist zodra de computer opnieuw opstart.
+E. Dit is een grafische weergave van het databasemodel in UML-formaat.
+
+Correct antwoord: A
+Uitleg: Objectcode bestaat uit binaire instructies die specifiek zijn afgestemd op de processor. Een executable (uitvoerbaar bestand) kan zelfstandig draaien omdat het vertaalproces al volledig is afgerond.
+Tags: Grammatica's, Compiler
+
+------------------------------------------------------------------------
+
+Vraag 4: In de softwareontwikkeling onderscheiden we drie hoofdcategorieën fouten: syntaxfouten, runtime-fouten en semantische fouten. Welke uitspraak koppelt deze fouttypen correct aan het moment waarop ze aan het licht komen?
+A. Syntaxfouten worden vooraf door de parser ontdekt; runtime-fouten treden op tijdens de programmauitvoering; semantische fouten veroorzaken geen crash en worden pas ontdekt door het testen van de uitkomst.
+B. Syntaxfouten crashen het besturingssysteem; runtime-fouten worden vooraf door de compiler hersteld; semantische fouten zorgen voor fysieke oververhitting.
+C. Semantische fouten worden altijd direct door de parser gemeld; syntaxfouten ontstaan pas na afloop van het programma.
+D. Alle drie de fouttypen worden altijd vóór het starten van de code gelijktijdig door de interpreter gemarkeerd.
+E. Runtime-fouten treden uitsluitend op wanneer de programmeur de spatiebalk te vaak indrukt.
+
+Correct antwoord: A
+Uitleg: De parser stopt syntaxfouten al vóór de uitvoering. Runtime-fouten ontstaan pas wanneer een grammaticaal correcte instructie tijdens het draaien faalt (bijv. delen door nul). Semantische fouten zijn denkfouten: het programma draait foutloos, maar levert het verkeerde resultaat op.
+Tags: Grammatica's, Fouten
+
+------------------------------------------------------------------------
+DEEL 2: BUGS HERKENNEN & SEMANTIEK (6 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 5: Bekijk het volgende codefragment:
+score = 0
+if score > 10
+    print("Gefeliciteerd!")
+Waarom weigert de computer dit programma uit te voeren en tot welk fouttype behoort dit?
+A. Het is een syntaxfout (ontdekt door de parser), omdat er volgens de grammaticale regels van Python een dubbele punt (:) achter de if-conditie moet staan.
+B. Het is een runtime-fout, omdat de variabele 'score' niet groter is dan 10 en de computer daardoor crasht.
+C. Het is een semantische fout, omdat 'Gefeliciteerd!' tussen dubbele aanhalingstekens staat in plaats van enkele.
+D. Het is een hardwarefout, omdat de computer geen getallen kan vergelijken met 0.
+E. Het is een parser-waarschuwing die het programma gewoon laat doorlopen naar regel 3.
+
+Correct antwoord: A
+Uitleg: De vorm van de regel voldoet niet aan de formele syntaxis van Python (ontbrekende dubbele punt). De parser ontdekt deze syntaxfout direct vóór uitvoering en weigert het programma te starten.
+Tags: Grammatica's, Fouten, Syntaxis
+
+------------------------------------------------------------------------
+
+Vraag 6: Bekijk de volgende toekenning in een berekening:
+gemiddelde = totaal_punten / aantal_deelnemers
+Als de variabele 'aantal_deelnemers' tijdens het uitvoeren de waarde 0 blijkt te hebben, crasht het programma met een 'ZeroDivisionError'. Waarom heeft de parser dit niet vooraf tegengehouden?
+A. Omdat de regel grammaticaal perfect voldoet aan de syntaxisregels voor een toekenning en deling; de parser kan de dynamische waarden van variabelen tijdens uitvoering niet voorspellen.
+B. Omdat de parser uitsluitend controleert of er comments in de code staan.
+C. Omdat delen door nul in formele computertalen wettelijk is toegestaan.
+D. Omdat de parser alleen let op de spelling van de functienaam 'print'.
+E. Omdat variabelenamen met underscores automatisch worden overgeslagen door de parser.
+
+Correct antwoord: A
+Uitleg: De parser controleert alleen de vorm (syntaxis): variabele = variabele / variabele. Dit is grammaticaal 100% geldig. Pas tijdens runtime (uitvoering) blijkt dat de deler de waarde 0 heeft, wat rekenkundig onmogelijk is en een runtime error veroorzaakt.
+Tags: Grammatica's, Parser, Fouten
+
+------------------------------------------------------------------------
+
+Vraag 7: Een programma beheert een bestellijst:
+bestellingen = ["Koffie", "Thee", "Broodje"]
+gekozen_item = bestellingen[3]
+print(gekozen_item)
+De syntaxis van deze code klopt, maar tijdens het uitvoeren stopt het programma direct met de melding 'IndexError: list index out of range'. Wat is de juiste typering van deze situatie?
+A. Dit is een runtime-fout; de zinsbouw klopt volgens de grammatica, maar tijdens het uitvoeren probeert de code een index (3) op te vragen die niet bestaat in een lijst van 3 items (indices 0, 1 en 2).
+B. Dit is een syntaxfout; vierkante haken zijn in Python verboden bij het indexeren van lijsten.
+C. Dit is een semantische fout; de computer print zonder foutmelding het verkeerde drankje op het scherm.
+D. Dit is een compileerfout; een lijst mag in computertalen nooit strings bevatten.
+E. Dit is een hardwarefout; het beeldscherm kan het woord 'Broodje' niet renderen.
+
+Correct antwoord: A
+Uitleg: De parser keurt de code goed omdat 'variabele[getal]' syntactisch geldig is. Tijdens het uitvoeren (runtime) blijkt echter dat positie 3 niet bestaat (de elementen hebben index 0, 1 en 2), waardoor de interpreter crasht met een runtime error.
+Tags: Grammatica's, Fouten
+
+------------------------------------------------------------------------
+
+Vraag 8: Een programmeur schrijft code om de omtrek van een rechthoekig veld te berekenen:
+lengte = 100
+breedte = 60
+omtrek = lengte * breedte
+print("De omtrek is:", omtrek)
+Het programma start direct, crasht niet en print foutloos: "De omtrek is: 6000". Wat voor soort fout is hier gemaakt?
+A. Een semantische fout; de code bevat geen syntax- of runtimefouten, maar door een denkfout in de formule (oppervlakte berekend i.p.v. omtrek) klopt de betekenis van de uitkomst niet.
+B. Een syntax error; het sterretje (*) mag niet gebruikt worden tussen twee variabelen.
+C. Een runtime error; de interpreter kan het getal 6000 niet correct verwerken in een string.
+D. Een parserfout; de parser had moeten weten dat omtrek gelijk is aan 2 * (lengte + breedte).
+E. Geen enkele fout; 6000 is de wiskundig correcte omtrek van een veld van 100 bij 60 meter.
+
+Correct antwoord: A
+Uitleg: De code is syntactisch correct en veroorzaakt geen runtime crash. De fout zit puur in de logica/betekenis (semantiek): de programmeur berekent lengte * breedte (oppervlakte) in plaats van 2 * (lengte + breedte) (omtrek).
+Tags: Grammatica's, Semantiek, Fouten
+
+------------------------------------------------------------------------
+
+Vraag 9: Een compiler of parser kan semantische fouten in broncode technisch niet detecteren. Hoe kan een ontwikkelaar semantische fouten in een applicatie wél betrouwbaar opsporen?
+A. Door het programma grondig te testen met verschillende testgevallen (invoerwaarden) en te verifiëren of de werkelijke uitvoer overeenkomt met het verwachte resultaat.
+B. Door de computer opnieuw op te starten en te kijken of het programma vanzelf verdwijnt.
+C. Door alle variabelenamen te hernoemen naar letters uit het Griekse alfabet.
+D. Door uitsluitend met een compiler te werken en nooit met een interpreter.
+E. Semantische fouten kunnen door mensen onmogelijk worden opgespoord en lossen zichzelf op.
+
+Correct antwoord: A
+Uitleg: Omdat een computer niet 'weet' wat het functionele doel van de maker is, kan hij semantische fouten niet automatisch signaleren. De enige manier om logische fouten te vinden is software-testing: invoer leveren waarvan je de verwachte uitkomst weet en controleren of het klopt.
+Tags: Grammatica's, Semantiek, Fouten
+
+------------------------------------------------------------------------
+
+Vraag 10: Bekijk de taalkundige zin:
+"De vierkante cirkel wiegde het kleurloze groen in een woedende slaap."
+Wat illustreert deze zin over het fundamentele verschil tussen syntaxis en semantiek?
+A. De zin is syntactisch (grammaticaal) volkomen correct opgebouwd, maar semantisch inhoudsloos of tegenstrijdig; correcte vorm is geen garantie voor een logische betekenis.
+B. De zin bevat ernstige spelfouten op woordniveau waardoor een parser direct vastloopt.
+C. De zin toont aan dat semantiek altijd belangrijker is voor een processor dan syntaxis.
+D. De zin bewijst dat natuurlijke talen nooit dubbelzinnig kunnen zijn.
+E. De zin is geschreven in een formele programmeertaal en kan direct als executable worden gecompileerd.
+
+Correct antwoord: A
+Uitleg: Grammaticaal (syntactisch) klopt elk zinsdeel (onderwerp, werkwoord, lijdend voorwerp). Betekenisvol (semantisch) slaat het echter nergens op (een cirkel kan niet vierkant zijn, groen kan niet kleurloos zijn). Dit bewijst dat syntactische correctheid niet automatisch betekent dat de logica/betekenis klopt.
+Tags: Grammatica's, Semantiek, Syntaxis

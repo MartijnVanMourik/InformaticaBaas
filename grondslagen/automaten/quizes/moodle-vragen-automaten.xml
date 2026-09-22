@@ -272,11 +272,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;De automaat kan meerdere invoertekens tegelijkertijd inlezen.&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Er is geen sprake van toeval of parallelle keuzepaden.
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Automaten</text>
@@ -445,12 +440,6 @@ Welke conclusie over de &lt;strong&gt;structuur van een geldige postcode&lt;/str
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Een automaat kan nooit getallen optellen die groter zijn dan 100.&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;&lt;br&gt;
-4. &lt;strong&gt;Twee letters:&lt;/strong&gt; Vanaf S₅ zijn er nog precies 2 letterovergangen [A-Z] nodig om de enige accepttoestand (S₇, herkenbaar aan de dubbele cirkel) te bereiken.
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Automaten</text>
@@ -563,9 +552,6 @@ Welke van de onderstaande routes leidt vanaf de startpoort direct naar de Schatk
   <single>true</single>
   <shuffleanswers>true</shuffleanswers>
   <answernumbering>abc</answernumbering>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Waardoor wordt deze mogelijkheid veroorzaakt?&lt;/p&gt;</text>
-  </answer>
   <answer fraction="100" format="html">
   <text>&lt;p&gt;Doordat er lussen (cycli) in het diagram zitten, waardoor een pad willekeurig vaak kan ronddraaien voor het naar de accepttoestand doorreist.&lt;/p&gt;</text>
   </answer>
@@ -580,9 +566,6 @@ Welke van de onderstaande routes leidt vanaf de startpoort direct naar de Schatk
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Door alle mogelijke paden parallel in een relationele database op te slaan.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -623,11 +606,6 @@ Welke van de onderstaande routes leidt vanaf de startpoort direct naar de Schatk
   <answer fraction="0" format="html">
   <text>&lt;p&gt;De toestand waarin de automaat overschakelt op batterijvoeding.&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Als het pad ook weer zou terugkeren naar het beginpunt, zou het een Hamiltoniaanse cyclus heten. Een pad dat elke kant/transitie precies één keer aandoet heet daarentegen een Eulerpad.
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Automaten</text>
@@ -652,9 +630,6 @@ Welke van de onderstaande routes leidt vanaf de startpoort direct naar de Schatk
   <single>true</single>
   <shuffleanswers>true</shuffleanswers>
   <answernumbering>abc</answernumbering>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Wat is de fundamentele zwakte van een eindige automaat (FSM)?&lt;/p&gt;</text>
-  </answer>
   <answer fraction="100" format="html">
   <text>&lt;p&gt;Een eindige automaat heeft geen extern geheugen; hij kan niet tellen of onthouden wat hij eerder heeft verwerkt.&lt;/p&gt;</text>
   </answer>

@@ -38,11 +38,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Een matrix waarin de kortste afstanden tussen alle paren steden worden opgeslagen&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Omdat er geen lussen (kringen) in zitten, is er geen sprake van overtollige of dubbele verbindingen.
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes Modderdorp</text>
@@ -159,11 +154,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Verbind alle huizen alleen met de twee dichtstbijzijnde buren&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Als een verbinding twee knopen koppelt die al (indirect) met elkaar verbonden zijn, sla je hem over om een kring te voorkomen.
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>

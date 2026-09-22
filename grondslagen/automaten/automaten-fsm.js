@@ -572,6 +572,48 @@ TemporaryLink.prototype.draw = function(c) {
 	drawArrow(c, this.to.x, this.to.y, Math.atan2(this.to.y - this.from.y, this.to.x - this.from.x));
 };
 
+function getExportFilename() {
+	if (typeof window === 'undefined' || !window.location) {
+		return 'game-bewaker-automaat.png';
+	}
+	var urlParams = new URLSearchParams(window.location.search);
+	var explicitName = urlParams.get('filename') || urlParams.get('name');
+	if (explicitName) {
+		return explicitName.endsWith('.png') ? explicitName : explicitName + '.png';
+	}
+	var id = (urlParams.get('id') || '').toLowerCase().trim();
+
+	var filenameMap = {
+		'kenteken': 'kenteken-generator-automaat.png',
+		'kentekens': 'kenteken-generator-automaat.png',
+		'kenteken-generator': 'kenteken-generator-automaat.png',
+		'wachtwoord': 'wachtwoorden-generator-automaat.png',
+		'wachtwoorden': 'wachtwoorden-generator-automaat.png',
+		'wachtwoord-generator': 'wachtwoorden-generator-automaat.png',
+		'wachtwoorden-generator': 'wachtwoorden-generator-automaat.png',
+		'iban': 'iban-validator-automaat.png',
+		'iban-validator': 'iban-validator-automaat.png',
+		'tijd': 'tijd-validator-automaat.png',
+		'klok': 'tijd-validator-automaat.png',
+		'tijd-validator': 'tijd-validator-automaat.png',
+		'bewaker': 'game-bewaker-automaat.png',
+		'game-bewaker': 'game-bewaker-automaat.png',
+		'game_bewaker': 'game-bewaker-automaat.png'
+	};
+
+	if (filenameMap[id]) {
+		return filenameMap[id];
+	}
+	if (id) {
+		var cleanId = id.replace(/\.png$/i, '');
+		if (!cleanId.includes('automaat')) {
+			cleanId += '-automaat';
+		}
+		return cleanId + '.png';
+	}
+	return 'game-bewaker-automaat.png';
+}
+
 function getStorageKey() {
 	if (typeof window !== 'undefined' && window.location) {
 		var urlParams = new URLSearchParams(window.location.search);
@@ -588,10 +630,14 @@ function restoreBackup() {
 
 	try {
 		var backupKey = getStorageKey();
-		if (!localStorage[backupKey]) {
+		var backupData = localStorage[backupKey];
+		if (!backupData && (backupKey === 'fsm_bewaker' || backupKey === 'fsm_game-bewaker')) {
+			backupData = localStorage['fsm'];
+		}
+		if (!backupData) {
 			return; // Empty state by default on first load
 		}
-		var backup = JSON.parse(localStorage[backupKey]);
+		var backup = JSON.parse(backupData);
 
 		for(var i = 0; i < backup.nodes.length; i++) {
 			var backupNode = backup.nodes[i];
@@ -810,6 +856,10 @@ var originalClick;
 
 function drawUsing(c) {
 	c.clearRect(0, 0, canvas.width, canvas.height);
+	if (c.fillRect && !(typeof ExportAsSVG !== 'undefined' && c instanceof ExportAsSVG) && !(typeof ExportAsLaTeX !== 'undefined' && c instanceof ExportAsLaTeX)) {
+		c.fillStyle = '#ffffff';
+		c.fillRect(0, 0, canvas.width, canvas.height);
+	}
 	c.save();
 	c.translate(0.5, 0.5);
 
@@ -1087,8 +1137,22 @@ function saveAsPNG() {
 	selectedObject = null;
 	drawUsing(canvas.getContext('2d'));
 	selectedObject = oldSelectedObject;
-	var pngData = canvas.toDataURL('image/png');
-	document.location.href = pngData;
+
+	var exportCanvas = document.createElement('canvas');
+	exportCanvas.width = canvas.width;
+	exportCanvas.height = canvas.height;
+	var exportCtx = exportCanvas.getContext('2d');
+	exportCtx.fillStyle = '#ffffff';
+	exportCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+	exportCtx.drawImage(canvas, 0, 0);
+
+	var pngData = exportCanvas.toDataURL('image/png');
+	var link = document.createElement('a');
+	link.download = getExportFilename();
+	link.href = pngData;
+	document.body.appendChild(link);
+	link.click();
+	document.body.removeChild(link);
 }
 
 function saveAsSVG() {

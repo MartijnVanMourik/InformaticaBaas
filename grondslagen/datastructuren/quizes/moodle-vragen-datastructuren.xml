@@ -221,9 +221,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Omdat een Array alleen aan het einde elementen kan accepteren.&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Om vooraan of in het midden een nieuwe waarde in te voegen, moeten alle elementen vanaf die positie één cel naar rechts worden opgeschoven in het RAM.&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Datastructuren</text>
@@ -372,11 +369,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Omdat printerkabels alleen gegevens in een cirkel kunnen versturen.&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Tags: Datastructuren, Queue
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Datastructuren</text>
@@ -450,9 +442,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Er is geen voordeel; invoegen bij een Linked List kost O(&lt;i&gt;n&lt;/i&gt;&lt;sup&gt;2&lt;/sup&gt;) tijd.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Dat kost altijd een vaste, minimale hoeveelheid werk.&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -602,9 +591,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Omdat een Binaire Zoekboom maximaal 8 knopen kan bevatten.&lt;/p&gt;</text>
   </answer>
-  <answer fraction="100" format="html">
-  <text>&lt;p&gt;10 stappen nodig, en voor 1.000.000 elementen slechts 20 stappen.&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Datastructuren</text>
@@ -752,11 +738,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Een Hashmap.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Tags: Datastructuren, Vergelijken
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>

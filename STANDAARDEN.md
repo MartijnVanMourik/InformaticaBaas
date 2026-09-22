@@ -248,3 +248,210 @@ python3 tools/moodle_converter.py --glossaries
 2. Voeg een nieuwe vraag toe of pas een bestaande vraag/antwoord aan.
 3. Voer in de terminal uit: `python3 tools/moodle_converter.py --quizzes`.
 4. Het bestand `moodle-vragen-automaten.xml` wordt onmiddellijk bijgewerkt en is direct klaar voor import in Moodle!
+
+---
+
+## 5. Inleveropdrachten & JPG Export Standaard (html2canvas)
+
+Voor interactieve werkvormen en praktische opdrachten (zoals de kasteel-escape room bij automaten) kunnen leerlingen hun gemaakte werk via één druk op de knop exporteren als een `.jpg`-afbeelding en inleveren in Moodle.
+
+### A. Kernprincipes voor Inlever-exports in Moodle
+1. **Geen Naam- of Klasvelden:** De interactieve HTML-pagina draait ingebed binnen Moodle. De leerling is daar al ingelogd en levert de JPG in onder zijn/haar eigen gebruikersprofiel. Vraag daarom **geen** naam of klas op in de UI.
+2. **Downloadlocatie:** De browser downloadt het bestand direct naar de standaard **Downloads-map** van de leerling.
+3. **Standaard Inlevertekst:** Toon na de download altijd de vaste melding:  
+   *`🎉 Goed gedaan! Het bestand [naam].jpg staat nu in je Downloads-map. Lever dit bestand in onderaan de pagina.`*
+4. **Standalone Import:** Laad de bibliotheek `html2canvas` via CDN in de `<head>`:
+   ```html
+   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+   ```
+
+---
+
+### B. HTML Structuur & `data-html2canvas-ignore`
+
+Bij het maken van een snapshot moeten alleen de opdrachten, studentantwoorden en feedback zichtbaar zijn, **niet** de knoppen of tijdelijke laadstatus:
+
+```html
+<!-- 1. Melding bij downloaden: ALTIJD BUITEN het opdrachtenblok plaatsen met ignore-vlag -->
+<div id="export-feedback-msg" data-html2canvas-ignore="true" class="hidden p-3 rounded-xl text-xs font-medium border shadow-sm"></div>
+
+<!-- 2. Het te exporteren opdrachtenblok -->
+<div id="opdrachten-blok" class="p-4 md:p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-5">
+
+    <!-- Interactieve werkbalk op scherm (wordt verborgen op de JPG) -->
+    <div id="interactive-header-row" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
+        <div>
+            <span class="text-[10px] font-bold text-teal-600 uppercase tracking-widest block">Zelf aan de slag</span>
+            <h3 class="text-xs md:text-sm font-bold text-slate-800 uppercase tracking-wider">Titel van de Opdracht</h3>
+        </div>
+        <!-- Exportknop krijgt data-html2canvas-ignore="true" -->
+        <button type="button" id="btn-export-jpg" onclick="exportOpdrachtenAsJpg()" data-html2canvas-ignore="true" 
+            class="px-4 py-2.5 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold text-xs rounded-xl transition active:scale-95 shadow-sm flex items-center gap-2 cursor-pointer shrink-0">
+            <span>📸 Exporteer als JPG voor inlevering</span>
+        </button>
+    </div>
+
+    <!-- Professionele Inleverkoptekst (standaard verborgen op scherm, zichtbaar gemaakt op de JPG) -->
+    <div id="export-student-stamp" class="hidden p-4 bg-slate-900 text-white rounded-xl flex items-center justify-between border border-slate-800 shadow-sm">
+        <div>
+            <span class="text-[10px] uppercase font-bold tracking-widest text-teal-400 block">Informatica &bull; Module &bull; Onderwerp</span>
+            <h3 class="text-base font-extrabold text-white tracking-wide">Titel van de Uitwerking</h3>
+        </div>
+        <div class="text-right text-xs text-slate-300 font-medium">
+            <span class="inline-block px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-teal-300 font-mono text-[11px]" id="stamp-date"></span>
+        </div>
+    </div>
+
+    <!-- Inhoud van de vragen ... -->
+
+    <!-- Hints/Tips container: ALTIJD negeren op de snapshot -->
+    <div class="pt-1" data-html2canvas-ignore="true">
+        <button onclick="toggleHints()" id="btn-hints">💡 Klik voor tips</button>
+        <div id="hints-box" class="hidden">...</div>
+    </div>
+</div>
+```
+
+---
+
+### C. De `html2canvas` `<input>` Render-Bug & de `onclone` Oplossing
+
+> [!CAUTION]
+> **Belangrijke HTML2Canvas Valkuil bij `<input>` Velden:**  
+> `html2canvas` heeft een bekende bug bij het renderen van native `<input type="text">` elementen. Door afwijkende CSS-line-height en baseline-berekeningen drukt de canvas-engine de getypte tekst vaak helemaal plat tegen de onderste rand van het vakje (waardoor alleen puntjes of liggende streepjes zichtbaar blijven).
+
+**De Oplossing (altijd toepassen):**  
+Gebruik de `onclone: (clonedDoc) => { ... }` callback van `html2canvas`. In de gekloonde DOM vervang je elk `<input>` veld programmatisch door een styled `<div>` badge. Hierdoor rendert de tekst 100% scherp, verticaal gecentreerd en zonder clipping.
+
+---
+
+### D. Herbruikbaar JavaScript Export Template
+
+Kopieer dit patroon bij het toevoegen van een exporteer-knop aan een nieuwe opdracht:
+
+```javascript
+async function exportOpdrachtenAsJpg() {
+    const btn = document.getElementById('btn-export-jpg');
+    const feedbackMsg = document.getElementById('export-feedback-msg');
+    const stamp = document.getElementById('export-student-stamp');
+    const stampDate = document.getElementById('stamp-date');
+
+    // 1. Voer automatische controles uit op ingevulde velden als leerling nog niet op controleer had gedrukt
+    if (typeof validateStudentRoutes === 'function') validateStudentRoutes();
+
+    // 2. Sync alle inputwaarden expliciet naar DOM-attributen
+    const allInputs = document.querySelectorAll('#opdrachten-blok input');
+    allInputs.forEach(inp => inp.setAttribute('value', inp.value));
+
+    // 3. Vul datum en tijd in op de inleverkoptekst
+    if (stampDate) {
+        const now = new Date();
+        stampDate.textContent = `Opgeslagen op: ${now.toLocaleDateString('nl-NL')} ${now.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}`;
+    }
+
+    const originalBtnHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span>⏳ JPG genereren...</span>';
+    if (feedbackMsg) {
+        feedbackMsg.className = 'p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-xl text-xs font-medium block shadow-sm';
+        feedbackMsg.textContent = 'Moment geduld... De opdrachten worden omgezet naar een JPG-afbeelding.';
+    }
+    if (typeof sendHeight === 'function') sendHeight();
+
+    try {
+        // Korte pauze zodat eventuele layout updates zijn doorgevoerd
+        await new Promise(r => setTimeout(r, 120));
+
+        const target = document.getElementById('opdrachten-blok');
+        const canvas = await html2canvas(target, {
+            scale: 2, // 2x resolutie voor haarscherpe letters en cijfers (Retina-kwaliteit)
+            backgroundColor: '#ffffff',
+            useCORS: true,
+            logging: false,
+            onclone: (clonedDoc) => {
+                // A. Toon de inlever-header in de gekloonde snapshot
+                const clonedStamp = clonedDoc.getElementById('export-student-stamp');
+                if (clonedStamp) clonedStamp.classList.remove('hidden');
+
+                // B. Verberg de interactieve actiebalk
+                const clonedHeader = clonedDoc.getElementById('interactive-header-row');
+                if (clonedHeader) clonedHeader.style.display = 'none';
+
+                // C. Verberg interactieve controleerknoppen zodat feedback rustig en ruim getoond wordt
+                const checkButtons = clonedDoc.querySelectorAll('#opdrachten-blok button:not(.preserve-export)');
+                checkButtons.forEach(b => b.style.display = 'none');
+
+                // D. CRUCIALE FIX: Vervang alle <input> velden door styled <div> elementen
+                const inputs = clonedDoc.querySelectorAll('#opdrachten-blok input');
+                inputs.forEach(input => {
+                    const orig = document.getElementById(input.id);
+                    const val = (orig ? orig.value : input.value || '').trim().toUpperCase();
+
+                    const badge = clonedDoc.createElement('div');
+                    badge.style.display = 'inline-flex';
+                    badge.style.alignItems = 'center';
+                    badge.style.justifyContent = 'center';
+                    badge.style.boxSizing = 'border-box';
+                    badge.style.height = '34px';
+                    badge.style.padding = '4px 10px';
+                    badge.style.fontFamily = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+                    badge.style.fontSize = '13px';
+                    badge.style.fontWeight = '700';
+                    badge.style.letterSpacing = '0.12em';
+                    badge.style.borderRadius = '6px';
+                    badge.style.width = input.classList.contains('w-28') ? '120px' : '100%';
+
+                    if (val) {
+                        badge.style.backgroundColor = '#ecfdf5'; // zacht groen/teal
+                        badge.style.border = '2px solid #059669'; // duidelijke emerald rand
+                        badge.style.color = '#065f46'; // donker contrastrijk groen
+                        badge.textContent = val;
+                    } else {
+                        badge.style.backgroundColor = '#f8fafc';
+                        badge.style.border = '1.5px dashed #cbd5e1';
+                        badge.style.color = '#94a3b8';
+                        badge.textContent = '—';
+                    }
+
+                    input.parentNode.replaceChild(badge, input);
+                });
+            }
+        });
+
+        // Converteer canvas naar JPEG Data URL (hoge kwaliteit 0.95)
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const filename = 'inleveropdracht.jpg';
+
+        // Trigger automatische browserdownload
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = imgData;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // Succesfeedback volgens de Moodle-standaard
+        btn.innerHTML = '<span>✅ Gedownload!</span>';
+        if (feedbackMsg) {
+            feedbackMsg.className = 'p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl text-xs font-medium block shadow-sm';
+            feedbackMsg.innerHTML = `🎉 <strong>Goed gedaan!</strong> Het bestand <code class="bg-emerald-100 text-emerald-950 px-1.5 py-0.5 rounded font-mono font-bold">${filename}</code> staat nu in je <strong>Downloads-map</strong>. Lever dit bestand in onderaan de pagina.`;
+        }
+
+        setTimeout(() => {
+            btn.innerHTML = originalBtnHtml;
+            btn.disabled = false;
+        }, 4000);
+    } catch (err) {
+        console.error('Export fout:', err);
+        btn.innerHTML = originalBtnHtml;
+        btn.disabled = false;
+        if (feedbackMsg) {
+            feedbackMsg.className = 'p-3 bg-rose-50 border border-rose-300 text-rose-800 rounded-xl text-xs font-semibold block shadow-sm';
+            feedbackMsg.textContent = 'Er ging iets mis bij het genereren van de JPG: ' + err.message;
+        }
+    } finally {
+        if (typeof sendHeight === 'function') sendHeight();
+    }
+}
+```
+

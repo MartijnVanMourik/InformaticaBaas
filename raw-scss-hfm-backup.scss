@@ -1,0 +1,348 @@
+// ============================================
+// Cursusstijl: Grondslagen — hfm-prefix (BACKUP ORIGINELE VERSIE)
+// Plakken in: Site administration > Appearance > Themes > Boost > Advanced settings > Raw SCSS
+// Alles genest onder .hfm-les zodat tag-selectors (h3, code) niet sitebreed lekken.
+// Gebruik: wrap je paginacontent in <div class="hfm-les">...</div>
+// ============================================
+
+// --- Moodle Boek (mod_book) compacte bovenmarge ---
+// In een Boek voegt Moodle zelf al veel witruimte toe; hierdoor sluit de titel strak aan.
+.path-mod-book {
+  .book_content {
+    padding-top: 0 !important;
+  }
+  .hfm-les {
+    margin-top: 0 !important;
+  }
+}
+
+.hfm-les {
+  margin-top: 16px;
+
+  h3 {
+    color: #1e3a8a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+    margin-top: 32px;
+
+    // Als de kop direct bovenaan staat (bijv. als hoofdstuktitel):
+    &:first-child,
+    &:first-of-type {
+      margin-top: 4px;
+    }
+  }
+
+  code {
+    background-color: #f1f5f9;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.95em;
+  }
+
+  .hfm-term {
+    color: #1e3a8a;
+    font-weight: 700;
+  }
+
+  // --- Callouts ---
+  .hfm-callout {
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-radius: 0 6px 6px 0;
+    border-left: 4px solid #2563eb;
+
+    p:last-child { margin-bottom: 0; }
+  }
+
+  .hfm-callout-title {
+    margin: 0 0 4px 0;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hfm-callout-def {
+    background-color: #eff6ff;
+    border-color: #2563eb;
+    .hfm-callout-title { color: #1e3a8a; }
+  }
+
+  .hfm-callout-example {
+    background-color: #fffbeb;
+    border-color: #d97706;
+    .hfm-callout-title { color: #92400e; }
+  }
+
+  .hfm-callout-interactive {
+    background-color: #eff6ff;
+    border-color: #2563eb;
+    .hfm-callout-title { color: #1e3a8a; }
+  }
+
+  .hfm-callout-interactive-state-machine {
+    background-color: #f0fdfa;
+    border-color: #0d9488;
+    .hfm-callout-title { color: #115e59; }
+  }
+
+  .hfm-callout-datastructuren {
+    background-color: #f5efe6;
+    border-color: #6f4e37;
+    .hfm-callout-title { color: #4a3222; }
+
+    a {
+      color: #6f4e37;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // --- Afbeelding met bijschrift ---
+  .hfm-figuur {
+    text-align: center;
+    margin: 20px 0;
+
+    img {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+
+    figcaption {
+      font-size: 0.85em;
+      color: #64748b;
+      margin-top: 6px;
+    }
+  }
+
+  // --- Vorm-kaartjes (stroomdiagram-legenda) ---
+  .hfm-vormen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  .hfm-vorm-kaart {
+    flex: 1 1 220px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+
+    .hfm-icon { font-size: 1.4em; margin-right: 6px; }
+    strong { color: #1e3a8a; }
+  }
+
+  // --- Criteria-kaartjes ---
+  .hfm-criteria {
+    display: grid;
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  .hfm-criterium {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+
+    h4 {
+      margin: 0 0 4px 0;
+      color: #1e3a8a;
+    }
+  }
+
+  // --- Strategie-vergelijking (bijv. trage vs. snelle aanpak) ---
+  .hfm-strategie {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #64748b;
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+
+    h4 {
+      margin: 0 0 8px 0;
+      color: #1e293b;
+    }
+
+    ul {
+      margin-top: 8px;
+      padding-left: 20px;
+
+      li {
+        margin-bottom: 6px;
+        &::marker {
+          font-weight: 700;
+        }
+      }
+    }
+  }
+
+  .hfm-strategie-traag {
+    border-color: #d97706;
+    h4 { color: #92400e; }
+    ul li::marker { color: #d97706; }
+  }
+
+  .hfm-strategie-snel {
+    border-color: #16a34a;
+    h4 { color: #166534; }
+    ul li::marker { color: #16a34a; }
+  }
+
+  .hfm-strategie-briljant {
+    border-color: #7c3aed;
+    h4 { color: #5b21b6; }
+    ul li::marker { color: #7c3aed; }
+  }
+
+  // --- Quiz ---
+  .hfm-quiz {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+    max-width: 720px;
+    margin: 24px auto;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+  }
+
+  .hfm-quiz-question {
+    margin-bottom: 18px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .hfm-quiz-button {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    padding: 12px;
+    background: #16A4D8;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.15s ease;
+
+    &:not(.hfm-quiz-correct):not(.hfm-quiz-incorrect):hover {
+      background: #9b5fe0;
+      transform: scale(1.02);
+    }
+
+    &.hfm-quiz-correct {
+      background: #4CAF50;
+    }
+
+    &.hfm-quiz-incorrect .hfm-quiz-answer-text {
+      text-decoration: line-through;
+    }
+  }
+
+  .hfm-quiz-result {
+    margin-top: 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    min-height: 1.5em;
+  }
+
+  // --- Tabbed Interfaces (Voorkomt cognitieve overbelasting bij opdrachten) ---
+  .hfm-tabs {
+    margin: 24px 0;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+
+    .hfm-tab-input {
+      display: none;
+    }
+
+    .hfm-tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 6px 6px 0 6px;
+      gap: 4px;
+
+      label {
+        padding: 10px 18px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: #64748b;
+        cursor: pointer;
+        border-radius: 6px 6px 0 0;
+        border: 1px solid transparent;
+        border-bottom: none;
+        margin-bottom: -1px;
+        transition: all 0.15s ease;
+        user-select: none;
+
+        &:hover {
+          color: #1e293b;
+          background: #e2e8f0;
+        }
+      }
+    }
+
+    .hfm-tab-panes {
+      padding: 20px 22px;
+
+      .hfm-tab-pane {
+        display: none;
+
+        h4, h5 {
+          margin-top: 0;
+          color: #1e293b;
+        }
+      }
+    }
+
+    // Active state via pure CSS :checked (werkt 100% zonder JavaScript in Moodle)
+    #hfm-tab-1:checked ~ .hfm-tab-nav label[for="hfm-tab-1"],
+    #hfm-tab-2:checked ~ .hfm-tab-nav label[for="hfm-tab-2"],
+    #hfm-tab-3:checked ~ .hfm-tab-nav label[for="hfm-tab-3"],
+    #hfm-tab-4:checked ~ .hfm-tab-nav label[for="hfm-tab-4"],
+    #hfm-tab-5:checked ~ .hfm-tab-nav label[for="hfm-tab-5"],
+    #hfm-tab-6:checked ~ .hfm-tab-nav label[for="hfm-tab-6"] {
+      color: #2563eb;
+      background: #ffffff;
+      border-color: #cbd5e1;
+      border-top: 3px solid #2563eb;
+      padding-top: 8px;
+    }
+
+    #hfm-tab-1:checked ~ .hfm-tab-panes #pane-1,
+    #hfm-tab-2:checked ~ .hfm-tab-panes #pane-2,
+    #hfm-tab-3:checked ~ .hfm-tab-panes #pane-3,
+    #hfm-tab-4:checked ~ .hfm-tab-panes #pane-4,
+    #hfm-tab-5:checked ~ .hfm-tab-panes #pane-5,
+    #hfm-tab-6:checked ~ .hfm-tab-panes #pane-6 {
+      display: block;
+    }
+  }
+}
+

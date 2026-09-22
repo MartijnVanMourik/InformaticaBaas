@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="category">
+  <category>
+  <text>$/top/Bnf</text>
+  </category>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Bnf - Waarom gebruiken informatici en compiler-ontwikkelaars de Backus-...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Waarom gebruiken informatici en compiler-ontwikkelaars de Backus-Naur Form (BNF) om programmeertalen te beschrijven?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Mensentaal is flexibel en dubbelzinnig, maar een compiler heeft absolute duidelijkheid nodig. Met BNF leggen we exact vast welke combinaties van symbolen en woorden een geldige 'zin' (instructie) vormen in een computertaal.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;BNF is een formele, wiskundige notatiemethode om de grammaticale regels en de exacte opbouw van geldige coderegels eenduidig en ondubbelzinnig vast te leggen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;BNF is een compiler die code automatisch drie keer sneller laat uitvoeren door de processor.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;BNF is een programmeertaal waarmee je websites kunt vormgeven zonder HTML of CSS te gebruiken.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;BNF wordt uitsluitend gebruikt om foutmeldingen in natuurlijke taal te vertalen naar het Engels.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;BNF is een database waarin alle variabelenamen van een besturingssysteem permanent worden opgeslagen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Bnf</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Bnf - In een BNF-grammatica kom je veelvuldig de tekens '::=' en '|' te...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In een BNF-grammatica kom je veelvuldig de tekens '::=' en '|' tegen. Wat is de exacte betekenis van deze twee symbolen?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In BNF staat '::=' (productieteken) voor de definitie van een niet-terminaal symbool. Het pipe-symbool '|' geeft een keuze aan tussen verschillende geldige alternatieven voor die regel.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;'::=' betekent 'wordt gedefinieerd als' (of 'bestaat uit') en '|' betekent 'of' (keuzemogelijkheid tussen alternatieven).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;'::=' betekent 'is gelijk aan nul' en '|' betekent 'vermenigvuldigen met'.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;'::=' geeft commentaar aan dat de computer moet negeren en '|' beëindigt het programma.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;'::=' geeft aan dat een getal negatief is en '|' berekent de absolute waarde van een variabele.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;'::=' definieert een constante waarde en '|' verplicht de programmeur om code in te springen.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Bnf</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Bnf - Wat is in een BNF-grammatica het fundamentele verschil tussen een...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Wat is in een BNF-grammatica het fundamentele verschil tussen een symbool tussen punthaken zoals &lt;operator&gt; en een letterlijk teken zoals "+"?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Niet-terminale symbolen (tussen &lt; &gt;) zijn abstracte categorieën of tussenstappen die volgens de grammaticaregels vervangen moeten worden. Terminale symbolen zijn de uiteindelijke karakters/tekens waarmee de geldige string eindigt.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een symbool tussen punthaken is een niet-terminaal symbool dat verder vervangen moet worden; een teken zoals "+" is een terminaal symbool dat letterlijk in de uiteindelijke code verschijnt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Niet-terminalen mogen alleen cijfers bevatten en terminalen mogen alleen letters bevatten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Terminale symbolen kunnen oneindig vaak worden herschreven, terwijl niet-terminale symbolen direct stoppen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Symbolen tussen punthaken worden uitsluitend door de computer gelezen en zijn voor mensen onzichtbaar.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Er is geen enkel verschil; beide notaties mogen willekeurig door elkaar worden gebruikt in BNF.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Bnf</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Bnf - Gegeven is de volgende BNF-regel voor een getal:
+ ::= "0" | "1" |...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Gegeven is de volgende BNF-regel voor een getal:
+&lt;cijfer&gt; ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+&lt;getal&gt; ::= &lt;cijfer&gt; | &lt;cijfer&gt; &lt;getal&gt;
+Waarom is het gebruik van recursie (de regel &lt;getal&gt; die naar zichzelf verwijst) hier essentieel?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Door recursie kan de regel &lt;getal&gt; zichzelf telkens opnieuw aanroepen. Hierdoor kan met een eindig aantal regels een getal van 1 cijfer, 2 cijfers of een oneindig aantal cijfers worden gegenereerd en gevalideerd.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat je met één compacte regel kunt beschrijven dat een getal uit een willekeurig aantal cijfers mag bestaan, zonder voor elke lengte een nieuwe regel te schrijven.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat recursie voorkomt dat een programma ooit kan vastlopen met een geheugenfout.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat een computer zonder recursie geen negatieve getallen kan herkennen.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat recursieve regels verplicht zijn om variabelen te kunnen toekennen in Python.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de BNF anders alleen getallen zou toestaan die kleiner zijn dan tien.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Bnf</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Bnf - Gegeven is de volgende formele grammatica in BNF voor een product...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Gegeven is de volgende formele grammatica in BNF voor een productcode:
+&lt;productcode&gt; ::= &lt;categorie&gt; &lt;reeks&gt;
+&lt;reeks&gt; ::= &lt;cijfer&gt; | &lt;cijfer&gt; &lt;reeks&gt;
+&lt;categorie&gt; ::= "A" | "B"
+&lt;cijfer&gt; ::= "1" | "2" | "3"
+Welke van de onderstaande productcodes is volgens deze grammatica GELDIG?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een geldige productcode moet beginnen met een &lt;categorie&gt; ("A" of "B"), direct gevolgd door minimaal één of meer &lt;cijfers&gt; uit de set {"1", "2", "3"}. "A132" voldoet hier volledig aan. "123B" begint verkeerd, "C12" heeft een ongeldige categorie 'C', "A" mist cijfers, en "B142" bevat het cijfer '4' dat niet in de grammatica voorkomt.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;"A132"&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;"123B"&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;"C12"&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;"A"&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;"B142"&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Bnf</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Bnf - Gegeven is een BNF-grammatica voor logische expressies:
+ ::=  |  ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Gegeven is een BNF-grammatica voor logische expressies:
+&lt;expressie&gt; ::= &lt;term&gt; | &lt;term&gt; &lt;operator&gt; &lt;expressie&gt; | "(" &lt;expressie&gt; ")"
+&lt;operator&gt; ::= "AND" | "OR"
+&lt;term&gt; ::= "TRUE" | "FALSE"
+Waarom zorgt de BNF-productie "(" &lt;expressie&gt; ")" ervoor dat een invoer zoals "(TRUE AND FALSE" automatisch als syntaxfout wordt afgekeurd?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;In de regel '(' &lt;expressie&gt; ')' is het sluithaakje een verplicht onderdeel van de productieregel. Als een expressie met '(' begint maar niet eindigt met ')', kan de parser de regel niet succesvol afleiden en ontstaat er een syntaxfout.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Omdat in de grammaticale regel elk openingshaakje '(' strikt gekoppeld is aan een verplicht afsluitend sluithaakje ')'.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat haakjes uitsluitend gebruikt mogen worden als er minimaal drie operators in de expressie staan.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat logische operators zoals AND en OR niet tussen haakjes mogen worden geplaatst.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de parser haakjes altijd automatisch vervangt door spaties.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat de expressie tussen haakjes uitsluitend uit het woord FALSE mag bestaan.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Bnf</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Bnf - Gegeven is de volgende BNF-definitie voor een toekenning (assignm...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Gegeven is de volgende BNF-definitie voor een toekenning (assignment):
+&lt;toekenning&gt; ::= &lt;variabele&gt; " = " &lt;expressie&gt;
+&lt;variabele&gt; ::= "score" | "levens" | "bonus"
+&lt;expressie&gt; ::= &lt;waarde&gt; | &lt;variabele&gt; | &lt;expressie&gt; " + " &lt;expressie&gt;
+&lt;waarde&gt; ::= "5" | "10"
+Welke van de onderstaande regels is een GELDIGE toekenning volgens deze grammatica?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;'score' is een geldige &lt;variabele&gt;, ' = ' is het toekenningsteken, en 'bonus + 10' is een geldige &lt;expressie&gt; samengesteld uit een variabele, de operator '+' en de waarde '10'. Optie B gebruikt '==', optie C heeft een waarde links van de '=', optie D gebruikt de operator '*' die niet in de BNF staat, en optie E gebruikt '20' wat geen geldige waarde is.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;score = bonus + 10&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;score == bonus + 10&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;10 = score + 5&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;score = bonus * 10&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;score = levens + 20&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Bnf</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Bnf - In BNF-definities voor variabelenamen (identifiers) mag een naam ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;In BNF-definities voor variabelenamen (identifiers) mag een naam vrijwel altijd cijfers bevatten, maar mag deze NOOIT beginnen met een cijfer (bijv. wel 'score1', maar niet '1score'). Waarom hanteren computertalen deze strikte syntaxisregel?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Als variabelenamen met een cijfer mochten beginnen, zou een reeks cijfers zoals '123' zowel een numerieke waarde als een variabelenaam kunnen zijn. Om deze fundamentele ambiguïteit op woordniveau uit te sluiten, eisen programmeertalen dat identifiers beginnen met een letter of underscore.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Als een variabelenaam met een cijfer mocht beginnen, zou een naam die uitsluitend uit cijfers bestaat (zoals '42') door de compiler niet te onderscheiden zijn van een getal (literal).&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat cijfers aan het begin van een woord ervoor zorgen dat de processor de code in omgekeerde volgorde gaat uitvoeren.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat computers alleen het binaire stelsel begrijpen en de cijfers 2 t/m 9 niet direct in het geheugen kunnen laden.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat variabelenamen die met een cijfer beginnen verplicht gereserveerd zijn voor wiskundige constanten.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Omdat het toetsenbord van de programmeur een foutmelding geeft als een regel met een cijfer start.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Bnf</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Bnf - Hoe toont een compiler met behulp van een BNF-grammatica formeel ...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Hoe toont een compiler met behulp van een BNF-grammatica formeel aan dat een ingevoerde coderegel grammaticaal geldig is?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Het ontleden (parsen) van code gebeurt door een parse-boom (afleidingsboom) te construeren. De wortel is het beginsymbool van de grammatica (zoals &lt;statement&gt; of &lt;toekenning&gt;) en door herhaaldelijk regels toe te passen eindigt men bij de terminale tokens van de geschreven code.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Door een afleidingsboom (parse-boom) op te bouwen vanaf het beginsymbool en via de BNF-regels stapsgewijs toe te werken naar de letterlijke coderegel als bladeren van de boom.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de coderegel te vergelijken met een lijst van alle eerder geschreven computerprogramma's ter wereld.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door het programma uit te voeren en te kijken of de computer na afloop warm aanvoelt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door alle leestekens uit de regel te verwijderen en te controleren of er minimaal één klinker overblijft.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Door de coderegel te converteren naar een MP3-geluidsbestand om te luisteren of het ritme klopt.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Bnf</text>
+  </tag>
+  </tags>
+  </question>
+  <question type="multichoice">
+  <name>
+  <text>Bnf - Zowel eindige automaten (toestandsdiagrammen) als BNF-grammatica'...</text>
+  </name>
+  <questiontext format="html">
+  <text>&lt;p&gt;Zowel eindige automaten (toestandsdiagrammen) als BNF-grammatica's worden gebruikt om formele talen te beschrijven. Waarom gebruikt men voor de zinsbouw van programmeertalen (zoals geneste haakjes en if-else blokken) vrijwel altijd een BNF en GEEN eindige automaat?&lt;/p&gt;</text>
+  </questiontext>
+  <generalfeedback format="html">
+  <text>&lt;p&gt;Een eindige automaat heeft slechts een eindig aantal toestanden en bezit geen geheugen om willekeurig diepe nesting te tellen (zoals geneste haakjes: (((...))) ). BNF kan met recursieve productieregels contextvrije grammatica's beschrijven die willekeurig diepe nestingsstructuren ondersteunen.&lt;/p&gt;</text>
+  </generalfeedback>
+  <defaultgrade>1.0000000</defaultgrade>
+  <penalty>0.3333333</penalty>
+  <hidden>0</hidden>
+  <single>true</single>
+  <shuffleanswers>true</shuffleanswers>
+  <answernumbering>abc</answernumbering>
+  <answer fraction="100" format="html">
+  <text>&lt;p&gt;Een eindige automaat heeft geen dynamisch geheugen (zoals een stack) en kan daardoor niet bijhouden hoeveel niveaus haakjes of blokken diep genest zijn; een contextvrije BNF-grammatica kan dat door recursie wél.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een eindige automaat kan alleen overweg met cijfers en herkent geen alfabetische letters.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;BNF-grammatica's kunnen alleen op papier worden opgeschreven en kunnen niet in computersoftware worden gebruikt.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;Een eindige automaat stopt altijd na exact tien stappen, terwijl computerprogramma's langer kunnen zijn.&lt;/p&gt;</text>
+  </answer>
+  <answer fraction="0" format="html">
+  <text>&lt;p&gt;BNF is uitsluitend ontworpen voor microprocessoren van Apple en niet voor Intel-chips.&lt;/p&gt;</text>
+  </answer>
+  <tags>
+  <tag>
+  <text>Grammatica's</text>
+  </tag>
+  <tag>
+  <text>BNF</text>
+  </tag>
+  <tag>
+  <text>Automaten</text>
+  </tag>
+  </tags>
+  </question>
+  </quiz>

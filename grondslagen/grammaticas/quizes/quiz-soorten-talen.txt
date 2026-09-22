@@ -1,0 +1,152 @@
+========================================================================
+                      QUIZ: SOORTEN TALEN & PROGRAMMEERTALEN
+========================================================================
+
+------------------------------------------------------------------------
+DEEL 1: TAALCATEGORIEËN & DUBBELZINNIGHEID (5 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 1: Wat is binnen de taalkunde en informatica de definitie van een grammatica, en in welke drie hoofdcategorieën worden talen verdeeld om ze te analyseren?
+A. Een grammatica is de verzameling regels die bepalen hoe losse woorden een logische en correcte zin vormen; we verdelen talen in natuurlijke, kunstmatige en formele talen.
+B. Een grammatica controleert uitsluitend de spelling van losse woorden; we verdelen talen in menselijke, binaire en grafische talen.
+C. Een grammatica vertaalt broncode direct naar machinecode; we verdelen talen in tekstuele, visuele en wiskundige talen.
+D. Een grammatica bepaalt de rekensnelheid van een computer; we verdelen talen in spreektaal, schrijftaal en computertaal.
+E. Een grammatica definieert uitsluitend het alfabet van een taal; we verdelen talen in westerse, oosterse en digitale talen.
+
+Correct antwoord: A
+Uitleg: Een grammatica is het stelsel van regels dat aangeeft hoe geldige zinnen worden opgebouwd uit woorden. In de informatica onderscheiden we natuurlijke talen (organisch gegroeid), kunstmatige talen (ontworpen door mensen) en formele talen (strikt wiskundig en eenduidig).
+Tags: Grammatica's, Soorten Talen
+
+------------------------------------------------------------------------
+
+Vraag 2: Wat is het belangrijkste kenmerk van een natuurlijke taal (zoals het Nederlands of Engels)?
+A. De taal is spontaan en organisch ontstaan door eeuwenlange menselijke interactie en cultuur.
+B. De regels voor grammatica en spelling zijn vooraf aan een bureau door één commissie ontworpen.
+C. De taal kent geen enkele grammaticale regel of afspraak over zinsbouw.
+D. De taal is speciaal ontworpen om zonder enige interpretatieruimte door computers gelezen te worden.
+E. De taal maakt uitsluitend gebruik van wiskundige formules en logische operatoren.
+
+Correct antwoord: A
+Uitleg: Natuurlijke talen ontstaan spontaan door menselijke communicatie. Ze evolueren voortdurend, bieden grote creatieve vrijheid, maar zijn daardoor ook inherent contextafhankelijk en dubbelzinnig.
+Tags: Grammatica's, Soorten Talen
+
+------------------------------------------------------------------------
+
+Vraag 3: Waarom worden talen zoals Esperanto, Klingon (Star Trek) en Dothraki (Game of Thrones) geclassificeerd als kunstmatige talen?
+A. Ze zijn bewust ontworpen door één of enkele personen met vooraf vastgelegde regels, in plaats van spontaan ontstaan.
+B. Ze kunnen uitsluitend door computers en microprocessors worden begrepen en uitgevoerd.
+C. Ze bevatten geen woorden of grammatica, maar uitsluitend binaire getallen en machine-instructies.
+D. Ze hebben per definitie geen enkele vorm van dubbelzinnigheid of interpretatieruimte.
+E. Ze zijn automatisch gegenereerd door zelflerende neurale netwerken en kunstmatige intelligentie.
+
+Correct antwoord: A
+Uitleg: Kunstmatige talen zijn bewust gecreëerd door mensen (zoals Zamenhof bij Esperanto, of Okrand bij Klingon). De regels en woordenschat liggen vooraf vast, maar net als bij natuurlijke talen blijft er menselijke interpretatieruimte bestaan.
+Tags: Grammatica's, Soorten Talen
+
+------------------------------------------------------------------------
+
+Vraag 4: Waarom werken computers in de informatica uitsluitend met formele talen (zoals programmeertalen en wiskunde)?
+A. Omdat computers geen menselijke intuïtie of contextgevoel bezitten en instructies daarom strikt logisch, exact en ondubbelzinnig moeten zijn.
+B. Omdat formele talen veel meer synoniemen en stijlfiguren bevatten dan natuurlijke talen.
+C. Omdat natuurlijke talen te weinig woorden bezitten om complexe algoritmes uit te drukken.
+D. Omdat formele talen geen grammatica of syntaxisregels hebben, wat rekentijd bespaart.
+E. Omdat formele talen uitsluitend door één enkele softwareontwikkelaar mogen worden aangepast.
+
+Correct antwoord: A
+Uitleg: Een computer werkt met strikte logica en kan niet 'raden' wat een programmeur bedoelt. Bij een formele taal liggen zowel de vorm (syntaxis) als de betekenis (semantiek) wiskundig en eenduidig vast, waardoor elke instructie precies één betekenis heeft.
+Tags: Grammatica's, Formele Talen
+
+------------------------------------------------------------------------
+
+Vraag 5: De Nederlandse zin "De politieagent achtervolgde de inbreker op de fiets" kan taalkundig op twee manieren worden uitgelegd: de agent fietst, óf de inbreker fietst. Waarom kan een formele computertaal dergelijke dubbelzinnigheid (ambiguïteit) niet toestaan?
+A. Een processor voert instructies strikt deterministisch uit; als een instructie meerdere interpretaties toelaat, kan het systeem niet autonoom beslissen welke actie uitgevoerd moet worden.
+B. Dubbelzinnige zinnen veroorzaken direct fysieke oververhitting in het werkgeheugen van de processor.
+C. Dubbelzinnigheid is uitsluitend toegestaan in geïnterpreteerde talen zoals Python, maar nooit in gecompileerde talen.
+D. Een compiler weigert code uit te voeren zodra een programmabestand meer dan één variabele tegelijk gebruikt.
+E. Dubbelzinnigheid dwingt het besturingssysteem om over te schakelen van een formele taal naar een natuurlijke taal.
+
+Correct antwoord: A
+Uitleg: Mensen gebruiken context en logisch redeneren om te achterhalen wie er fietst. Een computer bezit geen intuïtie en kan een meervoudig interpreteerbare opdracht niet deterministisch uitvoeren; formele instructies moeten daarom 100% eenduidig zijn.
+Tags: Grammatica's, Formele Talen
+
+------------------------------------------------------------------------
+DEEL 2: IMPERATIEF, DECLARATIEF & OOP (5 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 6: Bekijk de volgende vier uitingen:
+1. Wiskunde: x² = 4 ⇒ x = 2 ∨ x = -2
+2. Nederlandse Gebarentaal (NGT)
+3. Esperanto
+4. Een officiële wettekst (bijvoorbeeld Artikel 1 van de Grondwet)
+Welke optie geeft de juiste categorie (natuurlijk, kunstmatig of formeel) per uiting weer?
+A. 1 = Formeel, 2 = Natuurlijk, 3 = Kunstmatig, 4 = Formeel
+B. 1 = Kunstmatig, 2 = Kunstmatig, 3 = Natuurlijk, 4 = Formeel
+C. 1 = Formeel, 2 = Kunstmatig, 3 = Kunstmatig, 4 = Natuurlijk
+D. 1 = Natuurlijk, 2 = Natuurlijk, 3 = Formeel, 4 = Kunstmatig
+E. 1 = Formeel, 2 = Formeel, 3 = Natuurlijk, 4 = Kunstmatig
+
+Correct antwoord: A
+Uitleg: Wiskunde en wetteksten zijn formele talen waarin vorm en betekenis exact en eenduidig vastliggen. NGT is spontaan ontstaan in dovengemeenschappen en is een volwaardige natuurlijke taal. Esperanto is bewust ontworpen door L.L. Zamenhof en is een kunstmatige taal.
+Tags: Grammatica's, Soorten Talen
+
+------------------------------------------------------------------------
+
+Vraag 7: Wat is het fundamentele kenmerk van een imperatieve programmeertaal (zoals Python of JavaScript)?
+A. Het programma bestaat uit een stapsgewijze reeks instructies (hoe het moet) die op volgorde worden uitgevoerd en waarvan de volgorde de werking bepaalt.
+B. De code beschrijft uitsluitend het gewenste eindresultaat (wat het moet zijn) zonder uitvoeringsvolgorde.
+C. De taal kan geen gebruikmaken van variabelen, condities (if-statements) of herhalingen (loops).
+D. De instructies worden altijd gelijktijdig en in willekeurige volgorde door de processor verwerkt.
+E. De taal is uitsluitend ontworpen om datastructuren en webpagina's visueel op te maken.
+
+Correct antwoord: A
+Uitleg: Imperatieve talen lijken sterk op de werking van de processor: ze schrijven stap voor stap voor wát de computer moet doen en in welke volgorde (als een kookrecept). Met if-statements en lussen kan die volgorde worden gestuurd.
+Tags: Grammatica's, Programmeertalen
+
+------------------------------------------------------------------------
+
+Vraag 8: Gegeven het volgende fragment imperatieve Python-code voor een gamescore:
+Regel 1: score = 1250
+Regel 2: bonusgrens = 1000
+Regel 3: if score >= bonusgrens:
+Regel 4:     print("Gefeliciteerd, je ontvangt een extra leven!")
+Regel 5: else:
+Regel 6:     print("Helaas, speel nog even door voor de bonus.")
+Welke twee regels kun je met elkaar omwisselen zonder dat de werking of de uitvoer van het programma verandert?
+A. Regel 1 en Regel 2
+B. Regel 3 en Regel 4
+C. Regel 4 en Regel 6
+D. Regel 3 en Regel 5
+E. Regel 2 en Regel 3
+
+Correct antwoord: A
+Uitleg: Regel 1 en 2 kennen onafhankelijke waarden toe aan twee verschillende variabelen. Of 'score' of 'bonusgrens' eerst in het geheugen wordt gezet, heeft geen enkele invloed op de evaluatie op regel 3. Het omwisselen van de andere regels verstoort de control flow of de if-else logica.
+Tags: Grammatica's, Programmeertalen
+
+------------------------------------------------------------------------
+
+Vraag 9: De meeste imperatieve programmeertalen zijn tegenwoordig objectgeoriënteerd (OOP). In een racegame heeft een object 'raceauto' bijvoorbeeld de code:
+raceauto.topsnelheid = 180
+raceauto.activeerTurbo()
+Wat is de juiste informatica-benaming voor 'topsnelheid' en 'activeerTurbo()'?
+A. 'topsnelheid' is een eigenschap of attribuut (opgeslagen data/toestand) en 'activeerTurbo()' is een methode (een actie of functie die het object kan uitvoeren).
+B. 'topsnelheid' is een methode (actie) en 'activeerTurbo()' is een attribuut (opgeslagen data).
+C. Beide zijn declaratieve databasequery's die gegevens opvragen zonder stappen uit te voeren.
+D. 'topsnelheid' is een compiler-instructie en 'activeerTurbo()' is een wiskundige constante.
+E. 'topsnelheid' is een natuurlijke taaluiting en 'activeerTurbo()' is een formele syntaxisregel.
+
+Correct antwoord: A
+Uitleg: Binnen OOP beschrijven attributen/eigenschappen de toestand of data van een object (wat het object heeft of is, zoals topsnelheid = 180), terwijl methoden de gedragingen en acties zijn (wat het object kan doen, zoals activeerTurbo()).
+Tags: Grammatica's, Programmeertalen
+
+------------------------------------------------------------------------
+
+Vraag 10: HTML, SQL en JSON zijn voorbeelden van declaratieve formele talen. Een webbrowser gebruikt uitsluitend HTML om de structuur van webpagina's weer te geven. Betekent dit dat interactieve streamingplatforms zoals Spotify of YouTube uitsluitend declaratieve talen gebruiken?
+A. Nee; de browser toont weliswaar het resultaat in declaratieve HTML, maar op de server draaien imperatieve programma's (bijv. in Python of Java) die data verwerken en dynamisch HTML genereren.
+B. Ja; streamingplatforms kunnen in een browser technisch alleen functioneren als alle achterliggende code 100% declaratief is opgebouwd.
+C. Nee; HTML is zelf een imperatieve programmeertaal die berekeningen en audiostreams zelfstandig in de browser decodeert.
+D. Ja; zodra er een imperatieve taal op de server wordt ingezet, weigert een webbrowser de ontvangen webpagina weer te geven.
+E. Nee; streamingdiensten gebruiken uitsluitend kunstmatige talen zoals Klingon om hun mediacatalogus te coderen.
+
+Correct antwoord: A
+Uitleg: HTML beschrijft uitsluitend het gewenste uiterlijk en de structuur van een webpagina. Om gebruikersgegevens op te halen, algoritmes uit te voeren en afspeellijsten te laden, voeren servers programma's uit in imperatieve talen (zoals Python, Java of C#). De uitvoer van die programma's is de uiteindelijke HTML die naar de browser wordt gestuurd.
+Tags: Grammatica's, Programmeertalen

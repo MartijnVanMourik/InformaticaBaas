@@ -68,9 +68,18 @@
                 draw();
                 
                 try {
-                    var pngData = canvas.toDataURL('image/png');
+                    var exportCanvas = document.createElement('canvas');
+                    exportCanvas.width = canvas.width;
+                    exportCanvas.height = canvas.height;
+                    var exportCtx = exportCanvas.getContext('2d');
+                    exportCtx.fillStyle = '#ffffff';
+                    exportCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+                    exportCtx.drawImage(canvas, 0, 0);
+
+                    var pngData = exportCanvas.toDataURL('image/png');
                     var link = document.createElement('a');
-                    link.download = 'game-bewaker-automaat.png';
+                    var filename = typeof getExportFilename === 'function' ? getExportFilename() : 'game-bewaker-automaat.png';
+                    link.download = filename;
                     link.href = pngData;
                     document.body.appendChild(link);
                     link.click();
@@ -104,6 +113,13 @@
         function closeHelpModal() {
             document.getElementById('help-modal').classList.add('hidden');
         }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            var badge = document.getElementById('export-filename-badge');
+            if (badge && typeof getExportFilename === 'function') {
+                badge.textContent = getExportFilename();
+            }
+        });
     </script>
 </head>
 
@@ -125,8 +141,13 @@
                 ❓ Handleiding
             </button>
         </div>
-        <div class="text-xs text-slate-400 font-medium">
-            FSM Designer &bull; Evan Wallace
+        <div class="flex items-center gap-2">
+            <span id="export-filename-badge" class="hidden sm:inline-block px-2 py-0.5 bg-slate-100 text-slate-500 rounded text-[11px] font-mono border border-slate-200" title="Bestandsnaam bij opslaan als PNG">
+                game-bewaker-automaat.png
+            </span>
+            <div class="text-xs text-slate-400 font-medium">
+                FSM Designer
+            </div>
         </div>
     </div>
 

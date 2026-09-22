@@ -163,13 +163,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Rechthoek = Start/Eind, Ruit = Actie/Berekening&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;&lt;br&gt;Rechthoek = Actie of Berekening (bijv. &lt;code&gt;som = som + waarde&lt;/code&gt;).
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes</text>
@@ -251,11 +244,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Het geheugen weigert nieuwe waarden als de variabele al gevuld is.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -365,9 +353,6 @@
   <single>true</single>
   <shuffleanswers>true</shuffleanswers>
   <answernumbering>abc</answernumbering>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Welke twee variabelen moet het geheugen stapsgewijs bijhouden om op het einde het gemiddelde te kunnen berekenen?&lt;/p&gt;</text>
-  </answer>
   <answer fraction="100" format="html">
   <text>&lt;p&gt;&lt;code&gt;som&lt;/code&gt; en &lt;code&gt;aantal&lt;/code&gt;&lt;/p&gt;</text>
   </answer>
@@ -423,11 +408,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Door de kaartwaarde te delen door het aantal reeds bekeken kaarten.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -510,13 +490,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Dat computers alleen taken kunnen uitvoeren als ze gekoppeld zijn aan een touchscreen.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Dit laat zien dat computers instructies uiterst letterlijk uitvoeren en dat een algoritme elke kleinste tussenstap expliciet moet uitschrijven.
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -685,13 +658,6 @@ DEEL: LES 2 &amp; 3: SLIM TELLEN &amp; HET GETALLENRAADSPEL
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;75&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Tussen 1 en 100 is de eerste gok dus 50.
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -924,9 +890,6 @@ DEEL: LES 2 &amp; 3: SLIM TELLEN &amp; HET GETALLENRAADSPEL
   <single>true</single>
   <shuffleanswers>true</shuffleanswers>
   <answernumbering>abc</answernumbering>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Nadat &lt;strong&gt;ronde 1&lt;/strong&gt; voorbij is (koppels gevormd, 1 persoon per koppel gaat zitten en geeft zijn getal door): hoeveel mensen staan er nog en welk getal hebben zij in hun hoofd?&lt;/p&gt;</text>
-  </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;16 mensen staan nog, met elk het getal 1.&lt;/p&gt;</text>
   </answer>
@@ -1192,17 +1155,6 @@ DEEL: LES 4: DOOLHOVEN, GRAFEN &amp; ZOEKALGORITMEN (BFS/DFS)
   <answer fraction="0" format="html">
   <text>&lt;p&gt;De grafiek van binair zoeken stijgt sneller dan die van lineair zoeken.&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Bij O(&lt;i&gt;n&lt;/i&gt;) stijgt de zoektijd extreem langzaam: het verdubbelen van de invoer kost slechts 1 extra stap.
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
-DEEL: LES 4: DOOLHOVEN, GRAFEN &amp; ZOEKALGORITMEN (BFS/DFS)
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes</text>
@@ -1367,13 +1319,6 @@ DEEL: LES 4: DOOLHOVEN, GRAFEN &amp; ZOEKALGORITMEN (BFS/DFS)
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Linear Scan Search&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;), bereikt het de uitgang gegarandeerd via het minimale aantal tussenstappen. DFS kan daarentegen toevallig eerst een enorme omweg verkennen.
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes</text>
@@ -1496,11 +1441,6 @@ DEEL: LES 4: DOOLHOVEN, GRAFEN &amp; ZOEKALGORITMEN (BFS/DFS)
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Omdat ze alleen recht vooruit kunnen lopen en nooit omdraaien&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -1737,9 +1677,6 @@ DEEL: LES 5: GRAFEN, STADSGIDS &amp; PAARDENSPRONG
   <single>true</single>
   <shuffleanswers>true</shuffleanswers>
   <answernumbering>abc</answernumbering>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Wat stellen de knooppunten en de verbindingen hier concreet voor?&lt;/p&gt;</text>
-  </answer>
   <answer fraction="100" format="html">
   <text>&lt;p&gt;Knooppunten zijn de attracties (en het hotel); verbindingen zijn de begaanbare straten daartussen&lt;/p&gt;</text>
   </answer>
@@ -1878,11 +1815,6 @@ DEEL: LES 5: GRAFEN, STADSGIDS &amp; PAARDENSPRONG
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Homogeniteit&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes</text>
@@ -1964,11 +1896,6 @@ DEEL: LES 5: GRAFEN, STADSGIDS &amp; PAARDENSPRONG
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Dijkstra's algoritme (Kortste Pad)&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -2097,13 +2024,6 @@ DEEL: LES 6: MODDERDORP &amp; MINIMALE OPSPANNENDE BOMEN (MST)
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Een matrix waarin de kortste afstanden tussen alle paren steden worden opgeslagen&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Omdat er geen lussen (kringen) in zitten, is er geen sprake van overtollige of dubbele verbindingen.
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes</text>
@@ -2226,13 +2146,6 @@ DEEL: LES 6: MODDERDORP &amp; MINIMALE OPSPANNENDE BOMEN (MST)
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Verbind alle huizen alleen met de twee dichtstbijzijnde buren&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Als een verbinding twee knopen koppelt die al (indirect) met elkaar verbonden zijn, sla je hem over om een kring te voorkomen.
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -2893,13 +2806,6 @@ DEEL: LES 7: HET RUGZAKPROBLEEM &amp; HEURISTIEKEN (GREEDY/NP)
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;De vraag of geheugen sneller is dan de harde schijf&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Het vraagt of problemen waarvan je een aangedragen oplossing snel kunt controleren (zoals een ingevulde sudoku of een rugzakselectie), ook fundamenteel altijd snel opgelost kunnen worden.
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>

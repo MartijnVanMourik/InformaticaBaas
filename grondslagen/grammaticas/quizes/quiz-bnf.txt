@@ -1,0 +1,154 @@
+========================================================================
+                      QUIZ: BACKUS-NAUR FORM (BNF) & GRAMMATICA'S
+========================================================================
+
+------------------------------------------------------------------------
+DEEL 1: BNF PRINCIPES, SYMBOLEN & RECURSIE (5 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 1: Waarom gebruiken informatici en compiler-ontwikkelaars de Backus-Naur Form (BNF) om programmeertalen te beschrijven?
+A. BNF is een formele, wiskundige notatiemethode om de grammaticale regels en de exacte opbouw van geldige coderegels eenduidig en ondubbelzinnig vast te leggen.
+B. BNF is een compiler die code automatisch drie keer sneller laat uitvoeren door de processor.
+C. BNF is een programmeertaal waarmee je websites kunt vormgeven zonder HTML of CSS te gebruiken.
+D. BNF wordt uitsluitend gebruikt om foutmeldingen in natuurlijke taal te vertalen naar het Engels.
+E. BNF is een database waarin alle variabelenamen van een besturingssysteem permanent worden opgeslagen.
+
+Correct antwoord: A
+Uitleg: Mensentaal is flexibel en dubbelzinnig, maar een compiler heeft absolute duidelijkheid nodig. Met BNF leggen we exact vast welke combinaties van symbolen en woorden een geldige 'zin' (instructie) vormen in een computertaal.
+Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------
+
+Vraag 2: In een BNF-grammatica kom je veelvuldig de tekens '::=' en '|' tegen. Wat is de exacte betekenis van deze twee symbolen?
+A. '::=' betekent 'wordt gedefinieerd als' (of 'bestaat uit') en '|' betekent 'of' (keuzemogelijkheid tussen alternatieven).
+B. '::=' betekent 'is gelijk aan nul' en '|' betekent 'vermenigvuldigen met'.
+C. '::=' geeft commentaar aan dat de computer moet negeren en '|' beëindigt het programma.
+D. '::=' geeft aan dat een getal negatief is en '|' berekent de absolute waarde van een variabele.
+E. '::=' definieert een constante waarde en '|' verplicht de programmeur om code in te springen.
+
+Correct antwoord: A
+Uitleg: In BNF staat '::=' (productieteken) voor de definitie van een niet-terminaal symbool. Het pipe-symbool '|' geeft een keuze aan tussen verschillende geldige alternatieven voor die regel.
+Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------
+
+Vraag 3: Wat is in een BNF-grammatica het fundamentele verschil tussen een symbool tussen punthaken zoals <operator> en een letterlijk teken zoals "+"?
+A. Een symbool tussen punthaken is een niet-terminaal symbool dat verder vervangen moet worden; een teken zoals "+" is een terminaal symbool dat letterlijk in de uiteindelijke code verschijnt.
+B. Niet-terminalen mogen alleen cijfers bevatten en terminalen mogen alleen letters bevatten.
+C. Terminale symbolen kunnen oneindig vaak worden herschreven, terwijl niet-terminale symbolen direct stoppen.
+D. Symbolen tussen punthaken worden uitsluitend door de computer gelezen en zijn voor mensen onzichtbaar.
+E. Er is geen enkel verschil; beide notaties mogen willekeurig door elkaar worden gebruikt in BNF.
+
+Correct antwoord: A
+Uitleg: Niet-terminale symbolen (tussen < >) zijn abstracte categorieën of tussenstappen die volgens de grammaticaregels vervangen moeten worden. Terminale symbolen zijn de uiteindelijke karakters/tekens waarmee de geldige string eindigt.
+Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------
+
+Vraag 4: Gegeven is de volgende BNF-regel voor een getal:
+<cijfer> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+<getal> ::= <cijfer> | <cijfer> <getal>
+Waarom is het gebruik van recursie (de regel <getal> die naar zichzelf verwijst) hier essentieel?
+A. Omdat je met één compacte regel kunt beschrijven dat een getal uit een willekeurig aantal cijfers mag bestaan, zonder voor elke lengte een nieuwe regel te schrijven.
+B. Omdat recursie voorkomt dat een programma ooit kan vastlopen met een geheugenfout.
+C. Omdat een computer zonder recursie geen negatieve getallen kan herkennen.
+D. Omdat recursieve regels verplicht zijn om variabelen te kunnen toekennen in Python.
+E. Omdat de BNF anders alleen getallen zou toestaan die kleiner zijn dan tien.
+
+Correct antwoord: A
+Uitleg: Door recursie kan de regel <getal> zichzelf telkens opnieuw aanroepen. Hierdoor kan met een eindig aantal regels een getal van 1 cijfer, 2 cijfers of een oneindig aantal cijfers worden gegenereerd en gevalideerd.
+Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------
+
+Vraag 5: Gegeven is de volgende formele grammatica in BNF voor een productcode:
+<productcode> ::= <categorie> <reeks>
+<reeks> ::= <cijfer> | <cijfer> <reeks>
+<categorie> ::= "A" | "B"
+<cijfer> ::= "1" | "2" | "3"
+Welke van de onderstaande productcodes is volgens deze grammatica GELDIG?
+A. "A132"
+B. "123B"
+C. "C12"
+D. "A"
+E. "B142"
+
+Correct antwoord: A
+Uitleg: Een geldige productcode moet beginnen met een <categorie> ("A" of "B"), direct gevolgd door minimaal één of meer <cijfers> uit de set {"1", "2", "3"}. "A132" voldoet hier volledig aan. "123B" begint verkeerd, "C12" heeft een ongeldige categorie 'C', "A" mist cijfers, en "B142" bevat het cijfer '4' dat niet in de grammatica voorkomt.
+Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------
+DEEL 2: HAAKJES, IDENTIFIERS & AUTOMATEN (5 VRAGEN)
+------------------------------------------------------------------------
+
+Vraag 6: Gegeven is een BNF-grammatica voor logische expressies:
+<expressie> ::= <term> | <term> <operator> <expressie> | "(" <expressie> ")"
+<operator> ::= "AND" | "OR"
+<term> ::= "TRUE" | "FALSE"
+Waarom zorgt de BNF-productie "(" <expressie> ")" ervoor dat een invoer zoals "(TRUE AND FALSE" automatisch als syntaxfout wordt afgekeurd?
+A. Omdat in de grammaticale regel elk openingshaakje '(' strikt gekoppeld is aan een verplicht afsluitend sluithaakje ')'.
+B. Omdat haakjes uitsluitend gebruikt mogen worden als er minimaal drie operators in de expressie staan.
+C. Omdat logische operators zoals AND en OR niet tussen haakjes mogen worden geplaatst.
+D. Omdat de parser haakjes altijd automatisch vervangt door spaties.
+E. Omdat de expressie tussen haakjes uitsluitend uit het woord FALSE mag bestaan.
+
+Correct antwoord: A
+Uitleg: In de regel '(' <expressie> ')' is het sluithaakje een verplicht onderdeel van de productieregel. Als een expressie met '(' begint maar niet eindigt met ')', kan de parser de regel niet succesvol afleiden en ontstaat er een syntaxfout.
+Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------
+
+Vraag 7: Gegeven is de volgende BNF-definitie voor een toekenning (assignment):
+<toekenning> ::= <variabele> " = " <expressie>
+<variabele> ::= "score" | "levens" | "bonus"
+<expressie> ::= <waarde> | <variabele> | <expressie> " + " <expressie>
+<waarde> ::= "5" | "10"
+Welke van de onderstaande regels is een GELDIGE toekenning volgens deze grammatica?
+A. score = bonus + 10
+B. score == bonus + 10
+C. 10 = score + 5
+D. score = bonus * 10
+E. score = levens + 20
+
+Correct antwoord: A
+Uitleg: 'score' is een geldige <variabele>, ' = ' is het toekenningsteken, en 'bonus + 10' is een geldige <expressie> samengesteld uit een variabele, de operator '+' en de waarde '10'. Optie B gebruikt '==', optie C heeft een waarde links van de '=', optie D gebruikt de operator '*' die niet in de BNF staat, en optie E gebruikt '20' wat geen geldige waarde is.
+Tags: Grammatica's, BNF
+
+------------------------------------------------------------------------
+
+Vraag 8: In BNF-definities voor variabelenamen (identifiers) mag een naam vrijwel altijd cijfers bevatten, maar mag deze NOOIT beginnen met een cijfer (bijv. wel 'score1', maar niet '1score'). Waarom hanteren computertalen deze strikte syntaxisregel?
+A. Als een variabelenaam met een cijfer mocht beginnen, zou een naam die uitsluitend uit cijfers bestaat (zoals '42') door de compiler niet te onderscheiden zijn van een getal (literal).
+B. Omdat cijfers aan het begin van een woord ervoor zorgen dat de processor de code in omgekeerde volgorde gaat uitvoeren.
+C. Omdat computers alleen het binaire stelsel begrijpen en de cijfers 2 t/m 9 niet direct in het geheugen kunnen laden.
+D. Omdat variabelenamen die met een cijfer beginnen verplicht gereserveerd zijn voor wiskundige constanten.
+E. Omdat het toetsenbord van de programmeur een foutmelding geeft als een regel met een cijfer start.
+
+Correct antwoord: A
+Uitleg: Als variabelenamen met een cijfer mochten beginnen, zou een reeks cijfers zoals '123' zowel een numerieke waarde als een variabelenaam kunnen zijn. Om deze fundamentele ambiguïteit op woordniveau uit te sluiten, eisen programmeertalen dat identifiers beginnen met een letter of underscore.
+Tags: Grammatica's, BNF, Syntaxis
+
+------------------------------------------------------------------------
+
+Vraag 9: Hoe toont een compiler met behulp van een BNF-grammatica formeel aan dat een ingevoerde coderegel grammaticaal geldig is?
+A. Door een afleidingsboom (parse-boom) op te bouwen vanaf het beginsymbool en via de BNF-regels stapsgewijs toe te werken naar de letterlijke coderegel als bladeren van de boom.
+B. Door de coderegel te vergelijken met een lijst van alle eerder geschreven computerprogramma's ter wereld.
+C. Door het programma uit te voeren en te kijken of de computer na afloop warm aanvoelt.
+D. Door alle leestekens uit de regel te verwijderen en te controleren of er minimaal één klinker overblijft.
+E. Door de coderegel te converteren naar een MP3-geluidsbestand om te luisteren of het ritme klopt.
+
+Correct antwoord: A
+Uitleg: Het ontleden (parsen) van code gebeurt door een parse-boom (afleidingsboom) te construeren. De wortel is het beginsymbool van de grammatica (zoals <statement> of <toekenning>) en door herhaaldelijk regels toe te passen eindigt men bij de terminale tokens van de geschreven code.
+Tags: Grammatica's, BNF, Parser
+
+------------------------------------------------------------------------
+
+Vraag 10: Zowel eindige automaten (toestandsdiagrammen) als BNF-grammatica's worden gebruikt om formele talen te beschrijven. Waarom gebruikt men voor de zinsbouw van programmeertalen (zoals geneste haakjes en if-else blokken) vrijwel altijd een BNF en GEEN eindige automaat?
+A. Een eindige automaat heeft geen dynamisch geheugen (zoals een stack) en kan daardoor niet bijhouden hoeveel niveaus haakjes of blokken diep genest zijn; een contextvrije BNF-grammatica kan dat door recursie wél.
+B. Een eindige automaat kan alleen overweg met cijfers en herkent geen alfabetische letters.
+C. BNF-grammatica's kunnen alleen op papier worden opgeschreven en kunnen niet in computersoftware worden gebruikt.
+D. Een eindige automaat stopt altijd na exact tien stappen, terwijl computerprogramma's langer kunnen zijn.
+E. BNF is uitsluitend ontworpen voor microprocessoren van Apple en niet voor Intel-chips.
+
+Correct antwoord: A
+Uitleg: Een eindige automaat heeft slechts een eindig aantal toestanden en bezit geen geheugen om willekeurig diepe nesting te tellen (zoals geneste haakjes: (((...))) ). BNF kan met recursieve productieregels contextvrije grammatica's beschrijven die willekeurig diepe nestingsstructuren ondersteunen.
+Tags: Grammatica's, BNF, Automaten

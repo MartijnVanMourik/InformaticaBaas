@@ -110,13 +110,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Een compiler wist tijdelijke internetbestanden van de harde schijf.&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Tags: Grammatica's, Compilers
-
-------------------------------------------------------------------------
-DEEL 2: SYNTAXIS &amp; TAALNIVEAUS (3 VRAGEN)
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Grammaticas</text>
@@ -154,11 +147,6 @@ DEEL 2: SYNTAXIS &amp; TAALNIVEAUS (3 VRAGEN)
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Systeemniveau (hardwarematige analyse)&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Tags: Grammatica's, Syntaxis
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Grammaticas</text>
@@ -195,11 +183,6 @@ DEEL 2: SYNTAXIS &amp; TAALNIVEAUS (3 VRAGEN)
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Of de code kan communiceren met draadloze Bluetooth-apparaten.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="100" format="html">
-  <text>&lt;p&gt;Tags: Grammatica's, Parser
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>
@@ -352,11 +335,6 @@ Welke van de onderstaande strings is volgens deze grammatica GELDIG?&lt;/p&gt;</
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;"074"&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Tags: Grammatica's, BNF
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>

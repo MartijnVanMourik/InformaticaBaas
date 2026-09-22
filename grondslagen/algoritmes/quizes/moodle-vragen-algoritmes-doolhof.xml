@@ -155,11 +155,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Linear Scan Search&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;), bereikt het de uitgang gegarandeerd via het minimale aantal tussenstappen. DFS kan daarentegen toevallig eerst een enorme omweg verkennen.
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes Doolhof</text>
@@ -276,9 +271,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;Omdat ze alleen recht vooruit kunnen lopen en nooit omdraaien&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>

@@ -77,11 +77,6 @@
   <answer fraction="0" format="html">
   <text>&lt;p&gt;75&lt;/p&gt;</text>
   </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Tussen 1 en 100 is de eerste gok dus 50.
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
-  </answer>
   <tags>
   <tag>
   <text>Algoritmes Getallenraadspel Slim Tellen</text>
@@ -301,9 +296,6 @@
   <single>true</single>
   <shuffleanswers>true</shuffleanswers>
   <answernumbering>abc</answernumbering>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Nadat &lt;strong&gt;ronde 1&lt;/strong&gt; voorbij is (koppels gevormd, 1 persoon per koppel gaat zitten en geeft zijn getal door): hoeveel mensen staan er nog en welk getal hebben zij in hun hoofd?&lt;/p&gt;</text>
-  </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;16 mensen staan nog, met elk het getal 1.&lt;/p&gt;</text>
   </answer>
@@ -552,11 +544,6 @@
   </answer>
   <answer fraction="0" format="html">
   <text>&lt;p&gt;De grafiek van binair zoeken stijgt sneller dan die van lineair zoeken.&lt;/p&gt;</text>
-  </answer>
-  <answer fraction="0" format="html">
-  <text>&lt;p&gt;Bij O(&lt;i&gt;n&lt;/i&gt;) stijgt de zoektijd extreem langzaam: het verdubbelen van de invoer kost slechts 1 extra stap.
-
-------------------------------------------------------------------------&lt;/p&gt;</text>
   </answer>
   <tags>
   <tag>

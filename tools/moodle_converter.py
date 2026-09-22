@@ -80,8 +80,8 @@ def txt_to_moodle_xml(txt_path, category_name=None):
         q_num = q_match.group(1) or str(q_count + 1)
         q_text = escape_moodle_text(q_match.group(2).strip())
         
-        # Answers
-        answers = re.findall(r'([A-Fa-f])\.\s*(.*?)(?=\n[A-Fa-f]\.|\nCorrect antwoord:|\nUitleg:|\nTags:|\Z)', block, re.DOTALL)
+        # Answers (must start at the beginning of a line)
+        answers = re.findall(r'(?:^|\n)\s*([A-Fa-f])\.\s*(.*?)(?=\n\s*[A-Fa-f]\.|\n\s*Correct antwoord:|\n\s*Uitleg:|\n\s*Tags:|\Z)', block, re.DOTALL)
         if not answers:
             continue
             
